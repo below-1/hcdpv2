@@ -109,7 +109,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Akses**: admin.
 - **Layout**: `PageHeader` + `DataTable` + form drawer/modal.
 - **Konten**: nama kelompok, daftar kompetensi manajerial & 360 (default), jumlah jabatan terkait.
-- **Interaksi**: tambah/edit nama; edit set default (pilih dari master kompetensi kategori manajerial/360) **beserta `nilaiStandard` per kompetensi** (skala 1–5, desimal). Input satu-per-satu; **wajib terisi** sebelum kelompok dapat dipakai sebagai default standar. Nilai default ini **disalin** ke versi standar saat dibuat — perubahan setelahnya tidak memengaruhi standar yang sudah dibuat (SPEC §5.1.1, #31).
+- **Interaksi**: tambah/edit nama; edit set default per **dua seksi terpisah** (Manajerial dan 360) — tiap seksi memilih dari master kompetensi kategori terkait **beserta `nilaiStandard` per kompetensi** (skala 1–5, desimal); kategori ditetapkan per seksi (bukan dropdown per baris). Input satu-per-satu; **wajib terisi** sebelum kelompok dapat dipakai sebagai default standar. Nilai default ini **disalin** ke versi standar saat dibuat — perubahan setelahnya tidak memengaruhi standar yang sudah dibuat (SPEC §5.1.1, #31).
 - **State**: empty, loading.
 - **Terkait**: SPEC §5.1.
 
@@ -129,7 +129,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Tujuan**: melihat standar per jabatan (indikasi versi aktif); detail baca versi.
 - **Akses**: daftar admin; detail admin & penilai (baca).
 - **Daftar**: jabatan, versi aktif, tanggal; CTA "Buat Standar".
-- **Detail baca**: tampil blok Bidang, Diklat Kompetensi, Syarat Jabatan, Manajerial/360 (default vs override), ikhtisar/urusan.
+- **Detail baca**: tampil blok Bidang, Diklat Kompetensi, Syarat Jabatan, Manajerial (default vs override), 360 (default vs override), ikhtisar/urusan.
 - **State**: empty, loading.
 - **Terkait**: SPEC §5.3–5.6.
 
@@ -146,8 +146,8 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
   - daftar → input multi-value (chips + tambah); deskripsi → textarea.
   - `kepentingan`: dropdown Penting/Mutlak (admin-only, wajib; tidak memengaruhi penilaian, SPEC #32c).
 - **Blok Syarat Jabatan** (5 baris): pengalaman, pangkat, jenjang pendidikan minimal, bidang ilmu, predikat SKP — masing-masing input nilai + `kepentingan` (`[TBD]` item mana; admin-only, wajib).
-- **Blok Manajerial & 360**:
-  - Default: tampil set dari kelompok jabatan (read-only), **termasuk `nilaiStandard` per kompetensi** (disalin dari kelompok saat versi dibuat).
+- **Blok Manajerial** (tab) & **Blok 360** (tab, terpisah):
+  - Default: tampil set dari kelompok jabatan (read-only), **termasuk `nilaiStandard` per kompetensi** (disalin dari kelompok saat versi dibuat), difilter per kategori.
   - Bila default kelompok belum terisi → **warning** per baris/blok.
   - Toggle **override** → izinkan edit daftar kompetensi **beserta `nilaiStandard` per kompetensi** (skala 1–5, desimal, input slider) untuk jabatan ini.
 - **Versi**: saat baru, salin dari versi aktif sebagai titik awal (`[USULAN]`).
@@ -208,7 +208,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Tujuan**: admin menutup sesi agar hasil terlihat ASN.
 - **Akses**: admin; hanya saat status `menunggu_finalisasi`.
 - **Layout**: ringkasan sesi + tabel ringkasan hasil per ASN (status tiap blok) + aksi finalisasi.
-- **Konten**: per ASN — ringkasan label bidang, **skor dimensi** Manajerial & 360 (jumlah `nilaiKonversi` per kompetensi), skor dimensi diklat & syarat.
+- **Konten**: per ASN — ringkasan label bidang, **skor dimensi** Manajerial dan 360 (jumlah `nilaiKonversi` per kompetensi, kartu terpisah), skor dimensi diklat & syarat.
 - **Aksi**: "Finalisasi Sesi" → `ConfirmDialog` → status `selesai`; ASN dapat melihat hasil.
 - **Placeholder**: predikat akhir (gabungan antar-dimensi) belum ada — tampil "predikat akhir menyusul".
 - **State**: empty (belum semua disubmit → info), loading.
@@ -219,7 +219,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Tujuan**: ASN melihat hasil penilaian dirinya (sesi difinalisasi).
 - **Akses**: asn.
 - **Layout**: daftar sesi miliknya (status) → detail hasil per sesi.
-- **Detail**: ringkasan tiap blok (bidang + status, manajerial/360, diklat, syarat) + skor dimensi per blok; placeholder "predikat akhir menyusul".
+- **Detail**: ringkasan tiap blok (bidang + status, manajerial, 360, diklat, syarat) + skor dimensi per blok; placeholder "predikat akhir menyusul".
 - `[TBD]` Rincian per kompetensi atau hanya ringkasan.
 - **State**: empty (belum ada hasil), loading.
 - **Terkait**: SPEC §6.6.

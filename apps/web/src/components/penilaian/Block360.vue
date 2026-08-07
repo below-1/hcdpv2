@@ -72,9 +72,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { SaveKompetensi, StandarDTO, KompetensiDTO } from '@hcdp/contract'
-import type { LabelManajerial } from '@hcdp/domain'
-import { LABEL_MANAJERIAL } from '@hcdp/domain'
-import { calcManajerialItemPreview, calcBlockSubtotal } from '../../lib/preview'
+import type { Label360 } from '@hcdp/domain'
+import { LABEL_360 } from '@hcdp/domain'
+import { calc360ItemPreview, calcBlockSubtotal } from '../../lib/preview'
 import ItemRow from './ItemRow.vue'
 
 const props = defineProps<{
@@ -84,7 +84,7 @@ const props = defineProps<{
   locked?: boolean
 }>()
 
-const labelOptions = LABEL_MANAJERIAL
+const labelOptions = LABEL_360
 
 function getKompetensiNama(kompetensiId: string): string {
   const k = props.kompetensiList.find(x => x.id === kompetensiId)
@@ -99,8 +99,8 @@ function getNilaiStandard(kompetensiId: string): number | null {
 function getPreview(item: SaveKompetensi) {
   const std = getNilaiStandard(item.kompetensiId)
   const skorVal = typeof item.skor === 'number' ? item.skor : null
-  const labelVal = item.label as LabelManajerial | 'something wrong' | null
-  return calcManajerialItemPreview(skorVal, std, labelVal)
+  const labelVal = item.label as Label360 | 'something wrong' | null
+  return calc360ItemPreview(skorVal, std, labelVal)
 }
 
 const subtotal = computed(() => {

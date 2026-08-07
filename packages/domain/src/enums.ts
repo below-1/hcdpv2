@@ -28,6 +28,9 @@ export type LabelBidang = (typeof LABEL_BIDANG)[number];
 export const LABEL_MANAJERIAL = ['Diatas Standar', 'Sesuai Standar', 'Dibawah Standar'] as const;
 export type LabelManajerial = (typeof LABEL_MANAJERIAL)[number];
 
+export const LABEL_360 = ['Diatas Standar', 'Sesuai Standar', 'Dibawah Standar'] as const;
+export type Label360 = (typeof LABEL_360)[number];
+
 export const SKALA_DIKLAT = ['Sesuai', 'Relevan', 'Tidak Sesuai', 'something wrong', 'empty'] as const;
 export type SkalaDiklat = (typeof SKALA_DIKLAT)[number];
 

@@ -11,6 +11,7 @@ import {
 	type LevelBidang,
 	type LabelBidang,
 	type LabelManajerial,
+	type Label360,
 	type ItemSyarat,
 	type SkalaSyarat,
 	type SkalaDiklat,
@@ -38,19 +39,35 @@ export function calcBidangItemPreview(
 	return { computedLabel: computed, nilaiKonversi, hasConflict }
 }
 
-export function calcManajerialItemPreview(
+function calcSkorLabelPreview(
 	skor: number | null,
 	nilaiStandard: number | null,
-	manualLabel: LabelManajerial | 'something wrong' | null
+	manualLabel: LabelManajerial | Label360 | 'something wrong' | null
 ): ItemPreview {
 	if (manualLabel === 'something wrong') {
 		return { computedLabel: 'something wrong', nilaiKonversi: 0, hasConflict: false }
 	}
 	const computed = skor !== null && nilaiStandard !== null ? compareManajerial(skor, nilaiStandard) : null
 	const effectiveLabel = manualLabel ?? computed
-	const nilaiKonversi = manajerialNilai(effectiveLabel)
+	const nilaiKonversi = manajerialNilai(effectiveLabel as LabelManajerial | 'something wrong')
 	const hasConflict = manualLabel !== null && computed !== null && manualLabel !== computed
 	return { computedLabel: computed, nilaiKonversi, hasConflict }
+}
+
+export function calcManajerialItemPreview(
+	skor: number | null,
+	nilaiStandard: number | null,
+	manualLabel: LabelManajerial | 'something wrong' | null
+): ItemPreview {
+	return calcSkorLabelPreview(skor, nilaiStandard, manualLabel)
+}
+
+export function calc360ItemPreview(
+	skor: number | null,
+	nilaiStandard: number | null,
+	manualLabel: Label360 | 'something wrong' | null
+): ItemPreview {
+	return calcSkorLabelPreview(skor, nilaiStandard, manualLabel)
 }
 
 export function calcDiklatItemPreview(

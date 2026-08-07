@@ -110,15 +110,41 @@
 					</q-card-section>
 				</q-card>
 
-				<!-- Section 5: Kompetensi Manajerial / 360 (Default & Overrides) -->
+				<!-- Section 5: Kompetensi Manajerial -->
 				<q-card flat bordered>
 					<q-card-section>
-						<div class="text-h6 q-mb-sm">5. Kompetensi Manajerial & 360</div>
+						<div class="text-h6 q-mb-sm">5. Kompetensi Manajerial</div>
 
-						<div v-if="effectiveManajerial.length === 0" class="text-caption text-grey-7">Belum ada kompetensi manajerial / 360.</div>
+						<div v-if="effectiveManajerial.length === 0" class="text-caption text-grey-7">Belum ada kompetensi manajerial.</div>
 						<q-table
 							v-else
 							:rows="effectiveManajerial"
+							:columns="manajerialColumns"
+							row-key="kompetensiId"
+							flat
+							bordered
+							hide-bottom
+						>
+							<template v-slot:body-cell-source="props">
+								<q-td :props="props">
+									<q-badge :color="props.row.isOverride ? 'purple' : 'teal'">
+										{{ props.row.isOverride ? 'Override Jabatan' : 'Default Kelompok' }}
+									</q-badge>
+								</q-td>
+							</template>
+						</q-table>
+					</q-card-section>
+				</q-card>
+
+				<!-- Section 6: Kompetensi 360 -->
+				<q-card flat bordered>
+					<q-card-section>
+						<div class="text-h6 q-mb-sm">6. Kompetensi 360</div>
+
+						<div v-if="effective360.length === 0" class="text-caption text-grey-7">Belum ada kompetensi 360.</div>
+						<q-table
+							v-else
+							:rows="effective360"
 							:columns="manajerialColumns"
 							row-key="kompetensiId"
 							flat
@@ -188,17 +214,26 @@ function getKompetensiNama(id: string) {
 	return masterKompetensi.value.find(k => k.id === id)?.nama || id
 }
 
-const effectiveManajerial = computed(() => {
-	if (!standar.value) return []
+const effectiveByKategori = computed(() => {
+	if (!standar.value) return new Map<string, Array<{ kompetensiId: string; kategori: string; nilaiStandard: number; isOverride: boolean }>>()
 
 	const defaults = kelompok.value?.defaultKompetensi || []
 	const overrides = standar.value.overrides || []
 
-	const map = new Map<string, { kompetensiId: string; kategori: string; nilaiStandard: number; isOverride: boolean }>()
+	const map = new Map<string, Map<string, { kompetensiId: string; kategori: string; nilaiStandard: number; isOverride: boolean }>>()
+
+	function getFor(kategori: string) {
+		let byId = map.get(kategori)
+		if (!byId) {
+			byId = new Map()
+			map.set(kategori, byId)
+		}
+		return byId
+	}
 
 	// Apply defaults
 	for (const d of defaults) {
-		map.set(d.kompetensiId, {
+		getFor(d.kategori).set(d.kompetensiId, {
 			kompetensiId: d.kompetensiId,
 			kategori: d.kategori,
 			nilaiStandard: d.nilaiStandard,
@@ -208,7 +243,7 @@ const effectiveManajerial = computed(() => {
 
 	// Apply overrides
 	for (const o of overrides) {
-		map.set(o.kompetensiId, {
+		getFor(o.kategori).set(o.kompetensiId, {
 			kompetensiId: o.kompetensiId,
 			kategori: o.kategori,
 			nilaiStandard: o.nilaiStandard,
@@ -216,8 +251,11 @@ const effectiveManajerial = computed(() => {
 		})
 	}
 
-	return Array.from(map.values())
+	return new Map(Array.from(map.entries(), ([k, v]) => [k, Array.from(v.values())]))
 })
+
+const effectiveManajerial = computed(() => effectiveByKategori.value.get('manajerial') ?? [])
+const effective360 = computed(() => effectiveByKategori.value.get('360') ?? [])
 
 async function fetchData() {
 	loading.value = true

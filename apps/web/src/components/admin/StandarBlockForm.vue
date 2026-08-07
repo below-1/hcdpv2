@@ -5,7 +5,8 @@
 			<q-tab name="bidang" label="Kompetensi Bidang" />
 			<q-tab name="diklat" label="Diklat Kompetensi" />
 			<q-tab name="syarat" label="Syarat Jabatan" />
-			<q-tab name="manajerial" label="Manajerial & 360" />
+			<q-tab name="manajerial" label="Manajerial" />
+			<q-tab name="tigaEnamNol" label="360" />
 		</q-tabs>
 
 		<q-separator />
@@ -180,52 +181,19 @@
 				</q-card>
 			</q-tab-panel>
 
-			<!-- 5. Manajerial & 360 -->
+			<!-- 5. Manajerial -->
 			<q-tab-panel name="manajerial" class="q-pa-none">
 				<q-card flat bordered class="q-pa-md">
-					<div class="text-subtitle1 q-mb-sm">Default Kelompok & Override Jabatan</div>
+					<div class="text-subtitle1 q-mb-sm">Default Kelompok & Override Jabatan — Manajerial</div>
+					<KategoriDefaultList :defs="manajerialDefs" :get-kompetensi-nama="getKompetensiNama" :has-override="hasOverride" :get-override-value="getOverrideValue" :toggle-override="toggleOverride" :update-override-value="updateOverrideValue" />
+				</q-card>
+			</q-tab-panel>
 
-					<q-banner v-if="!kelompok || !kelompok.defaultKompetensi || kelompok.defaultKompetensi.length === 0" class="bg-warning text-dark q-mb-md" rounded>
-						<template v-slot:avatar>
-							<q-icon name="warning" color="dark" />
-						</template>
-						Kelompok jabatan belum memiliki default kompetensi. Silakan atur di menu Kelompok Jabatan.
-					</q-banner>
-
-					<div v-else class="q-gutter-y-md">
-						<q-list separator bordered>
-							<q-item v-for="def in kelompok.defaultKompetensi" :key="def.kompetensiId">
-								<q-item-section>
-									<q-item-label class="text-weight-bold">{{ getKompetensiNama(def.kompetensiId) }}</q-item-label>
-									<q-item-label caption>Kategori: {{ def.kategori }} | Default Kelompok: {{ def.nilaiStandard }}</q-item-label>
-								</q-item-section>
-
-								<q-item-section side class="row items-center no-wrap">
-									<q-toggle
-										:model-value="hasOverride(def.kompetensiId)"
-										label="Override"
-										left-label
-										dense
-										@update:model-value="(val) => toggleOverride(def, val)"
-									/>
-									<q-input
-										v-if="hasOverride(def.kompetensiId)"
-										:model-value="getOverrideValue(def.kompetensiId)"
-										type="number"
-										step="0.1"
-										min="1"
-										max="5"
-										label="Nilai Override"
-										dense
-										outlined
-										style="width: 120px;"
-										class="q-ml-sm"
-										@update:model-value="(val) => updateOverrideValue(def, Number(val))"
-									/>
-								</q-item-section>
-							</q-item>
-						</q-list>
-					</div>
+			<!-- 6. 360 -->
+			<q-tab-panel name="tigaEnamNol" class="q-pa-none">
+				<q-card flat bordered class="q-pa-md">
+					<div class="text-subtitle1 q-mb-sm">Default Kelompok & Override Jabatan — 360</div>
+					<KategoriDefaultList :defs="tigaEnamNolDefs" :get-kompetensi-nama="getKompetensiNama" :has-override="hasOverride" :get-override-value="getOverrideValue" :toggle-override="toggleOverride" :update-override-value="updateOverrideValue" />
 				</q-card>
 			</q-tab-panel>
 		</q-tab-panels>
@@ -235,6 +203,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { KelompokJabatanDTO, KompetensiDTO, StandarUpdate } from '@hcdp/contract'
+import KategoriDefaultList from './KategoriDefaultList.vue'
 
 const props = defineProps<{
 	kelompok: KelompokJabatanDTO | null
@@ -245,6 +214,9 @@ const model = defineModel<StandarUpdate>({ required: true })
 const tab = ref('profil')
 
 const bidangOptions = computed(() => props.masterKompetensi.filter(k => k.kategori === 'bidang'))
+
+const manajerialDefs = computed(() => (props.kelompok?.defaultKompetensi ?? []).filter(d => d.kategori === 'manajerial'))
+const tigaEnamNolDefs = computed(() => (props.kelompok?.defaultKompetensi ?? []).filter(d => d.kategori === '360'))
 
 function getKompetensiNama(id: string) {
 	return props.masterKompetensi.find(k => k.id === id)?.nama || id

@@ -5,6 +5,7 @@ import type {
 	KategoriKompetensi,
 	KategoriNilaiSKP,
 	LabelBidang,
+	Label360,
 	LabelManajerial,
 	LevelBidang,
 	ModeKonten,
@@ -17,7 +18,7 @@ import type {
 	TingkatKepentingan
 } from './enums';
 
-export type LabelKompetensi = LabelBidang | LabelManajerial | 'something wrong';
+export type LabelKompetensi = LabelBidang | LabelManajerial | Label360 | 'something wrong';
 
 export interface KelompokJabatan {
 	id: string;

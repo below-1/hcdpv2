@@ -21,11 +21,21 @@
 				</q-card>
 			</div>
 
-			<!-- Manajerial / 360 Subtotal -->
+			<!-- Manajerial Subtotal -->
 			<div class="col-12 col-sm-6 col-md-3">
 				<q-card flat bordered class="bg-grey-1">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Manajerial & 360</div>
+						<div class="text-caption text-grey-8">Manajerial</div>
+						<div class="text-subtitle1 text-weight-bold text-primary">100.0% (Sesuai)</div>
+					</q-card-section>
+				</q-card>
+			</div>
+
+			<!-- 360 Subtotal -->
+			<div class="col-12 col-sm-6 col-md-3">
+				<q-card flat bordered class="bg-grey-1">
+					<q-card-section>
+						<div class="text-caption text-grey-8">360</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">100.0% (Sesuai)</div>
 					</q-card-section>
 				</q-card>

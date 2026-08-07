@@ -4,6 +4,7 @@ import {
 	ITEM_SYARAT,
 	KATEGORI_KOMPETENSI,
 	LABEL_BIDANG,
+	LABEL_360,
 	LABEL_MANAJERIAL,
 	LEVEL_BIDANG_ORDER,
 	SKALA_DIKLAT,
@@ -18,7 +19,7 @@ import { standarSchema } from './standar';
 export const skorKompetensiSchema = z.union([z.number(), z.enum(LEVEL_BIDANG_ORDER), z.null()]);
 export type SkorKompetensi = z.infer<typeof skorKompetensiSchema>;
 
-export const labelKompetensiSchema = z.union([z.enum(LABEL_BIDANG), z.enum(LABEL_MANAJERIAL), z.literal('something wrong'), z.null()]);
+export const labelKompetensiSchema = z.union([z.enum(LABEL_BIDANG), z.enum(LABEL_MANAJERIAL), z.enum(LABEL_360), z.literal('something wrong'), z.null()]);
 export type LabelKompetensi = z.infer<typeof labelKompetensiSchema>;
 
 export const skalaDiklatSchema = z.enum(SKALA_DIKLAT);

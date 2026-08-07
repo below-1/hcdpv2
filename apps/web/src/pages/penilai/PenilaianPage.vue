@@ -277,7 +277,7 @@ function initDraft(ctx: AssessmentContext) {
     })
   }
 
-  // Manajerial & 360 items from master kompetensi list
+  // Manajerial & 360 items from master kompetensi list (rendered in separate blocks)
   for (const k of kompetensiList.value) {
     if (k.kategori === 'manajerial' || k.kategori === '360') {
       const existing = ctx.nilai.kompetensi.find(n => n.kompetensiId === k.id)

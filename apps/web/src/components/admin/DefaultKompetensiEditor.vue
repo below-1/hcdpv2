@@ -14,63 +14,20 @@
 					<q-spinner color="primary" size="2em" />
 				</div>
 				<div v-else>
-					<div class="row justify-between items-center q-mb-sm">
-						<div class="text-subtitle2">Daftar Kompetensi Default</div>
-						<q-btn color="primary" icon="add" label="Tambah Kompetensi" dense unelevated @click="addRow" />
-					</div>
-
-					<div v-if="items.length === 0" class="text-grey-7 text-caption text-center q-pa-md border-dashed">
-						Belum ada kompetensi default. Klik "Tambah Kompetensi" di atas.
-					</div>
-
-					<q-list v-else separator bordered>
-						<q-item v-for="(item, index) in items" :key="index" class="q-py-md">
-							<q-item-section class="q-gutter-y-sm">
-								<div class="row q-col-gutter-sm items-center">
-									<div class="col-12 col-sm-5">
-										<q-select
-											v-model="item.kompetensiId"
-											:options="availableKompetensi"
-											option-value="id"
-											option-label="nama"
-											label="Kompetensi"
-											dense
-											outlined
-											emit-value
-											map-options
-											:rules="[val => !!val || 'Wajib dipilih']"
-										/>
-									</div>
-									<div class="col-12 col-sm-3">
-										<q-select
-											v-model="item.kategori"
-											:options="['manajerial', '360']"
-											label="Kategori"
-											dense
-											outlined
-											:rules="[val => !!val || 'Wajib dipilih']"
-										/>
-									</div>
-									<div class="col-12 col-sm-3">
-										<q-input
-											v-model.number="item.nilaiStandard"
-											type="number"
-											step="0.1"
-											min="1"
-											max="5"
-											label="Nilai Standar (1-5)"
-											dense
-											outlined
-											:rules="[val => (val >= 1 && val <= 5) || 'Nilai 1 - 5']"
-										/>
-									</div>
-									<div class="col-12 col-sm-1 text-right">
-										<q-btn flat round color="negative" icon="delete" dense @click="removeRow(index)" />
-									</div>
-								</div>
-							</q-item-section>
-						</q-item>
-					</q-list>
+					<KategoriSection
+						title="Kompetensi Manajerial"
+						:items="manajerialItems"
+						:master-kompetensi="manajerialKompetensi"
+						@add="addRow('manajerial')"
+						@remove="removeRow('manajerial', $event)"
+					/>
+					<KategoriSection
+						title="Kompetensi 360"
+						:items="tigaEnamNolItems"
+						:master-kompetensi="tigaEnamNolKompetensi"
+						@add="addRow('360')"
+						@remove="removeRow('360', $event)"
+					/>
 				</div>
 			</q-card-section>
 
@@ -83,10 +40,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useQuasar } from 'quasar'
 import { api } from '@/api/client'
 import type { KelompokJabatanDTO, KelompokKompetensiDefault, KompetensiDTO } from '@hcdp/contract'
+import KategoriSection from './KategoriSection.vue'
 
 const props = defineProps<{
 	modelValue: boolean
@@ -103,6 +61,12 @@ const loading = ref(false)
 const saving = ref(false)
 const availableKompetensi = ref<KompetensiDTO[]>([])
 const items = ref<KelompokKompetensiDefault[]>([])
+
+const manajerialKompetensi = computed(() => availableKompetensi.value.filter(k => k.kategori === 'manajerial'))
+const tigaEnamNolKompetensi = computed(() => availableKompetensi.value.filter(k => k.kategori === '360'))
+
+const manajerialItems = computed(() => items.value.filter(i => i.kategori === 'manajerial'))
+const tigaEnamNolItems = computed(() => items.value.filter(i => i.kategori === '360'))
 
 async function loadMasterData() {
 	loading.value = true
@@ -124,16 +88,21 @@ watch(
 	{ immediate: true }
 )
 
-function addRow() {
+function addRow(kategori: 'manajerial' | '360') {
 	items.value.push({
 		kompetensiId: '',
-		kategori: 'manajerial',
+		kategori,
 		nilaiStandard: 3.0
 	})
 }
 
-function removeRow(index: number) {
-	items.value.splice(index, 1)
+function removeRow(kategori: 'manajerial' | '360', index: number) {
+	const catItems = items.value.filter(i => i.kategori === kategori)
+	const target = catItems[index]
+	if (target) {
+		const idx = items.value.indexOf(target)
+		if (idx !== -1) items.value.splice(idx, 1)
+	}
 }
 
 async function save() {
