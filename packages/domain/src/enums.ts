@@ -1,6 +1,9 @@
 export const KATEGORI_KOMPETENSI = ['bidang', 'manajerial', '360'] as const;
 export type KategoriKompetensi = (typeof KATEGORI_KOMPETENSI)[number];
 
+export const KATEGORI_DEFAULT = ['manajerial', '360'] as const;
+export type KategoriDefault = (typeof KATEGORI_DEFAULT)[number];
+
 export const DIMENSI = ['bidang', 'manajerial', '360', 'diklat', 'syarat'] as const;
 export type Dimensi = (typeof DIMENSI)[number];
 
@@ -13,21 +16,29 @@ export type ItemSyarat = (typeof ITEM_SYARAT)[number];
 export const LEVEL_BIDANG_ORDER = ['KURANG', 'CUKUP', 'BAIK', 'BAIK SEKALI'] as const;
 export type LevelBidang = (typeof LEVEL_BIDANG_ORDER)[number];
 
-export type LabelBidang =
-	| 'Diatas Standar'
-	| 'Sesuai Standar'
-	| 'Dibawah Standar -1'
-	| 'Dibawah Standar -2'
-	| 'Dibawah Standar -3';
+export const LABEL_BIDANG = [
+	'Diatas Standar',
+	'Sesuai Standar',
+	'Dibawah Standar -1',
+	'Dibawah Standar -2',
+	'Dibawah Standar -3'
+] as const;
+export type LabelBidang = (typeof LABEL_BIDANG)[number];
 
-export type LabelManajerial = 'Diatas Standar' | 'Sesuai Standar' | 'Dibawah Standar';
+export const LABEL_MANAJERIAL = ['Diatas Standar', 'Sesuai Standar', 'Dibawah Standar'] as const;
+export type LabelManajerial = (typeof LABEL_MANAJERIAL)[number];
 
 export const SKALA_DIKLAT = ['Sesuai', 'Relevan', 'Tidak Sesuai', 'something wrong', 'empty'] as const;
 export type SkalaDiklat = (typeof SKALA_DIKLAT)[number];
 
-export type SkalaSyaratManual = 'Sesuai' | 'Relevan' | 'Tidak Sesuai';
-export type SkalaSyaratRank = 'Lebih Tinggi' | 'Sesuai' | 'Lebih Rendah';
-export type SkalaSyaratPredikat = 'Diatas Standar' | 'Sesuai Standar' | 'Dibawah Standar';
+export const SKALA_SYARAT_MANUAL = ['Sesuai', 'Relevan', 'Tidak Sesuai'] as const;
+export type SkalaSyaratManual = (typeof SKALA_SYARAT_MANUAL)[number];
+
+export const SKALA_SYARAT_RANK = ['Lebih Tinggi', 'Sesuai', 'Lebih Rendah'] as const;
+export type SkalaSyaratRank = (typeof SKALA_SYARAT_RANK)[number];
+
+export const SKALA_SYARAT_PREDIKAT = ['Diatas Standar', 'Sesuai Standar', 'Dibawah Standar'] as const;
+export type SkalaSyaratPredikat = (typeof SKALA_SYARAT_PREDIKAT)[number];
 export type SkalaSyarat = SkalaSyaratManual | SkalaSyaratRank | SkalaSyaratPredikat | 'something wrong';
 
 export const KATEGORI_NILAI_SKP_ORDER = ['Kurang', 'Cukup', 'Baik', 'Sangat Baik'] as const;
@@ -42,9 +53,11 @@ export function normalizeKategoriNilaiSKP(value: string): KategoriNilaiSKP | nul
 	return null;
 }
 
-export type TingkatKepentingan = 'Penting' | 'Mutlak';
+export const MODE_KONTEN = ['daftar', 'deskripsi'] as const;
+export type ModeKonten = (typeof MODE_KONTEN)[number];
 
-export type ModeKonten = 'daftar' | 'deskripsi';
+export const TINGKAT_KEPENTINGAN = ['Penting', 'Mutlak'] as const;
+export type TingkatKepentingan = (typeof TINGKAT_KEPENTINGAN)[number];
 
 export const ROLE_PENGGUNA = ['admin', 'penilai', 'asn'] as const;
 export type RolePengguna = (typeof ROLE_PENGGUNA)[number];

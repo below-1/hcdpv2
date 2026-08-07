@@ -1,0 +1,123 @@
+import { z } from 'zod';
+import {
+	JENIS_DIKLAT,
+	ITEM_SYARAT,
+	KATEGORI_KOMPETENSI,
+	LABEL_BIDANG,
+	LABEL_MANAJERIAL,
+	LEVEL_BIDANG_ORDER,
+	SKALA_DIKLAT,
+	SKALA_SYARAT_MANUAL,
+	SKALA_SYARAT_PREDIKAT,
+	SKALA_SYARAT_RANK,
+	STATUS_SESI
+} from '@hcdp/domain';
+import { asnSummarySchema } from './api';
+import { standarSchema } from './standar';
+
+export const skorKompetensiSchema = z.union([z.number(), z.enum(LEVEL_BIDANG_ORDER), z.null()]);
+export type SkorKompetensi = z.infer<typeof skorKompetensiSchema>;
+
+export const labelKompetensiSchema = z.union([z.enum(LABEL_BIDANG), z.enum(LABEL_MANAJERIAL), z.literal('something wrong'), z.null()]);
+export type LabelKompetensi = z.infer<typeof labelKompetensiSchema>;
+
+export const skalaDiklatSchema = z.enum(SKALA_DIKLAT);
+export type SkalaDiklat = z.infer<typeof skalaDiklatSchema>;
+
+export const skalaSyaratSchema = z.union([z.enum(SKALA_SYARAT_MANUAL), z.enum(SKALA_SYARAT_RANK), z.enum(SKALA_SYARAT_PREDIKAT), z.literal('something wrong')]);
+export type SkalaSyarat = z.infer<typeof skalaSyaratSchema>;
+
+export const penilaianKompetensiSchema = z.object({
+	penugasanId: z.string(),
+	kompetensiId: z.string(),
+	kategori: z.enum(KATEGORI_KOMPETENSI),
+	skor: skorKompetensiSchema,
+	label: labelKompetensiSchema,
+	nilaiKonversi: z.number().nullable(),
+	alasan: z.string().nullable()
+});
+export type PenilaianKompetensiDTO = z.infer<typeof penilaianKompetensiSchema>;
+
+export const penilaianDiklatSchema = z.object({
+	penugasanId: z.string(),
+	jenis: z.enum(JENIS_DIKLAT),
+	skalaNilai: skalaDiklatSchema.nullable(),
+	nilaiKonversi: z.number().nullable(),
+	catatan: z.string().nullable()
+});
+export type PenilaianDiklatDTO = z.infer<typeof penilaianDiklatSchema>;
+
+export const penilaianSyaratSchema = z.object({
+	penugasanId: z.string(),
+	item: z.enum(ITEM_SYARAT),
+	skalaNilai: skalaSyaratSchema.nullable(),
+	nilaiKonversi: z.number().nullable(),
+	catatan: z.string().nullable()
+});
+export type PenilaianSyaratDTO = z.infer<typeof penilaianSyaratSchema>;
+
+export const saveKompetensiSchema = z.object({
+	kompetensiId: z.string(),
+	kategori: z.enum(KATEGORI_KOMPETENSI),
+	skor: skorKompetensiSchema,
+	label: labelKompetensiSchema,
+	alasan: z.string().nullable().optional()
+});
+export type SaveKompetensi = z.infer<typeof saveKompetensiSchema>;
+
+export const saveDiklatSchema = z.object({
+	jenis: z.enum(JENIS_DIKLAT),
+	skalaNilai: skalaDiklatSchema.nullable(),
+	catatan: z.string().nullable().optional()
+});
+export type SaveDiklat = z.infer<typeof saveDiklatSchema>;
+
+export const saveSyaratSchema = z.object({
+	item: z.enum(ITEM_SYARAT),
+	skalaNilai: skalaSyaratSchema.nullable(),
+	catatan: z.string().nullable().optional()
+});
+export type SaveSyarat = z.infer<typeof saveSyaratSchema>;
+
+export const savePenilaianSchema = z.object({
+	kompetensi: z.array(saveKompetensiSchema),
+	diklat: z.array(saveDiklatSchema),
+	syarat: z.array(saveSyaratSchema)
+});
+export type SavePenilaian = z.infer<typeof savePenilaianSchema>;
+
+export const assessmentContextSchema = z.object({
+	penugasanId: z.string(),
+	inputLocked: z.boolean(),
+	asn: asnSummarySchema,
+	snapshot: standarSchema,
+	nilai: z.object({
+		kompetensi: z.array(penilaianKompetensiSchema),
+		diklat: z.array(penilaianDiklatSchema),
+		syarat: z.array(penilaianSyaratSchema)
+	})
+});
+export type AssessmentContext = z.infer<typeof assessmentContextSchema>;
+
+export const submitResponseSchema = z.object({
+	penugasanId: z.string(),
+	status: z.literal('disubmit')
+});
+export type SubmitResponse = z.infer<typeof submitResponseSchema>;
+
+export const skorDimensiSchema = z.object({
+	bidang: z.number().nullable(),
+	manajerial: z.number().nullable(),
+	'360': z.number().nullable(),
+	diklat: z.number().nullable(),
+	syarat: z.number().nullable()
+});
+export type SkorDimensi = z.infer<typeof skorDimensiSchema>;
+
+export const hasilSesiSchema = z.object({
+	sesiId: z.string(),
+	sesiNama: z.string(),
+	status: z.enum(STATUS_SESI),
+	skor: skorDimensiSchema
+});
+export type HasilSesi = z.infer<typeof hasilSesiSchema>;
