@@ -1,0 +1,12 @@
+# Syarat Jabatan — konversi label -> nilai
+
+Dikonversi per item syarat (pengalaman, pangkat, jenjangPendidikan, bidangIlmu, predikatSKP),
+lalu dijumlahkan untuk mendapatkan skor kelompok Syarat Jabatan.
+
+## Contoh
+
+[TBD]
+
+## Tabel konversi lengkap
+
+[TBD]

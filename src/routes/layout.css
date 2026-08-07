@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/*
+ * ─────────────────────────────────────────────────────────────
+ * DESIGN TOKENS
+ * Single source of truth for the hcdpv2 UI theme.
+ *
+ * Two modes:
+ *   light  → "Champagne & Ink" (warm ivory bg, warm ink text)
+ *   dark   → warm near-black bg + gold primary (default)
+ * Dark mode is toggled by the `.dark` class on <html>.
+ *
+ * Raw color ramps (build utilities like `bg-gold-500`, `text-ink-900`):
+ *   gold  = primary brand color
+ *   ink   = accent / warm-black family
+ *   stone = default Tailwind warm neutrals (use for generic grays)
+ *
+ * Semantic tokens (prefer these over raw ramps):
+ *   `bg-primary`, `text-primary-foreground`, `bg-primary-subtle`,
+ *   `bg-accent`, `text-accent-foreground`, `text-muted-foreground`,
+ *   `bg-surface`, `bg-surface-muted`, `border-border`, `border-border-subtle`,
+ *   `bg-background`, `text-foreground`, `shadow-surface`, `shadow-raised`,
+ *   `rounded-card`, `ring-ring`
+ * Status colors (success/warning/danger) use Tailwind's built-in
+ * green/amber/red ramps.
+ * ─────────────────────────────────────────────────────────────
+ */
+
+/* class-based dark mode: `.dark` on <html>, `dark:` variant available */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	/* ── Primary brand: gold ─────────────────────────────── */
+	--color-gold-50: oklch(98% 0.02 95);
+	--color-gold-100: oklch(95.5% 0.045 92);
+	--color-gold-200: oklch(91% 0.09 90);
+	--color-gold-300: oklch(85.5% 0.14 88);
+	--color-gold-400: oklch(79% 0.175 85);
+	--color-gold-500: oklch(73% 0.185 84);
+	--color-gold-600: oklch(64% 0.17 83);
+	--color-gold-700: oklch(55% 0.15 83);
+	--color-gold-800: oklch(46% 0.12 84);
+	--color-gold-900: oklch(38% 0.09 85);
+	--color-gold-950: oklch(27% 0.055 86);
+
+	/* ── Accent: warm ink / charcoal ─────────────────────── */
+	--color-ink-50: oklch(97.5% 0.008 80);
+	--color-ink-100: oklch(94% 0.012 80);
+	--color-ink-200: oklch(88% 0.015 78);
+	--color-ink-300: oklch(80% 0.017 76);
+	--color-ink-400: oklch(70% 0.018 74);
+	--color-ink-500: oklch(58% 0.02 72);
+	--color-ink-600: oklch(46% 0.021 70);
+	--color-ink-700: oklch(36% 0.02 68);
+	--color-ink-800: oklch(28% 0.018 66);
+	--color-ink-900: oklch(21% 0.016 64);
+	--color-ink-950: oklch(14% 0.012 60);
+
+	/* ── Semantic tokens — light mode defaults ───────────── */
+	--color-background: oklch(97.5% 0.01 90);
+	--color-foreground: var(--color-ink-950);
+	--color-surface: oklch(99% 0.008 90);
+	--color-surface-muted: oklch(95% 0.012 88);
+	--color-border: oklch(88% 0.015 82);
+	--color-border-subtle: oklch(92% 0.012 85);
+	--color-muted-foreground: var(--color-ink-500);
+	--color-subtle-foreground: var(--color-ink-400);
+	--color-primary: var(--color-gold-600);
+	--color-primary-hover: var(--color-gold-700);
+	--color-primary-active: var(--color-gold-800);
+	--color-primary-foreground: var(--color-ink-950);
+	--color-primary-subtle: var(--color-gold-100);
+	--color-primary-subtle-foreground: var(--color-gold-900);
+	--color-accent: var(--color-ink-950);
+	--color-accent-foreground: var(--color-background);
+	--color-ring: oklch(73% 0.185 84 / 0.4);
+
+	/* ── Radii ───────────────────────────────────────────── */
+	--radius-card: 0.75rem;
+	--radius-control: 0.375rem;
+	--radius-pill: 999px;
+
+	/* ── Shadows ─────────────────────────────────────────── */
+	--shadow-surface: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.06);
+	--shadow-raised: 0 10px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+}
+
+/* ── Semantic tokens — dark mode overrides ─────────────── */
+@variant dark {
+	color-scheme: dark;
+	--color-background: var(--color-ink-950);
+	--color-foreground: oklch(96% 0.015 85);
+	--color-surface: oklch(17% 0.014 70);
+	--color-surface-muted: oklch(22% 0.015 72);
+	--color-border: oklch(28% 0.016 68);
+	--color-border-subtle: oklch(22% 0.015 70);
+	--color-muted-foreground: oklch(62% 0.02 75);
+	--color-subtle-foreground: oklch(52% 0.018 74);
+	--color-primary: var(--color-gold-400);
+	--color-primary-hover: var(--color-gold-300);
+	--color-primary-active: var(--color-gold-500);
+	--color-primary-foreground: var(--color-ink-950);
+	--color-primary-subtle: var(--color-gold-950);
+	--color-primary-subtle-foreground: var(--color-gold-200);
+	--color-accent: oklch(96% 0.015 85);
+	--color-accent-foreground: var(--color-ink-950);
+	--color-ring: oklch(79% 0.175 85 / 0.4);
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+	}
+
+	body {
+		background-color: var(--color-background);
+		color: var(--color-foreground);
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background-color: var(--color-primary);
+		color: var(--color-primary-foreground);
+	}
+}

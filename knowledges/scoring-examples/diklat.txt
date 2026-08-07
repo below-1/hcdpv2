@@ -1,0 +1,16 @@
+# Diklat Kompetensi — konversi label -> nilai
+
+Dikonversi per jenis diklat (teknis / manajerial / fungsional), lalu dijumlahkan untuk
+mendapatkan skor kelompok Diklat.
+
+## Contoh (dari user)
+
+- diklat teknis: sesuai -> 4.0
+- diklat fungsional: not needed -> 0.0
+- diklat manajerial: sesuai -> 0.0
+
+Skor kelompok = 4.0 + 0.0 + 0.0 = 4.0
+
+## Tabel konversi lengkap
+
+[TBD — contoh menyusul]

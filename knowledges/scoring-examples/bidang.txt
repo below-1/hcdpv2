@@ -1,0 +1,48 @@
+# Bidang — konversi label -> nilai
+
+Dikonversi per kompetensi bidang, lalu dijumlahkan untuk mendapatkan skor kelompok Bidang.
+
+## Skala level (vocab bersama)
+
+`KURANG < CUKUP < BAIK < BAIK SEKALI`
+
+Dipakai untuk nilai ASN (level observasi) dan standard (`levelWajib`) pada jabatan.
+
+## Alur dua langkah
+
+Untuk setiap item:
+
+1. **Bandingkan nilai ASN vs standard → label** (otomatis, berbasis peringkat level):
+   - selisih > 0 → `Diatas Standar`
+   - selisih = 0 → `Sesuai Standar`
+   - selisih −1 → `Dibawah Standar -1`
+   - selisih −2 → `Dibawah Standar -2`
+   - selisih −3 → `Dibawah Standar -3`
+2. **Konversi label → nilai**:
+   - `Diatas Standar` → 3
+   - `Sesuai Standar` → 2.5
+   - `Dibawah Standar -1` → 2
+   - `Dibawah Standar -2` → 1.5
+   - `Dibawah Standar -3` → 1
+   - `something wrong` (validity: data tidak sah / tidak dapat dinilai) → 0
+
+Tier **asimetris**: berapa pun di atas standard tetap satu label `Diatas Standar`; di bawah
+dibedakan `-1/-2/-3`. Penilai dapat **meng-override/menyesuaikan label** hasil otomatis.
+Nilai ASN (level), label final, dan nilai konversi semuanya disimpan.
+
+`-3` hanya mungkin bila standard = `BAIK SEKALI` dan nilai ASN = `KURANG` (4 level).
+
+## Contoh per item (8 kompetensi bidang)
+
+| # | Kompetensi | Standard | Nilai ASN | Label | Konversi |
+|---|---|---|---|---|---|
+| 1 | Penguasaan regulasi | BAIK | BAIK SEKALI | Diatas Standar | 3 |
+| 2 | Teknologi informasi | BAIK | BAIK | Sesuai Standar | 2.5 |
+| 3 | Konsep surat/naskah dinas | CUKUP | KURANG | Dibawah Standar -1 | 2 |
+| 4 | Keterampilan menulis | BAIK | CUKUP | Dibawah Standar -1 | 2 |
+| 5 | Ketelitian/detail | BAIK | KURANG | Dibawah Standar -2 | 1.5 |
+| 6 | Kerapihan bekerja | BAIK SEKALI | KURANG | Dibawah Standar -3 | 1 |
+| 7 | Kemandirian | BAIK | BAIK | Sesuai Standar → **override: Diatas Standar** | **3** |
+| 8 | Multitasking | BAIK | — | something wrong (tidak dapat dinilai) | 0 |
+
+Skor kelompok Bidang (contoh) = 3 + 2.5 + 2 + 2 + 1.5 + 1 + 3 + 0 = **15**.
