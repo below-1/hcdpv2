@@ -1,0 +1,55 @@
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { config } from './config';
+import type { AppEnv } from './context';
+import { devRole } from './auth/dev-role';
+import { notFoundHandler, onError } from './routes/error';
+import { healthRoutes } from './routes/health';
+import { asnRoutes } from './routes/asn';
+import { jabatanRoutes } from './routes/jabatan';
+import { kelompokJabatanRoutes } from './routes/kelompok-jabatan';
+import { standarRoutes } from './routes/standar';
+import { kompetensiRoutes } from './routes/kompetensi';
+import { sesiRoutes } from './routes/sesi';
+import { penugasanRoutes } from './routes/penugasan';
+import { penilaianRoutes } from './routes/penilaian';
+import { penggunaRoutes } from './routes/pengguna';
+
+export function createApp() {
+	const app = new Hono<AppEnv>();
+
+	app.use(
+		cors({
+			origin: (origin) => (origin === config.corsOrigin ? origin : null),
+			allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+			allowHeaders: ['Content-Type', 'X-Dev-Role'],
+			maxAge: 600
+		})
+	);
+	app.use(devRole);
+
+	app.route('/api/health', healthRoutes);
+	app.route('/api/asn', asnRoutes);
+	app.route('/api/jabatan', jabatanRoutes);
+	app.route('/api/kelompok-jabatan', kelompokJabatanRoutes);
+	app.route('/api/standar', standarRoutes);
+	app.route('/api/kompetensi', kompetensiRoutes);
+	app.route('/api/sesi', sesiRoutes);
+	app.route('/api/penugasan', penugasanRoutes);
+	app.route('/api/penilaian', penilaianRoutes);
+	app.route('/api/pengguna', penggunaRoutes);
+
+	app.notFound(notFoundHandler);
+	app.onError(onError);
+
+	return app;
+}
+
+const app = createApp();
+
+if (import.meta.main) {
+	Bun.serve({ port: config.port, fetch: app.fetch });
+	console.log(`API listening on http://localhost:${config.port}`);
+}
+
+export { app };

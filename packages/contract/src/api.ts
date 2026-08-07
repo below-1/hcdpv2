@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export { z };
 
-export const ERROR_CODES = ['VALIDATION', 'NOT_FOUND', 'CONFLICT', 'BLOCKED', 'FORBIDDEN'] as const;
+export const ERROR_CODES = ['VALIDATION', 'NOT_FOUND', 'CONFLICT', 'BLOCKED', 'FORBIDDEN', 'INTERNAL'] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
 export const apiErrorSchema = z.object({
