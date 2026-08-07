@@ -151,7 +151,7 @@ Alur umum (pola dua langkah, §5.12.3): **item → label → konversi label → 
 dimensi → skor dimensi** → agregasi antar-dimensi → **predikat akhir** (formula `[TBD]`).
 
 Istilah terkait dipakai konsisten: `kategori` **hanya** utk master Kompetensi (`bidang` /
-`manajerial` / `360`); `blok` adalah istilah presentasi UI (lihat UI-SPEC); `jenis` hanya utk
+`manajerial` / `360`); `blok` adalah istilah presentasi UI; `jenis` hanya utk
 diklat (`teknis` / `manajerial` / `fungsional`).
 
 ### 5.1 Kelompok Jabatan
@@ -473,7 +473,7 @@ Formula gabungan antar-dimensi → **predikat akhir** `[TBD]`.
 ### 6.2 Kelola Kelompok Jabatan (Admin)
 
 - Daftar kelompok jabatan beserta set default kompetensi Manajerial & 360.
-- `[TBD]` Sejauh mana CRUD kelompok jabatan; set default kompetensi dapat diedit langsung (lihat UI-SPEC U2.4).
+- `[TBD]` Sejauh mana CRUD kelompok jabatan; set default kompetensi dapat diedit langsung.
 
 ### 6.3 Kelola Jabatan (Admin)
 

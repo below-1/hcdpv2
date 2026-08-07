@@ -8,7 +8,7 @@ Bun workspace monorepo for a competency assessment application.
 - `apps/web` — frontend SPA (Vue 3 + Quasar, ticket 005).
 - `packages/domain` — types, enums, scoring logic (`@hcdp/domain`, ticket 002).
 - `packages/contract` — Zod API schemas (`@hcdp/contract`, ticket 003).
-- `knowledges/` — specification documents (SPEC, UI-SPEC) and design assets.
+- `knowledges/` — specification document (SPEC) and design assets.
 - `tickets/` — implementation tickets.
 
 ## Running the Project
