@@ -1,6 +1,6 @@
 # 006b-1 — Admin Foundation: Dashboard, Import & ASN
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 > Umbrella: [006b](006b-admin-screens.md). Shared conventions there are canonical.
 
 ## Initial state
@@ -21,11 +21,11 @@ Dashboard (U2.1), ASN list/detail (U2.2/U2.3) and the Import flow (U2.13) — th
 
 ## Definition of done
 
-- [ ] **Dashboard (`/`)** — U2.1: `StatCard` grid (ASN count, active sesi, disubmit assignments, menunggu finalisasi) + latest-sesi `DataTable` with `StatusBadge` + progress — both from `GET /api/dashboard` (004d).
-- [ ] **ASN list (`/asn`)** — U2.2: table (NIP, nama, jabatan, pangkat/golongan, unit, kategoriNilaiSKP) with text search + jabatan filter; "Impor ASN" CTA → `/asn/import`.
-- [ ] **ASN detail (`/asn/[id]`)** — U2.3: Profil + Riwayat tabs; Hasil tab = stub; **404 → not-found state** for unknown ASN.
-- [ ] **Import flow** — U2.13 at `/asn/import`: dropzone → preview (row errors, auto-created jabatan) → confirm → `ImportBatch` summary + banner to `/jabatan/auto`; full state machine incl. **error file**.
-- [ ] `client.ts`: `GET /api/dashboard` (004d), `POST /api/asn/import`, ASN detail, jabatan list (filter source).
+- [x] **Dashboard (`/`)** — U2.1: `StatCard` grid (ASN count, active sesi, disubmit assignments, menunggu finalisasi) + latest-sesi `DataTable` with `StatusBadge` + progress — both from `GET /api/dashboard` (004d).
+- [x] **ASN list (`/asn`)** — U2.2: table (NIP, nama, jabatan, pangkat/golongan, unit, kategoriNilaiSKP) with text search + jabatan filter; "Impor ASN" CTA → `/asn/import`.
+- [x] **ASN detail (`/asn/[id]`)** — U2.3: Profil + Riwayat tabs; Hasil tab = stub; **404 → not-found state** for unknown ASN.
+- [x] **Import flow** — U2.13 at `/asn/import`: dropzone → preview (row errors, auto-created jabatan) → confirm → `ImportBatch` summary + banner to `/jabatan/auto`; full state machine incl. **error file**.
+- [x] `client.ts`: `GET /api/dashboard` (004d), `POST /api/asn/import`, ASN detail, jabatan list (filter source).
 
 ## Files
 

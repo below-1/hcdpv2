@@ -17,6 +17,8 @@ import {
 	penugasanListResponseSchema,
 	assessmentContextSchema,
 	submitResponseSchema,
+	dashboardResponseSchema,
+	importResponseSchema,
 	type SavePenilaian
 } from '@hcdp/contract'
 
@@ -46,7 +48,7 @@ export class ContractError extends Error {
 async function request<T>(path: string, schema: z.ZodType<T>, init: RequestInit = {}, role?: RolePengguna): Promise<T> {
 	const headers = new Headers(init.headers)
 	headers.set('X-Dev-Role', role ?? 'admin')
-	if (init.body !== undefined && !headers.has('Content-Type')) {
+	if (init.body !== undefined && !headers.has('Content-Type') && !(init.body instanceof FormData)) {
 		headers.set('Content-Type', 'application/json')
 	}
 
@@ -86,6 +88,7 @@ function safeJson(text: string): unknown {
 export const api = {
 	health: (role?: RolePengguna) => request('/api/health', healthResponseSchema, {}, role),
 	me: (role?: RolePengguna) => request('/api/pengguna/me', penggunaMeResponseSchema, {}, role),
+	dashboard: (role?: RolePengguna) => request('/api/dashboard', dashboardResponseSchema, {}, role),
 	asn: {
 		list: (params: { q?: string; jabatanId?: string; page?: number; pageSize?: number } = {}, role?: RolePengguna) => {
 			const qs = new URLSearchParams()
@@ -95,7 +98,12 @@ export const api = {
 			const query = qs.toString()
 			return request(`/api/asn${query ? `?${query}` : ''}`, asnListResponseSchema, {}, role)
 		},
-		detail: (id: string, role?: RolePengguna) => request(`/api/asn/${id}`, asnDetailResponseSchema, {}, role)
+		detail: (id: string, role?: RolePengguna) => request(`/api/asn/${id}`, asnDetailResponseSchema, {}, role),
+		import: (file: File, role?: RolePengguna) => {
+			const body = new FormData()
+			body.append('file', file)
+			return request('/api/asn/import', importResponseSchema, { method: 'POST', body }, role)
+		}
 	},
 	jabatan: {
 		list: (role?: RolePengguna) => request('/api/jabatan', jabatanListResponseSchema, {}, role),

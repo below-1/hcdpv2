@@ -1,7 +1,136 @@
 <template>
-	<StubPage title="AsnDetailPage" path="AsnDetailPage" />
+	<q-page class="q-pa-md">
+		<div v-if="loading" class="flex flex-center q-pa-xl">
+			<q-spinner color="primary" size="3em" />
+		</div>
+		<div v-else-if="error === 'NOT_FOUND'" class="text-center q-pa-xl">
+			<q-icon name="error_outline" size="4rem" color="grey" />
+			<div class="text-h5 q-mt-md text-grey-8">ASN Tidak Ditemukan</div>
+			<q-btn color="primary" class="q-mt-md" label="Kembali ke Daftar ASN" to="/asn" unelevated />
+		</div>
+		<div v-else-if="error" class="text-center text-negative q-pa-xl">
+			Terjadi kesalahan saat memuat data ASN.
+			<br />
+			<q-btn flat color="primary" label="Coba Lagi" @click="fetchData" class="q-mt-sm" />
+		</div>
+		<template v-else-if="data">
+			<!-- Header -->
+			<div class="row items-center q-mb-md">
+				<q-btn flat round icon="arrow_back" to="/asn" class="q-mr-sm" />
+				<div>
+					<div class="text-h5">{{ data.asn.nama }}</div>
+					<div class="text-caption text-grey-8">NIP: {{ data.asn.nip }}</div>
+				</div>
+			</div>
+
+			<!-- Tabs -->
+			<q-tabs v-model="tab" dense class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator>
+				<q-tab name="profil" label="Profil" />
+				<q-tab name="riwayat" label="Riwayat Jabatan" />
+				<q-tab name="hasil" label="Hasil Penilaian" />
+			</q-tabs>
+
+			<q-separator />
+
+			<q-tab-panels v-model="tab" animated class="q-mt-md bg-transparent">
+				<!-- Profil Tab -->
+				<q-tab-panel name="profil" class="q-pa-none">
+					<q-card flat bordered>
+						<q-card-section>
+							<div class="row q-col-gutter-md">
+								<div class="col-12 col-md-6">
+									<div class="text-caption text-grey-8">NIP</div>
+									<div class="text-body1 q-mb-sm">{{ data.asn.nip }}</div>
+
+									<div class="text-caption text-grey-8">Nama Lengkap</div>
+									<div class="text-body1 q-mb-sm">{{ data.asn.nama }}</div>
+
+									<div class="text-caption text-grey-8">Jabatan Saat Ini</div>
+									<div class="text-body1 q-mb-sm">{{ getJabatanName(data.asn.jabatanId) || '-' }}</div>
+								</div>
+								<div class="col-12 col-md-6">
+									<div class="text-caption text-grey-8">Pangkat / Golongan</div>
+									<div class="text-body1 q-mb-sm">{{ data.asn.pangkat ? `${data.asn.pangkat} / ${data.asn.golonganRuang || '-'}` : '-' }}</div>
+
+									<div class="text-caption text-grey-8">Unit Kerja</div>
+									<div class="text-body1 q-mb-sm">{{ data.asn.unitOrganisasi || '-' }}</div>
+
+									<div class="text-caption text-grey-8">Kategori Nilai SKP</div>
+									<div class="text-body1 q-mb-sm">{{ data.asn.kategoriNilaiSKP || '-' }}</div>
+								</div>
+							</div>
+						</q-card-section>
+					</q-card>
+				</q-tab-panel>
+
+				<!-- Riwayat Tab -->
+				<q-tab-panel name="riwayat" class="q-pa-none">
+					<q-table
+						:rows="data.riwayat"
+						:columns="riwayatColumns"
+						row-key="id"
+						flat
+						bordered
+						:pagination="{ rowsPerPage: 10 }"
+					/>
+				</q-tab-panel>
+
+				<!-- Hasil Tab -->
+				<q-tab-panel name="hasil" class="q-pa-none">
+					<q-card flat bordered class="q-pa-xl text-center bg-grey-1">
+						<q-icon name="analytics" size="4rem" color="grey-4" />
+						<div class="text-h6 text-grey-6 q-mt-md">Menyusul di 006c</div>
+					</q-card>
+				</q-tab-panel>
+			</q-tab-panels>
+		</template>
+	</q-page>
 </template>
 
 <script setup lang="ts">
-import StubPage from '@/components/StubPage.vue'
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { api, ApiError } from '@/api/client'
+import type { AsnDetailResponse, JabatanDTO } from '@hcdp/contract'
+
+const route = useRoute()
+
+const loading = ref(true)
+const error = ref<string | null>(null)
+const data = ref<AsnDetailResponse | null>(null)
+const tab = ref('profil')
+const jabatans = ref<JabatanDTO[]>([])
+
+const riwayatColumns = [
+	{ name: 'jabatan', label: 'Jabatan', field: (row: any) => getJabatanName(row.jabatanId) || row.jabatanId, align: 'left' as const },
+	{ name: 'tglBerlaku', label: 'Tanggal Berlaku', field: 'tglBerlaku', align: 'left' as const }
+]
+
+function getJabatanName(id: string | null) {
+	if (!id) return ''
+	return jabatans.value.find(j => j.id === id)?.nama || id
+}
+
+async function fetchData() {
+	loading.value = true
+	error.value = null
+	try {
+		const [asnRes, jabRes] = await Promise.all([
+			api.asn.detail(route.params.id as string),
+			api.jabatan.list()
+		])
+		data.value = asnRes
+		jabatans.value = jabRes.items
+	} catch (err) {
+		if (err instanceof ApiError && err.code === 'NOT_FOUND') {
+			error.value = 'NOT_FOUND'
+		} else {
+			error.value = 'ERROR'
+		}
+	} finally {
+		loading.value = false
+	}
+}
+
+onMounted(fetchData)
 </script>

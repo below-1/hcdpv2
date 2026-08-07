@@ -11,6 +11,7 @@ declare module 'vue-router' {
 export const appRoutes: RouteRecordRaw[] = [
 	{ path: '/', name: 'dashboard', component: () => import('@/pages/DashboardPage.vue'), meta: { title: 'Dashboard', roles: ['admin', 'penilai'] } },
 	{ path: '/asn', name: 'asn-list', component: () => import('@/pages/AsnListPage.vue'), meta: { title: 'Daftar ASN', roles: ['admin'] } },
+	{ path: '/asn/import', name: 'asn-import', component: () => import('@/pages/ImportPage.vue'), meta: { title: 'Impor ASN', roles: ['admin'] } },
 	{ path: '/asn/:id', name: 'asn-detail', component: () => import('@/pages/AsnDetailPage.vue'), meta: { title: 'Detail ASN', roles: ['admin', 'asn'] } },
 	{ path: '/kelompok', name: 'kelompok-list', component: () => import('@/pages/KelompokJabatanPage.vue'), meta: { title: 'Kelompok Jabatan', roles: ['admin'] } },
 	{ path: '/jabatan', name: 'jabatan-list', component: () => import('@/pages/JabatanListPage.vue'), meta: { title: 'Daftar Jabatan', roles: ['admin'] } },
