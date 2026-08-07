@@ -1,6 +1,6 @@
 # 360 — konversi label -> nilai
 
-Dikonversi per kompetensi 360, lalu dijumlahkan untuk mendapatkan skor kelompok 360.
+Dikonversi per kompetensi 360, lalu dijumlahkan untuk mendapatkan skor dimensi 360.
 
 ## Alur dua langkah
 
@@ -38,4 +38,4 @@ Standard = 4 pada contoh di bawah hanyalah ilustrasi; nilai standard aktual = **
 | 7 | Berorientasi Pada Pelayanan | 4 | 3 | Dibawah Standar | 1 |
 | 8 | Interaksi Sosial | 4 | 4 | Sesuai Standar | 3 |
 
-Skor kelompok 360 (contoh) = 4 + 3 + 1 + 0 + 4 + 4 + 1 + 3 = **20**.
+Skor dimensi 360 (contoh) = 4 + 3 + 1 + 0 + 4 + 4 + 1 + 3 = **20**.

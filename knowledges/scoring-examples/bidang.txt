@@ -1,6 +1,6 @@
 # Bidang — konversi label -> nilai
 
-Dikonversi per kompetensi bidang, lalu dijumlahkan untuk mendapatkan skor kelompok Bidang.
+Dikonversi per kompetensi bidang, lalu dijumlahkan untuk mendapatkan skor dimensi Bidang.
 
 ## Skala level (vocab bersama)
 
@@ -45,4 +45,4 @@ Nilai ASN (level), label final, dan nilai konversi semuanya disimpan.
 | 7 | Kemandirian | BAIK | BAIK | Sesuai Standar → **override: Diatas Standar** | **3** |
 | 8 | Multitasking | BAIK | — | something wrong (tidak dapat dinilai) | 0 |
 
-Skor kelompok Bidang (contoh) = 3 + 2.5 + 2 + 2 + 1.5 + 1 + 3 + 0 = **15**.
+Skor dimensi Bidang (contoh) = 3 + 2.5 + 2 + 2 + 1.5 + 1 + 3 + 0 = **15**.

@@ -1,7 +1,7 @@
 # Diklat Kompetensi — konversi label -> nilai
 
 Dikonversi **per jenis** diklat (teknis / manajerial / fungsional) → satu label per jenis,
-lalu dijumlahkan untuk mendapatkan skor kelompok Diklat.
+lalu dijumlahkan untuk mendapatkan skor dimensi Diklat.
 
 ## Alur
 
@@ -31,7 +31,7 @@ ada override — label adalah input penilai; angka diturunkan dari label.
 | Manajerial | Diklatpim IV | Diklat Manajerial (contoh) | Sesuai | 4 |
 | Fungsional | — | *(kosong)* | empty | 0 |
 
-Skor kelompok Diklat = 3 + 4 + 0 = **7**.
+Skor dimensi Diklat = 3 + 4 + 0 = **7**.
 
 ## Contoh B
 
@@ -41,4 +41,4 @@ Skor kelompok Diklat = 3 + 4 + 0 = **7**.
 | Manajerial | Diklatpim IV | Diklat Manajerial (contoh) | Sesuai | 4 |
 | Fungsional | Pelatihan gizi (tidak relevan) | (contoh) | Tidak Sesuai | 1 |
 
-Skor kelompok Diklat = 1 + 4 + 1 = **6**.
+Skor dimensi Diklat = 1 + 4 + 1 = **6**.

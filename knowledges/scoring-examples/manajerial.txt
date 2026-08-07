@@ -3,7 +3,7 @@
 Model **sama persis** dengan 360 (lihat `360.txt`): perbandingan nilai ASN vs standard per
 kompetensi → label → nilai numerik.
 
-Dikonversi per kompetensi manajerial, lalu dijumlahkan untuk mendapatkan skor kelompok Manajerial.
+Dikonversi per kompetensi manajerial, lalu dijumlahkan untuk mendapatkan skor dimensi Manajerial.
 
 ## Alur dua langkah
 
@@ -41,4 +41,4 @@ Standard = 4 pada contoh di bawah hanyalah ilustrasi; nilai standard aktual = **
 | 7 | Berorientasi Pada Pelayanan | 4 | 3 | Dibawah Standar | 1 |
 | 8 | Interaksi Sosial | 4 | 4 | Sesuai Standar | 3 |
 
-Skor kelompok Manajerial (contoh) = 4 + 3 + 1 + 0 + 4 + 4 + 1 + 3 = **20**.
+Skor dimensi Manajerial (contoh) = 4 + 3 + 1 + 0 + 4 + 4 + 1 + 3 = **20**.

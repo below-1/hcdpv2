@@ -1,7 +1,7 @@
 # Syarat Jabatan — konversi label -> nilai
 
-Dikonversi per item syarat jabatan (5 item), lalu dijumlahkan untuk mendapatkan skor kelompok
-Syarat Jabatan. **Bobot tiap item memang berbeda**; max skor kelompok = **130**.
+Dikonversi per item syarat jabatan (5 item), lalu dijumlahkan untuk mendapatkan skor dimensi
+Syarat Jabatan. **Bobot tiap item memang berbeda**; max skor dimensi = **130**.
 
 ## Aturan per item
 
@@ -29,7 +29,7 @@ Syarat Jabatan. **Bobot tiap item memang berbeda**; max skor kelompok = **130**.
 | Bidang Ilmu | Manajemen | Manajemen/Ekonomi/Administrasi | Sesuai | 25 |
 | Predikat SKP | Sangat Baik | Baik | Diatas Standar | 30 |
 
-Skor kelompok Syarat = 25 + 20 + 20 + 25 + 30 = **120**.
+Skor dimensi Syarat = 25 + 20 + 20 + 25 + 30 = **120**.
 
 ## Contoh B
 
@@ -41,4 +41,4 @@ Skor kelompok Syarat = 25 + 20 + 20 + 25 + 30 = **120**.
 | Bidang Ilmu | *(tidak dapat dinilai)* | Manajemen/Ekonomi/Administrasi | *(ikut else)* | 5 |
 | Predikat SKP | Kurang | Baik | Dibawah Standar | 10 |
 
-Skor kelompok Syarat = 5 + 10 + 10 + 5 + 10 = **40**.
+Skor dimensi Syarat = 5 + 10 + 10 + 5 + 10 = **40**.
