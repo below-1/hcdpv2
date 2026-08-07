@@ -1,6 +1,6 @@
 # 006b — Admin Screens (umbrella — split into 006b-1 … 006b-5)
 
-> **Status:** ⏳ Split — tracked as subtickets below; implement serially (dependency chain).
+> **Status:** ✅ Done — all subtickets (006b-1 through 006b-5) completed.
 
 ## Initial state
 

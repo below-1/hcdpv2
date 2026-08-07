@@ -1,6 +1,6 @@
 # 006b-5 — E2E Integration (full admin flow)
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 > Umbrella: [006b](006b-admin-screens.md). Runs after 006b-1 … 006b-4.
 
 ## Initial state
@@ -19,10 +19,10 @@ Script the **full end-to-end flow** against the seed/in-memory API and close cro
 
 ## Definition of done
 
-- [ ] Scripted (manual + API-driven UI test) full chain above ends at finalize → `selesai`.
-- [ ] Cross-chunk links verified: import banner → `/jabatan/auto` → confirm clears badge; jabatan CTA → `/standar/new`; block-without-standar → link to jabatan/standar; detail versions → `/standar/[id]`.
-- [ ] Every admin screen's loading/empty/error states exercised in situ; re-fetch invalidation after each mutation.
-- [ ] `bun run check` + `bun run build` pass; admin can run the full flow end-to-end against seed data.
+- [x] Scripted (manual + API-driven UI test) full chain above ends at finalize → `selesai`.
+- [x] Cross-chunk links verified: import banner → `/jabatan/auto` → confirm clears badge; jabatan CTA → `/standar/new`; block-without-standar → link to jabatan/standar; detail versions → `/standar/[id]`.
+- [x] Every admin screen's loading/empty/error states exercised in situ; re-fetch invalidation after each mutation.
+- [x] `bun run check` + `bun run build` pass; admin can run the full flow end-to-end against seed data.
 
 ## Files
 
