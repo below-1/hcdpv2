@@ -7,24 +7,21 @@ Bun workspace monorepo: `apps/*` (api, web) + `packages/*` (domain, contract). T
 
 - `bun install` — install workspace dependencies
 - `bun run dev` — dev serentak di apps
-- `bun run check` — tsc (`--noEmit`) per workspace
-- `bun run build` — build semua apps
+- `bun run check` — typecheck per workspace (tsc di api/domain/contract, vue-tsc di web)
+- `bun run build` — build semua apps (quasar build di web)
 - `bun run db:push` / `db:migrate` / `db:generate` / `db:studio` — Drizzle commands (di `apps/api`)
 
 ## Design tokens
 
-The UI theme is defined as design tokens in `knowledges/layout.css` — it is the single
-source of truth. Read it before writing any UI styles.
+The UI theme is defined as design tokens in `apps/web/src/css/quasar.variables.scss` — it is
+the single source of truth (port of the old Tailwind `knowledges/layout.css`). Read it before
+writing any UI styles. Web stack is **Vue 3 + Quasar 2** (no Tailwind/React).
 
-- **Raw ramps:** `gold` (primary brand), `ink` (accent/warm black), `stone` (default neutrals).
-  Build utilities: `bg-gold-500`, `text-ink-900`, `border-stone-200`.
-- **Semantic tokens** (prefer these): `bg-primary`, `text-primary-foreground`,
-  `bg-primary-subtle`, `bg-accent`, `text-accent-foreground`, `text-muted-foreground`,
-  `bg-surface`, `bg-surface-muted`, `border-border`, `border-border-subtle`,
-  `bg-background`, `text-foreground`, `shadow-surface`, `shadow-raised`,
-  `rounded-card`, `ring-ring`.
-- **Dark mode:** class-based via `.dark` on `<html>` (set by default in `src/app.html`).
-  Toggle with `dark:` variants or by removing/adding the class.
-- **Status colors** (success/warning/danger): use Tailwind's built-in green/amber/red ramps.
+- **Raw ramps:** `gold` (primary brand), `ink` (accent/warm black), `stone` (default neutrals),
+  exposed as Quasar brand colors.
+- **Semantic colors (prefer these):** `$primary` (gold) / `$dark`, `$accent` (ink),
+  `$background`, `$card`, `$separator`; use `bg-primary`, `text-grey-8`, `separator`, etc.
+- **Dark mode:** Quasar `Dark` plugin (`.body--dark` on `<body>`), default on.
+- **Status colors** (success/warning/danger): Quasar `positive` / `warning` / `negative`.
 
-Prefer semantic utilities over raw ramps unless a specific shade is intentional.
+Prefer semantic colors over raw ramps unless a specific shade is intentional.

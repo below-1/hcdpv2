@@ -16,7 +16,7 @@ Implement the **admin** screens per UI-SPEC, enabling the full end-to-end flow: 
 - **Standar form:** `copyFromActive` toggle; Manajerial/360 defaults come read-only from the Kelompok Jabatan (copied at creation, decision #31) with `nilaiStandard` sliders (1–5 decimal); override toggles enable per-jabatan editing. Diklat rows toggle `daftar` (multi-value chips) / `deskripsi`; Syarat rows are text inputs + `kepentingan`. Activation uses `ConfirmDialog` and deactivates other versions.
 - **Sesi/assign:** assigning an ASN without an active standar shows the block reason + link to the jabatan (decision #32h); deleting/replacing penilai only while assignment is `belum`; re-import during a session keeps existing snapshots.
 - **Finalisasi:** only when status is `menunggu_finalisasi`; per-ASN dimension subtotals; "predikat akhir menyusul" placeholder (aggregation formula TBD).
-- **State patterns:** every screen has loading (skeleton), empty (`EmptyState` + CTA), and error states; TanStack Query invalidation after mutations.
+- **State patterns:** every screen has loading (skeleton), empty (`EmptyState` + CTA), and error states; pinia/composable state invalidation (re-fetch) after mutations.
 
 ## Definition of done
 
@@ -32,12 +32,14 @@ Implement the **admin** screens per UI-SPEC, enabling the full end-to-end flow: 
 
 ## Files
 
-- `src/routes/admin/dashboard.tsx`, `asn-list.tsx`, `asn-detail.tsx`, `import.tsx`
-- `src/routes/admin/kelompok.tsx`, `jabatan-list.tsx`, `jabatan-detail.tsx`, `jabatan-auto.tsx`
-- `src/routes/admin/standar-form.tsx`, `standar-list.tsx`, `standar-detail.tsx`
-- `src/routes/admin/sesi-list.tsx`, `sesi-form.tsx`, `sesi-detail.tsx`, `finalisasi.tsx`
-- `src/components/admin/*` — `ImportDropzone.tsx`, `ImportPreview.tsx`, `DefaultKompetensiEditor.tsx`, `StandarBlockForm.tsx`, `AssignForm.tsx`, `ResultSummary.tsx`
-- extend `src/lib/api.ts` for all admin endpoints.
+> Stack (ticket 005): Vue 3 + Quasar 2. Screens use Quasar widgets — `QTable`/`QSearch` (lists), `QFilePicker` (import), `QTabs`/`QTabPanels` (forms), `QToggle`/`QCheckbox` (override), `QDialog` (ConfirmDialog), `QBadge`, `QSkeleton`, `QPageHeader` (or custom header).
+
+- `src/pages/admin/DashboardPage.vue`, `AsnListPage.vue`, `AsnDetailPage.vue`, `ImportPage.vue`
+- `src/pages/admin/KelompokPage.vue`, `JabatanListPage.vue`, `JabatanDetailPage.vue`, `JabatanAutoPage.vue`
+- `src/pages/admin/StandarFormPage.vue`, `StandarListPage.vue`, `StandarDetailPage.vue`
+- `src/pages/admin/SesiListPage.vue`, `SesiFormPage.vue`, `SesiDetailPage.vue`, `FinalisasiPage.vue`
+- `src/components/admin/*` — `ImportDropzone.vue`, `ImportPreview.vue`, `DefaultKompetensiEditor.vue`, `StandarBlockForm.vue`, `AssignForm.vue`, `ResultSummary.vue`
+- extend `src/api/client.ts` for all admin endpoints.
 
 ## Acceptance tests
 

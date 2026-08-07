@@ -30,14 +30,16 @@ Implement the **assessment form** (UI-SPEC U2.10) with **live label preview** vi
   - [ ] 5. **Syarat Jabatan** (5 rows) — per-item rules from decision #30: `pengalaman` & `bidangIlmu` manual; `pangkat` & `jenjangPendidikan` auto + override; `predikatSKP` auto full, read-only; `something wrong` + `alasan` for all; optional `catatan`; empty standard → "no requirement", excluded.
 - [ ] Live dimension subtotal shown per block; inputs saved via `PUT /api/penugasan/:id/penilaian` (draft) and `POST /api/penugasan/:id/submit`.
 - [ ] After submit: read-only; if reopened, inputs disabled, labels editable, re-submit path works.
-- [ ] Empty state (no assignments), loading skeletons, error state with retry; TanStack Query invalidation after save/submit.
+- [ ] Empty state (no assignments), loading skeletons, error state with retry; pinia/composable state invalidation (re-fetch) after save/submit.
 
 ## Files
 
-- `apps/web/src/routes/penilaian.tsx` (route `/sesi/:id/nilai`) + subcomponents:
-  - `src/components/penilaian/AssignmentList.tsx`, `BlockBidang.tsx`, `BlockManajerial.tsx`, `Block360.tsx`, `BlockDiklat.tsx`, `BlockSyarat.tsx`, `RatingScale.tsx`, `ItemRow.tsx`, `SomethingWrong.tsx`
+> Stack (ticket 005): Vue 3 + Quasar 2. Forms are built from Quasar widgets — `QBtnToggle`/`QSlider` (rating scales), `QSelect`/`QInput`, `QCard` blocks, `QDialog` (submit confirm), `QBadge` (labels), `QSkeleton` (loading), `QList` (assignment sidebar).
+
+- `apps/web/src/pages/penilai/PenilaianPage.vue` (route `/sesi/:id/nilai`) + subcomponents:
+  - `src/components/penilaian/AssignmentList.vue`, `BlockBidang.vue`, `BlockManajerial.vue`, `Block360.vue`, `BlockDiklat.vue`, `BlockSyarat.vue`, `ItemRow.vue`, `SomethingWrong.vue`
   - `src/lib/preview.ts` — thin wrapper mapping domain fns to per-item preview + dimension subtotal
-  - `src/lib/api.ts` — extend with penilaian endpoints + contract validation
+  - `src/api/client.ts` — extend with penilaian endpoints + contract validation
 
 ## Acceptance tests
 

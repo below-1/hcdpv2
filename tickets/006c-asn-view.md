@@ -28,10 +28,12 @@ Implement the **ASN** experience: view own data & finalized results only (UI-SPE
 
 ## Files
 
-- `src/routes/asn/hasil.tsx` (`/hasil`)
-- `src/routes/asn/profil.tsx` (or reuse `asn-detail.tsx` gated by role)
-- `src/components/asn/ResultCard.tsx`, `DimensionSummary.tsx`
-- extend `src/lib/api.ts` with the results endpoints + contract validation.
+> Stack (ticket 005): Vue 3 + Quasar 2. Result screens use `QCard`/`QList` summaries, `QBadge` labels, `QTabs` (profile/history/result), `QSkeleton`, `QEmptyState`-style empty states.
+
+- `src/pages/asn/HasilPage.vue` (`/hasil`)
+- `src/pages/asn/ProfilPage.vue` (or reuse `AsnDetailPage.vue` gated by role)
+- `src/components/asn/ResultCard.vue`, `DimensionSummary.vue`
+- extend `src/api/client.ts` with the results endpoints + contract validation.
 
 ## Acceptance tests
 

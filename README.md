@@ -5,7 +5,7 @@ Bun workspace monorepo shell untuk aplikasi penilaian kompetensi.
 ## Struktur
 
 - `apps/api` — backend API (Hono, ticket 004).
-- `apps/web` — frontend SPA (React + Vite, ticket 005).
+- `apps/web` — frontend SPA (Vue 3 + Quasar, ticket 005).
 - `packages/domain` — tipe, enum, logika skoring (`@hcdp/domain`, ticket 002).
 - `packages/contract` — skema API Zod (`@hcdp/contract`, ticket 003).
 - `knowledges/` — dokumen spesifikasi (SPEC, UI-SPEC) dan aset desain.

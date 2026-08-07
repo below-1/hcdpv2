@@ -249,11 +249,17 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 
 ### U3.1 Token desain
 
-Satu sumber kebenaran: `src/routes/layout.css`. Prefer utilitas semantik:
-`bg-surface`, `bg-surface-muted`, `border-border`, `border-border-subtle`, `bg-primary`,
-`text-primary-foreground`, `bg-primary-subtle`, `text-muted-foreground`, `text-foreground`,
-`shadow-surface`, `shadow-raised`, `rounded-card`, `ring-ring`. Dark mode via kelas `.dark`.
-Status (sukses/warning/danger) pakai ramp hijau/amber/merah Tailwind.
+Satu sumber kebenaran: `apps/web/src/css/quasar.variables.scss` (port dari `knowledges/layout.css`
+— keputusan 2026-08-07: beralih dari Tailwind `@theme` ke variabel SCSS Quasar).
+Ramp warna: `gold` (brand primer), `ink` (aksen/hitam hangat), `stone` (netral default).
+
+Semantik Quasar:
+- **Brand:** `$primary` = gold, `$accent`/`$dark` = ink; util `bg-primary`, `text-primary`, `text-grey-*`.
+- **Permukaan/teks/border:** `$background`, `$card`, `$separator`; pakai `bg-white`/`bg-grey-3`,
+  `text-grey-8`, `separator` (QSeparator) sesuai konteks.
+- **Radius & bayangan kartu:** `--q-card-radius`, `--q-shadow-2`.
+- **Dark mode:** plugin Quasar `Dark` (kelas `.body--dark` pada `<body>`); varian `dark` tersedia.
+- **Status (sukses/peringatan/danger):** warna Quasar `positive` / `warning` / `negative`.
 
 ### U3.2 Komponen reuse
 
@@ -271,6 +277,21 @@ Status (sukses/warning/danger) pakai ramp hijau/amber/merah Tailwind.
 | `RatingScale` | input skala, varian sesuai dimensi | bidang: label 4 level (`KURANG/CUKUP/BAIK/BAIK SEKALI`); manajerial/360: slider 1–5 desimal; diklat: `Sesuai`/`Relevan`/`Tidak Sesuai`/`something wrong`; syarat: set label per item; semua varian + opsi `something wrong` (field alasan) |
 
 `[TBD]` Perpustakaan komponen penuh setelah tahap implementasi.
+
+**Pemetaan ke widget Quasar (stack 005: Vue 3 + Quasar 2):**
+
+| Komponen konseptual | Widget Quasar |
+|---|---|
+| `LayoutShell` | `QLayout` + `QDrawer` + `QHeader` + `QPageContainer` |
+| `DataTable` | `QTable` + `QSearch` (filter/sort/paginasi bawaan) |
+| `StatusBadge` | `QBadge` (warna `positive`/`warning`/`negative`/`primary`) |
+| `PageHeader` | `QPage` + judul + `QBtn` (aksi utama) |
+| `EmptyState` | komponen `EmptyState.vue` (ikon `QIcon` + CTA `QBtn`) |
+| `FormField` | `QInput`/`QSelect` + `QField` (label, `error`, hint inline) |
+| `ImportDropzone` | `QFilePicker` / `QInput` type file + panel pratinjau |
+| `Modal` / `ConfirmDialog` | `QDialog` (`persistent`, tombol konfirmasi) |
+| `StatCard` | `QCard` + `QStatistic` (atau layout manual) |
+| `RatingScale` | `QBtnToggle` (bidang 4 level) / `QSlider` 1–5 desimal (manajerial/360) / `QOptionGroup` (diklat & syarat) |
 
 ---
 
