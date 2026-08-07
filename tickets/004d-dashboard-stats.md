@@ -1,6 +1,6 @@
 # 004d — Dashboard Stats Endpoint (mock, provisional)
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done (implemented in `9ba95d8`)
 
 ## Initial state
 
@@ -21,10 +21,11 @@ Provide `GET /api/dashboard` — a **provisional mock** stats endpoint for the a
 
 ## Definition of done
 
-- [ ] `dashboardResponseSchema` added to `@hcdp/contract`.
-- [ ] `src/services/dashboard.ts` — counts + latest-sesi progress from repository ports.
-- [ ] `src/routes/dashboard.ts` mounted under `/api` at `/api/dashboard`, response validated.
-- [ ] Service tests assert seed-truthful counts.
+- [x] `dashboardResponseSchema` added to `@hcdp/contract`.
+- [x] `src/services/dashboard.ts` — counts + latest-sesi progress from repository ports.
+- [x] `src/routes/dashboard.ts` mounted under `/api` at `/api/dashboard`, response validated.
+- [x] Service tests assert seed-truthful counts.
+
 
 ## Files
 
