@@ -1,0 +1,65 @@
+import { describe, expect, test } from 'bun:test';
+import { dashboardResponseSchema } from '@hcdp/contract';
+import { createSeed } from '../seed';
+import { createMemoryRepositories } from '../infra/memory';
+import { dashboardService } from './dashboard';
+import { createApp } from '../index';
+
+describe('dashboardService', () => {
+	test('getStats returns seed-truthful counts', async () => {
+		const seed = createSeed();
+		const repos = createMemoryRepositories(seed.db);
+		const service = dashboardService(repos);
+
+		const stats = await service.getStats();
+
+		expect(stats.jumlahAsn).toBe(5);
+		expect(stats.sesiAktif).toBe(1);
+		expect(stats.penugasanDisubmit).toBe(1);
+		expect(stats.menungguFinalisasi).toBe(0);
+		expect(stats.sesiTerbaru.length).toBe(2);
+
+		// sesiTerbaru ordered by createdAt desc: se-2 (2026-08-03), se-1 (2026-08-02)
+		expect(stats.sesiTerbaru[0].id).toBe('se-2');
+		expect(stats.sesiTerbaru[0].progres).toEqual({ total: 1, disubmit: 0 });
+
+		expect(stats.sesiTerbaru[1].id).toBe('se-1');
+		expect(stats.sesiTerbaru[1].progres).toEqual({ total: 2, disubmit: 1 });
+	});
+});
+
+describe('GET /api/dashboard', () => {
+	const app = createApp();
+
+	test('returns HTTP 200 with schema-validated payload for admin role', async () => {
+		const res = await app.request('/api/dashboard', {
+			headers: { 'X-Dev-Role': 'admin' }
+		});
+		expect(res.status).toBe(200);
+
+		const json = await res.json();
+		const parsed = dashboardResponseSchema.safeParse(json);
+		expect(parsed.success).toBe(true);
+
+		if (parsed.success) {
+			expect(parsed.data.jumlahAsn).toBe(5);
+			expect(parsed.data.sesiAktif).toBe(1);
+			expect(parsed.data.penugasanDisubmit).toBe(1);
+			expect(parsed.data.menungguFinalisasi).toBe(0);
+		}
+	});
+
+	test('returns HTTP 200 for penilai role', async () => {
+		const res = await app.request('/api/dashboard', {
+			headers: { 'X-Dev-Role': 'penilai' }
+		});
+		expect(res.status).toBe(200);
+	});
+
+	test('returns HTTP 403 for asn role', async () => {
+		const res = await app.request('/api/dashboard', {
+			headers: { 'X-Dev-Role': 'asn' }
+		});
+		expect(res.status).toBe(403);
+	});
+});

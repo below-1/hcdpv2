@@ -14,6 +14,7 @@ import { sesiRoutes } from './routes/sesi';
 import { penugasanRoutes } from './routes/penugasan';
 import { penilaianRoutes } from './routes/penilaian';
 import { penggunaRoutes } from './routes/pengguna';
+import { dashboardRoutes } from './routes/dashboard';
 import { createSeed } from './seed';
 import { createMemoryRepositories } from './infra/memory';
 
@@ -33,7 +34,9 @@ export function createApp() {
 	app.use(devRole);
 
 	app.route('/api/health', healthRoutes);
+	app.route('/api/dashboard', dashboardRoutes(repos));
 	app.route('/api/asn', asnRoutes(repos));
+
 	app.route('/api/jabatan', jabatanRoutes(repos));
 	app.route('/api/kelompok-jabatan', kelompokJabatanRoutes(repos));
 	app.route('/api/standar', standarRoutes(repos));
