@@ -13,7 +13,7 @@
 		<div class="row q-col-gutter-md">
 			<!-- Bidang Subtotal -->
 			<div class="col-12 col-sm-6 col-md-3">
-				<q-card flat bordered class="bg-grey-1">
+				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Kompetensi Bidang</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">Sesuai Standar</div>
@@ -23,7 +23,7 @@
 
 			<!-- Manajerial Subtotal -->
 			<div class="col-12 col-sm-6 col-md-3">
-				<q-card flat bordered class="bg-grey-1">
+				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Manajerial</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">100.0% (Sesuai)</div>
@@ -33,7 +33,7 @@
 
 			<!-- 360 Subtotal -->
 			<div class="col-12 col-sm-6 col-md-3">
-				<q-card flat bordered class="bg-grey-1">
+				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
 						<div class="text-caption text-grey-8">360</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">100.0% (Sesuai)</div>
@@ -43,7 +43,7 @@
 
 			<!-- Diklat & Syarat Subtotal -->
 			<div class="col-12 col-sm-6 col-md-3">
-				<q-card flat bordered class="bg-grey-1">
+				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Diklat & Syarat</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">Sesuai</div>

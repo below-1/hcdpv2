@@ -38,43 +38,98 @@
 			<!-- 2. Bidang -->
 			<q-tab-panel name="bidang" class="q-pa-none">
 				<q-card flat bordered class="q-pa-md">
-					<div class="row justify-between items-center q-mb-md">
-						<div class="text-subtitle1">Daftar Kompetensi Bidang</div>
-						<q-btn color="primary" icon="add" label="Tambah Bidang" dense unelevated @click="addBidang" />
+					<div class="row justify-between items-center q-mb-md flex-wrap gap-sm">
+						<div>
+							<div class="text-subtitle1 text-weight-bold">Daftar Kompetensi Bidang</div>
+							<div class="text-caption text-grey-8">
+								Semua master kompetensi bidang ditampilkan. Aktifkan item yang berlaku untuk standar ini dan tentukan Standar Nilai.
+							</div>
+						</div>
+						<div class="row items-center q-gutter-x-sm">
+							<q-chip dense color="primary" text-color="dark" class="text-weight-bold">
+								{{ activeBidangCount }} / {{ bidangOptions.length }} Aktif
+							</q-chip>
+							<q-btn flat dense color="primary" label="Pilih Semua" @click="enableAllBidang" />
+							<q-btn flat dense color="negative" label="Nonaktifkan Semua" @click="disableAllBidang" />
+						</div>
 					</div>
 
-					<div v-if="!model.bidangs || model.bidangs.length === 0" class="text-caption text-grey-7 text-center q-pa-md">
-						Belum ada kompetensi bidang. Klik "Tambah Bidang".
+					<q-input
+						v-if="bidangOptions.length > 5"
+						v-model="searchBidangQuery"
+						placeholder="Cari kompetensi bidang..."
+						outlined
+						dense
+						clearable
+						class="q-mb-md"
+					>
+						<template #prepend>
+							<q-icon name="search" />
+						</template>
+					</q-input>
+
+					<div v-if="bidangOptions.length === 0" class="text-caption text-grey-7 text-center q-pa-md">
+						Belum ada master kompetensi bidang tersedia.
 					</div>
 
 					<div v-else class="q-gutter-y-sm">
-						<div v-for="(item, idx) in model.bidangs" :key="idx" class="row q-col-gutter-sm items-center">
-							<div class="col-12 col-sm-7">
-								<q-select
-									v-model="item.kompetensiId"
-									:options="bidangOptions"
-									option-value="id"
-									option-label="nama"
-									label="Kompetensi Bidang"
-									outlined
-									dense
-									emit-value
-									map-options
-								/>
+						<q-card
+							v-for="b in filteredBidangOptions"
+							:key="b.id"
+							flat
+							bordered
+							class="q-pa-sm transition-generic"
+							:class="isBidangActive(b.id) ? 'bg-card' : 'bg-card-muted opacity-80'"
+						>
+							<div class="row items-center justify-between q-col-gutter-sm">
+								<!-- Toggle + Info -->
+								<div class="col-12 col-md-5 row items-center no-wrap">
+									<q-toggle
+										:model-value="isBidangActive(b.id)"
+										color="primary"
+										@update:model-value="val => toggleBidang(b.id, val)"
+									/>
+									<div class="q-ml-xs overflow-hidden">
+										<div
+											class="text-weight-medium text-body2 cursor-pointer"
+											:class="isBidangActive(b.id) ? 'text-foreground text-weight-bold' : 'text-grey-7'"
+											@click="toggleBidang(b.id, !isBidangActive(b.id))"
+										>
+											{{ b.nama }}
+										</div>
+										<div v-if="b.kode !== undefined && b.kode !== null" class="text-caption text-grey-7 ellipsis">
+											<span class="text-weight-medium q-mr-xs">Kode: {{ b.kode }}</span>
+										</div>
+									</div>
+								</div>
+
+								<!-- Standar Nilai Toggle Selector -->
+								<div class="col-12 col-md-7 row items-center justify-end q-gutter-x-sm">
+									<div class="text-caption text-grey-8 text-weight-medium q-mr-xs">
+										Standar Nilai:
+									</div>
+									<q-btn-toggle
+										:model-value="getBidangLevel(b.id)"
+										:disable="!isBidangActive(b.id)"
+										toggle-color="primary"
+										toggle-text-color="dark"
+										color="grey-4"
+										text-color="grey-9"
+										padding="4px 14px"
+										unelevated
+										no-caps
+										size="sm"
+										:options="[
+											{ label: 'KURANG', value: 'KURANG' },
+											{ label: 'CUKUP', value: 'CUKUP' },
+											{ label: 'BAIK', value: 'BAIK' },
+											{ label: 'BAIK SEKALI', value: 'BAIK SEKALI' }
+										]"
+										@update:model-value="val => updateBidangLevel(b.id, val)"
+									/>
+								</div>
 							</div>
-							<div class="col-12 col-sm-4">
-								<q-select
-									v-model="item.levelWajib"
-									:options="['KURANG', 'CUKUP', 'BAIK', 'BAIK SEKALI']"
-									label="Level Wajib"
-									outlined
-									dense
-								/>
-							</div>
-							<div class="col-12 col-sm-1 text-right">
-								<q-btn flat round color="negative" icon="delete" dense @click="removeBidang(idx)" />
-							</div>
-						</div>
+						</q-card>
 					</div>
 				</q-card>
 			</q-tab-panel>
@@ -92,7 +147,7 @@
 					</div>
 
 					<div v-else class="q-gutter-y-md">
-						<q-card v-for="(item, idx) in model.diklats" :key="idx" flat bordered class="bg-grey-1 q-pa-sm">
+						<q-card v-for="(item, idx) in model.diklats" :key="idx" flat bordered class="bg-card-muted q-pa-sm">
 							<div class="row q-col-gutter-sm items-center q-mb-sm">
 								<div class="col-12 col-sm-3">
 									<q-select
@@ -158,25 +213,38 @@
 			<!-- 4. Syarat -->
 			<q-tab-panel name="syarat" class="q-pa-none">
 				<q-card flat bordered class="q-pa-md">
-					<div class="text-subtitle1 q-mb-md">Syarat Jabatan</div>
-					<div class="q-gutter-y-sm">
-						<div v-for="(item, idx) in model.syarats" :key="idx" class="row q-col-gutter-sm items-center">
-							<div class="col-12 col-sm-3">
-								<q-input :model-value="getSyaratLabel(item.item)" label="Item Syarat" outlined dense readonly />
-							</div>
-							<div class="col-12 col-sm-5">
-								<q-input v-model="item.nilai" label="Nilai / Standard Syarat" outlined dense placeholder="mis. S1 Teknik / 3 Tahun" />
-							</div>
-							<div class="col-12 col-sm-4">
-								<q-select
-									v-model="item.kepentingan"
-									:options="['Penting', 'Mutlak']"
-									label="Tingkat Kepentingan"
-									outlined
-									dense
-								/>
-							</div>
+					<div class="q-mb-md">
+						<div class="text-subtitle1 text-weight-bold">Syarat Jabatan</div>
+						<div class="text-caption text-grey-8">
+							Tentukan nilai atau standar minimal untuk setiap kriteria syarat jabatan.
 						</div>
+					</div>
+
+					<div class="q-gutter-y-sm">
+						<q-card
+							v-for="(item, idx) in model.syarats"
+							:key="idx"
+							flat
+							bordered
+							class="bg-card q-pa-sm"
+						>
+							<div class="row items-center q-col-gutter-md">
+								<div class="col-12 col-md-4">
+									<div class="text-weight-bold text-body2 text-foreground">
+										{{ getSyaratLabel(item.item) }}
+									</div>
+								</div>
+								<div class="col-12 col-md-8">
+									<q-input
+										v-model="item.nilai"
+										label="Nilai / Standar Syarat"
+										outlined
+										dense
+										:placeholder="getSyaratPlaceholder(item.item)"
+									/>
+								</div>
+							</div>
+						</q-card>
 					</div>
 				</q-card>
 			</q-tab-panel>
@@ -213,7 +281,23 @@ const props = defineProps<{
 const model = defineModel<StandarUpdate>({ required: true })
 const tab = ref('profil')
 
+const searchBidangQuery = ref('')
+
 const bidangOptions = computed(() => props.masterKompetensi.filter(k => k.kategori === 'bidang'))
+
+const filteredBidangOptions = computed(() => {
+	if (!searchBidangQuery.value.trim()) return bidangOptions.value
+	const q = searchBidangQuery.value.toLowerCase()
+	return bidangOptions.value.filter(k =>
+		k.nama.toLowerCase().includes(q) ||
+		(k.kode !== undefined && k.kode !== null && String(k.kode).includes(q))
+	)
+})
+
+const activeBidangCount = computed(() => {
+	if (!model.value.bidangs) return 0
+	return bidangOptions.value.filter(b => isBidangActive(b.id)).length
+})
 
 const manajerialDefs = computed(() => (props.kelompok?.defaultKompetensi ?? []).filter(d => d.kategori === 'manajerial'))
 const tigaEnamNolDefs = computed(() => (props.kelompok?.defaultKompetensi ?? []).filter(d => d.kategori === '360'))
@@ -233,16 +317,70 @@ function getSyaratLabel(item: string) {
 	return map[item] || item
 }
 
-// Helper methods for Bidangs
-function addBidang() {
-	if (!model.value.bidangs) model.value.bidangs = []
-	model.value.bidangs.push({
-		kompetensiId: '',
-		levelWajib: 'BAIK'
-	})
+function getSyaratPlaceholder(item: string): string {
+	const map: Record<string, string> = {
+		pengalaman: 'mis. Minimum 3 tahun di bidang kepegawaian',
+		pangkat: 'mis. Penata Muda (III/a)',
+		jenjangPendidikan: 'mis. S1 / D4',
+		bidangIlmu: 'mis. Manajemen / Ekonomi / Ilmu Komputer',
+		predikatSKP: 'mis. Baik (min. 2 tahun terakhir)'
+	}
+	return map[item] || 'Standar nilai syarat...'
 }
-function removeBidang(index: number) {
-	model.value.bidangs?.splice(index, 1)
+
+// Helper methods for Bidangs
+function isBidangActive(kompetensiId: string): boolean {
+	return model.value.bidangs?.some(b => b.kompetensiId === kompetensiId) ?? false
+}
+
+function getBidangLevel(kompetensiId: string): 'KURANG' | 'CUKUP' | 'BAIK' | 'BAIK SEKALI' {
+	const found = model.value.bidangs?.find(b => b.kompetensiId === kompetensiId)
+	return found?.levelWajib ?? 'BAIK'
+}
+
+function toggleBidang(kompetensiId: string, active: boolean) {
+	if (!model.value.bidangs) model.value.bidangs = []
+	if (active) {
+		if (!isBidangActive(kompetensiId)) {
+			model.value.bidangs.push({
+				kompetensiId,
+				levelWajib: 'BAIK'
+			})
+		}
+	} else {
+		model.value.bidangs = model.value.bidangs.filter(b => b.kompetensiId !== kompetensiId)
+	}
+}
+
+function updateBidangLevel(kompetensiId: string, level: 'KURANG' | 'CUKUP' | 'BAIK' | 'BAIK SEKALI') {
+	if (!model.value.bidangs) model.value.bidangs = []
+	const found = model.value.bidangs.find(b => b.kompetensiId === kompetensiId)
+	if (found) {
+		found.levelWajib = level
+	} else {
+		model.value.bidangs.push({
+			kompetensiId,
+			levelWajib: level
+		})
+	}
+}
+
+function enableAllBidang() {
+	if (!model.value.bidangs) model.value.bidangs = []
+	for (const b of bidangOptions.value) {
+		if (!isBidangActive(b.id)) {
+			model.value.bidangs.push({
+				kompetensiId: b.id,
+				levelWajib: 'BAIK'
+			})
+		}
+	}
+}
+
+function disableAllBidang() {
+	if (!model.value.bidangs) return
+	const bidangIds = new Set(bidangOptions.value.map(b => b.id))
+	model.value.bidangs = model.value.bidangs.filter(b => !bidangIds.has(b.kompetensiId))
 }
 
 // Helper methods for Diklats

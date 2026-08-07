@@ -8,7 +8,7 @@ export default defineConfig((ctx) => {
 			config: {
 				dark: true
 			},
-			plugins: ['Dark']
+			plugins: ['Dark', 'Notify', 'Dialog']
 		},
 		devServer: {
 			port: 5173,
