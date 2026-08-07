@@ -144,13 +144,13 @@ export class MemoryJabatanRepo implements JabatanRepo {
 		return item;
 	}
 
-	async update(id: string, input: { nama?: string; kelompokJabatanId?: string | null }): Promise<Jabatan> {
+	async update(id: string, input: { nama?: string; kelompokJabatanId?: string | null; autoCreated?: boolean }): Promise<Jabatan> {
 		const item = await this.get(id);
 		const updated: Jabatan = {
 			...item,
 			nama: input.nama ?? item.nama,
 			kelompokJabatanId: input.kelompokJabatanId !== undefined ? input.kelompokJabatanId : item.kelompokJabatanId,
-			autoCreated: input.nama !== undefined ? false : item.autoCreated
+			autoCreated: input.autoCreated ?? (input.nama !== undefined || input.kelompokJabatanId !== undefined ? false : item.autoCreated)
 		};
 		this.db.jabatan.set(id, updated);
 		return updated;

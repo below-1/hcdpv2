@@ -36,7 +36,7 @@ export interface JabatanRepo {
 	get(id: string): Promise<Jabatan>;
 	findByNamaNormalized(nama: string): Promise<Jabatan | null>;
 	create(input: { kode: string; nama: string; kelompokJabatanId: string | null; autoCreated?: boolean }): Promise<Jabatan>;
-	update(id: string, input: { nama?: string; kelompokJabatanId?: string | null }): Promise<Jabatan>;
+	update(id: string, input: { nama?: string; kelompokJabatanId?: string | null; autoCreated?: boolean }): Promise<Jabatan>;
 }
 
 export interface StandarRepo {

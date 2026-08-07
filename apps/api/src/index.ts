@@ -14,9 +14,13 @@ import { sesiRoutes } from './routes/sesi';
 import { penugasanRoutes } from './routes/penugasan';
 import { penilaianRoutes } from './routes/penilaian';
 import { penggunaRoutes } from './routes/pengguna';
+import { createSeed } from './seed';
+import { createMemoryRepositories } from './infra/memory';
 
 export function createApp() {
 	const app = new Hono<AppEnv>();
+	const seed = createSeed();
+	const repos = createMemoryRepositories(seed.db);
 
 	app.use(
 		cors({
@@ -29,15 +33,15 @@ export function createApp() {
 	app.use(devRole);
 
 	app.route('/api/health', healthRoutes);
-	app.route('/api/asn', asnRoutes);
-	app.route('/api/jabatan', jabatanRoutes);
-	app.route('/api/kelompok-jabatan', kelompokJabatanRoutes);
-	app.route('/api/standar', standarRoutes);
-	app.route('/api/kompetensi', kompetensiRoutes);
+	app.route('/api/asn', asnRoutes(repos));
+	app.route('/api/jabatan', jabatanRoutes(repos));
+	app.route('/api/kelompok-jabatan', kelompokJabatanRoutes(repos));
+	app.route('/api/standar', standarRoutes(repos));
+	app.route('/api/kompetensi', kompetensiRoutes(repos));
 	app.route('/api/sesi', sesiRoutes);
 	app.route('/api/penugasan', penugasanRoutes);
 	app.route('/api/penilaian', penilaianRoutes);
-	app.route('/api/pengguna', penggunaRoutes);
+	app.route('/api/pengguna', penggunaRoutes(repos));
 
 	app.notFound(notFoundHandler);
 	app.onError(onError);
