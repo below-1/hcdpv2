@@ -1,6 +1,6 @@
 # 006b-3a — Standar list & detail
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 > Umbrella: [006b](006b-admin-screens.md). Shared conventions there are canonical.
 
 ## Initial state
@@ -19,11 +19,11 @@ Standar list + read-only detail per jabatan (U2.6). Read-only — the form is 00
 
 ## Definition of done
 
-- [ ] **List (`/standar`)** — U2.6: jabatan, versi aktif, tanggal; CTA "Buat Standar".
-- [ ] **Detail (`/standar/[id]`)** — U2.6: read-only render of all five blocks with `nilaiStandard` where relevant; active badge.
-- [ ] **Aktivasi CTA** on detail for **draft** versions (`ConfirmDialog`, `POST /api/standar/:id/aktivasi`, deactivates other versions).
-- [ ] **Edit CTA** on detail for draft versions → `/standar/[id]/edit` (006b-3b).
-- [ ] `client.ts`: wire standar list/detail schemas + `POST /:id/aktivasi`.
+- [x] **List (`/standar`)** — U2.6: jabatan, versi aktif, tanggal; CTA "Buat Standar".
+- [x] **Detail (`/standar/[id]`)** — U2.6: read-only render of all five blocks with `nilaiStandard` where relevant; active badge.
+- [x] **Aktivasi CTA** on detail for **draft** versions (`ConfirmDialog`, `POST /api/standar/:id/aktivasi`, deactivates other versions).
+- [x] **Edit CTA** on detail for draft versions → `/standar/[id]/edit` (006b-3b).
+- [x] `client.ts`: wire standar list/detail schemas + `POST /:id/aktivasi`.
 
 ## Files
 

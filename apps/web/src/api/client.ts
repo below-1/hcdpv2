@@ -138,7 +138,8 @@ export const api = {
 	},
 	standar: {
 		list: (role?: RolePengguna) => request('/api/standar', standarListResponseSchema, {}, role),
-		detail: (id: string, role?: RolePengguna) => request(`/api/standar/${id}`, standarSchema, {}, role)
+		detail: (id: string, role?: RolePengguna) => request(`/api/standar/${id}`, standarSchema, {}, role),
+		activate: (id: string, role?: RolePengguna) => request(`/api/standar/${id}/aktivasi`, standarSchema, { method: 'POST' }, role)
 	},
 	sesi: {
 		list: (role?: RolePengguna) => request('/api/sesi', sesiListResponseSchema, {}, role),
