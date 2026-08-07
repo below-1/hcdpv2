@@ -1,11 +1,12 @@
 node_modules
 
 # Output
+dist
 .output
 .vercel
 .netlify
 .wrangler
-/.svelte-kit
+.svelte-kit
 /build
 
 # OS

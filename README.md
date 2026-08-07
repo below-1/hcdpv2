@@ -1,42 +1,27 @@
-# sv
+# hcdpv2
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Bun workspace monorepo shell untuk aplikasi penilaian kompetensi.
 
-## Creating a project
+## Struktur
 
-If you're seeing this, you've probably already done this step. Congrats!
+- `apps/api` — backend API (Hono, ticket 004).
+- `apps/web` — frontend SPA (React + Vite, ticket 005).
+- `packages/domain` — tipe, enum, logika skoring (`@hcdp/domain`, ticket 002).
+- `packages/contract` — skema API Zod (`@hcdp/contract`, ticket 003).
+- `knowledges/` — dokumen spesifikasi (SPEC, UI-SPEC) dan aset desain.
+- `tickets/` — ticket implementasi.
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-bun x sv@0.17.0 create --template minimal --types ts --add tailwindcss="plugins:typography,forms" sveltekit-adapter="adapter:auto" drizzle="database:sqlite+sqlite:libsql" --install bun hcdpv2
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Perintah
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun install
+bun run dev          # dev serentak di apps
+bun run check        # tsc di semua workspace
+bun run build        # build semua apps
+bun run db:generate  # drizzle-kit generate (di apps/api)
+bun run db:push      # drizzle-kit push (di apps/api)
+bun run db:migrate   # drizzle-kit migrate (di apps/api)
+bun run db:studio    # drizzle-kit studio (di apps/api)
 ```
 
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Konfigurasi bersama di root: `package.json` (workspaces), `tsconfig.base.json` (di-extend tiap workspace), `.env` / `.env.example`.

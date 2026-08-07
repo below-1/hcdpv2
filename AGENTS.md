@@ -1,17 +1,19 @@
 # Agent Guide — hcdpv2
 
-SvelteKit + Tailwind CSS v4 app. TypeScript, runes mode, SQLite via Drizzle (libsql).
+Bun workspace monorepo: `apps/*` (api, web) + `packages/*` (domain, contract). TypeScript strict via
+`tsconfig.base.json` (extended by each workspace). Root holds shared config only.
 
 ## Commands
 
-- `bun run dev` — dev server
-- `bun run check` — svelte-check typecheck
-- `bun run build` — production build
-- `bun run db:push` / `db:migrate` / `db:generate` — Drizzle schema commands
+- `bun install` — install workspace dependencies
+- `bun run dev` — dev serentak di apps
+- `bun run check` — tsc (`--noEmit`) per workspace
+- `bun run build` — build semua apps
+- `bun run db:push` / `db:migrate` / `db:generate` / `db:studio` — Drizzle commands (di `apps/api`)
 
 ## Design tokens
 
-The UI theme is defined as design tokens in `src/routes/layout.css` — it is the single
+The UI theme is defined as design tokens in `knowledges/layout.css` — it is the single
 source of truth. Read it before writing any UI styles.
 
 - **Raw ramps:** `gold` (primary brand), `ink` (accent/warm black), `stone` (default neutrals).
