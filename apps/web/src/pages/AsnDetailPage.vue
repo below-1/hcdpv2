@@ -75,12 +75,16 @@
 					/>
 				</q-tab-panel>
 
-				<!-- Hasil Tab -->
+				<!-- Tab 3: Hasil -->
 				<q-tab-panel name="hasil" class="q-pa-none">
-					<q-card flat bordered class="q-pa-xl text-center bg-grey-1">
-						<q-icon name="analytics" size="4rem" color="grey-4" />
-						<div class="text-h6 text-grey-6 q-mt-md">Menyusul di 006c</div>
-					</q-card>
+					<div v-if="data.hasil.length === 0" class="text-center text-grey-7 q-pa-xl border-dashed">
+						<q-icon name="assessment" size="4rem" color="grey-5" class="q-mb-md" />
+						<div class="text-h6 text-grey-8">Belum Ada Hasil Penilaian</div>
+						<div class="text-caption">Hasil penilaian akan muncul setelah sesi penilaian difinalisasi oleh Admin.</div>
+					</div>
+					<div v-else class="q-gutter-y-md">
+						<ResultCard v-for="item in data.hasil" :key="item.sesiId" :hasil="item" />
+					</div>
 				</q-tab-panel>
 			</q-tab-panels>
 		</template>
@@ -92,6 +96,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { api, ApiError } from '@/api/client'
 import type { AsnDetailResponse, JabatanDTO } from '@hcdp/contract'
+import ResultCard from '@/components/asn/ResultCard.vue'
 
 const route = useRoute()
 

@@ -1,6 +1,6 @@
 # 006c — ASN View (`/hasil`, `/asn/[id]`)
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Initial state
 
@@ -17,14 +17,14 @@ Implement the **ASN** experience: view own data & finalized results only (UI-SPE
 
 ## Definition of done
 
-- [ ] **`/hasil` (U2.12)** — list of the current ASN's **finalized** sessions; per-session detail with per-dimension summary:
-  - [ ] Bidang: label summary (Diatas/Sesuai/Dibawah counts) + dimension subtotal.
-  - [ ] Manajerial & 360: subtotal (`nilaiKonversi` sum per kompetensi).
-  - [ ] Diklat & Syarat: subtotal.
-  - [ ] Placeholder "predikat akhir menyusul".
-- [ ] **"Profil Saya" → `/asn/[id]`** (U2.3-as-ASN) — read-only profile (pangkat, golongan, jenis jabatan, pendidikan terakhir, bidang keilmuan, unit, diklat per jenis, pengalaman, kategoriNilaiSKP, predikat kinerja) + jabatan history tab + Hasil tab (finalized sessions).
-- [ ] Access: the `asn` role sees only these routes (nav per role matrix, SPEC §7); `admin` sees the same detail screen with full data.
-- [ ] Empty state when no finalized results; loading + error states.
+- [x] **`/hasil` (U2.12)** — list of the current ASN's **finalized** sessions; per-session detail with per-dimension summary:
+  - [x] Bidang: label summary (Diatas/Sesuai/Dibawah counts) + dimension subtotal.
+  - [x] Manajerial & 360: subtotal (`nilaiKonversi` sum per kompetensi).
+  - [x] Diklat & Syarat: subtotal.
+  - [x] Placeholder "predikat akhir menyusul".
+- [x] **"Profil Saya" → `/asn/[id]`** (U2.3-as-ASN) — read-only profile (pangkat, golongan, jenis jabatan, pendidikan terakhir, bidang keilmuan, unit, diklat per jenis, pengalaman, kategoriNilaiSKP, predikat kinerja) + jabatan history tab + Hasil tab (finalized sessions).
+- [x] Access: the `asn` role sees only these routes (nav per role matrix, SPEC §7); `admin` sees the same detail screen with full data.
+- [x] Empty state when no finalized results; loading + error states.
 
 ## Files
 

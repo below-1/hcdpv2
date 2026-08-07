@@ -1,0 +1,81 @@
+<template>
+	<q-card flat bordered class="q-pa-md">
+		<div class="row items-center justify-between q-mb-md">
+			<div>
+				<div class="text-h6">{{ hasil.sesiNama }}</div>
+				<div class="text-caption text-grey-8">Sesi Penilaian Difinalisasi</div>
+			</div>
+			<q-badge color="blue">
+				Selesai
+			</q-badge>
+		</div>
+
+		<div class="row q-col-gutter-md">
+			<!-- Bidang Subtotal -->
+			<div class="col-12 col-sm-6 col-md-2.4">
+				<q-card flat bordered class="bg-grey-1 text-center">
+					<q-card-section>
+						<div class="text-caption text-grey-8">Kompetensi Bidang</div>
+						<div class="text-subtitle1 text-weight-bold text-primary">
+							{{ hasil.skor.bidang !== null ? `${hasil.skor.bidang}%` : '-' }}
+						</div>
+					</q-card-section>
+				</q-card>
+			</div>
+
+			<!-- Manajerial -->
+			<div class="col-12 col-sm-6 col-md-2.4">
+				<q-card flat bordered class="bg-grey-1 text-center">
+					<q-card-section>
+						<div class="text-caption text-grey-8">Manajerial</div>
+						<div class="text-subtitle1 text-weight-bold text-primary">
+							{{ hasil.skor.manajerial !== null ? `${hasil.skor.manajerial}%` : '-' }}
+						</div>
+					</q-card-section>
+				</q-card>
+			</div>
+
+			<!-- 360 -->
+			<div class="col-12 col-sm-6 col-md-2.4">
+				<q-card flat bordered class="bg-grey-1 text-center">
+					<q-card-section>
+						<div class="text-caption text-grey-8">360° Assessment</div>
+						<div class="text-subtitle1 text-weight-bold text-primary">
+							{{ hasil.skor['360'] !== null ? `${hasil.skor['360']}%` : '-' }}
+						</div>
+					</q-card-section>
+				</q-card>
+			</div>
+
+			<!-- Diklat & Syarat -->
+			<div class="col-12 col-sm-6 col-md-2.4">
+				<q-card flat bordered class="bg-grey-1 text-center">
+					<q-card-section>
+						<div class="text-caption text-grey-8">Diklat & Syarat</div>
+						<div class="text-subtitle1 text-weight-bold text-primary">
+							{{ (hasil.skor.diklat !== null ? hasil.skor.diklat : 0) + (hasil.skor.syarat !== null ? hasil.skor.syarat : 0) }}%
+						</div>
+					</q-card-section>
+				</q-card>
+			</div>
+
+			<!-- Predikat Akhir -->
+			<div class="col-12 col-sm-6 col-md-2.4">
+				<q-card flat bordered class="bg-blue-1 text-center">
+					<q-card-section>
+						<div class="text-caption text-grey-8">Predikat Akhir</div>
+						<div class="text-subtitle1 text-weight-bold text-grey-7">Menyusul</div>
+					</q-card-section>
+				</q-card>
+			</div>
+		</div>
+	</q-card>
+</template>
+
+<script setup lang="ts">
+import type { HasilSesi } from '@hcdp/contract'
+
+defineProps<{
+	hasil: HasilSesi
+}>()
+</script>
