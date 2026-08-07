@@ -24,3 +24,15 @@ export const penilaiSummarySchema = z.object({
 	role: roleSchema
 });
 export type PenilaiSummary = z.infer<typeof penilaiSummarySchema>;
+
+export const penggunaListQuerySchema = z.object({
+	role: roleSchema.optional()
+});
+export type PenggunaListQuery = z.infer<typeof penggunaListQuerySchema>;
+
+export const penggunaListResponseSchema = z.object({
+	items: z.array(penggunaSchema),
+	meta: z.object({ total: z.number().int().nonnegative() })
+});
+export type PenggunaListResponse = z.infer<typeof penggunaListResponseSchema>;
+
