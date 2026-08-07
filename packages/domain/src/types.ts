@@ -1,0 +1,188 @@
+import type {
+	JenisDiklat,
+	ItemSyarat,
+	KategoriKompetensi,
+	KategoriNilaiSKP,
+	LabelBidang,
+	LabelManajerial,
+	LevelBidang,
+	ModeKonten,
+	RolePengguna,
+	SkalaDiklat,
+	SkalaSyarat,
+	StatusImportBatch,
+	StatusPenugasan,
+	StatusSesi,
+	TingkatKepentingan
+} from './enums';
+
+export type LabelKompetensi = LabelBidang | LabelManajerial | 'something wrong';
+
+export interface KelompokJabatan {
+	id: string;
+	nama: string;
+	defaultKompetensi: KelompokKompetensi[];
+}
+
+export interface KelompokKompetensi {
+	id: string;
+	kelompokJabatanId: string;
+	kompetensiId: string;
+	kategori: KategoriKompetensi;
+	nilaiStandard: number;
+}
+
+export interface Jabatan {
+	id: string;
+	kode: string;
+	nama: string;
+	kelompokJabatanId: string | null;
+	autoCreated: boolean;
+}
+
+export interface Standar {
+	id: string;
+	jabatanId: string;
+	versi: number;
+	aktif: boolean;
+	ikhtisar: string | null;
+	urusanPemerintah: string | null;
+	createdAt: string;
+	bidangs: StandarKompetensi[];
+	diklats: StandarDiklat[];
+	syarats: StandarSyarat[];
+	overrides: StandarKompetensiOverride[];
+}
+
+export interface StandarDiklat {
+	id: string;
+	standarId: string;
+	jenis: JenisDiklat;
+	modeKonten: ModeKonten;
+	daftar: string[];
+	deskripsi: string | null;
+	kepentingan: TingkatKepentingan;
+}
+
+export interface StandarSyarat {
+	id: string;
+	standarId: string;
+	item: ItemSyarat;
+	nilai: string;
+	kepentingan: TingkatKepentingan;
+}
+
+export interface Kompetensi {
+	id: string;
+	kategori: KategoriKompetensi;
+	kode: number;
+	nama: string;
+}
+
+export interface StandarKompetensi {
+	id: string;
+	standarId: string;
+	kompetensiId: string;
+	levelWajib: LevelBidang;
+}
+
+export interface StandarKompetensiOverride {
+	id: string;
+	standarId: string;
+	kompetensiId: string;
+	kategori: KategoriKompetensi;
+	nilaiStandard: number;
+}
+
+export interface ASN {
+	id: string;
+	nip: string;
+	nama: string;
+	pangkat: string | null;
+	golonganRuang: string | null;
+	jabatanId: string | null;
+	jenisJabatan: string | null;
+	pendidikanTerakhir: string | null;
+	bidangKeilmuan: string | null;
+	unitOrganisasi: string | null;
+	diklatTeknis: string[];
+	diklatManajerial: string[];
+	diklatFungsional: string[];
+	pengalamanJabatan: string | null;
+	kategoriNilaiSKP: KategoriNilaiSKP | null;
+	predikatKinerja: string | null;
+	createdAt: string;
+	updatedAt: string;
+}
+
+export interface ASN_JabatanHistory {
+	id: string;
+	asnId: string;
+	jabatanId: string;
+	tglBerlaku: string;
+	importBatchId: string | null;
+}
+
+export interface ImportBatch {
+	id: string;
+	fileNama: string;
+	fileTanggal: string;
+	jumlahBaris: number;
+	jumlahAsnBaru: number;
+	jumlahAsnDiupdate: number;
+	jumlahGagal: number;
+	status: StatusImportBatch;
+}
+
+export interface Sesi {
+	id: string;
+	nama: string;
+	periode: string | null;
+	status: StatusSesi;
+	createdAt: string;
+	finalizedAt: string | null;
+}
+
+export interface Penugasan {
+	id: string;
+	sesiId: string;
+	asnId: string;
+	penilaiId: string;
+	standarSnapshotId: string;
+	status: StatusPenugasan;
+}
+
+export interface PenilaianKompetensi {
+	id: string;
+	penugasanId: string;
+	kompetensiId: string;
+	kategori: KategoriKompetensi;
+	skor: number | LevelBidang | null;
+	label: LabelKompetensi | null;
+	nilaiKonversi: number | null;
+	alasan: string | null;
+}
+
+export interface PenilaianDiklat {
+	id: string;
+	penugasanId: string;
+	jenis: JenisDiklat;
+	skalaNilai: SkalaDiklat | null;
+	nilaiKonversi: number | null;
+	catatan: string | null;
+}
+
+export interface PenilaianSyarat {
+	id: string;
+	penugasanId: string;
+	item: ItemSyarat;
+	skalaNilai: SkalaSyarat | null;
+	nilaiKonversi: number | null;
+	catatan: string | null;
+}
+
+export interface Pengguna {
+	id: string;
+	nama: string;
+	role: RolePengguna;
+}
