@@ -1,6 +1,6 @@
 # 004e — Pengguna List Endpoint (penilai picker)
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done (implemented in `f442f3e`)
 
 ## Initial state
 
@@ -20,9 +20,10 @@ Expose `GET /api/pengguna?role=penilai` so the admin **AssignForm** (006b-4) can
 
 ## Definition of done
 
-- [ ] `penggunaListResponseSchema` added to `@hcdp/contract`.
-- [ ] `GET /api/pengguna` (with optional `?role=`) in `src/routes/pengguna.ts`, using `repos.pengguna.listByRole`.
-- [ ] Route test asserts seeded penilai (`u-1`, `u-2`) returned for `?role=penilai`.
+- [x] `penggunaListResponseSchema` added to `@hcdp/contract`.
+- [x] `GET /api/pengguna` (with optional `?role=`) in `src/routes/pengguna.ts`, using `repos.pengguna.listByRole`.
+- [x] Route test asserts seeded penilai (`u-1`, `u-2`) returned for `?role=penilai`.
+
 
 ## Files
 
