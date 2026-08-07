@@ -1,0 +1,37 @@
+# 006c — ASN View (`/hasil`, `/asn/[id]`)
+
+## Initial state
+
+- Admin screens exist (006b); penilaian lifecycle + result gating exist (004c).
+
+## Goal
+
+Implement the **ASN** experience: view own data & finalized results only (UI-SPEC U2.12 + U2.3-as-ASN, decision #11).
+
+## Shared conventions (resolved)
+
+- **Result visibility:** server returns results only for finalized sessions (else `NOT_FOUND`, enforced in 004c). The UI hides non-finalized sessions and never renders a result the server rejects.
+- **"Predikat akhir"** (cross-dimension aggregation) is not implemented — show "predikat akhir menyusul" placeholder everywhere a final predicate would appear.
+
+## Definition of done
+
+- **`/hasil` (U2.12)** — list of the current ASN's **finalized** sessions; per-session detail with per-dimension summary:
+  - Bidang: label summary (Diatas/Sesuai/Dibawah counts) + dimension subtotal.
+  - Manajerial & 360: subtotal (`nilaiKonversi` sum per kompetensi).
+  - Diklat & Syarat: subtotal.
+  - Placeholder "predikat akhir menyusul".
+- **"Profil Saya" → `/asn/[id]`** (U2.3-as-ASN) — read-only profile (pangkat, golongan, jenis jabatan, pendidikan terakhir, bidang keilmuan, unit, diklat per jenis, pengalaman, kategoriNilaiSKP, predikat kinerja) + jabatan history tab + Hasil tab (finalized sessions).
+- Access: the `asn` role sees only these routes (nav per role matrix, SPEC §7); `admin` sees the same detail screen with full data.
+- Empty state when no finalized results; loading + error states.
+
+## Files
+
+- `src/routes/asn/hasil.tsx` (`/hasil`)
+- `src/routes/asn/profil.tsx` (or reuse `asn-detail.tsx` gated by role)
+- `src/components/asn/ResultCard.tsx`, `DimensionSummary.tsx`
+- extend `src/lib/api.ts` with the results endpoints + contract validation.
+
+## Acceptance tests
+
+- Non-finalized session: API returns 404 → UI shows nothing / "belum ada hasil".
+- Finalized session renders all five dimension subtotals + placeholder; `bun run check` + `bun run build` pass.
