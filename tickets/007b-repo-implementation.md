@@ -1,5 +1,7 @@
 # 007b — Repository Implementations + Wiring
 
+> **Status:** ⏳ Todo
+
 ## Initial state
 
 - Drizzle schema + migration exist (007a); services still run on in-memory stores (004a–004c).
@@ -17,13 +19,13 @@ Replace the in-memory repositories with **real Drizzle implementations** and wir
 
 ## Definition of done
 
-- `apps/api/src/infra/drizzle/*` — repository implementations for every port: Kompetensi, KelompokJabatan (+ KelompokKompetensi), Jabatan, Standar (+ StandarDiklat/Syarat/Kompetensi/Override), ASN (+ ASN_JabatanHistory), ImportBatch, Sesi, Penugasan, Penilaian (Kompetensi/Diklat/Syarat), Pengguna.
-- `src/index.ts` wiring uses Drizzle repos; `src/infra/memory.ts` deleted — **no in-memory store remains**.
-- `src/seed.ts` → `src/db/seed.ts` run via `db:seed` script against the DB.
-- `db:push` + `db:seed` produce the same fixtures as 004a (used by integration tests + manual web testing).
-- All 004b/004c acceptance tests re-run against the real DB via an integration test setup (ephemeral libsql file/temp DB).
-- Web app (005/006) runs **unmodified** against the real API.
-- `bun run check` + `bun run test` pass.
+- [ ] `apps/api/src/infra/drizzle/*` — repository implementations for every port: Kompetensi, KelompokJabatan (+ KelompokKompetensi), Jabatan, Standar (+ StandarDiklat/Syarat/Kompetensi/Override), ASN (+ ASN_JabatanHistory), ImportBatch, Sesi, Penugasan, Penilaian (Kompetensi/Diklat/Syarat), Pengguna.
+- [ ] `src/index.ts` wiring uses Drizzle repos; `src/infra/memory.ts` deleted — **no in-memory store remains**.
+- [ ] `src/seed.ts` → `src/db/seed.ts` run via `db:seed` script against the DB.
+- [ ] `db:push` + `db:seed` produce the same fixtures as 004a (used by integration tests + manual web testing).
+- [ ] All 004b/004c acceptance tests re-run against the real DB via an integration test setup (ephemeral libsql file/temp DB).
+- [ ] Web app (005/006) runs **unmodified** against the real API.
+- [ ] `bun run check` + `bun run test` pass.
 
 ## Files
 

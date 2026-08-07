@@ -1,5 +1,7 @@
 # 005 — Web SPA Shell (React)
 
+> **Status:** ⏳ Todo
+
 ## Initial state
 
 - No frontend. Design tokens exist in the old SvelteKit `src/routes/layout.css` (still present until this ticket moves them).
@@ -19,10 +21,10 @@ Create `apps/web` — a React SPA (Vite) that becomes the foundation for every U
 
 ## Definition of done
 
-- `tokens.css` replicates `layout.css` (semantic tokens, dark mode via `.dark`, color ramps); old `layout.css` removed from the monorepo.
-- shadcn/ui components themed on semantic tokens (`bg-primary`, `bg-surface`, `border-border`, etc.).
-- `lib/api.ts`: fetch client that throws on contract validation failure; types inferred from `@hcdp/contract`.
-- Route stubs per role (admin / penilai / asn) registered in RouterProvider.
-- Dev role-switcher works (switches roles without login).
-- Shell renders and calls `/api/health` through CORS successfully.
-- `bun run check` (tsc) + `bun run build` pass.
+- [ ] `tokens.css` replicates `layout.css` (semantic tokens, dark mode via `.dark`, color ramps); old `layout.css` removed from the monorepo.
+- [ ] shadcn/ui components themed on semantic tokens (`bg-primary`, `bg-surface`, `border-border`, etc.).
+- [ ] `lib/api.ts`: fetch client that throws on contract validation failure; types inferred from `@hcdp/contract`.
+- [ ] Route stubs per role (admin / penilai / asn) registered in RouterProvider.
+- [ ] Dev role-switcher works (switches roles without login).
+- [ ] Shell renders and calls `/api/health` through CORS successfully.
+- [ ] `bun run check` (tsc) + `bun run build` pass.

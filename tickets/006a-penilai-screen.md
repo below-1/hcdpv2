@@ -1,5 +1,7 @@
 # 006a — Penilai Screen (`/sesi/[id]/nilai`)
 
+> **Status:** ⏳ Todo
+
 ## Initial state
 
 - SPA shell + routing + typed API client exist (005); API penilaian lifecycle exists (004c).
@@ -19,16 +21,16 @@ Implement the **assessment form** (UI-SPEC U2.10) with **live label preview** vi
 
 ## Definition of done
 
-- `GET /api/penugasan/:id/penilaian`-driven form; sidebar list of own assignments (`GET /api/sesi/:id/penugasan` filtered by role) with per-ASN progress indicator.
-- Five blocks:
-  1. **Bidang** (8 rows) — 4-level `RatingScale` (`KURANG/CUKUP/BAIK/BAIK SEKALI`), reference `levelWajib`, auto label badge (`Diatas Standar`/`Sesuai Standar`/`Dibawah Standar -1/-2/-3`), label adjustable with conflict hint, `something wrong` + `alasan`.
-  2. **Manajerial** (8 rows) — `RatingScale` slider 1–5 decimal, auto label vs `nilaiStandard`, override with conflict hint, `something wrong` + `alasan`.
-  3. **360** (8 rows) — same interaction as Manajerial but visually distinct block/section so it is not confused (instrument differs, decision #32b).
-  4. **Diklat Kompetensi** (3 rows) — shows standard (daftar/deskripsi) + ASN diklat data + `skalaNilai` (`Sesuai`/`Relevan`/`Tidak Sesuai`/`something wrong`), optional `catatan`; empty standard → "syarat kosong", excluded from required.
-  5. **Syarat Jabatan** (5 rows) — per-item rules from decision #30: `pengalaman` & `bidangIlmu` manual; `pangkat` & `jenjangPendidikan` auto + override; `predikatSKP` auto full, read-only; `something wrong` + `alasan` for all; optional `catatan`; empty standard → "no requirement", excluded.
-- Live dimension subtotal shown per block; inputs saved via `PUT /api/penugasan/:id/penilaian` (draft) and `POST /api/penugasan/:id/submit`.
-- After submit: read-only; if reopened, inputs disabled, labels editable, re-submit path works.
-- Empty state (no assignments), loading skeletons, error state with retry; TanStack Query invalidation after save/submit.
+- [ ] `GET /api/penugasan/:id/penilaian`-driven form; sidebar list of own assignments (`GET /api/sesi/:id/penugasan` filtered by role) with per-ASN progress indicator.
+- [ ] Five blocks:
+  - [ ] 1. **Bidang** (8 rows) — 4-level `RatingScale` (`KURANG/CUKUP/BAIK/BAIK SEKALI`), reference `levelWajib`, auto label badge (`Diatas Standar`/`Sesuai Standar`/`Dibawah Standar -1/-2/-3`), label adjustable with conflict hint, `something wrong` + `alasan`.
+  - [ ] 2. **Manajerial** (8 rows) — `RatingScale` slider 1–5 decimal, auto label vs `nilaiStandard`, override with conflict hint, `something wrong` + `alasan`.
+  - [ ] 3. **360** (8 rows) — same interaction as Manajerial but visually distinct block/section so it is not confused (instrument differs, decision #32b).
+  - [ ] 4. **Diklat Kompetensi** (3 rows) — shows standard (daftar/deskripsi) + ASN diklat data + `skalaNilai` (`Sesuai`/`Relevan`/`Tidak Sesuai`/`something wrong`), optional `catatan`; empty standard → "syarat kosong", excluded from required.
+  - [ ] 5. **Syarat Jabatan** (5 rows) — per-item rules from decision #30: `pengalaman` & `bidangIlmu` manual; `pangkat` & `jenjangPendidikan` auto + override; `predikatSKP` auto full, read-only; `something wrong` + `alasan` for all; optional `catatan`; empty standard → "no requirement", excluded.
+- [ ] Live dimension subtotal shown per block; inputs saved via `PUT /api/penugasan/:id/penilaian` (draft) and `POST /api/penugasan/:id/submit`.
+- [ ] After submit: read-only; if reopened, inputs disabled, labels editable, re-submit path works.
+- [ ] Empty state (no assignments), loading skeletons, error state with retry; TanStack Query invalidation after save/submit.
 
 ## Files
 

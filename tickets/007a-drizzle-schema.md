@@ -1,5 +1,7 @@
 # 007a — Drizzle Schema + Migration
 
+> **Status:** ⏳ Todo
+
 ## Initial state
 
 - API serves in-memory data (004a–004c); web features done (006).
@@ -18,17 +20,17 @@ Build the real data layer **without swapping it in yet**: define the full Drizzl
 
 ## Definition of done
 
-- `apps/api/src/db/schema.ts` defines all SPEC §5 tables:
-  - KelompokJabatan, KelompokKompetensi, Jabatan, Standar, StandarDiklat, StandarSyarat,
-  - Kompetensi, StandarKompetensi, StandarKompetensiOverride,
-  - ASN, ASN_JabatanHistory, ImportBatch, Sesi, Penugasan,
-  - PenilaianKompetensi, PenilaianDiklat, PenilaianSyarat, Pengguna.
-- Fields follow §5 (including `skor`/`label`/`nilaiKonversi`/`skalaNilai`, `alasan`, `kategoriNilaiSKP`, diklat arrays as JSON text, `autoCreated` on Jabatan, `standarSnapshotId`, statuses per §5.8–5.10).
-- `apps/api/drizzle.config.ts` — schema → libsql, reads `DATABASE_URL`.
-- `apps/api` deps: `drizzle-orm`, `drizzle-kit` (dev), `@libsql/client`; scripts `db:generate`, `db:push`, `db:migrate`, `db:studio`.
-- Root scripts (`db:generate` etc.) delegate via `bun run --filter './apps/api' …` (already wired in ticket 001).
-- `db:generate` produces a migration; `db:push` succeeds against `DATABASE_URL`.
-- **No storage swap yet** — services still use in-memory ports; Drizzle is exercised directly by tests only.
+- [ ] `apps/api/src/db/schema.ts` defines all SPEC §5 tables:
+  - [ ] KelompokJabatan, KelompokKompetensi, Jabatan, Standar, StandarDiklat, StandarSyarat,
+  - [ ] Kompetensi, StandarKompetensi, StandarKompetensiOverride,
+  - [ ] ASN, ASN_JabatanHistory, ImportBatch, Sesi, Penugasan,
+  - [ ] PenilaianKompetensi, PenilaianDiklat, PenilaianSyarat, Pengguna.
+- [ ] Fields follow §5 (including `skor`/`label`/`nilaiKonversi`/`skalaNilai`, `alasan`, `kategoriNilaiSKP`, diklat arrays as JSON text, `autoCreated` on Jabatan, `standarSnapshotId`, statuses per §5.8–5.10).
+- [ ] `apps/api/drizzle.config.ts` — schema → libsql, reads `DATABASE_URL`.
+- [ ] `apps/api` deps: `drizzle-orm`, `drizzle-kit` (dev), `@libsql/client`; scripts `db:generate`, `db:push`, `db:migrate`, `db:studio`.
+- [ ] Root scripts (`db:generate` etc.) delegate via `bun run --filter './apps/api' …` (already wired in ticket 001).
+- [ ] `db:generate` produces a migration; `db:push` succeeds against `DATABASE_URL`.
+- [ ] **No storage swap yet** — services still use in-memory ports; Drizzle is exercised directly by tests only.
 
 ## Files
 

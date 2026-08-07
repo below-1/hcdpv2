@@ -1,5 +1,7 @@
 # 002 — `@hcdp/domain` (Types, Enums, Scoring Logic)
 
+> **Status:** ✅ Done (implemented in `e837cba`)
+
 ## Initial state
 
 - No shared types/logic exist; SPEC §5 (data model) and §5.12.3 (numeric scores, two-step pattern) are only prose + `knowledges/scoring-examples/*.txt`.
@@ -27,18 +29,18 @@ Code is the **source of truth** for conversion tables; `knowledges/` is document
 
 ## Definition of done
 
-- `src/enums.ts`: all enums + the `kategoriNilaiSKP` ordering.
-- `src/types.ts`: entity types per §5 (including `skor`/`label`/`nilaiKonversi` fields, `skalaNilai`).
-- `src/scoring/`:
-  - `bidang.ts` — `compareBidang(nilaiASN, levelWajib) → label` (asymmetric tiers `Diatas/Sesuai/Dibawah -1/-2/-3`) + conversion `3/2.5/2/1.5/1/0` (incl. `something wrong` → 0).
-  - `manajerial.ts` — compare vs `nilaiStandard` → `Diatas/Sesuai/Dibawah` + `4/3/1`, `something wrong` → 0. Also used for 360.
-  - `diklat.ts` — manual label → number conversion: `Sesuai→4`, `Relevan→3`, `Tidak Sesuai→1`, `something wrong→1`, `empty→0`.
-  - `syarat.ts` — per item: Pengalaman/Bidang Ilmu `25/15/5`; Pangkat `30/20/10`; Jenjang Pendidikan `20/15/10`; Predikat SKP auto `30/20/10`; `something wrong`/empty standard → lowest value. Plus rank helpers `rankGolonganRuang`, `rankPendidikan`, `comparePangkat`, `compareJenjang`, `comparePredikatSKP`.
-- `src/index.ts` re-exports all public modules.
-- `package.json` has `"exports"` → `./src/index.ts` and scripts `"check": "tsc --noEmit"`, `"test": "bun test"`.
-- `tsconfig.json` replaces `"files": []` with `"include": ["src"]`.
-- Unit tests assert the worked examples from §5.12.3: Bidang **15**, Manajerial **20**, 360 **20**, Diklat **7** & **6**, Syarat **120** & **40**.
-- `bun run check` (tsc) + `bun run test` pass.
+- [x] `src/enums.ts`: all enums + the `kategoriNilaiSKP` ordering.
+- [x] `src/types.ts`: entity types per §5 (including `skor`/`label`/`nilaiKonversi` fields, `skalaNilai`).
+- [x] `src/scoring/`:
+  - [x] `bidang.ts` — `compareBidang(nilaiASN, levelWajib) → label` (asymmetric tiers `Diatas/Sesuai/Dibawah -1/-2/-3`) + conversion `3/2.5/2/1.5/1/0` (incl. `something wrong` → 0).
+  - [x] `manajerial.ts` — compare vs `nilaiStandard` → `Diatas/Sesuai/Dibawah` + `4/3/1`, `something wrong` → 0. Also used for 360.
+  - [x] `diklat.ts` — manual label → number conversion: `Sesuai→4`, `Relevan→3`, `Tidak Sesuai→1`, `something wrong→1`, `empty→0`.
+  - [x] `syarat.ts` — per item: Pengalaman/Bidang Ilmu `25/15/5`; Pangkat `30/20/10`; Jenjang Pendidikan `20/15/10`; Predikat SKP auto `30/20/10`; `something wrong`/empty standard → lowest value. Plus rank helpers `rankGolonganRuang`, `rankPendidikan`, `comparePangkat`, `compareJenjang`, `comparePredikatSKP`.
+- [x] `src/index.ts` re-exports all public modules.
+- [x] `package.json` has `"exports"` → `./src/index.ts` and scripts `"check": "tsc --noEmit"`, `"test": "bun test"`.
+- [x] `tsconfig.json` replaces `"files": []` with `"include": ["src"]`.
+- [x] Unit tests assert the worked examples from §5.12.3: Bidang **15**, Manajerial **20**, 360 **20**, Diklat **7** & **6**, Syarat **120** & **40**.
+- [x] `bun run check` (tsc) + `bun run test` pass.
 
 ## Files
 

@@ -1,5 +1,7 @@
 # 006b — Admin Screens
 
+> **Status:** ⏳ Todo
+
 ## Initial state
 
 - Penilai screen exists (006a); API for import/master-data/penugasan/penilaian exists (004b/004c).
@@ -18,15 +20,15 @@ Implement the **admin** screens per UI-SPEC, enabling the full end-to-end flow: 
 
 ## Definition of done
 
-- **Dashboard (`/`)** — U2.1: `StatCard` grid (ASN count, active sesi, disubmit assignments, menunggu finalisasi) + latest-sesi `DataTable`.
-- **ASN (`/asn`, `/asn/[id]`)** — U2.2/U2.3: table (NIP, nama, jabatan, pangkat/golongan, unit, kategoriNilaiSKP) with text search + jabatan filter; detail with Profil / Riwayat / Hasil tabs (Hasil = finalized results, see 006c).
-- **Import flow** — U2.13: dropzone → preview (row errors, auto-created jabatan) → confirm → `ImportBatch` summary with `StatusBadge` + banner to `/jabatan/auto`.
-- **Kelompok Jabatan (`/kelompok`)** — U2.4: CRUD + default Manajerial/360 set editor (competency picker + `nilaiStandard` per item; required before usable as default).
-- **Jabatan (`/jabatan`, `/jabatan/[id]`, `/jabatan/auto`)** — U2.5: list with auto-create badge, detail with standar versions, auto-review list (confirm / change kelompok).
-- **Standar (`/standar`, `/standar/new`, `/standar/[id]`)** — U2.6/U2.7: list, tabbed form (Profil, Bidang, Diklat, Syarat, Manajerial/360), save-draft / aktivasi (ConfirmDialog).
-- **Sesi (`/sesi`, `/sesi/new`, `/sesi/[id]`)** — U2.8/U2.9: list, create, detail with Penugasan tab (assign ASN+penilai, block reasons, progress table, delete/replace) + Ringkasan tab; activate/deactivate; CTA finalisasi when `menunggu_finalisasi`.
-- **Finalisasi (`/sesi/[id]/finalisasi`)** — U2.11: per-ASN block/subtotal summary, finalize action.
-- Admin can run the full flow end-to-end against the seed/in-memory API.
+- [ ] **Dashboard (`/`)** — U2.1: `StatCard` grid (ASN count, active sesi, disubmit assignments, menunggu finalisasi) + latest-sesi `DataTable`.
+- [ ] **ASN (`/asn`, `/asn/[id]`)** — U2.2/U2.3: table (NIP, nama, jabatan, pangkat/golongan, unit, kategoriNilaiSKP) with text search + jabatan filter; detail with Profil / Riwayat / Hasil tabs (Hasil = finalized results, see 006c).
+- [ ] **Import flow** — U2.13: dropzone → preview (row errors, auto-created jabatan) → confirm → `ImportBatch` summary with `StatusBadge` + banner to `/jabatan/auto`.
+- [ ] **Kelompok Jabatan (`/kelompok`)** — U2.4: CRUD + default Manajerial/360 set editor (competency picker + `nilaiStandard` per item; required before usable as default).
+- [ ] **Jabatan (`/jabatan`, `/jabatan/[id]`, `/jabatan/auto`)** — U2.5: list with auto-create badge, detail with standar versions, auto-review list (confirm / change kelompok).
+- [ ] **Standar (`/standar`, `/standar/new`, `/standar/[id]`)** — U2.6/U2.7: list, tabbed form (Profil, Bidang, Diklat, Syarat, Manajerial/360), save-draft / aktivasi (ConfirmDialog).
+- [ ] **Sesi (`/sesi`, `/sesi/new`, `/sesi/[id]`)** — U2.8/U2.9: list, create, detail with Penugasan tab (assign ASN+penilai, block reasons, progress table, delete/replace) + Ringkasan tab; activate/deactivate; CTA finalisasi when `menunggu_finalisasi`.
+- [ ] **Finalisasi (`/sesi/[id]/finalisasi`)** — U2.11: per-ASN block/subtotal summary, finalize action.
+- [ ] Admin can run the full flow end-to-end against the seed/in-memory API.
 
 ## Files
 

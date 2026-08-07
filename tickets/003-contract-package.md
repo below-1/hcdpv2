@@ -1,5 +1,7 @@
 # 003 — `@hcdp/contract` (Zod API Schemas)
 
+> **Status:** ✅ Done (implemented in `83f5419`)
+
 ## Initial state
 
 - `@hcdp/domain` already exists (ticket 002): entity types + scoring logic.
@@ -50,18 +52,18 @@ Schemas reference entities in `@hcdp/domain`; do not duplicate enum definitions 
 
 ## Definition of done
 
-- Schema module per resource:
-  - `asn.ts` — list, detail, import results (`ImportBatch`).
-  - `jabatan.ts` & `kelompok-jabatan.ts` — CRUD + set default competencies.
-  - `standar.ts` — CRUD/version/activation, Bidang/Diklat/Syarat dimensions + Manajerial/360 override.
-  - `sesi.ts` & `penugasan.ts` — create/manage session, assign (1:1, snapshot), status.
-  - `penilaian.ts` — save label/nilaiKonversi per item (Bidang/Manajerial/360/Diklat/Syarat), submit assignment, finalize.
-  - `import.ts` — upload TSV/CSV, `ImportBatch` summary.
-  - `pengguna.ts` — role (for dev role switcher).
-  - `api.ts` — shared helpers: error shape, `z` re-export, page meta.
-- Each module exports the Zod schema + inferred `z.infer` types.
-- `package.json` `exports` points to raw `.ts` (source consumption); `"include": ["src"]` in tsconfig; `check` script.
-- `bun run check` (tsc) passes.
+- [x] Schema module per resource:
+  - [x] `asn.ts` — list, detail, import results (`ImportBatch`).
+  - [x] `jabatan.ts` & `kelompok-jabatan.ts` — CRUD + set default competencies.
+  - [x] `standar.ts` — CRUD/version/activation, Bidang/Diklat/Syarat dimensions + Manajerial/360 override.
+  - [x] `sesi.ts` & `penugasan.ts` — create/manage session, assign (1:1, snapshot), status.
+  - [x] `penilaian.ts` — save label/nilaiKonversi per item (Bidang/Manajerial/360/Diklat/Syarat), submit assignment, finalize.
+  - [x] `import.ts` — upload TSV/CSV, `ImportBatch` summary.
+  - [x] `pengguna.ts` — role (for dev role switcher).
+  - [x] `api.ts` — shared helpers: error shape, `z` re-export, page meta.
+- [x] Each module exports the Zod schema + inferred `z.infer` types.
+- [x] `package.json` `exports` points to raw `.ts` (source consumption); `"include": ["src"]` in tsconfig; `check` script.
+- [x] `bun run check` (tsc) passes.
 
 ## Files
 

@@ -1,5 +1,7 @@
 # 004c — Penugasan & Penilaian (Sesi, Assign, Scoring, Submit, Finalize)
 
+> **Status:** ✅ Done (implemented in `6dea6d7`)
+
 ## Initial state
 
 - Import & master-data endpoints exist (004b).
@@ -22,12 +24,12 @@ Implement the **assessment lifecycle**: sesi management, penugasan (assignment) 
 
 ## Definition of done
 
-- `src/services/sesi.ts` — CRUD, activate/deactivate, derived `menunggu_finalisasi`, finalization (writes `finalizedAt`, sets `selesai`).
-- `src/services/penugasan.ts` — assign ASN+penilai (1:1, snapshot, block-no-standard), list, delete while `belum`, change penilai.
-- `src/services/penilaian.ts` — build full assessment context (snapshot standar + ASN data + current values incl. derived `empty`/no-requirement); save draft with recompute; submit (validates all required items); reopen.
-- Route modules wired for the 003 inventory: sesi, penugasan, penilaian — all request/response validated by contract.
-- Result visibility gating: ASN-facing endpoints (used by 006c) return results **only** after finalization, else `NOT_FOUND`.
-- Scoring recompute uses only `@hcdp/domain` (no duplicated conversion tables in the API).
+- [x] `src/services/sesi.ts` — CRUD, activate/deactivate, derived `menunggu_finalisasi`, finalization (writes `finalizedAt`, sets `selesai`).
+- [x] `src/services/penugasan.ts` — assign ASN+penilai (1:1, snapshot, block-no-standard), list, delete while `belum`, change penilai.
+- [x] `src/services/penilaian.ts` — build full assessment context (snapshot standar + ASN data + current values incl. derived `empty`/no-requirement); save draft with recompute; submit (validates all required items); reopen.
+- [x] Route modules wired for the 003 inventory: sesi, penugasan, penilaian — all request/response validated by contract.
+- [x] Result visibility gating: ASN-facing endpoints (used by 006c) return results **only** after finalization, else `NOT_FOUND`.
+- [x] Scoring recompute uses only `@hcdp/domain` (no duplicated conversion tables in the API).
 
 ## Files
 

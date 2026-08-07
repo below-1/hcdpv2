@@ -1,5 +1,7 @@
 # 004b — Import & Master Data (ASN, Jabatan, Kelompok Jabatan, Standar)
 
+> **Status:** ✅ Done (implemented in `9d0d734`)
+
 ## Initial state
 
 - API skeleton (004a) exists: Hono app, ports, in-memory stores, seeds.
@@ -23,18 +25,18 @@ Implement the **import ASN** service and the **master-data** endpoints (kelompok
 
 ## Definition of done
 
-- `src/services/importAsn.ts` — parse TSV/CSV, per-row validation, upsert per NIP, jabatan history write on change, auto-create jabatan, produce `ImportBatch` (`berhasil`/`sebagian`/`gagal` with `jumlahBaris`, `jumlahAsnBaru`/`diupdate`/`gagal`).
-- `src/services/matching.ts` — normalization + exact match + auto-create.
-- `src/services/jabatan.ts`, `kelompok.ts`, `standar.ts` — CRUD per the 003 endpoint inventory.
-- Routes (all request/response validated by `@hcdp/contract`):
-  - `GET|POST /api/asn`, `GET /api/asn/:id`, `POST /api/asn/import` (multipart).
-  - `GET|POST /api/jabatan`, `GET /api/jabatan/auto`, `GET|PATCH /api/jabatan/:id`.
-  - `GET|POST /api/kelompok-jabatan`, `GET|PATCH|DELETE /api/kelompok-jabatan/:id`, `PUT /api/kelompok-jabatan/:id/kompetensi-default`.
-  - `GET|POST /api/standar`, `GET|PATCH /api/standar/:id`, `POST /api/standar/:id/aktivasi`.
-  - `GET /api/kompetensi`.
-- Import response is the `ImportBatch` summary; unknown-jabatan auto-creations are included so the UI can link to review.
-- Standar activation sets exactly one `aktif` per jabatan (deactivates others).
-- Diklat & Syarat standard content stored per §5.3.1/5.3.2 (mode `daftar`|`deskripsi`, `kepentingan`, `nilai`).
+- [x] `src/services/importAsn.ts` — parse TSV/CSV, per-row validation, upsert per NIP, jabatan history write on change, auto-create jabatan, produce `ImportBatch` (`berhasil`/`sebagian`/`gagal` with `jumlahBaris`, `jumlahAsnBaru`/`diupdate`/`gagal`).
+- [x] `src/services/matching.ts` — normalization + exact match + auto-create.
+- [x] `src/services/jabatan.ts`, `kelompok.ts`, `standar.ts` — CRUD per the 003 endpoint inventory.
+- [x] Routes (all request/response validated by `@hcdp/contract`):
+  - [x] `GET|POST /api/asn`, `GET /api/asn/:id`, `POST /api/asn/import` (multipart).
+  - [x] `GET|POST /api/jabatan`, `GET /api/jabatan/auto`, `GET|PATCH /api/jabatan/:id`.
+  - [x] `GET|POST /api/kelompok-jabatan`, `GET|PATCH|DELETE /api/kelompok-jabatan/:id`, `PUT /api/kelompok-jabatan/:id/kompetensi-default`.
+  - [x] `GET|POST /api/standar`, `GET|PATCH /api/standar/:id`, `POST /api/standar/:id/aktivasi`.
+  - [x] `GET /api/kompetensi`.
+- [x] Import response is the `ImportBatch` summary; unknown-jabatan auto-creations are included so the UI can link to review.
+- [x] Standar activation sets exactly one `aktif` per jabatan (deactivates others).
+- [x] Diklat & Syarat standard content stored per §5.3.1/5.3.2 (mode `daftar`|`deskripsi`, `kepentingan`, `nilai`).
 
 ## Files
 
