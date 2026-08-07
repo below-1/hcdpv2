@@ -26,7 +26,9 @@ import {
 	type JabatanUpdate,
 	type KelompokJabatanCreate,
 	type KelompokJabatanUpdate,
-	type KelompokKompetensiDefault
+	type KelompokKompetensiDefault,
+	type StandarCreate,
+	type StandarUpdate
 } from '@hcdp/contract'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
@@ -137,8 +139,15 @@ export const api = {
 		list: (role?: RolePengguna) => request('/api/kompetensi', kompetensiListResponseSchema, {}, role)
 	},
 	standar: {
-		list: (role?: RolePengguna) => request('/api/standar', standarListResponseSchema, {}, role),
+		list: (params: { jabatanId?: string } = {}, role?: RolePengguna) => {
+			const query = params.jabatanId ? `?jabatanId=${params.jabatanId}` : ''
+			return request(`/api/standar${query}`, standarListResponseSchema, {}, role)
+		},
 		detail: (id: string, role?: RolePengguna) => request(`/api/standar/${id}`, standarSchema, {}, role),
+		create: (payload: StandarCreate, role?: RolePengguna) =>
+			request('/api/standar', standarSchema, { method: 'POST', body: JSON.stringify(payload) }, role),
+		update: (id: string, payload: StandarUpdate, role?: RolePengguna) =>
+			request(`/api/standar/${id}`, standarSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
 		activate: (id: string, role?: RolePengguna) => request(`/api/standar/${id}/aktivasi`, standarSchema, { method: 'POST' }, role)
 	},
 	sesi: {

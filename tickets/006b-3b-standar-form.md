@@ -1,6 +1,6 @@
 # 006b-3b — Standar Form (`/standar/new`) — single-purpose
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 > Umbrella: [006b](006b-admin-screens.md). Shared conventions there are canonical.
 
 ## Initial state
@@ -23,11 +23,11 @@ The **Standar form** (U2.7, UI-SPEC-marked KOMPLEKS): create a standar version f
 
 ## Definition of done
 
-- [ ] **`/standar/new`** — U2.7: jabatan picker (required when new) + tabbed form (Profil, Bidang, Diklat, Syarat, Manajerial/360) via `StandarBlockForm`.
-- [ ] **`/standar/[id]/edit`** — U2.7 edit: load draft version, jabatan picker hidden, save via PATCH; active versions not editable.
-- [ ] `copyFromActive` start-state; draft save + indicator; per-block validation errors.
-- [ ] **Aktivasi** via `ConfirmDialog` → exactly one `aktif` per jabatan (also reachable from detail, 006b-3a).
-- [ ] `client.ts`: standar POST (with `copyFromActive`), PATCH, `POST /:id/aktivasi`.
+- [x] **`/standar/new`** — U2.7: jabatan picker (required when new) + tabbed form (Profil, Bidang, Diklat, Syarat, Manajerial/360) via `StandarBlockForm`.
+- [x] **`/standar/[id]/edit`** — U2.7 edit: load draft version, jabatan picker hidden, save via PATCH; active versions not editable.
+- [x] `copyFromActive` start-state; draft save + indicator; per-block validation errors.
+- [x] **Aktivasi** via `ConfirmDialog` → exactly one `aktif` per jabatan (also reachable from detail, 006b-3a).
+- [x] `client.ts`: standar POST (with `copyFromActive`), PATCH, `POST /:id/aktivasi`.
 
 ## Files
 
