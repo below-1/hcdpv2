@@ -1,0 +1,69 @@
+import { describe, expect, test } from 'bun:test';
+import { createApp } from './index';
+
+const app = createApp();
+const admin = { 'X-Dev-Role': 'admin' };
+const penilai = { 'X-Dev-Role': 'penilai' };
+
+describe('sesi & penilaian routes', () => {
+	test('GET /api/penugasan/p-1/penilaian returns full assessment context', async () => {
+		const res = await app.request('/api/penugasan/p-1/penilaian', { headers: penilai });
+		expect(res.status).toBe(200);
+		const body = await res.json();
+		expect(body.penugasanId).toBe('p-1');
+		expect(body.snapshot.bidangs).toHaveLength(8);
+		expect(body.snapshot.diklats).toHaveLength(3);
+		expect(body.snapshot.syarats).toHaveLength(5);
+		expect(body.nilai.kompetensi).toHaveLength(0);
+	});
+
+	test('POST /api/penugasan/p-1/submit is blocked while incomplete (400)', async () => {
+		const res = await app.request('/api/penugasan/p-1/submit', { method: 'POST', headers: penilai });
+		expect(res.status).toBe(400);
+		const body = await res.json();
+		expect(body.error.code).toBe('VALIDATION');
+	});
+
+	test('POST /api/sesi/se-2/penugasan blocks ASN without active standar (409 BLOCKED)', async () => {
+		const res = await app.request('/api/sesi/se-2/penugasan', {
+			method: 'POST',
+			headers: { ...admin, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ asnId: 'a-4', penilaiId: 'u-1' })
+		});
+		expect(res.status).toBe(409);
+		const body = await res.json();
+		expect(body.error.code).toBe('BLOCKED');
+		expect(body.error.details.jabatanId).toBe('j-99');
+	});
+
+	test('POST /api/penugasan/p-2/buka-kembali reopens a submitted assignment with inputLocked', async () => {
+		const res = await app.request('/api/penugasan/p-2/buka-kembali', { method: 'POST', headers: admin });
+		expect(res.status).toBe(200);
+		const body = await res.json();
+		expect(body.status).toBe('belum');
+		expect(body.inputLocked).toBe(true);
+	});
+
+	test('GET /api/sesi/se-1 returns session detail with assignments and progres', async () => {
+		const res = await app.request('/api/sesi/se-1', { headers: admin });
+		expect(res.status).toBe(200);
+		const body = await res.json();
+		expect(body.penugasan).toHaveLength(2);
+		expect(body.penugasan[0].progres).toHaveProperty('bidang');
+		expect(body.penugasan[0].progres).toHaveProperty('360');
+	});
+
+	test('POST /api/sesi/se-1/finalisasi is rejected before all submitted (400)', async () => {
+		const res = await app.request('/api/sesi/se-1/finalisasi', { method: 'POST', headers: admin });
+		expect(res.status).toBe(400);
+		const body = await res.json();
+		expect(body.error.code).toBe('VALIDATION');
+	});
+
+	test('GET /api/asn/a-2 shows no finalized results initially', async () => {
+		const res = await app.request('/api/asn/a-2', { headers: admin });
+		expect(res.status).toBe(200);
+		const body = await res.json();
+		expect(body.hasil).toHaveLength(0);
+	});
+});

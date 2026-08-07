@@ -1,6 +1,7 @@
 import type {
 	JenisDiklat,
 	ItemSyarat,
+	KategoriDefault,
 	KategoriKompetensi,
 	KategoriNilaiSKP,
 	LabelBidang,
@@ -28,7 +29,7 @@ export interface KelompokKompetensi {
 	id: string;
 	kelompokJabatanId: string;
 	kompetensiId: string;
-	kategori: KategoriKompetensi;
+	kategori: KategoriDefault;
 	nilaiStandard: number;
 }
 
@@ -90,7 +91,7 @@ export interface StandarKompetensiOverride {
 	id: string;
 	standarId: string;
 	kompetensiId: string;
-	kategori: KategoriKompetensi;
+	kategori: KategoriDefault;
 	nilaiStandard: number;
 }
 
@@ -150,6 +151,7 @@ export interface Penugasan {
 	penilaiId: string;
 	standarSnapshotId: string;
 	status: StatusPenugasan;
+	inputLocked: boolean;
 }
 
 export interface PenilaianKompetensi {

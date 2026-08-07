@@ -1,0 +1,203 @@
+import type { Standar } from '@hcdp/domain';
+import {
+	bidangNilai,
+	compareBidang,
+	compareJenjang,
+	compareManajerial,
+	comparePangkat,
+	comparePredikatSKP,
+	diklatNilai,
+	manajerialNilai,
+	syaratNilai
+} from '@hcdp/domain';
+import type { KategoriKompetensi, LabelBidang, LabelKompetensi, LabelManajerial, LevelBidang, SkalaSyarat } from '@hcdp/domain';
+import type { AssessmentContext, HasilSesi, SaveDiklat, SaveKompetensi, SavePenilaian, SaveSyarat } from '@hcdp/contract';
+import type { ASN, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat, Penugasan } from '@hcdp/domain';
+import type { Repositories } from '../domain/ports';
+import { validation } from '../domain/errors';
+import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';
+import { sesiService } from './sesi';
+
+function nilaiStandard(snapshot: Standar, kompetensiId: string, kategori: KategoriKompetensi): number {
+	return snapshot.overrides.find((o) => o.kompetensiId === kompetensiId && o.kategori === kategori)?.nilaiStandard ?? 4;
+}
+
+function recomputeKompetensi(snapshot: Standar, item: SaveKompetensi): Omit<PenilaianKompetensi, 'id'> {
+	const { kompetensiId, kategori, skor, label, alasan } = item;
+	let labelFinal: LabelKompetensi | null;
+	if (skor === null) {
+		labelFinal = label ?? null;
+	} else if (kategori === 'bidang') {
+		const levelWajib = snapshot.bidangs.find((b) => b.kompetensiId === kompetensiId)?.levelWajib;
+		const auto = levelWajib ? compareBidang(skor as LevelBidang, levelWajib) : null;
+		labelFinal = label ?? auto;
+	} else {
+		const auto = compareManajerial(skor as number, nilaiStandard(snapshot, kompetensiId, kategori));
+		labelFinal = label ?? auto;
+	}
+	const nilaiKonversi = labelFinal
+		? kategori === 'bidang'
+			? bidangNilai(labelFinal as LabelBidang | 'something wrong')
+			: manajerialNilai(labelFinal as LabelManajerial | 'something wrong')
+		: null;
+	return { penugasanId: '', kompetensiId, kategori, skor: skor ?? null, label: labelFinal, nilaiKonversi, alasan: alasan ?? null };
+}
+
+function recomputeDiklat(snapshot: Standar, item: SaveDiklat): Omit<PenilaianDiklat, 'id'> {
+	const std = snapshot.diklats.find((d) => d.jenis === item.jenis);
+	const empty = std ? isDiklatEmpty(std) : false;
+	const skala = empty ? 'empty' : item.skalaNilai;
+	const nilaiKonversi = skala ? diklatNilai(skala) : null;
+	return { penugasanId: '', jenis: item.jenis, skalaNilai: skala, nilaiKonversi, catatan: item.catatan ?? null };
+}
+
+function recomputeSyarat(snapshot: Standar, asn: ASN, item: SaveSyarat): Omit<PenilaianSyarat, 'id'> {
+	const std = snapshot.syarats.find((s) => s.item === item.item);
+	const empty = std ? isSyaratEmpty(std) : true;
+	if (empty) {
+		return { penugasanId: '', item: item.item, skalaNilai: null, nilaiKonversi: syaratNilai(item.item, null), catatan: item.catatan ?? null };
+	}
+
+	let skala: SkalaSyarat | null;
+	if (item.item === 'pangkat') {
+		skala = item.skalaNilai ?? comparePangkat(asn.golonganRuang, std?.nilai ?? null);
+	} else if (item.item === 'jenjangPendidikan') {
+		skala = item.skalaNilai ?? compareJenjang(asn.pendidikanTerakhir, std?.nilai ?? null);
+	} else if (item.item === 'predikatSKP') {
+		skala = comparePredikatSKP(asn.kategoriNilaiSKP, std?.nilai ?? null);
+	} else {
+		skala = item.skalaNilai ?? null;
+	}
+
+	const nilaiKonversi = skala ? syaratNilai(item.item, skala) : null;
+	return { penugasanId: '', item: item.item, skalaNilai: skala, nilaiKonversi, catatan: item.catatan ?? null };
+}
+
+export function penilaianService(repos: Repositories) {
+	async function buildContext(penugasanId: string): Promise<AssessmentContext> {
+		const penugasan = await repos.penugasan.get(penugasanId);
+		const asn = await repos.asn.get(penugasan.asnId);
+		const snapshot = await repos.standar.get(penugasan.standarSnapshotId);
+		const [kompetensi, diklat, syarat] = await Promise.all([
+			repos.penilaian.listKompetensi(penugasanId),
+			repos.penilaian.listDiklat(penugasanId),
+			repos.penilaian.listSyarat(penugasanId)
+		]);
+		const jabatan = asn.jabatanId ? await repos.jabatan.get(asn.jabatanId) : null;
+		return {
+			penugasanId,
+			inputLocked: penugasan.inputLocked,
+			asn: { id: asn.id, nip: asn.nip, nama: asn.nama, jabatanId: asn.jabatanId, jabatanNama: jabatan?.nama ?? null },
+			snapshot,
+			nilai: { kompetensi, diklat, syarat }
+		};
+	}
+
+	async function saveDraft(penugasanId: string, body: SavePenilaian): Promise<AssessmentContext> {
+		const penugasan = await repos.penugasan.get(penugasanId);
+		if (penugasan.status === 'disubmit') throw validation('Penugasan sudah disubmit dan tidak dapat diubah');
+
+		const asn = await repos.asn.get(penugasan.asnId);
+		const snapshot = await repos.standar.get(penugasan.standarSnapshotId);
+		const existing = await repos.penilaian.listKompetensi(penugasanId);
+
+		for (const item of body.kompetensi) {
+			if (penugasan.inputLocked) {
+				const prev = existing.find((r) => r.kompetensiId === item.kompetensiId && r.kategori === item.kategori);
+				if (prev && prev.skor !== item.skor) {
+					throw validation(`Nilai input kompetensi ${item.kompetensiId} terkunci setelah submit`);
+				}
+			}
+			await repos.penilaian.upsertKompetensi({ ...recomputeKompetensi(snapshot, item), penugasanId });
+		}
+		for (const item of body.diklat) {
+			await repos.penilaian.upsertDiklat({ ...recomputeDiklat(snapshot, item), penugasanId });
+		}
+		for (const item of body.syarat) {
+			await repos.penilaian.upsertSyarat({ ...recomputeSyarat(snapshot, asn, item), penugasanId });
+		}
+
+		return buildContext(penugasanId);
+	}
+
+	async function requiredMissing(penugasanId: string): Promise<string[]> {
+		const penugasan = await repos.penugasan.get(penugasanId);
+		const snapshot = await repos.standar.get(penugasan.standarSnapshotId);
+		const [rowsK, rowsD, rowsS, manajerial, tigaEnamNol] = await Promise.all([
+			repos.penilaian.listKompetensi(penugasanId),
+			repos.penilaian.listDiklat(penugasanId),
+			repos.penilaian.listSyarat(penugasanId),
+			repos.kompetensi.listByKategori('manajerial'),
+			repos.kompetensi.listByKategori('360')
+		]);
+		const missing: string[] = [];
+		for (const b of snapshot.bidangs) {
+			if (!rowsK.some((r) => r.kategori === 'bidang' && r.kompetensiId === b.kompetensiId && r.label !== null)) {
+				missing.push(`bidang:${b.kompetensiId}`);
+			}
+		}
+		for (const m of manajerial) {
+			if (!rowsK.some((r) => r.kategori === 'manajerial' && r.kompetensiId === m.id && r.label !== null)) {
+				missing.push(`manajerial:${m.id}`);
+			}
+		}
+		for (const t of tigaEnamNol) {
+			if (!rowsK.some((r) => r.kategori === '360' && r.kompetensiId === t.id && r.label !== null)) {
+				missing.push(`360:${t.id}`);
+			}
+		}
+		for (const d of snapshot.diklats) {
+			if (!isDiklatEmpty(d) && !rowsD.some((r) => r.jenis === d.jenis && r.skalaNilai !== null)) {
+				missing.push(`diklat:${d.jenis}`);
+			}
+		}
+		for (const s of snapshot.syarats) {
+			if (!isSyaratEmpty(s) && !rowsS.some((r) => r.item === s.item && r.skalaNilai !== null)) {
+				missing.push(`syarat:${s.item}`);
+			}
+		}
+		return missing;
+	}
+
+	async function submit(penugasanId: string): Promise<Penugasan> {
+		const penugasan = await repos.penugasan.get(penugasanId);
+		if (penugasan.status === 'disubmit') throw validation('Penugasan sudah disubmit');
+		const missing = await requiredMissing(penugasanId);
+		if (missing.length > 0) {
+			throw validation(`Masih ada item penilaian yang belum diisi: ${missing.join(', ')}`);
+		}
+		const updated = await repos.penugasan.update(penugasanId, { status: 'disubmit', inputLocked: false });
+		await sesiService(repos).maybeAdvanceToMenunggu(penugasan.sesiId);
+		return updated;
+	}
+
+	async function getHasilForAsn(asnId: string): Promise<HasilSesi[]> {
+		const penugasans = await repos.penugasan.listByAsn(asnId);
+		const hasil: HasilSesi[] = [];
+		for (const p of penugasans) {
+			const sesi = await repos.sesi.get(p.sesiId);
+			if (sesi.status !== 'selesai') continue;
+			const [rowsK, rowsD, rowsS] = await Promise.all([
+				repos.penilaian.listKompetensi(p.id),
+				repos.penilaian.listDiklat(p.id),
+				repos.penilaian.listSyarat(p.id)
+			]);
+			const sum = (rows: Array<{ nilaiKonversi: number | null }>) => rows.reduce((acc, r) => acc + (r.nilaiKonversi ?? 0), 0);
+			hasil.push({
+				sesiId: sesi.id,
+				sesiNama: sesi.nama,
+				status: sesi.status,
+				skor: {
+					bidang: sum(rowsK.filter((r) => r.kategori === 'bidang')),
+					manajerial: sum(rowsK.filter((r) => r.kategori === 'manajerial')),
+					'360': sum(rowsK.filter((r) => r.kategori === '360')),
+					diklat: sum(rowsD),
+					syarat: sum(rowsS)
+				}
+			});
+		}
+		return hasil;
+	}
+
+	return { buildContext, saveDraft, submit, getHasilForAsn };
+}

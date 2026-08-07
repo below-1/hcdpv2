@@ -7,7 +7,8 @@ import type {
 	Pengguna,
 	Penugasan,
 	Sesi,
-	Standar
+	Standar,
+	StandarKompetensiOverride
 } from '@hcdp/domain';
 import type { KategoriKompetensi, LevelBidang, TingkatKepentingan } from '@hcdp/domain';
 import { MemoryDb } from './infra/memory';
@@ -93,6 +94,19 @@ export function createSeed(): SeedResult {
 	const diklatKepentingan: TingkatKepentingan = 'Penting';
 	const mutlak: TingkatKepentingan = 'Mutlak';
 
+	function overridesFor(kelompok: KelompokJabatan, standarId: string): StandarKompetensiOverride[] {
+		return kelompok.defaultKompetensi.map((kk) => ({
+			id: `so-${standarId}-${kk.kompetensiId}`,
+			standarId,
+			kompetensiId: kk.kompetensiId,
+			kategori: kk.kategori,
+			nilaiStandard: kk.nilaiStandard
+		}));
+	}
+
+	const overridesS1 = overridesFor(kelompokList[0], 's-1');
+	const overridesS2 = overridesFor(kelompokList[0], 's-2');
+
 	const standarList: Standar[] = [
 		{
 			id: 's-1',
@@ -120,10 +134,7 @@ export function createSeed(): SeedResult {
 				{ id: 'ss-1-bidangIlmu', standarId: 's-1', item: 'bidangIlmu', nilai: 'Manajemen/Ekonomi/Administrasi', kepentingan: diklatKepentingan },
 				{ id: 'ss-1-predikat', standarId: 's-1', item: 'predikatSKP', nilai: 'Baik', kepentingan: diklatKepentingan }
 			],
-			overrides: [
-				{ id: 'so-1-m1', standarId: 's-1', kompetensiId: 'k-manajerial-1', kategori: 'manajerial', nilaiStandard: 4 },
-				{ id: 'so-1-t1', standarId: 's-1', kompetensiId: 'k-360-1', kategori: '360', nilaiStandard: 3.5 }
-			]
+			overrides: overridesS1
 		},
 		{
 			id: 's-2',
@@ -151,7 +162,7 @@ export function createSeed(): SeedResult {
 				{ id: 'ss-2-bidangIlmu', standarId: 's-2', item: 'bidangIlmu', nilai: 'Manajemen/Ekonomi/Administrasi', kepentingan: diklatKepentingan },
 				{ id: 'ss-2-predikat', standarId: 's-2', item: 'predikatSKP', nilai: 'Baik', kepentingan: diklatKepentingan }
 			],
-			overrides: []
+			overrides: overridesS2
 		}
 	];
 	for (const s of standarList) db.standar.set(s.id, s);
@@ -241,9 +252,9 @@ export function createSeed(): SeedResult {
 	for (const s of sesiList) db.sesi.set(s.id, s);
 
 	const penugasanList: Penugasan[] = [
-		{ id: 'p-1', sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-1', standarSnapshotId: 's-1', status: 'belum' },
-		{ id: 'p-2', sesiId: 'se-1', asnId: 'a-2', penilaiId: 'u-1', standarSnapshotId: 's-2', status: 'disubmit' },
-		{ id: 'p-3', sesiId: 'se-2', asnId: 'a-3', penilaiId: 'u-2', standarSnapshotId: 's-1', status: 'belum' }
+		{ id: 'p-1', sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-1', standarSnapshotId: 's-1', status: 'belum', inputLocked: false },
+		{ id: 'p-2', sesiId: 'se-1', asnId: 'a-2', penilaiId: 'u-1', standarSnapshotId: 's-2', status: 'disubmit', inputLocked: false },
+		{ id: 'p-3', sesiId: 'se-2', asnId: 'a-3', penilaiId: 'u-2', standarSnapshotId: 's-1', status: 'belum', inputLocked: false }
 	];
 	for (const p of penugasanList) db.penugasan.set(p.id, p);
 

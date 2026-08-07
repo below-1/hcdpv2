@@ -307,6 +307,10 @@ export class MemoryPenugasanRepo implements PenugasanRepo {
 		return [...this.db.penugasan.values()].filter((p) => p.penilaiId === penilaiId);
 	}
 
+	async listByAsn(asnId: string): Promise<Penugasan[]> {
+		return [...this.db.penugasan.values()].filter((p) => p.asnId === asnId);
+	}
+
 	async get(id: string): Promise<Penugasan> {
 		const item = this.db.penugasan.get(id);
 		if (!item) throw notFound(`Penugasan ${id} tidak ditemukan`);
@@ -337,7 +341,7 @@ export class MemoryPenilaianRepo implements PenilaianRepo {
 		return [...this.db.penilaianKompetensi.values()].filter((p) => p.penugasanId === penugasanId);
 	}
 
-	async upsertKompetensi(item: PenilaianKompetensi): Promise<PenilaianKompetensi> {
+	async upsertKompetensi(item: Omit<PenilaianKompetensi, 'id'>): Promise<PenilaianKompetensi> {
 		const existing = [...this.db.penilaianKompetensi.values()].find(
 			(p) => p.penugasanId === item.penugasanId && p.kompetensiId === item.kompetensiId && p.kategori === item.kategori
 		);
@@ -351,7 +355,7 @@ export class MemoryPenilaianRepo implements PenilaianRepo {
 		return [...this.db.penilaianDiklat.values()].filter((p) => p.penugasanId === penugasanId);
 	}
 
-	async upsertDiklat(item: PenilaianDiklat): Promise<PenilaianDiklat> {
+	async upsertDiklat(item: Omit<PenilaianDiklat, 'id'>): Promise<PenilaianDiklat> {
 		const existing = [...this.db.penilaianDiklat.values()].find((p) => p.penugasanId === item.penugasanId && p.jenis === item.jenis);
 		const key = existing?.id ?? uid();
 		const stored = { ...item, id: key };
@@ -363,7 +367,7 @@ export class MemoryPenilaianRepo implements PenilaianRepo {
 		return [...this.db.penilaianSyarat.values()].filter((p) => p.penugasanId === penugasanId);
 	}
 
-	async upsertSyarat(item: PenilaianSyarat): Promise<PenilaianSyarat> {
+	async upsertSyarat(item: Omit<PenilaianSyarat, 'id'>): Promise<PenilaianSyarat> {
 		const existing = [...this.db.penilaianSyarat.values()].find((p) => p.penugasanId === item.penugasanId && p.item === item.item);
 		const key = existing?.id ?? uid();
 		const stored = { ...item, id: key };

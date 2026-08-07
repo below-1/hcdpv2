@@ -21,7 +21,8 @@ describe('penugasan schemas', () => {
 			asnId: 'a1',
 			penilaiId: 'u1',
 			standarSnapshotId: 'st1',
-			status: 'belum'
+			status: 'belum',
+			inputLocked: false
 		};
 		expect(penugasanSchema.safeParse(valid).success).toBe(true);
 		expect(penugasanSchema.safeParse({ ...valid, status: 'done' }).success).toBe(false);

@@ -38,9 +38,9 @@ export function createApp() {
 	app.route('/api/kelompok-jabatan', kelompokJabatanRoutes(repos));
 	app.route('/api/standar', standarRoutes(repos));
 	app.route('/api/kompetensi', kompetensiRoutes(repos));
-	app.route('/api/sesi', sesiRoutes);
-	app.route('/api/penugasan', penugasanRoutes);
-	app.route('/api/penilaian', penilaianRoutes);
+	app.route('/api/sesi', sesiRoutes(repos));
+	app.route('/api/penugasan', penugasanRoutes(repos));
+	app.route('/api/penugasan', penilaianRoutes(repos));
 	app.route('/api/pengguna', penggunaRoutes(repos));
 
 	app.notFound(notFoundHandler);

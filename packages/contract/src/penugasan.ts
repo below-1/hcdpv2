@@ -9,7 +9,8 @@ export const penugasanSchema = z.object({
 	asnId: z.string(),
 	penilaiId: z.string(),
 	standarSnapshotId: z.string(),
-	status: z.enum(STATUS_PENUGASAN)
+	status: z.enum(STATUS_PENUGASAN),
+	inputLocked: z.boolean()
 });
 export type PenugasanDTO = z.infer<typeof penugasanSchema>;
 
@@ -38,6 +39,7 @@ export const penugasanListItemSchema = z.object({
 	sesiId: z.string(),
 	standarSnapshotId: z.string(),
 	status: z.enum(STATUS_PENUGASAN),
+	inputLocked: z.boolean(),
 	asn: asnSummarySchema,
 	penilai: penilaiSummarySchema,
 	progres: progresDimensiSchema

@@ -12,9 +12,11 @@ import type { Repositories } from '../domain/ports';
 import { validation } from '../domain/errors';
 import { requireRole } from '../auth/rbac';
 import { importAsn } from '../services/importAsn';
+import { penilaianService } from '../services/penilaian';
 
 export function asnRoutes(repos: Repositories) {
 	const app = new Hono<AppEnv>();
+	const penilaian = penilaianService(repos);
 
 	app.get('/', async (c) => {
 		requireRole(c, ['admin']);
@@ -45,7 +47,7 @@ export function asnRoutes(repos: Repositories) {
 		requireRole(c, ['admin', 'asn']);
 		const asn = await repos.asn.get(c.req.param('id'));
 		const riwayat = await repos.asn.listJabatanHistory(asn.id);
-		const hasil = [] as unknown[];
+		const hasil = await penilaian.getHasilForAsn(asn.id);
 		return c.json(
 			asnDetailResponseSchema.parse({
 				asn: asnSchema.parse(asn),

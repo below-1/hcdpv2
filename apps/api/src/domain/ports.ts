@@ -73,6 +73,7 @@ export interface SesiRepo {
 export interface PenugasanRepo {
 	list(sesiId: string): Promise<Penugasan[]>;
 	listByPenilai(penilaiId: string): Promise<Penugasan[]>;
+	listByAsn(asnId: string): Promise<Penugasan[]>;
 	get(id: string): Promise<Penugasan>;
 	create(input: Penugasan): Promise<Penugasan>;
 	update(id: string, input: Partial<Penugasan>): Promise<Penugasan>;
@@ -81,11 +82,11 @@ export interface PenugasanRepo {
 
 export interface PenilaianRepo {
 	listKompetensi(penugasanId: string): Promise<PenilaianKompetensi[]>;
-	upsertKompetensi(item: PenilaianKompetensi): Promise<PenilaianKompetensi>;
+	upsertKompetensi(item: Omit<PenilaianKompetensi, 'id'>): Promise<PenilaianKompetensi>;
 	listDiklat(penugasanId: string): Promise<PenilaianDiklat[]>;
-	upsertDiklat(item: PenilaianDiklat): Promise<PenilaianDiklat>;
+	upsertDiklat(item: Omit<PenilaianDiklat, 'id'>): Promise<PenilaianDiklat>;
 	listSyarat(penugasanId: string): Promise<PenilaianSyarat[]>;
-	upsertSyarat(item: PenilaianSyarat): Promise<PenilaianSyarat>;
+	upsertSyarat(item: Omit<PenilaianSyarat, 'id'>): Promise<PenilaianSyarat>;
 }
 
 export interface PenggunaRepo {

@@ -1,0 +1,211 @@
+import { describe, expect, test } from 'bun:test';
+import { compareBidang, compareManajerial } from '@hcdp/domain';
+import { createSeed } from '../seed';
+import { createMemoryRepositories } from '../infra/memory';
+import type { Repositories } from '../domain/ports';
+import type { SavePenilaian } from '@hcdp/contract';
+import { penilaianService } from './penilaian';
+import { penugasanService } from './penugasan';
+import { sesiService } from './sesi';
+
+function makeRepos(): Repositories {
+	return createMemoryRepositories(createSeed().db);
+}
+
+function fullSave(): SavePenilaian {
+	return {
+		kompetensi: [
+			{ kompetensiId: 'k-bidang-1', kategori: 'bidang', skor: null, label: 'something wrong', alasan: 'tidak dapat dinilai' },
+			{ kompetensiId: 'k-bidang-2', kategori: 'bidang', skor: null, label: 'something wrong', alasan: 'tidak dapat dinilai' },
+			{ kompetensiId: 'k-bidang-3', kategori: 'bidang', skor: 'CUKUP', label: null },
+			{ kompetensiId: 'k-bidang-4', kategori: 'bidang', skor: 'KURANG', label: null },
+			{ kompetensiId: 'k-bidang-5', kategori: 'bidang', skor: 'BAIK SEKALI', label: null },
+			{ kompetensiId: 'k-bidang-6', kategori: 'bidang', skor: 'CUKUP', label: null },
+			{ kompetensiId: 'k-bidang-7', kategori: 'bidang', skor: 'CUKUP', label: null },
+			{ kompetensiId: 'k-bidang-8', kategori: 'bidang', skor: 'KURANG', label: null },
+			{ kompetensiId: 'k-manajerial-1', kategori: 'manajerial', skor: 5, label: null },
+			{ kompetensiId: 'k-manajerial-2', kategori: 'manajerial', skor: 4, label: null },
+			{ kompetensiId: 'k-manajerial-3', kategori: 'manajerial', skor: 3, label: null },
+			{ kompetensiId: 'k-manajerial-4', kategori: 'manajerial', skor: null, label: 'something wrong', alasan: 'data tidak sah' },
+			{ kompetensiId: 'k-manajerial-5', kategori: 'manajerial', skor: 5, label: null },
+			{ kompetensiId: 'k-manajerial-6', kategori: 'manajerial', skor: 4, label: 'Diatas Standar' },
+			{ kompetensiId: 'k-manajerial-7', kategori: 'manajerial', skor: 3, label: null },
+			{ kompetensiId: 'k-manajerial-8', kategori: 'manajerial', skor: 4, label: null },
+			{ kompetensiId: 'k-360-1', kategori: '360', skor: 5, label: null },
+			{ kompetensiId: 'k-360-2', kategori: '360', skor: 4, label: null },
+			{ kompetensiId: 'k-360-3', kategori: '360', skor: 3, label: null },
+			{ kompetensiId: 'k-360-4', kategori: '360', skor: null, label: 'something wrong', alasan: 'data tidak sah' },
+			{ kompetensiId: 'k-360-5', kategori: '360', skor: 5, label: null },
+			{ kompetensiId: 'k-360-6', kategori: '360', skor: 4, label: 'Diatas Standar' },
+			{ kompetensiId: 'k-360-7', kategori: '360', skor: 3, label: null },
+			{ kompetensiId: 'k-360-8', kategori: '360', skor: 4, label: null }
+		],
+		diklat: [
+			{ jenis: 'teknis', skalaNilai: 'Relevan', catatan: null },
+			{ jenis: 'manajerial', skalaNilai: 'Sesuai', catatan: null },
+			{ jenis: 'fungsional', skalaNilai: null, catatan: null }
+		],
+		syarat: [
+			{ item: 'pengalaman', skalaNilai: 'Sesuai', catatan: null },
+			{ item: 'pangkat', skalaNilai: 'Sesuai', catatan: null },
+			{ item: 'jenjangPendidikan', skalaNilai: 'Lebih Tinggi', catatan: null },
+			{ item: 'bidangIlmu', skalaNilai: 'Sesuai', catatan: null },
+			{ item: 'predikatSKP', skalaNilai: null, catatan: null }
+		]
+	};
+}
+
+function sum(rows: Array<{ nilaiKonversi: number | null }>): number {
+	return rows.reduce((acc, r) => acc + (r.nilaiKonversi ?? 0), 0);
+}
+
+describe('penilaian service', () => {
+	test('recompute is consistent with @hcdp/domain and subtotals match §5.12.3', async () => {
+		const repos = makeRepos();
+		const penilaian = penilaianService(repos);
+
+		await penilaian.saveDraft('p-1', fullSave());
+
+		const rowsK = await repos.penilaian.listKompetensi('p-1');
+		expect(sum(rowsK.filter((r) => r.kategori === 'bidang'))).toBe(15);
+		expect(sum(rowsK.filter((r) => r.kategori === 'manajerial'))).toBe(20);
+		expect(sum(rowsK.filter((r) => r.kategori === '360'))).toBe(20);
+
+		const b3 = rowsK.find((r) => r.kompetensiId === 'k-bidang-3');
+		expect(b3?.label).toBe(compareBidang('CUKUP', 'BAIK'));
+		const b5 = rowsK.find((r) => r.kompetensiId === 'k-bidang-5');
+		expect(b5?.label).toBe(compareBidang('BAIK SEKALI', 'CUKUP'));
+		const m1 = rowsK.find((r) => r.kompetensiId === 'k-manajerial-1');
+		expect(m1?.label).toBe(compareManajerial(5, 4));
+		const sw = rowsK.find((r) => r.kompetensiId === 'k-manajerial-4');
+		expect(sw?.label).toBe('something wrong');
+		expect(sw?.nilaiKonversi).toBe(0);
+
+		const rowsD = await repos.penilaian.listDiklat('p-1');
+		expect(sum(rowsD)).toBe(7);
+		const fungsional = rowsD.find((r) => r.jenis === 'fungsional');
+		expect(fungsional?.skalaNilai).toBe('empty');
+		expect(fungsional?.nilaiKonversi).toBe(0);
+
+		const rowsS = await repos.penilaian.listSyarat('p-1');
+		expect(sum(rowsS)).toBe(120);
+		const predikat = rowsS.find((r) => r.item === 'predikatSKP');
+		expect(predikat?.skalaNilai).toBe('Diatas Standar');
+		expect(predikat?.nilaiKonversi).toBe(30);
+	});
+
+	test('blocks assignment for ASN without an active standar (BLOCKED + jabatanId)', async () => {
+		const repos = makeRepos();
+		const penugasan = penugasanService(repos);
+		let error: unknown;
+		try {
+			await penugasan.create({ sesiId: 'se-2', asnId: 'a-4', penilaiId: 'u-1' });
+		} catch (e) {
+			error = e;
+		}
+		expect(error).toBeDefined();
+		const err = error as { code: string; details: { jabatanId: string } };
+		expect(err.code).toBe('BLOCKED');
+		expect(err.details.jabatanId).toBe('j-99');
+	});
+
+	test('enforces 1 ASN : 1 penilai within a sesi (CONFLICT)', async () => {
+		const repos = makeRepos();
+		const penugasan = penugasanService(repos);
+		let error: unknown;
+		try {
+			await penugasan.create({ sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-2' });
+		} catch (e) {
+			error = e;
+		}
+		expect((error as { code: string }).code).toBe('CONFLICT');
+	});
+
+	test('submit is blocked when required items are missing', async () => {
+		const repos = makeRepos();
+		const penilaian = penilaianService(repos);
+		let error: unknown;
+		try {
+			await penilaian.submit('p-1');
+		} catch (e) {
+			error = e;
+		}
+		expect((error as { code: string }).code).toBe('VALIDATION');
+	});
+
+	test('submit succeeds after a full save and advances sesi to menunggu_finalisasi', async () => {
+		const repos = makeRepos();
+		const penilaian = penilaianService(repos);
+		const sesi = sesiService(repos);
+
+		await penilaian.saveDraft('p-1', fullSave());
+		const updated = await penilaian.submit('p-1');
+		expect(updated.status).toBe('disubmit');
+		expect((await sesi.get('se-1')).status).toBe('menunggu_finalisasi');
+	});
+
+	test('reopen locks input values and only allows label edits', async () => {
+		const repos = makeRepos();
+		const penilaian = penilaianService(repos);
+		const penugasan = penugasanService(repos);
+
+		await penilaian.saveDraft('p-1', fullSave());
+		await penilaian.submit('p-1');
+		const reopened = await penugasan.reopen('p-1');
+		expect(reopened.status).toBe('belum');
+		expect(reopened.inputLocked).toBe(true);
+
+		const context = await penilaian.buildContext('p-1');
+		expect(context.inputLocked).toBe(true);
+
+		const changed = fullSave();
+		const b3 = changed.kompetensi.find((k) => k.kompetensiId === 'k-bidang-3')!;
+		b3.skor = 'BAIK';
+		let lockError: unknown;
+		try {
+			await penilaian.saveDraft('p-1', changed);
+		} catch (e) {
+			lockError = e;
+		}
+		expect((lockError as { code: string }).code).toBe('VALIDATION');
+
+		const labelOnly = fullSave();
+		labelOnly.kompetensi.find((k) => k.kompetensiId === 'k-bidang-3')!.label = 'Diatas Standar';
+		await penilaian.saveDraft('p-1', labelOnly);
+		const rowsK = await repos.penilaian.listKompetensi('p-1');
+		const b3After = rowsK.find((r) => r.kompetensiId === 'k-bidang-3');
+		expect(b3After?.label).toBe('Diatas Standar');
+		expect(b3After?.skor).toBe('CUKUP');
+	});
+
+	test('finalization requires menunggu_finalisasi and gates ASN results', async () => {
+		const repos = makeRepos();
+		const sesi = sesiService(repos);
+		const penilaian = penilaianService(repos);
+
+		let earlyError: unknown;
+		try {
+			await sesi.finalize('se-1');
+		} catch (e) {
+			earlyError = e;
+		}
+		expect(earlyError).toBeDefined();
+
+		await penilaian.saveDraft('p-1', fullSave());
+		await penilaian.submit('p-1');
+		expect((await sesi.get('se-1')).status).toBe('menunggu_finalisasi');
+
+		expect(await penilaian.getHasilForAsn('a-1')).toHaveLength(0);
+
+		const finalized = await sesi.finalize('se-1');
+		expect(finalized.status).toBe('selesai');
+		expect(finalized.finalizedAt).not.toBeNull();
+
+		const hasil = await penilaian.getHasilForAsn('a-1');
+		expect(hasil).toHaveLength(1);
+		expect(hasil[0].sesiId).toBe('se-1');
+		expect(hasil[0].skor.bidang).toBe(15);
+		expect(hasil[0].skor.diklat).toBe(7);
+		expect(hasil[0].skor.syarat).toBe(120);
+	});
+});
