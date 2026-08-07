@@ -73,6 +73,15 @@ function roleLabel(r: RolePengguna): string {
 	return { admin: 'Admin', penilai: 'Penilai', asn: 'ASN' }[r] ?? r
 }
 
+function resolveNavPath(path: string): string {
+	if (path === '/standar/:id') return '/standar/s-1'
+	if (path === '/sesi/:id') return '/sesi/se-1'
+	if (path === '/sesi/:id/nilai') return '/sesi/se-1/nilai'
+	if (path === '/asn/:id') return '/asn/a-1'
+	if (path === '/jabatan/:id') return '/jabatan/j-1'
+	return path
+}
+
 const navItems = computed(() =>
 	appRoutes
 		.filter((r) => {
@@ -80,7 +89,7 @@ const navItems = computed(() =>
 			return roles.includes(role.value) && r.name !== 'not-found'
 		})
 		.map((r) => ({
-			path: r.path as string,
+			path: resolveNavPath(r.path as string),
 			label: r.meta?.title ?? '',
 			icon: iconFor(r.path as string)
 		}))

@@ -26,4 +26,8 @@ writing any UI styles. Web stack is **Vue 3 + Quasar 2** (no Tailwind/React).
 
 Prefer semantic colors over raw ramps unless a specific shade is intentional.
 
+## Commit Rule
+
+Do not make git commits unless explicitly instructed by the user.
+
 @RTK.md
