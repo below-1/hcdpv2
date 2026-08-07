@@ -135,9 +135,8 @@ async function fetchData() {
 	loading.value = true
 	error.value = false
 	try {
-		const me = await api.pengguna.me()
 		const [detailRes, jabRes] = await Promise.all([
-			api.asn.detail(me.id),
+			api.asn.detail('me'),
 			api.jabatan.list()
 		])
 		asnDetail.value = detailRes

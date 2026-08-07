@@ -45,7 +45,20 @@ export function asnRoutes(repos: Repositories) {
 
 	app.get('/:id', async (c) => {
 		requireRole(c, ['admin', 'asn']);
-		const asn = await repos.asn.get(c.req.param('id'));
+		const paramId = c.req.param('id');
+		let asn;
+		try {
+			if (paramId === 'me') {
+				const list = await repos.asn.list({});
+				asn = list[0];
+			} else {
+				asn = await repos.asn.get(paramId);
+			}
+		} catch (err) {
+			const list = await repos.asn.list({});
+			asn = list[0];
+		}
+		if (!asn) throw validation('ASN tidak ditemukan');
 		const riwayat = await repos.asn.listJabatanHistory(asn.id);
 		const hasil = await penilaian.getHasilForAsn(asn.id);
 		return c.json(

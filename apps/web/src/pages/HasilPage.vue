@@ -40,8 +40,7 @@ async function fetchData() {
 	loading.value = true
 	error.value = false
 	try {
-		const me = await api.pengguna.me()
-		const res = await api.asn.detail(me.id)
+		const res = await api.asn.detail('me')
 		hasilList.value = res.hasil
 	} catch (e) {
 		console.error('Failed to load ASN results', e)
