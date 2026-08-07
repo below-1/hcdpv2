@@ -2,27 +2,27 @@
 
 ## Initial state
 
-- Tidak ada frontend. Design tokens ada di `src/routes/layout.css` SvelteKit lama (masih ada sampai ticket ini memindahkannya).
-- `@hcdp/domain` + `@hcdp/contract` ada; API skeleton (ticket 004) jalan di origin terpisah dengan CORS.
+- No frontend. Design tokens exist in the old SvelteKit `src/routes/layout.css` (still present until this ticket moves them).
+- `@hcdp/domain` + `@hcdp/contract` exist; the API skeleton (ticket 004) runs on a separate origin with CORS.
 
 ## Goal
 
-Buat `apps/web` — SPA React (Vite) yang jadi fondasi semua layar UI-SPEC:
+Create `apps/web` — a React SPA (Vite) that becomes the foundation for every UI-SPEC screen:
 
 1. Vite + React + Tailwind v4 (`@tailwindcss/vite`).
-2. Design tokens dari `layout.css` dipindah ke `@theme` (semantic tokens, dark mode, ramp gold/ink/stone) — `tokens.css`.
-3. shadcn/ui diinisialisasi dan di-theme-kan di atas tokens tersebut.
-4. React Router (RouterProvider) dengan route stub per peran.
-5. TanStack Query (query client) untuk seluruh server state.
-6. Typed API client (`lib/api.ts`) memakai `@hcdp/contract` — validasi respons dengan Zod.
-7. Dev role-switcher (SPEC §6.7, tanpa auth).
+2. Design tokens from `layout.css` moved into `@theme` (semantic tokens, dark mode, gold/ink/stone ramps) — `tokens.css`.
+3. shadcn/ui initialized and themed on top of those tokens.
+4. React Router (RouterProvider) with route stubs per role.
+5. TanStack Query (query client) for all server state.
+6. Typed API client (`lib/api.ts`) using `@hcdp/contract` — validate responses with Zod.
+7. Dev role-switcher (SPEC §6.7, no auth).
 
 ## Definition of done
 
-- `tokens.css` mereplikasi `layout.css` (semantic tokens, dark mode via `.dark`, ramp warna); `layout.css` lama dihapus dari monorepo.
-- Komponen shadcn/ui ter-theme-kan pada semantic tokens (`bg-primary`, `bg-surface`, `border-border`, dll).
-- `lib/api.ts`: fetch client yang melempar pada gagal validasi kontrak; tipe di-infer dari `@hcdp/contract`.
-- Route stub per peran (admin / penilai / asn) terdaftar di RouterProvider.
-- Role-switcher dev berfungsi (berpindah peran tanpa login).
-- Shell render dan memanggil `/api/health` lewat CORS berhasil.
-- `bun run check` (tsc) + `bun run build` lolos.
+- `tokens.css` replicates `layout.css` (semantic tokens, dark mode via `.dark`, color ramps); old `layout.css` removed from the monorepo.
+- shadcn/ui components themed on semantic tokens (`bg-primary`, `bg-surface`, `border-border`, etc.).
+- `lib/api.ts`: fetch client that throws on contract validation failure; types inferred from `@hcdp/contract`.
+- Route stubs per role (admin / penilai / asn) registered in RouterProvider.
+- Dev role-switcher works (switches roles without login).
+- Shell renders and calls `/api/health` through CORS successfully.
+- `bun run check` (tsc) + `bun run build` pass.

@@ -1,28 +1,28 @@
-# 006 — Web Features (Layar UI-SPEC)
+# 006 — Web Features (UI-SPEC Screens)
 
 ## Initial state
 
-- SPA shell + routing + typed API client ada (ticket 005).
-- API skeleton (ticket 004) melayani data in-memory di origin terpisah.
+- SPA shell + routing + typed API client exist (ticket 005).
+- API skeleton (ticket 004) serves in-memory data on a separate origin.
 
 ## Goal
 
-Implementasikan layar sesuai UI-SPEC, berdasar skeleton API:
+Implement screens per UI-SPEC, based on the skeleton API:
 
-1. **Penilai** — form penilaian per ASN untuk kelima dimensi:
-   - Bidang (8 kompetensi, level 4 tingkat, label auto + adjust).
-   - Manajerial & 360 (skor 1–5, label auto + override).
-   - Diklat (3 jenis, label manual subjektif).
-   - Syarat (5 item, auto/manual per aturan #30).
-   - **Preview label live** via `@hcdp/domain` (keputusan Q1-b) — label berubah instan sebelum submit; submit memanggil API yang recompute otoritatif.
-2. **Admin** — impor ASN (unggah + ringkasan), pembangun standar + versi/aktivasi, kelola kelompok jabatan & jabatan, buat/atur sesi, tugaskan ASN+penilai, finalisasi hasil.
-3. **ASN** — melihat data & hasil sesi yang sudah difinalisasi (hanya dirinya).
+1. **Penilai** — assessment form per ASN for all five dimensions:
+   - Bidang (8 competencies, 4 levels, auto label + adjust).
+   - Manajerial & 360 (score 1–5, auto label + override).
+   - Diklat (3 kinds, manual subjective label).
+   - Syarat (5 items, auto/manual per rule #30).
+   - **Live label preview** via `@hcdp/domain` (decision Q1-b) — label changes instantly before submit; submit calls the API which recomputes authoritatively.
+2. **Admin** — ASN import (upload + summary), standard builder + version/activation, manage kelompok jabatan & jabatan, create/manage sessions, assign ASN+penilai, finalize results.
+3. **ASN** — view their own data & finalized session results (only theirs).
 
 ## Definition of done
 
-- Penilai bisa menilai satu penugasan penuh (Bidang, Manajerial, 360, Diklat, Syarat) dengan label live yang berubah instan dan **konsisten dengan hasil recompute server** saat save.
-- Admin bisa menjalankan alur end-to-end: impor → standar → sesi → tugaskan → (penilai submit) → finalisasi.
-- Peran ASN hanya melihat hasil yang sudah difinalisasi.
-- `something wrong` dan `empty` dirender sesuai statusnya; block-pada-tanpa-standar tampil dengan pesan jelas.
-- Empty states & error states ditangani (loading, retry, invalidasi query).
-- `bun run check` (tsc) + `bun run build` lolos.
+- Penilai can assess one full assignment (Bidang, Manajerial, 360, Diklat, Syarat) with live labels that change instantly and are **consistent with the server recompute result** on save.
+- Admin can run the end-to-end flow: import → standard → session → assign → (penilai submits) → finalize.
+- ASN role only sees finalized results.
+- `something wrong` and `empty` render per their status; block-when-no-standard shows with a clear message.
+- Empty states & error states handled (loading, retry, query invalidation).
+- `bun run check` (tsc) + `bun run build` pass.

@@ -1,26 +1,26 @@
-# 007 — Data Layer Swap (Schema Drizzle + libsql)
+# 007 — Data Layer Swap (Drizzle Schema + libsql)
 
 ## Initial state
 
-- API skeleton (ticket 004) melayani data dari in-memory stores.
-- Web features (ticket 006) selesai dan berjalan di atas skeleton.
-- Schema DB masih placeholder `task` (belum dipindah/dibangun).
+- The API skeleton (ticket 004) serves data from in-memory stores.
+- Web features (ticket 006) are done and run on top of the skeleton.
+- The DB schema is still a placeholder `task` (not yet moved/built).
 
 ## Goal
 
-Ganti in-memory stores dengan data layer sungguhan: rebuild penuh schema Drizzle sesuai SPEC §5, koneksi libsql, migrasi, dan wire seluruh route ke DB. Skeleton tidak dibuang — hanya storage yang ditukar.
+Replace the in-memory stores with a real data layer: full Drizzle schema rebuild per SPEC §5, libsql connection, migrations, and wire all routes to the DB. The skeleton is not discarded — only the storage is swapped.
 
 ## Definition of done
 
-- `apps/api/src/db/schema.ts` mendefinisikan seluruh tabel SPEC §5:
+- `apps/api/src/db/schema.ts` defines all SPEC §5 tables:
   - KelompokJabatan, KelompokKompetensi, Jabatan, Standar, StandarDiklat, StandarSyarat,
   - Kompetensi, StandarKompetensi, StandarKompetensiOverride,
   - ASN, ASN_JabatanHistory, ImportBatch, Sesi, Penugasan,
   - PenilaianKompetensi, PenilaianDiklat, PenilaianSyarat, Pengguna.
-- Tabel placeholder `task` dihapus.
-- Repository in-memory diganti implementasi Drizzle (query nyata) — **tidak ada in-memory store tersisa**.
-- `drizzle.config.ts` di `apps/api` (schema → libsql, `DATABASE_URL`).
-- `db:generate` menghasilkan migrasi; `db:push` sukses terhadap `DATABASE_URL`.
-- Smoke test ticket 004 tetap lolos terhadap DB nyata.
-- Web app (ticket 006) berjalan tanpa perubahan terhadap API sungguhan.
-- `bun run check` (tsc) lolos.
+- Placeholder `task` table removed.
+- In-memory repositories replaced with Drizzle implementations (real queries) — **no in-memory store remains**.
+- `drizzle.config.ts` in `apps/api` (schema → libsql, `DATABASE_URL`).
+- `db:generate` produces migrations; `db:push` succeeds against `DATABASE_URL`.
+- Ticket 004 smoke test still passes against the real DB.
+- Web app (ticket 006) runs unchanged against the real API.
+- `bun run check` (tsc) passes.

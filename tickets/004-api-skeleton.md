@@ -2,31 +2,31 @@
 
 ## Initial state
 
-- `@hcdp/domain` + `@hcdp/contract` ada (ticket 002/003).
-- Belum ada backend; tidak ada route, CORS, maupun service.
+- `@hcdp/domain` + `@hcdp/contract` exist (tickets 002/003).
+- No backend yet; no routes, CORS, or services.
 
 ## Goal
 
-Buat `apps/api` — **Hono app yang ber-evolusi, bukan mock yang dibuang** (keputusan: skeleton API dengan storage in-memory). Seluruh bagian kecuali data layer adalah API final; ticket 007 hanya menukar storage in-memory → Drizzle.
+Create `apps/api` — a **Hono app that evolves, not a disposable mock** (decision: API skeleton with in-memory storage). Everything except the data layer is the final API; ticket 007 only swaps in-memory storage → Drizzle.
 
-Isi skeleton:
+Skeleton contents:
 
-1. Hono app + `hono/cors` (allow `CORS_ORIGIN`), mount semua route di bawah `/api`.
-2. Validasi seluruh request/response lewat `@hcdp/contract`.
-3. Service **agnostik-storage** (berjalan di atas interface repo, bukan DB spesifik):
-   - Impor ASN (parse TSV/CSV, upsert per NIP, riwayat jabatan, auto-create jabatan, `ImportBatch`).
-   - Matching ASN↔jabatan: normalisasi + cocok persis + auto-create (keputusan #32g).
-   - Scoring recompute otoritatif via `@hcdp/domain` saat save penilaian.
-4. Rule tingkat route: snapshot standar saat penugasan dibuat, 1 ASN : 1 penilai, blokir penugasan bila ASN tanpa standar aktif (#32h), finalisasi gating hasil.
-5. **In-memory stores** (repository pattern) + **seed fixtures** realistis.
+1. Hono app + `hono/cors` (allow `CORS_ORIGIN`), mount all routes under `/api`.
+2. Validate all requests/responses via `@hcdp/contract`.
+3. **Storage-agnostic service** (runs on top of a repo interface, not a specific DB):
+   - ASN import (parse TSV/CSV, upsert per NIP, job history, auto-create jabatan, `ImportBatch`).
+   - ASN↔jabatan matching: normalization + exact match + auto-create (decision #32g).
+   - Authoritative scoring recompute via `@hcdp/domain` on penilaian save.
+4. Route-level rules: snapshot standar when an assignment is created, 1 ASN : 1 penilai, block assignment for ASN without an active standard (#32h), finalization result gating.
+5. **In-memory stores** (repository pattern) + realistic **seed fixtures**.
 
 ## Definition of done
 
 - `GET /api/health` → 200.
-- Seluruh route divalidasi `@hcdp/contract`; respons mengikuti shape kontrak.
-- Save penilaian: backend recompute label & angka via `domain` dan menyimpannya (nilai input, label final, angka, catatan).
-- Impor menghasilkan ringkasan: baru/diupdate/gagal + `ImportBatch`; jabatan auto-create untuk ASN tanpa kecocokan.
-- Penugasan diblokir untuk ASN tanpa standar aktif; snapshot standar dikunci saat penugasan dibuat; tepat satu penilai per ASN.
-- CORS mengizinkan `CORS_ORIGIN`; aplikasi jalan di `PORT` dari env.
-- Seed fixtures realistis mencakup kelima dimensi skoring + kasus tepi: `something wrong`, `empty`, assignment terblokir.
-- `bun run check` lolos; smoke test terhadap endpoint nyata lolos.
+- All routes validated by `@hcdp/contract`; responses follow the contract shape.
+- Save penilaian: backend recomputes label & number via `domain` and stores them (input value, final label, number, notes).
+- Import produces a summary: new/updated/failed + `ImportBatch`; jabatan auto-created for ASN without a match.
+- Assignment blocked for ASN without an active standard; standard snapshot locked when the assignment is created; exactly one penilai per ASN.
+- CORS allows `CORS_ORIGIN`; app runs on `PORT` from env.
+- Realistic seed fixtures cover all five scoring dimensions + edge cases: `something wrong`, `empty`, blocked assignment.
+- `bun run check` passes; smoke test against real endpoints passes.

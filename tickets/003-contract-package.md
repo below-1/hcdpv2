@@ -1,26 +1,26 @@
-# 003 — `@hcdp/contract` (Skema Zod API)
+# 003 — `@hcdp/contract` (Zod API Schemas)
 
 ## Initial state
 
-- `@hcdp/domain` sudah ada (ticket 002): tipe entitas + logika skoring.
-- Belum ada kontrak HTTP (shape request/response) untuk REST API.
+- `@hcdp/domain` already exists (ticket 002): entity types + scoring logic.
+- No HTTP contract yet (request/response shapes) for the REST API.
 
 ## Goal
 
-Buat `packages/contract` (`@hcdp/contract`) — **satu sumber kebenaran format wire** untuk seluruh API Hono, dikonsumsi oleh backend (validasi route + infer tipe) DAN frontend (validasi respons + typed fetch client). Full-stack Zod validation (keputusan: kedua sisi).
+Create `packages/contract` (`@hcdp/contract`) — **the single source of truth for the wire format** of the entire Hono API, consumed by the backend (route validation + type inference) AND the frontend (response validation + typed fetch client). Full-stack Zod validation (decision: both sides).
 
-Skema mengacu pada entity di `@hcdp/domain`; jangan duplikasi definisi enum — impor dari domain bila memungkinkan agar satu sumber kebenaran domain.
+Schemas reference entities in `@hcdp/domain`; do not duplicate enum definitions — import from domain when possible so there is a single domain source of truth.
 
 ## Definition of done
 
-- Modul skema per resource:
-  - `asn.ts` — daftar, detail, hasil impor.
-  - `jabatan.ts` & `kelompok-jabatan.ts` — CRUD + set default kompetensi.
-  - `standar.ts` — CRUD/versi/aktivasi, dimensi Bidang/Diklat/Syarat + override Manajerial/360.
-  - `sesi.ts` & `penugasan.ts` — buat/atur sesi, tugaskan (1:1, snapshot), status.
-  - `penilaian.ts` — save label/nilaiKonversi per item (Bidang/Manajerial/360/Diklat/Syarat), submit penugasan, finalisasi.
-  - `import.ts` — unggah TSV/CSV, ringkasan `ImportBatch`.
-  - `pengguna.ts` — role (untuk role switcher dev).
-- Tiap modul mengekspor skema Zod + tipe hasil `z.infer`.
-- `package.json` `exports` mengarah ke `.ts` mentah (source consumption).
-- `bun run check` (tsc) lolos.
+- Schema module per resource:
+  - `asn.ts` — list, detail, import results.
+  - `jabatan.ts` & `kelompok-jabatan.ts` — CRUD + set default competencies.
+  - `standar.ts` — CRUD/version/activation, Bidang/Diklat/Syarat dimensions + Manajerial/360 override.
+  - `sesi.ts` & `penugasan.ts` — create/manage session, assign (1:1, snapshot), status.
+  - `penilaian.ts` — save label/nilaiKonversi per item (Bidang/Manajerial/360/Diklat/Syarat), submit assignment, finalize.
+  - `import.ts` — upload TSV/CSV, `ImportBatch` summary.
+  - `pengguna.ts` — role (for dev role switcher).
+- Each module exports the Zod schema + inferred `z.infer` types.
+- `package.json` `exports` points to raw `.ts` (source consumption).
+- `bun run check` (tsc) passes.
