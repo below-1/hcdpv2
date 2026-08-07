@@ -1,6 +1,6 @@
 # 006b-4 — Sesi, Penugasan & Finalisasi
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 > Umbrella: [006b](006b-admin-screens.md). Shared conventions there are canonical.
 
 ## Initial state
@@ -22,13 +22,13 @@ Sesi list/create/detail with the Penugasan tab (U2.8/U2.9) and Finalisasi (U2.11
 
 ## Definition of done
 
-- [ ] **Sesi list/create (`/sesi`, `/sesi/new`)** — U2.8: nama, periode, status (`StatusBadge`), progres; create → status `draft` → CTA to penugasan.
-- [ ] **Sesi detail (`/sesi/[id]`)** — U2.9: header + tabs **Penugasan** / **Ringkasan**.
-  - [ ] Penugasan: `AssignForm` (ASN + penilai 1:1 via 004e, snapshot auto), block reasons + link, progress table (ASN, penilai, `belum`/`disubmit`, block progress), delete/replace gating, re-import keeps snapshots.
-  - [ ] Ringkasan: per-ASN progress/subtotal summary (**TBD**, provisional).
-  - [ ] Sesi actions: set `aktif` / set `draft`; when all-submitted → status `menunggu_finalisasi` + **CTA "Finalisasi"** → `/sesi/[id]/finalisasi`.
-- [ ] **Finalisasi (`/sesi/[id]/finalisasi`)** — U2.11: per-ASN block/subtotal summary via `ResultSummary`, finalize action (`ConfirmDialog` → `selesai`); blocked unless `menunggu_finalisasi`.
-- [ ] `client.ts`: sesi POST/PATCH, penugasan POST/PATCH/DELETE, `POST /:id/finalisasi`.
+- [x] **Sesi list/create (`/sesi`, `/sesi/new`)** — U2.8: nama, periode, status (`StatusBadge`), progres; create → status `draft` → CTA to penugasan.
+- [x] **Sesi detail (`/sesi/[id]`)** — U2.9: header + tabs **Penugasan** / **Ringkasan**.
+  - [x] Penugasan: `AssignForm` (ASN + penilai 1:1 via 004e, snapshot auto), block reasons + link, progress table (ASN, penilai, `belum`/`disubmit`, block progress), delete/replace gating, re-import keeps snapshots.
+  - [x] Ringkasan: per-ASN progress/subtotal summary (**TBD**, provisional).
+  - [x] Sesi actions: set `aktif` / set `draft`; when all-submitted → status `menunggu_finalisasi` + **CTA "Finalisasi"** → `/sesi/[id]/finalisasi`.
+- [x] **Finalisasi (`/sesi/[id]/finalisasi`)** — U2.11: per-ASN block/subtotal summary via `ResultSummary`, finalize action (`ConfirmDialog` → `selesai`); blocked unless `menunggu_finalisasi`.
+- [x] `client.ts`: sesi POST/PATCH, penugasan POST/PATCH/DELETE, `POST /:id/finalisasi`.
 
 ## Files
 

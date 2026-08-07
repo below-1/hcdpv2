@@ -21,6 +21,9 @@ import {
 	importResponseSchema,
 	jabatanSchema,
 	kelompokJabatanSchema,
+	penggunaListResponseSchema,
+	penugasanListItemSchema,
+	sesiSchema,
 	type SavePenilaian,
 	type JabatanCreate,
 	type JabatanUpdate,
@@ -28,7 +31,11 @@ import {
 	type KelompokJabatanUpdate,
 	type KelompokKompetensiDefault,
 	type StandarCreate,
-	type StandarUpdate
+	type StandarUpdate,
+	type SesiCreate,
+	type SesiUpdate,
+	type PenugasanCreate,
+	type PenugasanUpdate
 } from '@hcdp/contract'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
@@ -96,7 +103,13 @@ function safeJson(text: string): unknown {
 
 export const api = {
 	health: (role?: RolePengguna) => request('/api/health', healthResponseSchema, {}, role),
-	me: (role?: RolePengguna) => request('/api/pengguna/me', penggunaMeResponseSchema, {}, role),
+	pengguna: {
+		me: (role?: RolePengguna) => request('/api/pengguna/me', penggunaMeResponseSchema, {}, role),
+		list: (params: { role?: RolePengguna } = {}, role?: RolePengguna) => {
+			const query = params.role ? `?role=${params.role}` : ''
+			return request(`/api/pengguna${query}`, penggunaListResponseSchema, {}, role)
+		}
+	},
 	dashboard: (role?: RolePengguna) => request('/api/dashboard', dashboardResponseSchema, {}, role),
 	asn: {
 		list: (params: { q?: string; jabatanId?: string; page?: number; pageSize?: number } = {}, role?: RolePengguna) => {
@@ -152,10 +165,22 @@ export const api = {
 	},
 	sesi: {
 		list: (role?: RolePengguna) => request('/api/sesi', sesiListResponseSchema, {}, role),
-		detail: (id: string, role?: RolePengguna) => request(`/api/sesi/${id}`, sesiDetailResponseSchema, {}, role)
+		detail: (id: string, role?: RolePengguna) => request(`/api/sesi/${id}`, sesiDetailResponseSchema, {}, role),
+		create: (payload: SesiCreate, role?: RolePengguna) =>
+			request('/api/sesi', sesiSchema, { method: 'POST', body: JSON.stringify(payload) }, role),
+		update: (id: string, payload: SesiUpdate, role?: RolePengguna) =>
+			request(`/api/sesi/${id}`, sesiSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
+		finalize: (id: string, role?: RolePengguna) =>
+			request(`/api/sesi/${id}/finalisasi`, sesiSchema, { method: 'POST' }, role)
 	},
 	penugasan: {
-		list: (sesiId: string, role?: RolePengguna) => request(`/api/sesi/${sesiId}/penugasan`, penugasanListResponseSchema, {}, role)
+		list: (sesiId: string, role?: RolePengguna) => request(`/api/sesi/${sesiId}/penugasan`, penugasanListResponseSchema, {}, role),
+		create: (sesiId: string, payload: PenugasanCreate, role?: RolePengguna) =>
+			request(`/api/sesi/${sesiId}/penugasan`, penugasanListItemSchema, { method: 'POST', body: JSON.stringify(payload) }, role),
+		update: (id: string, payload: PenugasanUpdate, role?: RolePengguna) =>
+			request(`/api/penugasan/${id}`, penugasanListItemSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
+		delete: (id: string, role?: RolePengguna) =>
+			request(`/api/penugasan/${id}`, z.any(), { method: 'DELETE' }, role)
 	},
 	penilaian: {
 		context: (penugasanId: string, role?: RolePengguna) => request(`/api/penugasan/${penugasanId}/penilaian`, assessmentContextSchema, {}, role),

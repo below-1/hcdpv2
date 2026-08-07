@@ -1,7 +1,65 @@
 <template>
-	<StubPage title="SesiNewPage" path="SesiNewPage" />
+	<q-page class="q-pa-md">
+		<div class="row items-center q-mb-md">
+			<q-btn flat round icon="arrow_back" to="/sesi" class="q-mr-sm" />
+			<div class="text-h5">Buat Sesi Penilaian Baru</div>
+		</div>
+
+		<q-card flat bordered style="max-width: 600px;" class="q-pa-md">
+			<q-form @submit="createSesi" class="q-gutter-y-md">
+				<q-input
+					v-model="nama"
+					label="Nama Sesi *"
+					outlined
+					dense
+					autofocus
+					:rules="[val => !!val.trim() || 'Nama sesi wajib diisi']"
+				/>
+
+				<q-input
+					v-model="periode"
+					label="Periode Sesi (mis. Semester 1 2026 / 2026-Q1)"
+					outlined
+					dense
+				/>
+
+				<div class="row justify-end q-gutter-x-sm">
+					<q-btn flat label="Batal" to="/sesi" />
+					<q-btn color="primary" label="Buat Sesi" type="submit" :loading="submitting" unelevated />
+				</div>
+			</q-form>
+		</q-card>
+	</q-page>
 </template>
 
 <script setup lang="ts">
-import StubPage from '@/components/StubPage.vue'
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useQuasar } from 'quasar'
+import { api } from '@/api/client'
+
+const router = useRouter()
+const $q = useQuasar()
+
+const nama = ref('')
+const periode = ref('')
+const submitting = ref(false)
+
+async function createSesi() {
+	if (!nama.value.trim()) return
+
+	submitting.value = true
+	try {
+		const created = await api.sesi.create({
+			nama: nama.value.trim(),
+			periode: periode.value.trim() || null
+		})
+		$q.notify({ type: 'positive', message: 'Sesi penilaian berhasil dibuat' })
+		router.push(`/sesi/${created.id}`)
+	} catch (err: any) {
+		$q.notify({ type: 'negative', message: err.message || 'Gagal membuat sesi' })
+	} finally {
+		submitting.value = false
+	}
+}
 </script>
