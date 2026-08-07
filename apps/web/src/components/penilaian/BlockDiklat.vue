@@ -1,0 +1,140 @@
+<template>
+  <q-card flat bordered class="q-mb-lg block-card">
+    <q-card-section class="q-pa-md bg-stone-900 text-white row items-center justify-between">
+      <div>
+        <div class="text-h6 text-weight-bold">4. Diklat Kompetensi</div>
+        <div class="text-caption text-grey-4">3 Jenis Diklat (Struktural, Fungsional, Teknis)</div>
+      </div>
+      <div class="text-right">
+        <div class="text-caption text-grey-4">Subtotal Diklat</div>
+        <div class="text-h6 text-weight-bold text-primary">{{ subtotal !== null ? subtotal : '-' }}</div>
+      </div>
+    </q-card-section>
+
+    <q-card-section class="q-pa-md">
+      <div v-for="item in items" :key="item.jenis" class="q-mb-md">
+        <q-card flat bordered class="q-pa-sm" :class="{ 'bg-grey-9': isKosong(item.jenis) }">
+          <div class="row items-center justify-between q-col-gutter-sm">
+            <!-- Info -->
+            <div class="col-12 col-md-5">
+              <div class="text-subtitle2 text-weight-bold text-capitalize">Diklat {{ item.jenis }}</div>
+              <div class="text-caption text-grey-5 q-mt-xs">
+                Standar:
+                <span v-if="isKosong(item.jenis)">
+                  <q-badge color="grey-7">syarat kosong</q-badge>
+                </span>
+                <span v-else class="text-weight-medium text-white">{{ getStandarText(item.jenis) }}</span>
+              </div>
+            </div>
+
+            <!-- Input Skala -->
+            <div class="col-12 col-md-4">
+              <div v-if="!isKosong(item.jenis)" class="q-gutter-xs">
+                <div class="text-caption text-grey-5">Kesesuaian Diklat:</div>
+                <q-btn-toggle
+                  :model-value="item.skalaNilai as string"
+                  @update:model-value="item.skalaNilai = $event as SkalaDiklat"
+                  dense
+                  unelevated
+                  toggle-color="primary"
+                  toggle-text-color="dark"
+                  :disable="locked"
+                  :options="skalaOptions"
+                />
+              </div>
+              <div v-else class="text-caption text-grey-6 italic">
+                Standar kosong - tidak perlu dinilai
+              </div>
+            </div>
+
+            <!-- Conversion Score -->
+            <div class="col-12 col-md-3 text-right">
+              <q-chip dense size="sm" outline color="primary" class="text-weight-bold">
+                Konversi: {{ getPreview(item).nilaiKonversi }}
+              </q-chip>
+            </div>
+          </div>
+
+          <!-- Catatan -->
+          <div v-if="!isKosong(item.jenis)" class="q-mt-sm row q-col-gutter-sm items-center">
+            <div class="col-12 col-md-8">
+              <q-input
+                :model-value="item.catatan || ''"
+                @update:model-value="item.catatan = $event as string"
+                dense
+                outlined
+                label="Catatan diklat (opsional)"
+                :disable="locked"
+              />
+            </div>
+            <div class="col-12 col-md-4">
+              <SomethingWrong
+                :is-wrong="item.skalaNilai === 'something wrong'"
+                :alasan="item.catatan ?? null"
+                :disabled="locked"
+                @update:is-wrong="onWrongToggle(item, $event)"
+                @update:alasan="item.catatan = $event"
+              />
+            </div>
+          </div>
+        </q-card>
+      </div>
+    </q-card-section>
+  </q-card>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { SaveDiklat, StandarDTO } from '@hcdp/contract'
+import type { JenisDiklat, SkalaDiklat } from '@hcdp/domain'
+import { SKALA_DIKLAT } from '@hcdp/domain'
+import { calcDiklatItemPreview, calcBlockSubtotal } from '../../lib/preview'
+import SomethingWrong from './SomethingWrong.vue'
+
+const props = defineProps<{
+  items: SaveDiklat[]
+  snapshot: StandarDTO
+  locked?: boolean
+}>()
+
+const skalaOptions = SKALA_DIKLAT.filter(s => s !== 'something wrong').map(s => ({ label: s, value: s }))
+
+function getStandarObj(jenis: JenisDiklat) {
+  return props.snapshot.diklats.find(d => d.jenis === jenis)
+}
+
+function getStandarText(jenis: JenisDiklat): string {
+  const d = getStandarObj(jenis)
+  return d?.deskripsi || ''
+}
+
+function isKosong(jenis: JenisDiklat): boolean {
+  const d = getStandarObj(jenis)
+  return !d || !d.deskripsi || d.deskripsi.trim() === ''
+}
+
+function getPreview(item: SaveDiklat) {
+  const empty = isKosong(item.jenis)
+  return calcDiklatItemPreview(item.skalaNilai, empty)
+}
+
+const subtotal = computed(() => {
+  const scores = props.items.map(item => getPreview(item).nilaiKonversi)
+  return calcBlockSubtotal(scores)
+})
+
+function onWrongToggle(item: SaveDiklat, isWrong: boolean) {
+  if (isWrong) {
+    item.skalaNilai = 'something wrong'
+  } else {
+    item.skalaNilai = null
+    item.catatan = null
+  }
+}
+</script>
+
+<style scoped>
+.block-card {
+  border-radius: 8px;
+}
+</style>

@@ -1,7 +1,7 @@
 <template>
-	<StubPage title="PenilaianPage" path="PenilaianPage" />
+  <PenilaianPage />
 </template>
 
 <script setup lang="ts">
-import StubPage from '@/components/StubPage.vue'
+import PenilaianPage from './penilai/PenilaianPage.vue'
 </script>

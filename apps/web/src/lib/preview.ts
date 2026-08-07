@@ -1,0 +1,93 @@
+import {
+	compareBidang,
+	bidangNilai,
+	compareManajerial,
+	manajerialNilai,
+	comparePangkat,
+	compareJenjang,
+	comparePredikatSKP,
+	syaratNilai,
+	diklatNilai,
+	type LevelBidang,
+	type LabelBidang,
+	type LabelManajerial,
+	type ItemSyarat,
+	type SkalaSyarat,
+	type SkalaDiklat,
+	type KategoriNilaiSKP
+} from '@hcdp/domain'
+
+export interface ItemPreview {
+	computedLabel: string | null
+	nilaiKonversi: number
+	hasConflict: boolean
+}
+
+export function calcBidangItemPreview(
+	skor: LevelBidang | null,
+	levelWajib: LevelBidang | null,
+	manualLabel: LabelBidang | 'something wrong' | null
+): ItemPreview {
+	if (manualLabel === 'something wrong') {
+		return { computedLabel: 'something wrong', nilaiKonversi: 0, hasConflict: false }
+	}
+	const computed = skor && levelWajib ? compareBidang(skor, levelWajib) : null
+	const effectiveLabel = manualLabel ?? computed
+	const nilaiKonversi = bidangNilai(effectiveLabel)
+	const hasConflict = manualLabel !== null && computed !== null && manualLabel !== computed
+	return { computedLabel: computed, nilaiKonversi, hasConflict }
+}
+
+export function calcManajerialItemPreview(
+	skor: number | null,
+	nilaiStandard: number | null,
+	manualLabel: LabelManajerial | 'something wrong' | null
+): ItemPreview {
+	if (manualLabel === 'something wrong') {
+		return { computedLabel: 'something wrong', nilaiKonversi: 0, hasConflict: false }
+	}
+	const computed = skor !== null && nilaiStandard !== null ? compareManajerial(skor, nilaiStandard) : null
+	const effectiveLabel = manualLabel ?? computed
+	const nilaiKonversi = manajerialNilai(effectiveLabel)
+	const hasConflict = manualLabel !== null && computed !== null && manualLabel !== computed
+	return { computedLabel: computed, nilaiKonversi, hasConflict }
+}
+
+export function calcDiklatItemPreview(
+	skalaNilai: SkalaDiklat | null,
+	standardKosong: boolean
+): { nilaiKonversi: number; isKosong: boolean } {
+	if (standardKosong) {
+		return { nilaiKonversi: 0, isKosong: true }
+	}
+	return { nilaiKonversi: diklatNilai(skalaNilai), isKosong: false }
+}
+
+export function calcSyaratAutoLabel(
+	item: ItemSyarat,
+	asnVal: { golonganRuang?: string | null; pendidikanTerakhir?: string | null; kategoriNilaiSKP?: KategoriNilaiSKP | null },
+	syaratVal: string | null
+): SkalaSyarat | 'something wrong' | null {
+	if (item === 'pangkat') return comparePangkat(asnVal.golonganRuang ?? null, syaratVal)
+	if (item === 'jenjangPendidikan') return compareJenjang(asnVal.pendidikanTerakhir ?? null, syaratVal)
+	if (item === 'predikatSKP') return comparePredikatSKP(asnVal.kategoriNilaiSKP ?? null, syaratVal)
+	return null
+}
+
+export function calcSyaratItemPreview(
+	item: ItemSyarat,
+	skalaNilai: SkalaSyarat | null,
+	standardKosong: boolean
+): { nilaiKonversi: number; isKosong: boolean } {
+	if (standardKosong) {
+		return { nilaiKonversi: 0, isKosong: true }
+	}
+	return { nilaiKonversi: syaratNilai(item, skalaNilai), isKosong: false }
+}
+
+export function calcBlockSubtotal(nilaiKonversiList: Array<number | null>): number | null {
+	const valid = nilaiKonversiList.filter((v): v is number => v !== null)
+	if (valid.length === 0) return null
+	const sum = valid.reduce((acc, v) => acc + v, 0)
+	return Math.round((sum / valid.length) * 100) / 100
+}

@@ -16,7 +16,8 @@ import {
 	sesiDetailResponseSchema,
 	penugasanListResponseSchema,
 	assessmentContextSchema,
-	submitResponseSchema
+	submitResponseSchema,
+	type SavePenilaian
 } from '@hcdp/contract'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
@@ -119,6 +120,8 @@ export const api = {
 	},
 	penilaian: {
 		context: (penugasanId: string, role?: RolePengguna) => request(`/api/penugasan/${penugasanId}/penilaian`, assessmentContextSchema, {}, role),
+		save: (penugasanId: string, payload: SavePenilaian, role?: RolePengguna) =>
+			request(`/api/penugasan/${penugasanId}/penilaian`, assessmentContextSchema, { method: 'PUT', body: JSON.stringify(payload) }, role),
 		submit: (penugasanId: string, role?: RolePengguna) =>
 			request(`/api/penugasan/${penugasanId}/submit`, submitResponseSchema, { method: 'POST' }, role)
 	}
