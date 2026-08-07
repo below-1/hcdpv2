@@ -1,16 +1,44 @@
 # Diklat Kompetensi — konversi label -> nilai
 
-Dikonversi per jenis diklat (teknis / manajerial / fungsional), lalu dijumlahkan untuk
-mendapatkan skor kelompok Diklat.
+Dikonversi **per jenis** diklat (teknis / manajerial / fungsional) → satu label per jenis,
+lalu dijumlahkan untuk mendapatkan skor kelompok Diklat.
 
-## Contoh (dari user)
+## Alur
 
-- diklat teknis: sesuai -> 4.0
-- diklat fungsional: not needed -> 0.0
-- diklat manajerial: sesuai -> 0.0
+Penilai **membandingkan secara manual** daftar diklat ASN (diimpor, `diklatTeknis` /
+`diklatManajerial` / `diklatFungsional`) vs syarat standard utk jenis tsb, lalu menetapkan
+satu label **secara subjektif** sesuai penilaiannya. Tidak ada perhitungan otomatis dan tidak
+ada override — label adalah input penilai; angka diturunkan dari label.
 
-Skor kelompok = 4.0 + 0.0 + 0.0 = 4.0
+| Label | Konversi |
+|---|---|
+| `Sesuai` | 4 |
+| `Relevan` | 3 |
+| `Tidak Sesuai` | 1 |
+| `something wrong` (data ASN tidak sah / tidak dapat dinilai) | 1 |
+| `empty` — standard kosong utk jenis tsb | 0 |
 
-## Tabel konversi lengkap
+- `something wrong` **ikut else → 1** (tidak ada cabang validitas terpisah).
+- `empty` diturunkan dari standard (jenis tidak punya kebutuhan); **bukan** pilihan penilai.
+- `Tingkat Kepentingan` (Penting/Mutlak) **tidak memengaruhi** label per jenis; perannya pada
+  agregasi akhir `[TBD]`.
 
-[TBD — contoh menyusul]
+## Contoh A
+
+| Jenis | Diklat ASN (impor) | Syarat standard | Label | Konversi |
+|---|---|---|---|---|
+| Teknis | Pelayanan Prima, Manajemen Kepegawaian | Penyusunan IKU, Evaluasi dan penilaian kinerja, Pengelolaan data kepegawaian secara digital, Teknik analisis jabatan, Identifikasi kebutuhan pelatihan dan pengembangan, Penyusunan pola karir, Manajemen Talenta, Kebijakan pengajian dan tunjangan, Teknik manajemen perubahan, Teknik analisis data kepegawaian, Pengelolaan data kepegawaian melalui SIMPEG, Peraturan perundang-undangan kepegawaian ASN | Relevan *(subjektif)* | 3 |
+| Manajerial | Diklatpim IV | Kepemimpinan (contoh) | Sesuai | 4 |
+| Fungsional | — | *(kosong)* | empty | 0 |
+
+Skor kelompok Diklat = 3 + 4 + 0 = **7**.
+
+## Contoh B
+
+| Jenis | Diklat ASN (impor) | Syarat standard | Label | Konversi |
+|---|---|---|---|---|
+| Teknis | *(data ASN kosong/tidak sah)* | Penyusunan IKU, Evaluasi dan penilaian kinerja, … | something wrong | 1 |
+| Manajerial | Diklatpim IV | Kepemimpinan (contoh) | Sesuai | 4 |
+| Fungsional | Pelatihan gizi (tidak relevan) | (contoh) | Tidak Sesuai | 1 |
+
+Skor kelompok Diklat = 1 + 4 + 1 = **6**.
