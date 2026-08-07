@@ -31,6 +31,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 |---|---|
 | 2026-08-06 | Inisialisasi UI-SPEC. Dipisah dari SPEC domain: rute, layar, komponen & desain. Detail penuh untuk 4 layar kompleks (form standar, menilai, impor ASN, finalisasi); sisanya kerangka. |
 | 2026-08-07 | Sinkronisasi dgn keputusan penilaian SPEC #27–#30: skala Bidang 4 level, label hasil (bukan status pemenuhan), skala diklat & syarat tetap, skor kelompok per blok. |
+| 2026-08-07 | Sinkronisasi dgn SPEC #31–#32 & terminologi (Dimensi/Item Penilaian, skor dimensi): `nilaiStandard` = data runtime (U2.4/U2.7, disalin ke versi standar); `levelWajib` 4 level; diklat/syarat + `something wrong` & alasan; standard kosong (diklat `empty`, syarat auto terendah); blokir penugasan ASN tanpa standar aktif; auto-create jabatan + rute review; re-import pakai snapshot lama; simpan draf eksplisit; placeholder predikat akhir; role `asn` → `/hasil` + Profil Saya. |
 
 ---
 
@@ -50,8 +51,9 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 | `/asn` | Daftar ASN (+ impor) | admin | U2.2 |
 | `/asn/[id]` | Detail ASN | admin, asn (dirinya) | U2.3 |
 | `/kelompok` | Daftar Kelompok Jabatan | admin | U2.4 |
-| `/jabatan` | Daftar jabatan | admin | U2.5 |
+| `/jabatan` | Daftar jabatan (tandai auto-create) | admin | U2.5 |
 | `/jabatan/[id]` | Detail jabatan + versi standar | admin | U2.5 |
+| `/jabatan/auto` | Review jabatan auto-create hasil impor | admin | U2.5 |
 | `/standar` | Daftar standar | admin | U2.6 |
 | `/standar/[id]` | Detail versi standar (baca) | admin, penilai | U2.6 |
 | `/standar/new` | Buat/edit versi standar | admin | U2.7 |
@@ -107,7 +109,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Akses**: admin.
 - **Layout**: `PageHeader` + `DataTable` + form drawer/modal.
 - **Konten**: nama kelompok, daftar kompetensi manajerial & 360 (default), jumlah jabatan terkait.
-- **Interaksi**: tambah/edit nama; edit set default (pilih dari master kompetensi kategori manajerial/360).
+- **Interaksi**: tambah/edit nama; edit set default (pilih dari master kompetensi kategori manajerial/360) **beserta `nilaiStandard` per kompetensi** (skala 1–5, desimal). Input satu-per-satu; **wajib terisi** sebelum kelompok dapat dipakai sebagai default standar. Nilai default ini **disalin** ke versi standar saat dibuat — perubahan setelahnya tidak memengaruhi standar yang sudah dibuat (SPEC §5.1.1, #31).
 - **State**: empty, loading.
 - **Terkait**: SPEC §5.1.
 
@@ -115,8 +117,9 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 
 - **Tujuan**: kelola jabatan; lihat versi standar milik jabatan.
 - **Akses**: admin.
-- **Daftar**: kode, nama, kelompok jabatan, jumlah standar; CTA "Buat Standar".
+- **Daftar**: kode, nama, kelompok jabatan, jumlah standar; CTA "Buat Standar". Jabatan hasil **auto-create impor** (SPEC #32g) ditandai badge khusus.
 - **Detail**: info jabatan + daftar versi standar (versi, status aktif, tanggal) → link ke `/standar/[id]`.
+- **Review auto-create** (`/jabatan/auto`): daftar jabatan yang dibuat otomatis saat impor (belum punya standar, belum dikonfirmasi admin); aksi konfirmasi/ubah kelompok jabatan; banner dari `/asn` mengarah ke sini.
 - **Interaksi**: aktivasi versi (konfirmasi `ConfirmDialog`).
 - **State**: empty, loading.
 - **Terkait**: SPEC §5.2, §6.3–6.4.
@@ -137,15 +140,16 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Layout**: `PageHeader` (judul + tombol "Simpan Draf" / "Aktivasi") + form bertab (per blok).
 - **Pemilihan jabatan**: dropdown (wajib saat baru; tersembunyi saat edit).
 - **Blok Profil**: ikhtisar/tugas (textarea), urusan pemerintah (input). `[TBD]` lokasi field (SPEC §5.3).
-- **Blok Bidang**: 8 baris — tiap baris: nama kompetensi (read-only) + `levelWajib` (dropdown Cukup/Baik).
+- **Blok Bidang**: 8 baris — tiap baris: nama kompetensi (read-only) + `levelWajib` (dropdown 4 level: `KURANG`/`CUKUP`/`BAIK`/`BAIK SEKALI`).
 - **Blok Diklat Kompetensi** (3 baris: teknis/manajerial/fungsional):
   - `modeKonten`: toggle **daftar** / **deskripsi**.
   - daftar → input multi-value (chips + tambah); deskripsi → textarea.
-  - `kepentingan`: dropdown Penting/Mutlak.
-- **Blok Syarat Jabatan** (5 baris): pengalaman, pangkat minimal, jenjang pendidikan minimal, bidang ilmu, predikat SKP — masing-masing input nilai + `kepentingan` (`[TBD]` item mana).
+  - `kepentingan`: dropdown Penting/Mutlak (admin-only, wajib; tidak memengaruhi penilaian, SPEC #32c).
+- **Blok Syarat Jabatan** (5 baris): pengalaman, pangkat, jenjang pendidikan minimal, bidang ilmu, predikat SKP — masing-masing input nilai + `kepentingan` (`[TBD]` item mana; admin-only, wajib).
 - **Blok Manajerial & 360**:
-  - Default: tampil set dari kelompok jabatan (read-only).
-  - Toggle **override** → izinkan edit daftar kompetensi untuk jabatan ini.
+  - Default: tampil set dari kelompok jabatan (read-only), **termasuk `nilaiStandard` per kompetensi** (disalin dari kelompok saat versi dibuat).
+  - Bila default kelompok belum terisi → **warning** per baris/blok.
+  - Toggle **override** → izinkan edit daftar kompetensi **beserta `nilaiStandard` per kompetensi** (skala 1–5, desimal, input slider) untuk jabatan ini.
 - **Versi**: saat baru, salin dari versi aktif sebagai titik awal (`[USULAN]`).
 - **Interaksi**: validasi per blok sebelum simpan; "Aktivasi" → `ConfirmDialog` (versi lain otomatis non-aktif).
 - **State**: draf tersimpan (indikator), error validasi per field, loading simpan.
@@ -167,8 +171,10 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Layout**: header sesi (nama, status) + tabs **Penugasan** / **Ringkasan**.
 - **Penugasan**:
   - Tambah penugasan: pilih ASN + pilih penilai (1:1) → buat snapshot standar otomatis.
+  - **ASN tanpa standar aktif diblokir** saat penugasan — tampil alasan + tautan ke jabatan/standar (SPEC #32h).
   - Tabel: ASN, penilai, status penugasan (`belum` / `disubmit`), progres blok.
   - Aksi: hapus penugasan (selama belum disubmit), ganti penilai.
+  - Impor ulang di tengah sesi: penugasan yang ada **tetap memakai snapshot lama**; hanya penugasan baru yang mengikuti jabatan terbaru.
 - **Aksi sesi**: set aktif / set draft; jika semua disubmit → status `menunggu_finalisasi`, tampil CTA "Finalisasi".
 - **State**: empty (belum ada penugasan → EmptyState + CTA), loading.
 - **Terkait**: SPEC §5.10, §6.5.
@@ -179,15 +185,21 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Akses**: penilai (hanya tugasan miliknya).
 - **Layout**: daftar ASN yang ditugaskan (sidebar/list) + **form penilaian per ASN** (utama). Indikator progres per ASN.
 - **Form per ASN** — 5 blok:
-  1. **Bidang** (8 baris): nama kompetensi, level wajib (dari snapshot, tampil sebagai referensi), `RatingScale` label 4 level (`KURANG/CUKUP/BAIK/BAIK SEKALI`), label otomatis (`Diatas Standar`/`Sesuai Standar`/`Dibawah Standar -1/-2/-3` — badge warna; dapat disesuaikan penilai).
-  2. **Manajerial** (8 baris): `RatingScale` numerik 1–5.
-  3. **360** (8 baris): `RatingScale` numerik 1–5 (instrumen terpisah — `[TBD]` detail).
-  4. **Diklat Kompetensi** (3 baris): teknis/manajerial/fungsional — tampilkan syarat (daftar/deskripsi) + `skalaNilai` (`Sesuai`/`Relevan`/`Tidak Sesuai`; `empty` bila syarat kosong).
-  5. **Syarat Jabatan** (5 baris): tampilkan syarat + data ASN terkait (pangkat, pendidikan, dsb.) + `skalaNilai` (per item manual/auto, lihat SPEC §5.12.2) + catatan opsional.
+  1. **Bidang** (8 baris): nama kompetensi, level wajib (dari snapshot, tampil sebagai referensi), `RatingScale` label 4 level (`KURANG/CUKUP/BAIK/BAIK SEKALI`), label otomatis (`Diatas Standar`/`Sesuai Standar`/`Dibawah Standar -1/-2/-3` — badge warna; dapat disesuaikan penilai). Saat label disesuaikan **bertentangan** dgn level input → **hint UI** (peringatan non-blokir). Opsi `something wrong` + field **alasan** per item.
+  2. **Manajerial** (8 baris): `RatingScale` numerik via **slider** 1–5 (desimal diperbolehkan). Label otomatis vs `nilaiStandard` dapat **di-override** penilai (+ hint bila bertentangan); opsi `something wrong` + alasan.
+  3. **360** (8 baris): sama dgn Manajerial (slider 1–5, override label, `something wrong` + alasan). Blok diberi **label/seksi yang membedakan** dari Manajerial agar tidak tertukar (instrumen berbeda, SPEC #32b).
+  4. **Diklat Kompetensi** (3 baris): tampilkan syarat (daftar/deskripsi) + data diklat ASN + `skalaNilai` (`Sesuai`/`Relevan`/`Tidak Sesuai`/`something wrong`; `something wrong` → 1). Syarat kosong utk suatu jenis → baris tampil "syarat kosong" (`empty` → 0), **dikecualikan** dari wajib-submit. Field alasan utk `something wrong`.
+  5. **Syarat Jabatan** (5 baris): tampilkan syarat + data ASN terkait + `skalaNilai` per item:
+     - `pengalaman` & `bidangIlmu`: manual, `Sesuai`/`Relevan`/`Tidak Sesuai`.
+     - `pangkat` & `jenjangPendidikan`: auto (bandingkan data ASN vs syarat) + **override** — `Lebih Tinggi`/`Sesuai`/`Lebih Rendah`.
+     - `predikatSKP`: auto penuh tanpa override — `Diatas Standar`/`Sesuai Standar`/`Dibawah Standar` (membandingkan `kategoriNilaiSKP` ASN vs nilai standar).
+     - `something wrong` + alasan utk semua item.
+     - Syarat kosong utk item → **auto nilai terendah**, tampil sebagai "no requirement" (bukan wajib diisi penilai).
+  6. Catatan opsional per item diklat & syarat.
 - **Interaksi**:
-  - Simpan draf (autosave atau tombol) — belum final.
-  - **Submit** → `ConfirmDialog`; setelah submit tidak bisa diubah kecuali admin membuka kembali (`[USULAN]`).
-  - Validasi: semua item wajib terisi sebelum submit.
+  - **Tombol "Simpan Draf" eksplisit** + indikator dirty (autosave tidak dipakai) — belum final.
+  - **Submit** → `ConfirmDialog`; setelah submit tidak bisa diubah kecuali admin membuka kembali; saat dibuka kembali **hanya label yang dapat diedit** (nilai input mentah terkunci).
+  - Validasi: semua item wajib terisi sebelum submit, kecuali yang dikecualikan (diklat `empty`, syarat tanpa syarat).
 - **State**: empty (tidak ada tugasan → EmptyState), loading, per-ASN belum/selesai.
 - **Terkait**: SPEC §5.10–5.12, §6.5.
 
@@ -196,8 +208,9 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Tujuan**: admin menutup sesi agar hasil terlihat ASN.
 - **Akses**: admin; hanya saat status `menunggu_finalisasi`.
 - **Layout**: ringkasan sesi + tabel ringkasan hasil per ASN (status tiap blok) + aksi finalisasi.
-- **Konten**: per ASN — ringkasan label bidang, skor kelompok manajerial & 360 (jumlah `nilaiKonversi` per kompetensi), skor diklat & syarat.
+- **Konten**: per ASN — ringkasan label bidang, **skor dimensi** Manajerial & 360 (jumlah `nilaiKonversi` per kompetensi), skor dimensi diklat & syarat.
 - **Aksi**: "Finalisasi Sesi" → `ConfirmDialog` → status `selesai`; ASN dapat melihat hasil.
+- **Placeholder**: predikat akhir (gabungan antar-dimensi) belum ada — tampil "predikat akhir menyusul".
 - **State**: empty (belum semua disubmit → info), loading.
 - **Terkait**: SPEC §5.9, §6.5.
 
@@ -206,7 +219,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Tujuan**: ASN melihat hasil penilaian dirinya (sesi difinalisasi).
 - **Akses**: asn.
 - **Layout**: daftar sesi miliknya (status) → detail hasil per sesi.
-- **Detail**: ringkasan tiap blok (bidang + status, manajerial/360, diklat, syarat).
+- **Detail**: ringkasan tiap blok (bidang + status, manajerial/360, diklat, syarat) + skor dimensi per blok; placeholder "predikat akhir menyusul".
 - `[TBD]` Rincian per kompetensi atau hanya ringkasan.
 - **State**: empty (belum ada hasil), loading.
 - **Terkait**: SPEC §6.6.
@@ -216,18 +229,18 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Tujuan**: upload TSV/CSV profil ASN (tanpa blok nilai).
 - **Layout**: `ImportDropzone` + panel hasil.
 - **Alur**:
-  1. Pilih file TSV/CSV (`[TBD]` format kolom, SPEC §9).
-  2. Parsing & validasi → **pratinjau**: jumlah baris, error per baris (NIP kosong/duplikat, jabatan tak dikenal).
+  1. Pilih file TSV/CSV (`[TBD]` format kolom, SPEC §9). Termasuk diklat terstruktur per jenis (teknis/manajerial/fungsional).
+  2. Parsing & validasi → **pratinjau**: jumlah baris, error per baris (NIP kosong/duplikat). Jabatan tak dikenal → **auto-create** + flag review (bukan error baris, SPEC #32g).
   3. Konfirmasi impor → proses upsert per NIP; tulis riwayat jabatan bila berubah.
-  4. **Ringkasan hasil**: baru / diperbarui / gagal (`StatusBadge`/warna), buat `ImportBatch`.
+  4. **Ringkasan hasil**: baru / diperbarui / gagal (`StatusBadge`/warna), buat `ImportBatch` (status `berhasil`/`sebagian`/`gagal`); banner menautkan ke review jabatan auto-create (`/jabatan/auto`).
 - **State**: idle, memilih file, parsing, error file, pratinjau, selesai.
-- **Terkait**: SPEC §5.8, §6.1.
+- **Terkait**: SPEC §5.7–5.8, §6.1.
 
 ### U2.14 Role Switcher (dev)
 
 - **Tujuan**: berpindah peran (admin/penilai/asn) tanpa login.
 - **Lokasi**: topbar kanan.
-- **Interaksi**: dropdown peran; navigasi menyesuaikan.
+- **Interaksi**: dropdown peran; navigasi menyesuaikan. Role `asn` hanya melihat `/hasil` + "Profil Saya" (→ `/asn/[id]`); navigasi lainnya disembunyikan sesuai matriks peran (SPEC §7).
 - **Terkait**: SPEC §6.7.
 
 ---
@@ -255,7 +268,7 @@ Status (sukses/warning/danger) pakai ramp hijau/amber/merah Tailwind.
 | `ImportDropzone` | seret/unggah TSV/CSV | U2.13 |
 | `Modal` / `ConfirmDialog` | konfirmasi destruktif | aktivasi standar, submit, finalisasi |
 | `StatCard` | kartu statistik dashboard | |
-| `RatingScale` | input skala, 3 varian | label bidang (4 level) / numerik 1–5 / skala diklat-syarat (label tetap) |
+| `RatingScale` | input skala, varian sesuai dimensi | bidang: label 4 level (`KURANG/CUKUP/BAIK/BAIK SEKALI`); manajerial/360: slider 1–5 desimal; diklat: `Sesuai`/`Relevan`/`Tidak Sesuai`/`something wrong`; syarat: set label per item; semua varian + opsi `something wrong` (field alasan) |
 
 `[TBD]` Perpustakaan komponen penuh setelah tahap implementasi.
 
@@ -290,7 +303,6 @@ Urutan bangun UI mengikuti master di **SPEC §8**. Peta UI per milestone:
 
 - Struktur **form menilai** per blok (5 blok) — detail layout final.
 - **Detail tampilan hasil** untuk ASN: rincian per kompetensi atau hanya ringkasan.
-- Skala varian `RatingScale` untuk diklat & syarat (mengikuti nilai skala domain, SPEC §5.12.2–5.12.3).
 - Mekanisme **override** blok manajerial/360 pada form standar (UX).
 - Form impor: penanganan kolom tidak dikenal & baris error.
 - Penempatan halaman hasil per-ASN dalam sitemap.

@@ -36,6 +36,7 @@ Spesifikasi **frontend** (rute, layar, komponen, desain) terpisah di `knowledges
 | 2026-08-07 | **Klarifikasi lanjutan**: skala Manajerial/360 **desimal** diperbolehkan (1–5); perbedaan instrumen Manajerial vs 360 ditetapkan (manajerial = perilaku langsung, 360 = persepsi sekitar, 1 rater utk MVP); **Tingkat Kepentingan tidak memengaruhi penilaian** sekarang (disimpan utk nanti); istilah disatukan (**"Manajerial"** & **"Kelompok Jabatan"**); `kualifikasiPendidikan` **dihapus** (duplikat `pendidikanTerakhir` + `bidangKeilmuan`); `urusanPemerintah` & `ikhtisar` **di Standar**; matching ASN↔jabatan = normalisasi + cocok persis + **auto-create jabatan**; ASN tanpa standar aktif **diblokir saat penugasan**. |
 | 2026-08-07 | Sinkronisasi dokumen (perbaikan inkonsistensi): keputusan #8/#9 & glosarium (hasil Bidang, skala diklat/syarat), §5.11 `skor` bidang (level observasi → nilai ASN), §5.12.2 (tambah `something wrong`), §6.1 (hapus `kualifikasiPendidikan`, sejajarkan dgn §5.7), §6.2, §6.5 (blokir penugasan #32h), §7 (menilai/submit = penilai). |
 | 2026-08-07 | **Terminologi domain disatukan**: 5 kelompok penghasil skor disebut **Dimensi Penilaian** (Bidang, Manajerial, 360, Diklat Kompetensi, Syarat Jabatan); butir yang dinilai per dimensi disebut **Item Penilaian**; "skor kelompok" → **skor dimensi** (anchor §5.0). `kategori` tetap khusus untuk master Kompetensi (`bidang`/`manajerial`/`360`). UI (blok) & DB tidak ikut diubah. |
+| 2026-08-07 | **Urutan `kategoriNilaiSKP` ditetapkan** (`Kurang` < `Cukup` < `Baik` < `Sangat Baik`) utk perbandingan auto item `predikatSKP` (keputusan #30); nilai standar `predikatSKP` = data runtime. |
 
 ---
 
@@ -386,6 +387,10 @@ skor dimensi Syarat = **130**.
 
 Catatan `predikatSKP`: otomatis penuh (tanpa override), membandingkan `kategoriNilaiSKP` ASN vs
 nilai `predikatSKP` standar. `[KEPUTUSAN]`
+
+Urutan `kategoriNilaiSKP` (dipakai utk auto `predikatSKP`, keputusan #30):
+`Kurang` < `Cukup` < `Baik` < `Sangat Baik` — label `Diatas Standar` bila > nilai standar,
+`Sesuai Standar` bila sama, `Dibawah Standar` bila < nilai standar. `[KEPUTUSAN]`
 
 ### 5.12.3 Skor numerik per dimensi — pola dua langkah `[KEPUTUSAN]`
 
