@@ -1,6 +1,6 @@
 # 005 — Web SPA Shell (Vue + Quasar)
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Initial state
 
@@ -22,14 +22,14 @@ Create `apps/web` — a **Vue 3 SPA built with Quasar 2** that becomes the found
 
 ## Definition of done
 
-- [ ] `src/css/quasar.variables.scss` ports the gold/ink/stone tokens from `knowledges/layout.css`; old `layout.css` removed from the monorepo; `AGENTS.md` + `UI-SPEC` U3.1 point to the new token source.
-- [ ] `quasar.config.ts`: `devServer.port: 5173`, `Dark` plugin, brand colors from the tokens.
-- [ ] Quasar component library used throughout (no vendored shadcn/Base UI): `QLayout`/`QDrawer`/`QHeader` shell, `QList` nav, `QMenu` role switcher.
-- [ ] `src/api/client.ts`: fetch client that throws on contract validation failure; types inferred from `@hcdp/contract`.
-- [ ] Route stubs per role (admin / penilai / asn) registered in vue-router with `meta` + `beforeEach` guard.
-- [ ] Dev role-switcher works (switches roles without login; nav adapts per role).
-- [ ] Shell renders and calls `/api/health` through CORS successfully.
-- [ ] `bun run check` (vue-tsc) + `bun run build` (quasar build) pass.
+- [x] `src/css/quasar.variables.scss` ports the gold/ink/stone tokens from `knowledges/layout.css`; old `layout.css` removed from the monorepo; `AGENTS.md` + `UI-SPEC` U3.1 point to the new token source.
+- [x] `quasar.config.ts`: `devServer.port: 5173`, `Dark` plugin, brand colors from the tokens.
+- [x] Quasar component library used throughout (no vendored shadcn/Base UI): `QLayout`/`QDrawer`/`QHeader` shell, `QList` nav, `QMenu` role switcher.
+- [x] `src/api/client.ts`: fetch client that throws on contract validation failure; types inferred from `@hcdp/contract`.
+- [x] Route stubs per role (admin / penilai / asn) registered in vue-router with `meta` + `beforeEach` guard.
+- [x] Dev role-switcher works (switches roles without login; nav adapts per role).
+- [x] Shell renders and calls `/api/health` through CORS successfully.
+- [x] `bun run check` (vue-tsc) + `bun run build` (quasar build) pass.
 
 ## Files
 

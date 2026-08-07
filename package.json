@@ -10,7 +10,7 @@
 	"scripts": {
 		"dev": "bun run --filter './apps/*' dev",
 		"build": "bun run --filter './apps/*' build",
-		"check": "tsc --noEmit -p apps/api/tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json && tsc --noEmit -p packages/domain/tsconfig.json && tsc --noEmit -p packages/contract/tsconfig.json",
+		"check": "tsc --noEmit -p apps/api/tsconfig.json && bun run --filter './apps/web' check && tsc --noEmit -p packages/domain/tsconfig.json && tsc --noEmit -p packages/contract/tsconfig.json",
 		"db:generate": "bun run --filter './apps/api' db:generate",
 		"db:push": "bun run --filter './apps/api' db:push",
 		"db:migrate": "bun run --filter './apps/api' db:migrate",

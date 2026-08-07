@@ -1,0 +1,26 @@
+// Global app styles. Design tokens live in quasar.variables.scss
+// (auto-injected into every SCSS compile by Quasar CLI).
+
+:root {
+	--hcdp-background: $background;
+	--hcdp-foreground: $foreground;
+	--hcdp-card: $card;
+	--hcdp-card-muted: $card-muted;
+	--hcdp-separator: $separator;
+	--hcdp-muted-foreground: $muted-foreground;
+}
+
+html {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+body {
+	background-color: var(--hcdp-background);
+	color: var(--hcdp-foreground);
+}
+
+::selection {
+	background-color: $primary;
+	color: $primary-foreground;
+}

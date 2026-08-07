@@ -1,4 +1,28 @@
 {
 	"name": "@hcdp/web",
-	"private": true
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "quasar dev",
+		"build": "quasar build",
+		"prepare": "quasar prepare",
+		"check": "quasar prepare && vue-tsc --noEmit"
+	},
+	"dependencies": {
+		"@hcdp/contract": "workspace:*",
+		"@hcdp/domain": "workspace:*",
+		"@quasar/extras": "2.0.2",
+		"pinia": "4.0.2",
+		"quasar": "2.24.0",
+		"vue": "3.5.41",
+		"vue-router": "5.2.0",
+		"zod": "^3.25.0"
+	},
+	"devDependencies": {
+		"@quasar/app-vite": "3.5.0",
+		"@quasar/cli": "5.0.5",
+		"typescript": "5.9.3",
+		"vite": "^8.2.0",
+		"vue-tsc": "3.3.9"
+	}
 }

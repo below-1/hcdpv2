@@ -249,8 +249,8 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 
 ### U3.1 Token desain
 
-Satu sumber kebenaran: `apps/web/src/css/quasar.variables.scss` (port dari `knowledges/layout.css`
-— keputusan 2026-08-07: beralih dari Tailwind `@theme` ke variabel SCSS Quasar).
+Satu sumber kebenaran: `apps/web/src/css/quasar.variables.scss` (port dari `knowledges/layout.css`,
+sudah dihapus — keputusan 2026-08-07: beralih dari Tailwind `@theme` ke variabel SCSS Quasar).
 Ramp warna: `gold` (brand primer), `ink` (aksen/hitam hangat), `stone` (netral default).
 
 Semantik Quasar:

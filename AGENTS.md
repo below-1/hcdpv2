@@ -14,7 +14,7 @@ Bun workspace monorepo: `apps/*` (api, web) + `packages/*` (domain, contract). T
 ## Design tokens
 
 The UI theme is defined as design tokens in `apps/web/src/css/quasar.variables.scss` — it is
-the single source of truth (port of the old Tailwind `knowledges/layout.css`). Read it before
+the single source of truth (port of the old Tailwind `knowledges/layout.css`, now removed). Read it before
 writing any UI styles. Web stack is **Vue 3 + Quasar 2** (no Tailwind/React).
 
 - **Raw ramps:** `gold` (primary brand), `ink` (accent/warm black), `stone` (default neutrals),

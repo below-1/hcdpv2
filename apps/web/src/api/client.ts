@@ -1,0 +1,125 @@
+import { z } from 'zod'
+import type { RolePengguna } from '@hcdp/domain'
+import {
+	apiErrorSchema,
+	healthResponseSchema,
+	asnListResponseSchema,
+	asnDetailResponseSchema,
+	jabatanListResponseSchema,
+	jabatanAutoResponseSchema,
+	kelompokJabatanListResponseSchema,
+	kompetensiListResponseSchema,
+	standarListResponseSchema,
+	standarSchema,
+	penggunaMeResponseSchema,
+	sesiListResponseSchema,
+	sesiDetailResponseSchema,
+	penugasanListResponseSchema,
+	assessmentContextSchema,
+	submitResponseSchema
+} from '@hcdp/contract'
+
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
+
+export class ApiError extends Error {
+	constructor(
+		public code: string,
+		message: string,
+		public details?: unknown
+	) {
+		super(message)
+		this.name = 'ApiError'
+	}
+}
+
+export class ContractError extends Error {
+	constructor(
+		message: string,
+		public response: unknown
+	) {
+		super(message)
+		this.name = 'ContractError'
+	}
+}
+
+async function request<T>(path: string, schema: z.ZodType<T>, init: RequestInit = {}, role?: RolePengguna): Promise<T> {
+	const headers = new Headers(init.headers)
+	headers.set('X-Dev-Role', role ?? 'admin')
+	if (init.body !== undefined && !headers.has('Content-Type')) {
+		headers.set('Content-Type', 'application/json')
+	}
+
+	let res: Response
+	try {
+		res = await fetch(`${API_URL}${path}`, { ...init, headers })
+	} catch (err) {
+		throw new ApiError('NETWORK', `Network error calling ${path}`, err)
+	}
+
+	const text = await res.text()
+	const json = text.length > 0 ? safeJson(text) : undefined
+
+	if (!res.ok) {
+		const parsed = apiErrorSchema.safeParse(json)
+		if (parsed.success) {
+			throw new ApiError(parsed.data.error.code, parsed.data.error.message, parsed.data.error.details)
+		}
+		throw new ApiError('HTTP', `HTTP ${res.status} from ${path}`, json)
+	}
+
+	const validated = schema.safeParse(json)
+	if (!validated.success) {
+		throw new ContractError(`Contract validation failed for ${path}`, validated.error.issues)
+	}
+	return validated.data
+}
+
+function safeJson(text: string): unknown {
+	try {
+		return JSON.parse(text)
+	} catch {
+		return text
+	}
+}
+
+export const api = {
+	health: (role?: RolePengguna) => request('/api/health', healthResponseSchema, {}, role),
+	me: (role?: RolePengguna) => request('/api/pengguna/me', penggunaMeResponseSchema, {}, role),
+	asn: {
+		list: (params: { q?: string; jabatanId?: string; page?: number; pageSize?: number } = {}, role?: RolePengguna) => {
+			const qs = new URLSearchParams()
+			for (const [k, v] of Object.entries(params)) {
+				if (v !== undefined && v !== '') qs.set(k, String(v))
+			}
+			const query = qs.toString()
+			return request(`/api/asn${query ? `?${query}` : ''}`, asnListResponseSchema, {}, role)
+		},
+		detail: (id: string, role?: RolePengguna) => request(`/api/asn/${id}`, asnDetailResponseSchema, {}, role)
+	},
+	jabatan: {
+		list: (role?: RolePengguna) => request('/api/jabatan', jabatanListResponseSchema, {}, role),
+		auto: (role?: RolePengguna) => request('/api/jabatan/auto', jabatanAutoResponseSchema, {}, role)
+	},
+	kelompokJabatan: {
+		list: (role?: RolePengguna) => request('/api/kelompok-jabatan', kelompokJabatanListResponseSchema, {}, role)
+	},
+	kompetensi: {
+		list: (role?: RolePengguna) => request('/api/kompetensi', kompetensiListResponseSchema, {}, role)
+	},
+	standar: {
+		list: (role?: RolePengguna) => request('/api/standar', standarListResponseSchema, {}, role),
+		detail: (id: string, role?: RolePengguna) => request(`/api/standar/${id}`, standarSchema, {}, role)
+	},
+	sesi: {
+		list: (role?: RolePengguna) => request('/api/sesi', sesiListResponseSchema, {}, role),
+		detail: (id: string, role?: RolePengguna) => request(`/api/sesi/${id}`, sesiDetailResponseSchema, {}, role)
+	},
+	penugasan: {
+		list: (sesiId: string, role?: RolePengguna) => request(`/api/sesi/${sesiId}/penugasan`, penugasanListResponseSchema, {}, role)
+	},
+	penilaian: {
+		context: (penugasanId: string, role?: RolePengguna) => request(`/api/penugasan/${penugasanId}/penilaian`, assessmentContextSchema, {}, role),
+		submit: (penugasanId: string, role?: RolePengguna) =>
+			request(`/api/penugasan/${penugasanId}/submit`, submitResponseSchema, { method: 'POST' }, role)
+	}
+}
