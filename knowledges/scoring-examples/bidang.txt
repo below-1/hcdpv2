@@ -6,7 +6,7 @@ Dikonversi per kompetensi bidang, lalu dijumlahkan untuk mendapatkan skor kelomp
 
 `KURANG < CUKUP < BAIK < BAIK SEKALI`
 
-Dipakai untuk nilai ASN (level observasi) dan standard (`levelWajib`) pada jabatan.
+Dipakai untuk nilai ASN (level) dan standard (`levelWajib`) pada jabatan.
 
 ## Alur dua langkah
 

@@ -30,6 +30,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 | Tanggal | Perubahan |
 |---|---|
 | 2026-08-06 | Inisialisasi UI-SPEC. Dipisah dari SPEC domain: rute, layar, komponen & desain. Detail penuh untuk 4 layar kompleks (form standar, menilai, impor ASN, finalisasi); sisanya kerangka. |
+| 2026-08-07 | Sinkronisasi dgn keputusan penilaian SPEC #27–#30: skala Bidang 4 level, label hasil (bukan status pemenuhan), skala diklat & syarat tetap, skor kelompok per blok. |
 
 ---
 
@@ -178,11 +179,11 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Akses**: penilai (hanya tugasan miliknya).
 - **Layout**: daftar ASN yang ditugaskan (sidebar/list) + **form penilaian per ASN** (utama). Indikator progres per ASN.
 - **Form per ASN** — 5 blok:
-  1. **Bidang** (8 baris): nama kompetensi, level wajib (dari snapshot, tampil sebagai referensi), `RatingScale` label (`KURANG/CUKUP/BAIK`), status pemenuhan otomatis (`memenuhi`/`melampaui`/`belum memenuhi` — badge warna).
+  1. **Bidang** (8 baris): nama kompetensi, level wajib (dari snapshot, tampil sebagai referensi), `RatingScale` label 4 level (`KURANG/CUKUP/BAIK/BAIK SEKALI`), label otomatis (`Diatas Standar`/`Sesuai Standar`/`Dibawah Standar -1/-2/-3` — badge warna; dapat disesuaikan penilai).
   2. **Manajerial** (8 baris): `RatingScale` numerik 1–5.
   3. **360** (8 baris): `RatingScale` numerik 1–5 (instrumen terpisah — `[TBD]` detail).
-  4. **Diklat Kompetensi** (3 baris): teknis/manajerial/fungsional — tampilkan syarat (daftar/deskripsi) + `skalaNilai` (`[TBD]` skala).
-  5. **Syarat Jabatan** (5 baris): tampilkan syarat + data ASN terkait (pangkat, pendidikan, dsb.) + `skalaNilai` (`[TBD]` skala) + catatan opsional.
+  4. **Diklat Kompetensi** (3 baris): teknis/manajerial/fungsional — tampilkan syarat (daftar/deskripsi) + `skalaNilai` (`Sesuai`/`Relevan`/`Tidak Sesuai`; `empty` bila syarat kosong).
+  5. **Syarat Jabatan** (5 baris): tampilkan syarat + data ASN terkait (pangkat, pendidikan, dsb.) + `skalaNilai` (per item manual/auto, lihat SPEC §5.12.2) + catatan opsional.
 - **Interaksi**:
   - Simpan draf (autosave atau tombol) — belum final.
   - **Submit** → `ConfirmDialog`; setelah submit tidak bisa diubah kecuali admin membuka kembali (`[USULAN]`).
@@ -195,7 +196,7 @@ dokumen ini **mereferensikan** SPEC.md, tidak menduplikasi definisi.
 - **Tujuan**: admin menutup sesi agar hasil terlihat ASN.
 - **Akses**: admin; hanya saat status `menunggu_finalisasi`.
 - **Layout**: ringkasan sesi + tabel ringkasan hasil per ASN (status tiap blok) + aksi finalisasi.
-- **Konten**: per ASN — ringkasan status pemenuhan (bidang), rata-rata/skor manajerial & 360 (`[TBD]` agregasi), skala diklat & syarat.
+- **Konten**: per ASN — ringkasan label bidang, skor kelompok manajerial & 360 (jumlah `nilaiKonversi` per kompetensi), skor diklat & syarat.
 - **Aksi**: "Finalisasi Sesi" → `ConfirmDialog` → status `selesai`; ASN dapat melihat hasil.
 - **State**: empty (belum semua disubmit → info), loading.
 - **Terkait**: SPEC §5.9, §6.5.
@@ -254,7 +255,7 @@ Status (sukses/warning/danger) pakai ramp hijau/amber/merah Tailwind.
 | `ImportDropzone` | seret/unggah TSV/CSV | U2.13 |
 | `Modal` / `ConfirmDialog` | konfirmasi destruktif | aktivasi standar, submit, finalisasi |
 | `StatCard` | kartu statistik dashboard | |
-| `RatingScale` | input skala, 3 varian | label bidang / numerik 1–5 / skala diklat-syarat `[TBD]` |
+| `RatingScale` | input skala, 3 varian | label bidang (4 level) / numerik 1–5 / skala diklat-syarat (label tetap) |
 
 `[TBD]` Perpustakaan komponen penuh setelah tahap implementasi.
 
@@ -289,7 +290,7 @@ Urutan bangun UI mengikuti master di **SPEC §8**. Peta UI per milestone:
 
 - Struktur **form menilai** per blok (5 blok) — detail layout final.
 - **Detail tampilan hasil** untuk ASN: rincian per kompetensi atau hanya ringkasan.
-- Skala varian `RatingScale` untuk diklat & syarat (mengikuti nilai skala domain, SPEC §9).
+- Skala varian `RatingScale` untuk diklat & syarat (mengikuti nilai skala domain, SPEC §5.12.2–5.12.3).
 - Mekanisme **override** blok manajerial/360 pada form standar (UX).
 - Form impor: penanganan kolom tidak dikenal & baris error.
 - Penempatan halaman hasil per-ASN dalam sitemap.

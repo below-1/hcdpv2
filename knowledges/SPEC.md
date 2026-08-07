@@ -34,6 +34,7 @@ Spesifikasi **frontend** (rute, layar, komponen, desain) terpisah di `knowledges
 | 2026-08-07 | **Pola Syarat Jabatan**: 5 item dgn **bobot berbeda** (max kelompok 130). Pengalaman & Bidang Ilmu = **manual** (semantik, tanpa override): `Sesuai`/`Relevan`/`Tidak Sesuai` → `25/15/5`. Pangkat & Jenjang Pendidikan = **auto + override**: `Lebih Tinggi`/`Sesuai`/`Lebih Rendah` → `30/20/10` & `20/15/10`. Predikat SKP = **auto penuh tanpa override**: `Diatas`/`Sesuai`/`Dibawah Standar` → `30/20/10`. `something wrong` **ikut else → nilai terendah**; standard kosong **ikut else** (bukan 0). |
 | 2026-08-07 | **Skema nilai standard**: `KelompokKompetensi` (5.1.1) resmi memuat `nilaiStandard` (default per kelompok); master kompetensi Manajerial & 360 **terpisah** (baris per kategori, daftar saat ini identik, dapat berevolusi mandiri). Nilai aktual `levelWajib` & `nilaiStandard` = **data runtime** (diisi admin per jabatan), bukan TBD spec. |
 | 2026-08-07 | **Klarifikasi lanjutan**: skala Manajerial/360 **desimal** diperbolehkan (1–5); perbedaan instrumen Manajerial vs 360 ditetapkan (manajerial = perilaku langsung, 360 = persepsi sekitar, 1 rater utk MVP); **Tingkat Kepentingan tidak memengaruhi penilaian** sekarang (disimpan utk nanti); istilah disatukan (**"Manajerial"** & **"Kelompok Jabatan"**); `kualifikasiPendidikan` **dihapus** (duplikat `pendidikanTerakhir` + `bidangKeilmuan`); `urusanPemerintah` & `ikhtisar` **di Standar**; matching ASN↔jabatan = normalisasi + cocok persis + **auto-create jabatan**; ASN tanpa standar aktif **diblokir saat penugasan**. |
+| 2026-08-07 | Sinkronisasi dokumen (perbaikan inkonsistensi): keputusan #8/#9 & glosarium (hasil Bidang, skala diklat/syarat), §5.11 `skor` bidang (level observasi → nilai ASN), §5.12.2 (tambah `something wrong`), §6.1 (hapus `kualifikasiPendidikan`, sejajarkan dgn §5.7), §6.2, §6.5 (blokir penugasan #32h), §7 (menilai/submit = penilai). |
 
 ---
 
@@ -68,7 +69,7 @@ Detail layar, navigasi, komponen & desain UI dijelaskan di `knowledges/UI-SPEC.m
 | Kompetensi | Butir kemampuan yang dinilai, ber-kategori `bidang` / `manajerial` / `360`. |
 | Diklat Kompetensi | Blok standar untuk tiap jenis diklat (`teknis` / `manajerial` / `fungsional`); tiap jenis berupa **daftar** diklat ATAU **deskripsi** kebutuhan, plus tingkat kepentingan. |
 | Syarat Jabatan | Blok standar berisi syarat: Pengalaman Jabatan, Pangkat Minimal, Jenjang Pendidikan Minimal, Bidang Ilmu, Predikat Nilai SKP. |
-| Penilaian Diklat/Syarat | Penilaian blok diklat & syarat memakai output **berskala** (`sesuai` / `kurang` / `sangat baik`, dst.) — bukan ya/tidak. |
+| Penilaian Diklat/Syarat | Penilaian blok diklat & syarat memakai output **berskala** (bukan ya/tidak): diklat `Sesuai`/`Relevan`/`Tidak Sesuai`; syarat per-item (keputusan #29/#30). |
 | Sesi Penilaian | Satu putaran penilaian untuk sekelompok ASN. |
 | Penugasan | Kaitan satu ASN ke dalam sesi (termasuk snapshot standar yang dipakai). |
 | Penilai (assessor) | Pengguna yang menilai ASN dalam sesi (1 ASN : 1 penilai). `[KEPUTUSAN]` |
@@ -88,8 +89,8 @@ Detail layar, navigasi, komponen & desain UI dijelaskan di `knowledges/UI-SPEC.m
 | 5 | Satu standar aktif per jabatan; versi lama disimpan sebagai riwayat. | `[KEPUTUSAN]` |
 | 6 | Sesi mengunci **snapshot** versi standar saat penugasan dibuat. | `[KEPUTUSAN]` |
 | 7 | Penilaian dilakukan **di dalam aplikasi** oleh penilai (bukan impor nilai). | `[KEPUTUSAN]` |
-| 8 | Hasil per kompetensi **bidang** = **perbandingan level observasi vs level wajib** standar → `memenuhi` / `melampaui` / `belum memenuhi`. | `[KEPUTUSAN]` |
-| 9 | Blok **diklat & syarat jabatan dinilai dengan output berskala** (`sesuai` / `kurang` / `sangat baik`, dst.), bukan ya/tidak. Skala pasti `[TBD]`. | `[KEPUTUSAN]` |
+| 8 | Hasil per kompetensi **bidang** = perbandingan nilai ASN (level `KURANG`/`CUKUP`/`BAIK`/`BAIK SEKALI`) vs `levelWajib` → **label** `Diatas Standar` / `Sesuai Standar` / `Dibawah Standar -1/-2/-3` (pola dua langkah, lihat #28). | `[KEPUTUSAN]` |
+| 9 | Blok **diklat & syarat jabatan dinilai dengan output berskala** (bukan ya/tidak): diklat `Sesuai`/`Relevan`/`Tidak Sesuai` (lihat #29); syarat per-item (lihat #30). | `[KEPUTUSAN]` |
 | 10 | Penilaian kompetensi dalam **3 blok**: `bidang` (per standar), `manajerial` & `360` (default Kelompok Jabatan, override per jabatan). | `[KEPUTUSAN]` |
 | 11 | Alur hasil: penilai submit → **admin finalisasi** → ASN melihat. | `[KEPUTUSAN]` |
 | 12 | Tanpa auth untuk MVP; **role switcher** khusus dev. | `[KEPUTUSAN]` |
@@ -321,7 +322,7 @@ dibandingkan dgn `nilaiStandard` per kompetensi (pola dua langkah, lihat 5.12.3)
 | penugasanId | FK → Penugasan | |
 | kompetensiId | FK → Kompetensi | |
 | kategori | enum | `bidang` / `manajerial` / `360` (cermin kategori kompetensi) |
-| skor | float | nilai input (`manajerial`, `360`): skala 1–5, desimal diperbolehkan; `bidang`: level observasi (`KURANG`/`CUKUP`/`BAIK`/`BAIK SEKALI`) `[KEPUTUSAN]` |
+| skor | float | nilai input (`manajerial`, `360`): skala 1–5, desimal diperbolehkan; `bidang`: nilai ASN (level `KURANG`/`CUKUP`/`BAIK`/`BAIK SEKALI`) `[KEPUTUSAN]` |
 | label | enum | label final, otomatis dari perbandingan lalu dapat di-override penilai. `bidang`: `Diatas Standar` / `Sesuai Standar` / `Dibawah Standar -1/-2/-3`; `manajerial`/`360`: `Diatas Standar` / `Sesuai Standar` / `Dibawah Standar`. Plus `something wrong` (status validitas) utk semua `[KEPUTUSAN]` |
 | nilaiKonversi | float | angka hasil konversi label final (`bidang`: 3/2.5/2/1.5/1/0; `manajerial`/`360`: 4/3/1/0) `[KEPUTUSAN]` |
 
@@ -356,7 +357,7 @@ Label per item (keputusan #30): `pengalaman` & `bidangIlmu` **manual** (tanpa ov
 |---|---|---|
 | penugasanId | FK → Penugasan | |
 | item | enum | `pengalaman`, `pangkat`, `jenjangPendidikan`, `bidangIlmu`, `predikatSKP` |
-| skalaNilai | enum | per item: `pengalaman`/`bidangIlmu`: `Sesuai`/`Relevan`/`Tidak Sesuai`; `pangkat`/`jenjangPendidikan`: `Lebih Tinggi`/`Sesuai`/`Lebih Rendah`; `predikatSKP`: `Diatas Standar`/`Sesuai Standar`/`Dibawah Standar` `[KEPUTUSAN]` |
+| skalaNilai | enum | per item: `pengalaman`/`bidangIlmu`: `Sesuai`/`Relevan`/`Tidak Sesuai`; `pangkat`/`jenjangPendidikan`: `Lebih Tinggi`/`Sesuai`/`Lebih Rendah`; `predikatSKP`: `Diatas Standar`/`Sesuai Standar`/`Dibawah Standar`; plus `something wrong` (data tidak sah) utk semua item `[KEPUTUSAN]` |
 | nilaiKonversi | float | angka hasil konversi `skalaNilai` (25/15/5; 30/20/10; 20/15/10; 30/20/10) `[KEPUTUSAN]` |
 | catatan | text | opsional |
 
@@ -434,9 +435,9 @@ Formula gabungan antar-kelompok → **predikat akhir** `[TBD]`.
 ### 6.1 Impor ASN (Admin)
 
 1. Admin membuka halaman impor, memilih file **TSV/CSV** (format runtime; detail kolom `[TBD]`).
-2. Sistem mem-parse baris → field profil ASN: nip, nama, pangkat, golongan, jabatan, jenis
-   jabatan, pendidikan, bidang keilmuan, unit, diklat (terstruktur per jenis: teknis /
-   manajerial / fungsional), pengalaman, kualifikasi pendidikan, kategoriNilaiSKP,
+2. Sistem mem-parse baris → field profil ASN (sesuai §5.7): nip, nama, pangkat, golonganRuang,
+   jabatan, jenisJabatan, pendidikanTerakhir, bidangKeilmuan, unitOrganisasi, diklat
+   (terstruktur per jenis: teknis / manajerial / fungsional), pengalaman, kategoriNilaiSKP,
    predikatKinerja. **Tanpa blok nilai.**
 3. Upsert per NIP; jika jabatan berubah dari catatan terakhir → tulis `ASN_JabatanHistory`.
 4. Tampilkan ringkasan: baru / diperbarui / gagal. Buat `ImportBatch`.
@@ -448,7 +449,7 @@ Formula gabungan antar-kelompok → **predikat akhir** `[TBD]`.
 ### 6.2 Kelola Kelompok Jabatan (Admin)
 
 - Daftar kelompok jabatan beserta set default kompetensi Manajerial & 360.
-- `[TBD]` Sejauh mana CRUD; apakah default bisa diedit langsung.
+- `[TBD]` Sejauh mana CRUD kelompok jabatan; set default kompetensi dapat diedit langsung (lihat UI-SPEC U2.4).
 
 ### 6.3 Kelola Jabatan (Admin)
 
@@ -473,7 +474,7 @@ Formula gabungan antar-kelompok → **predikat akhir** `[TBD]`.
 2. Admin tugaskan ASN ke sesi (dan penilai). Saat penugasan dibuat, **snapshot** standar
    diambil dari jabatan ASN → `standarSnapshotId`.
 3. Penilai menilai; untuk tiap ASN:
-   - **Bidang**: tiap kompetensi → `skor` (level observasi); label & angka dihitung otomatis (bisa disesuaikan penilai).
+   - **Bidang**: tiap kompetensi → `skor` (nilai ASN level); label & angka dihitung otomatis (bisa disesuaikan penilai).
    - **Manajerial** & **360**: tiap kompetensi → `skor` (1–5); label & angka dihitung otomatis (bisa di-override penilai).
    - **Diklat Kompetensi**: tiap jenis (teknis/manajerial/fungsional) → `skalaNilai` (`Sesuai`/`Relevan`/`Tidak Sesuai`/`empty`).
    - **Syarat Jabatan**: tiap item → `skalaNilai` (per item: manual/auto, override per item; predikat auto penuh).
@@ -481,7 +482,7 @@ Formula gabungan antar-kelompok → **predikat akhir** `[TBD]`.
 5. Semua penugasan disubmit → sesi masuk `menunggu_finalisasi`.
 6. Admin finalisasi → hasil terlihat ASN. Sesi `selesai`.
 
-`[TBD]` Bagaimana jika ASN tidak punya standar aktif saat ditugaskan.
+Catatan: ASN tanpa standar aktif → penugasan diblokir hingga standar aktif (keputusan #32h).
 
 ### 6.6 Melihat Hasil (ASN)
 
@@ -502,8 +503,8 @@ Formula gabungan antar-kelompok → **predikat akhir** `[TBD]`.
 | Impor ASN | ✔ | — | — |
 | Kelola kelompok jabatan, jabatan & standar | ✔ | baca | — |
 | Buat/atur sesi, tugaskan | ✔ | — | — |
-| Menilai (bidang, manajerial, 360, diklat, syarat) | ✔ | ✔ (tugasan) | — |
-| Submit penilaian | ✔ | ✔ (tugasan) | — |
+| Menilai (bidang, manajerial, 360, diklat, syarat) | — | ✔ (tugasan) | — |
+| Submit penilaian | — | ✔ (tugasan) | — |
 | Finalisasi hasil | ✔ | — | — |
 | Lihat hasil sesi | ✔ | ✔ | ✔ (dirinya) |
 
