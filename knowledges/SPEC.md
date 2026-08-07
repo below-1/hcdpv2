@@ -32,6 +32,8 @@ Spesifikasi **frontend** (rute, layar, komponen, desain) terpisah di `knowledges
 | 2026-08-07 | **Pola Bidang**: bandingkan `nilai ASN` vs `levelWajib` memakai **skala level 4 tingkat** (`KURANG < CUKUP < BAIK < BAIK SEKALI`) → **label** `Diatas Standar` / `Sesuai Standar` / `Dibawah Standar -1/-2/-3` (tier asimetris; di atas satu label), lalu **label → angka** (`Diatas→3`, `Sesuai→2.5`, `Dibawah -1→2`, `-2→1.5`, `-3→1`, `something wrong→0`). Otomatis dahulu, penilai **menyesuaikan label**; `statusPemenuhan` & `levelObservasi` **ditiadakan** (disatukan ke `label` + `nilaiKonversi`). |
 | 2026-08-07 | **Pola Diklat**: perbandingan **manual oleh penilai** (daftar diklat ASN vs syarat standard per jenis, **subjektif**) → satu label per jenis; angka diturunkan dari label. Label `Sesuai`/`Relevan`/`Tidak Sesuai` → `4/3/1`; `something wrong` ikut **else → 1** (tanpa cabang validitas); standard kosong utk suatu jenis → label `empty` → `0` (turunan standar, bukan pilihan penilai). Tidak ada perhitungan otomatis & tanpa override. |
 | 2026-08-07 | **Pola Syarat Jabatan**: 5 item dgn **bobot berbeda** (max kelompok 130). Pengalaman & Bidang Ilmu = **manual** (semantik, tanpa override): `Sesuai`/`Relevan`/`Tidak Sesuai` → `25/15/5`. Pangkat & Jenjang Pendidikan = **auto + override**: `Lebih Tinggi`/`Sesuai`/`Lebih Rendah` → `30/20/10` & `20/15/10`. Predikat SKP = **auto penuh tanpa override**: `Diatas`/`Sesuai`/`Dibawah Standar` → `30/20/10`. `something wrong` **ikut else → nilai terendah**; standard kosong **ikut else** (bukan 0). |
+| 2026-08-07 | **Skema nilai standard**: `KelompokKompetensi` (5.1.1) resmi memuat `nilaiStandard` (default per kelompok); master kompetensi Manajerial & 360 **terpisah** (baris per kategori, daftar saat ini identik, dapat berevolusi mandiri). Nilai aktual `levelWajib` & `nilaiStandard` = **data runtime** (diisi admin per jabatan), bukan TBD spec. |
+| 2026-08-07 | **Klarifikasi lanjutan**: skala Manajerial/360 **desimal** diperbolehkan (1–5); perbedaan instrumen Manajerial vs 360 ditetapkan (manajerial = perilaku langsung, 360 = persepsi sekitar, 1 rater utk MVP); **Tingkat Kepentingan tidak memengaruhi penilaian** sekarang (disimpan utk nanti); istilah disatukan (**"Manajerial"** & **"Kelompok Jabatan"**); `kualifikasiPendidikan` **dihapus** (duplikat `pendidikanTerakhir` + `bidangKeilmuan`); `urusanPemerintah` & `ikhtisar` **di Standar**; matching ASN↔jabatan = normalisasi + cocok persis + **auto-create jabatan**; ASN tanpa standar aktif **diblokir saat penugasan**. |
 
 ---
 
@@ -109,6 +111,8 @@ Detail layar, navigasi, komponen & desain UI dijelaskan di `knowledges/UI-SPEC.m
 | 28 | Penilaian **Bidang** memakai **pola dua langkah** dgn **skala level 4 tingkat** (`KURANG < CUKUP < BAIK < BAIK SEKALI`) untuk nilai ASN & `levelWajib`: (1) bandingkan peringkat → **label** `Diatas Standar` / `Sesuai Standar` / `Dibawah Standar -1/-2/-3` (tier **asimetris**: di atas standard satu label; di bawah dibedakan -1/-2/-3); (2) label → angka (`Diatas→3`, `Sesuai→2.5`, `Dibawah -1→2`, `-2→1.5`, `-3→1`, `something wrong→0`). Penilai dapat **menyesuaikan label** hasil otomatis. `statusPemenuhan` & `levelObservasi` **ditiadakan** — disatukan ke `label` + `nilaiKonversi`. | `[KEPUTUSAN]` |
 | 29 | Penilaian **Diklat**: penilai **membandingkan manual** daftar diklat ASN (diimpor) vs syarat standard per jenis (`teknis` / `manajerial` / `fungsional`) dan menetapkan **satu label secara subjektif**; angka diturunkan dari label (`Sesuai`→`4`, `Relevan`→`3`, `Tidak Sesuai`→`1`). Tanpa perhitungan otomatis & tanpa override. `something wrong` **ikut else → `1`** (tanpa cabang validitas terpisah). Standard **kosong** utk suatu jenis → label `empty` → `0` (turunan standar, bukan pilihan penilai). `Tingkat Kepentingan` tidak memengaruhi label per jenis. | `[KEPUTUSAN]` |
 | 30 | Penilaian **Syarat Jabatan** (5 item, **bobot berbeda**, max kelompok **130**): Pengalaman & Bidang Ilmu = **manual** (semantik, tanpa override): `Sesuai`/`Relevan`/`Tidak Sesuai` → `25/15/5`. Pangkat & Jenjang Pendidikan = **auto + override** (bandingkan `golonganRuang`/`pendidikanTerakhir` vs syarat): `Lebih Tinggi`/`Sesuai`/`Lebih Rendah` → `30/20/10` & `20/15/10`. Predikat SKP = **auto penuh tanpa override** (bandingkan `kategoriNilaiSKP` vs `predikatSKP`): `Diatas`/`Sesuai`/`Dibawah Standar` → `30/20/10`. `something wrong` **ikut else → nilai terendah** (5/10); standard **kosong** juga **ikut else** (bukan 0). | `[KEPUTUSAN]` |
+| 31 | **Skema nilai standard**: `nilaiStandard` default per Kelompok Jabatan disimpan di **`KelompokKompetensi`** (5.1.1); `StandarKompetensiOverride` (5.6) meng-override-nya per jabatan. Master kompetensi **Manajerial & 360 terpisah** (baris master per kategori; daftar saat ini identik, dapat berevolusi mandiri). Nilai aktual `levelWajib` & `nilaiStandard` adalah **data runtime** (diisi admin per jabatan saat membangun Standar) — bukan TBD spec. | `[KEPUTUSAN]` |
+| 32 | **Klarifikasi penilaian & model**: (a) skala Manajerial/360 **1–5, desimal diperbolehkan**; (b) **perbedaan instrumen** Manajerial (perilaku manajerial langsung) vs 360 (persepsi sekitar; 1 rater utk MVP) dgn item & `nilaiStandard` terpisah; (c) **Tingkat Kepentingan tidak memengaruhi penilaian** sekarang — disimpan utk keperluan nanti (agregasi); (d) istilah disatukan: **"Manajerial"** (bukan "Kepemimpinan") & **"Kelompok Jabatan"**; (e) `kualifikasiPendidikan` **dihapus** (duplikat `pendidikanTerakhir` + `bidangKeilmuan`); (f) `urusanPemerintah` & `ikhtisar` berada di **Standar**; (g) matching ASN↔jabatan: **normalisasi + cocok persis**, tidak ditemukan → **auto-create** jabatan; (h) ASN tanpa standar aktif → **penugasan diblokir** hingga standar aktif. | `[KEPUTUSAN]` |
 
 ---
 
@@ -139,8 +143,17 @@ Manajerial & 360. `[KEPUTUSAN]`
 | id | uuid | PK |
 | nama | string | mis. `Pelaksana`, `Ahli Pertama`, `Ahli Muda`, `Ahli Madya` |
 
-Set default kompetensi Manajerial & 360 diwakili relasi ke tabel `KelompokKompetensi`
-(setiap kelompok × kompetensi × kategori). `[USULAN]`
+#### 5.1.1 KelompokKompetensi (set default Manajerial & 360 per kelompok) `[KEPUTUSAN]`
+
+Set default kompetensi Manajerial & 360 per Kelompok Jabatan, beserta `nilaiStandard` tiap
+kompetensi. Manajerial & 360 **terpisah** (master & nilai masing-masing, keputusan #31).
+
+| Field | Tipe | Keterangan |
+|---|---|---|
+| kelompokJabatanId | FK → Kelompok Jabatan | |
+| kompetensiId | FK → Kompetensi | kategori `manajerial` / `360` |
+| kategori | enum | `manajerial` / `360` |
+| nilaiStandard | float | nilai default perbandingan (skala 1–5, desimal diperbolehkan) `[KEPUTUSAN]` |
 
 ### 5.2 Jabatan
 
@@ -153,7 +166,7 @@ Identitas jabatan (stabil). Konten profil berada di Standar.
 | nama | string | Nama Jabatan (mis. `Analis Layanan Umum`) |
 | kelompokJabatanId | FK → Kelompok Jabatan | `[KEPUTUSAN]` |
 
-`[TBD]` Apakah `urusan pemerintah` & `ikhtisar/tugas` berada di Jabatan (stabil) atau di Standar (per versi).
+`urusanPemerintah` & `ikhtisar/tugas` berada di **Standar** (per versi). `[KEPUTUSAN]`
 
 ### 5.3 Standar (satu baris per versi)
 
@@ -198,7 +211,7 @@ Butir kemampuan yang dinilai, dikelompokkan **kategori**:
 |---|---|---|
 | `bidang` | 8 kompetensi teknis: Penguasaan regulasi, Teknologi informasi, Konsep surat/naskah dinas, Keterampilan menulis, Ketelitian/detail, Kerapihan bekerja, Kemandirian, Multitasking | per-jabatan (level wajib di Standar) |
 | `manajerial` | Berpikir Analitis, Adaptasi terhadap Perubahan, Integritas, Keuletan, Inisiatif, Kerja Sama, Berorientasi Pada Pelayanan, Interaksi Sosial | default per **Kelompok Jabatan**, override per jabatan |
-| `360` | (saat ini daftarnya sama dgn manajerial) | default per **Kelompok Jabatan**, override per jabatan |
+| `360` | (saat ini daftarnya sama dgn manajerial) | default per **Kelompok Jabatan**, override per jabatan; baris master **terpisah** per kategori (duplikasi sengaja agar dapat berevolusi mandiri, keputusan #31) |
 
 | Field | Tipe | Keterangan |
 |---|---|---|
@@ -207,9 +220,16 @@ Butir kemampuan yang dinilai, dikelompokkan **kategori**:
 | kode | int | urutan dalam kategori |
 | nama | string | |
 
-`[TBD]` Apakah daftar `manajerial` & `360` berbagi baris master yang sama (dua instrumen) atau salinan terpisah.
+Master `manajerial` & `360` **terpisah** (keputusan #31): salinan baris sendiri per kategori,
+daftar saat ini identik, dapat berevolusi mandiri.
 
-`[TBD]` Level wajib / ambang untuk blok Manajerial & 360 (belum diputuskan).
+**Perbedaan instrumen** (keputusan #32): instrumen Manajerial menilai perilaku manajerial
+langsung oleh penilai; instrumen 360 menilai persepsi dari sudut pandang sekitar (multi-sumber
+dalam konsep umum; utk MVP dinilai 1 rater = penilai, keputusan #24) dgn item & `nilaiStandard`
+terpisah.
+
+Level wajib / ambang blok Manajerial & 360: model perbandingan `nilai ASN` vs `nilaiStandard`
+per kompetensi (keputusan #27); nilai aktual = data runtime (keputusan #31).
 
 ### 5.5 StandarKompetensi (level wajib per kompetensi bidang per standar)
 
@@ -221,13 +241,14 @@ Butir kemampuan yang dinilai, dikelompokkan **kategori**:
 
 ### 5.6 StandarKompetensiOverride (override Manajerial/360 per standar)
 
-Bila standar sebuah jabatan **meng-override** set default kelompoknya.
+Bila standar sebuah jabatan **meng-override** set default kelompoknya (`KelompokKompetensi`,
+5.1.1). `nilaiStandard` di sini menggantikan nilai default kelompok untuk kompetensi tsb.
 
 | Field | Tipe | Keterangan |
 |---|---|---|
 | standarId | FK → Standar | |
 | kompetensiId | FK → Kompetensi | kategori `manajerial` / `360` |
-| nilaiStandard | float | ambang perbandingan (skala 1–5), per kompetensi `[KEPUTUSAN]` |
+| nilaiStandard | float | ambang perbandingan (skala 1–5, desimal diperbolehkan), per kompetensi `[KEPUTUSAN]` |
 
 ### 5.7 ASN
 
@@ -239,15 +260,14 @@ Bila standar sebuah jabatan **meng-override** set default kelompoknya.
 | pangkat | string | mis. `Penata Muda` |
 | golonganRuang | string | mis. `IIIb` |
 | jabatanId | FK → Jabatan | Jabatan saat ini (baris impor terakhir) |
-| jenisJabatan | string | kategori jabatan (vocab sama dgn Kelompok Jabatan) `[USULAN]` |
+| jenisJabatan | string | kategori jabatan (vocab **Kelompok Jabatan**) `[KEPUTUSAN]` |
 | pendidikanTerakhir | string | mis. `S2`, `S1/D4`, `SMA Sederajat` |
 | bidangKeilmuan | string | |
 | unitOrganisasi | string | hanya info, tanpa grouping `[KEPUTUSAN]` |
 | diklatTeknis | string[] | riwayat diklat teknis (terstruktur per jenis) `[KEPUTUSAN]` |
-| diklatManajerial | string[] | riwayat diklat manajerial/kepemimpinan `[KEPUTUSAN]` |
+| diklatManajerial | string[] | riwayat diklat manajerial (istilah disatukan: "Manajerial") `[KEPUTUSAN]` |
 | diklatFungsional | string[] | riwayat diklat fungsional `[KEPUTUSAN]` |
 | pengalamanJabatan | string | |
-| kualifikasiPendidikan | string | jenjang + bidang (referensi) |
 | kategoriNilaiSKP | enum | `Baik` / `Sangat Baik` / … (diimpor) `[KEPUTUSAN]` |
 | predikatKinerja | enum | `Sesuai Ekspektasi` / `Diatas Ekspektasi` / … (diimpor) `[KEPUTUSAN]` |
 | createdAt / updatedAt | datetime | |
@@ -301,7 +321,7 @@ dibandingkan dgn `nilaiStandard` per kompetensi (pola dua langkah, lihat 5.12.3)
 | penugasanId | FK → Penugasan | |
 | kompetensiId | FK → Kompetensi | |
 | kategori | enum | `bidang` / `manajerial` / `360` (cermin kategori kompetensi) |
-| skor | float | nilai input (`manajerial`, `360`): skala 1–5; `bidang`: level observasi (`KURANG`/`CUKUP`/`BAIK`/`BAIK SEKALI`) `[KEPUTUSAN]` |
+| skor | float | nilai input (`manajerial`, `360`): skala 1–5, desimal diperbolehkan; `bidang`: level observasi (`KURANG`/`CUKUP`/`BAIK`/`BAIK SEKALI`) `[KEPUTUSAN]` |
 | label | enum | label final, otomatis dari perbandingan lalu dapat di-override penilai. `bidang`: `Diatas Standar` / `Sesuai Standar` / `Dibawah Standar -1/-2/-3`; `manajerial`/`360`: `Diatas Standar` / `Sesuai Standar` / `Dibawah Standar`. Plus `something wrong` (status validitas) utk semua `[KEPUTUSAN]` |
 | nilaiKonversi | float | angka hasil konversi label final (`bidang`: 3/2.5/2/1.5/1/0; `manajerial`/`360`: 4/3/1/0) `[KEPUTUSAN]` |
 
@@ -506,21 +526,20 @@ Formula gabungan antar-kelompok → **predikat akhir** `[TBD]`.
 
 ## 9. Daftar TBD (akan ditentukan kemudian)
 
-- Nilai lengkap **skala level** (penyediaan dari user): vocab `KURANG/CUKUP/BAIK/BAIK SEKALI` utk `levelWajib` & nilai observasi Bidang sudah ditetapkan (keputusan #28); nilai `levelWajib` pasti per kompetensi masih `[TBD]`.
-- **Skala ganda** (label level utk Bidang vs numerik 1–5 utk Manajerial/360): **dipertahankan** (keputusan #28); nilai standard Manajerial/360 (`nilaiStandard`) masih `[TBD]`.
+- **Skala level** Bidang (`KURANG/CUKUP/BAIK/BAIK SEKALI`) ditetapkan (keputusan #28); nilai aktual `levelWajib` = **data runtime** (diisi admin per jabatan).
+- **Skala ganda** (label level utk Bidang vs numerik utk Manajerial/360): **dipertahankan**; skala Manajerial/360 **1–5, desimal diperbolehkan** (keputusan #32); nilai aktual `nilaiStandard` = **data runtime**.
 - **Skala output** blok diklat (`Sesuai`/`Relevan`/`Tidak Sesuai` → 4/3/1, `empty`→0) & **syarat jabatan** (per item, keputusan #30) sudah ditetapkan.
-- **Ambang / level wajib** untuk blok **manajerial** & **360**: model sudah diputuskan (bandingkan `nilai ASN` vs `nilaiStandard` per kompetensi, keputusan #27); nilai `nilaiStandard` pasti per kompetensi masih `[TBD]`.
-- **Perbedaan konsep instrumen** Manajerial vs **360** (sama-sama dinilai 1 rater = penilai) — detail.
-- Item **Syarat Jabatan** mana yang memakai **Tingkat Kepentingan** (referensi TSV: pendidikan & pengalaman).
-- Istilah "Diklat **Kepemimpinan**" (file ASN) vs "Diklat **Manajerial**" (standar) — perlu disamakan.
-- Formula **agregasi akhir**: skor per kelompok sudah ditentukan (jumlah per kelompok); gabungan antar-kelompok → **predikat akhir** masih `[TBD]`.
-- Tabel konversi **label → nilai numerik** per kelompok (nilai pasti `[TBD]`; contoh per kelompok di `knowledges/scoring-examples/`).
-- Format **file impor ASN** yang persis (kolom TSV/CSV, delimiter, urutan); butuh contoh file nyata.
-- Matching ASN↔jabatan: join via nama jabatan? Kode? Toleransi salah ketik?
-- Penyamaan vocabulary `Jenis Jabatan` (ASN) vs `Kelompok Jabatan` (jabatan).
-- `Kualifikasi Pendidikan` di file tampak duplikat `Pendidikan Terakhir` — perlu konfirmasi.
-- Apakah daftar kompetensi `manajerial` & `360` berbagi baris master yang sama.
-- Penanganan ASN tanpa standar aktif.
-- Peran `urusan pemerintah` & `ikhtisar` — di Jabatan atau di Standar.
-- Autentikasi & pembuatan akun pengguna (penilai/ASN).
-- Periode sesi (tahun/semester) dan kapasitas data (paginasi).
+- **Ambang Manajerial/360**: model perbandingan `nilai ASN` vs `nilaiStandard` (keputusan #27); skema default/override (keputusan #31); nilai aktual = **data runtime**.
+- **Perbedaan instrumen** Manajerial vs 360: **ditetapkan** (keputusan #32) — manajerial = perilaku langsung, 360 = persepsi sekitar (1 rater utk MVP).
+- **Tingkat Kepentingan** (diklat & syarat): **tidak memengaruhi penilaian** sekarang (keputusan #32); disimpan utk keperluan nanti (agregasi).
+- **Terminologi disatukan** (keputusan #32): "Diklat **Manajerial**" & **"Kelompok Jabatan"**.
+- `kualifikasiPendidikan` **dihapus** — duplikat `pendidikanTerakhir` + `bidangKeilmuan` (keputusan #32).
+- `urusanPemerintah` & `ikhtisar` berada di **Standar** (keputusan #32).
+- **Matching ASN↔jabatan** (keputusan #32): normalisasi + cocok persis; tidak ditemukan → **auto-create** jabatan (flag utk review admin).
+- **ASN tanpa standar aktif** (keputusan #32): **penugasan diblokir** hingga jabatannya punya standar aktif.
+- Master kompetensi `manajerial` & `360`: **terpisah** (keputusan #31) — daftar saat ini identik, dapat berevolusi mandiri.
+- Tabel konversi **label → nilai numerik** per kelompok sudah ditetapkan (keputusan #27–#30); contoh per kelompok di `knowledges/scoring-examples/`.
+- **Ditunda ke tahap berikutnya:** Formula **agregasi akhir** → predikat akhir (termasuk peran `Tingkat Kepentingan`). 
+- **Ditunda ke tahap berikutnya:** Format persis **file impor ASN** (kolom TSV/CSV, delimiter, urutan) — butuh contoh file nyata.
+- **Ditunda ke tahap berikutnya:** **Autentikasi** & pembuatan akun pengguna (penilai/ASN).
+- **Ditunda ke tahap berikutnya:** **Periode sesi** (tahun/semester) & kapasitas data (paginasi).

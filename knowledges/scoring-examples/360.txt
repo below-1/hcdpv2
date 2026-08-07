@@ -19,9 +19,11 @@ Untuk setiap item:
 Penilai dapat **meng-override label** secara manual; nilai konversi mengikuti label final.
 Nilai ASN, label final, dan nilai konversi semuanya disimpan.
 
-Setiap kompetensi memiliki standard sendiri (per jabatan, di Standar). `[konfirmasi skala 1–5]`
+Setiap kompetensi memiliki standard sendiri (per jabatan, di Standar); skala 1–5, desimal
+diperbolehkan (keputusan #32).
 
-Standard = 4 pada contoh di bawah hanyalah ilustrasi; nilai standard pasti `[TBD]`.
+Standard = 4 pada contoh di bawah hanyalah ilustrasi; nilai standard aktual = **data runtime**
+(diisi admin per jabatan; Manajerial & 360 memiliki nilai terpisah).
 
 ## Contoh per item (8 kompetensi 360)
 

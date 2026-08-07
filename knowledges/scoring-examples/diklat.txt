@@ -28,7 +28,7 @@ ada override — label adalah input penilai; angka diturunkan dari label.
 | Jenis | Diklat ASN (impor) | Syarat standard | Label | Konversi |
 |---|---|---|---|---|
 | Teknis | Pelayanan Prima, Manajemen Kepegawaian | Penyusunan IKU, Evaluasi dan penilaian kinerja, Pengelolaan data kepegawaian secara digital, Teknik analisis jabatan, Identifikasi kebutuhan pelatihan dan pengembangan, Penyusunan pola karir, Manajemen Talenta, Kebijakan pengajian dan tunjangan, Teknik manajemen perubahan, Teknik analisis data kepegawaian, Pengelolaan data kepegawaian melalui SIMPEG, Peraturan perundang-undangan kepegawaian ASN | Relevan *(subjektif)* | 3 |
-| Manajerial | Diklatpim IV | Kepemimpinan (contoh) | Sesuai | 4 |
+| Manajerial | Diklatpim IV | Diklat Manajerial (contoh) | Sesuai | 4 |
 | Fungsional | — | *(kosong)* | empty | 0 |
 
 Skor kelompok Diklat = 3 + 4 + 0 = **7**.
@@ -38,7 +38,7 @@ Skor kelompok Diklat = 3 + 4 + 0 = **7**.
 | Jenis | Diklat ASN (impor) | Syarat standard | Label | Konversi |
 |---|---|---|---|---|
 | Teknis | *(data ASN kosong/tidak sah)* | Penyusunan IKU, Evaluasi dan penilaian kinerja, … | something wrong | 1 |
-| Manajerial | Diklatpim IV | Kepemimpinan (contoh) | Sesuai | 4 |
+| Manajerial | Diklatpim IV | Diklat Manajerial (contoh) | Sesuai | 4 |
 | Fungsional | Pelatihan gizi (tidak relevan) | (contoh) | Tidak Sesuai | 1 |
 
 Skor kelompok Diklat = 1 + 4 + 1 = **6**.
