@@ -1,12 +1,44 @@
 # Syarat Jabatan — konversi label -> nilai
 
-Dikonversi per item syarat (pengalaman, pangkat, jenjangPendidikan, bidangIlmu, predikatSKP),
-lalu dijumlahkan untuk mendapatkan skor kelompok Syarat Jabatan.
+Dikonversi per item syarat jabatan (5 item), lalu dijumlahkan untuk mendapatkan skor kelompok
+Syarat Jabatan. **Bobot tiap item memang berbeda**; max skor kelompok = **130**.
 
-## Contoh
+## Aturan per item
 
-[TBD]
+| Item | Basis | Auto | Override | Label | Konversi |
+|---|---|---|---|---|---|
+| Pengalaman Jabatan | manual (semantik: `pengalamanJabatan` ASN vs syarat) | — | — | `Sesuai` / `Relevan` / `Tidak Sesuai` | 25 / 15 / 5 |
+| Pangkat Minimal | rank (bandingkan `golonganRuang` ASN vs syarat pangkat) | ya | ya | `Lebih Tinggi` / `Sesuai` / `Lebih Rendah` | 30 / 20 / 10 |
+| Jenjang Pendidikan | rank (bandingkan `pendidikanTerakhir` ASN vs syarat jenjang) | ya | ya | `Lebih Tinggi` / `Sesuai` / `Lebih Rendah` | 20 / 15 / 10 |
+| Bidang Ilmu | manual (semantik: `bidangKeilmuan` ASN vs syarat) | — | — | `Sesuai` / `Relevan` / `Tidak Sesuai` | 25 / 15 / 5 |
+| Predikat SKP | rank (`kategoriNilaiSKP` ASN vs `predikatSKP` syarat, keputusan #18) | ya **penuh** | **tidak** | `Diatas Standar` / `Sesuai Standar` / `Dibawah Standar` | 30 / 20 / 10 |
 
-## Tabel konversi lengkap
+- Item **manual** (pengalaman & bidang ilmu): penilai menetapkan label langsung, tanpa perhitungan otomatis & tanpa override (pola Diklat).
+- Item **auto** (pangkat, pendidikan): label dihitung otomatis dari perbandingan rank; penilai dapat **meng-override**.
+- **Predikat SKP**: otomatis penuh, **tidak dapat di-override**.
+- `something wrong` (data tidak sah / tidak dapat dinilai) **ikut else → nilai terendah** (5 atau 10); tidak ada cabang validitas terpisah.
+- Standard **kosong** utk suatu item → **ikut else → nilai terendah** (bukan 0).
 
-[TBD]
+## Contoh A
+
+| Item | Data ASN | Syarat | Label | Konversi |
+|---|---|---|---|---|
+| Pengalaman Jabatan | 5 th di bidang kepegawaian | Pengalaman Kepegawaian | Sesuai | 25 |
+| Pangkat Minimal | Penata Muda (IIIa) | Penata Muda (IIIa) | Sesuai | 20 |
+| Jenjang Pendidikan | S2 | S1/D4 | Lebih Tinggi | 20 |
+| Bidang Ilmu | Manajemen | Manajemen/Ekonomi/Administrasi | Sesuai | 25 |
+| Predikat SKP | Sangat Baik | Baik | Diatas Standar | 30 |
+
+Skor kelompok Syarat = 25 + 20 + 20 + 25 + 30 = **120**.
+
+## Contoh B
+
+| Item | Data ASN | Syarat | Label | Konversi |
+|---|---|---|---|---|
+| Pengalaman Jabatan | *(standard kosong)* | — | *(ikut else)* | 5 |
+| Pangkat Minimal | Pengatur Muda (IIa) | Penata Muda (IIIa) | Lebih Rendah | 10 |
+| Jenjang Pendidikan | SMA | S1/D4 | Lebih Rendah | 10 |
+| Bidang Ilmu | *(tidak dapat dinilai)* | Manajemen/Ekonomi/Administrasi | *(ikut else)* | 5 |
+| Predikat SKP | Kurang | Baik | Dibawah Standar | 10 |
+
+Skor kelompok Syarat = 5 + 10 + 10 + 5 + 10 = **40**.
