@@ -252,16 +252,32 @@
 			<!-- 5. Manajerial -->
 			<q-tab-panel name="manajerial" class="q-pa-none">
 				<q-card flat bordered class="q-pa-md">
-					<div class="text-subtitle1 q-mb-sm">Default Kelompok & Override Jabatan — Manajerial</div>
-					<KategoriDefaultList :defs="manajerialDefs" :get-kompetensi-nama="getKompetensiNama" :has-override="hasOverride" :get-override-value="getOverrideValue" :toggle-override="toggleOverride" :update-override-value="updateOverrideValue" />
+					<KategoriDefaultList
+						title="Default Kelompok & Override Jabatan — Manajerial"
+						:defs="manajerialDefs"
+						:get-kompetensi-nama="getKompetensiNama"
+						:has-override="hasOverride"
+						:get-override-value="getOverrideValue"
+						:toggle-override="toggleOverride"
+						:update-override-value="updateOverrideValue"
+						:clear-all-overrides="clearManajerialOverrides"
+					/>
 				</q-card>
 			</q-tab-panel>
 
 			<!-- 6. 360 -->
 			<q-tab-panel name="tigaEnamNol" class="q-pa-none">
 				<q-card flat bordered class="q-pa-md">
-					<div class="text-subtitle1 q-mb-sm">Default Kelompok & Override Jabatan — 360</div>
-					<KategoriDefaultList :defs="tigaEnamNolDefs" :get-kompetensi-nama="getKompetensiNama" :has-override="hasOverride" :get-override-value="getOverrideValue" :toggle-override="toggleOverride" :update-override-value="updateOverrideValue" />
+					<KategoriDefaultList
+						title="Default Kelompok & Override Jabatan — 360"
+						:defs="tigaEnamNolDefs"
+						:get-kompetensi-nama="getKompetensiNama"
+						:has-override="hasOverride"
+						:get-override-value="getOverrideValue"
+						:toggle-override="toggleOverride"
+						:update-override-value="updateOverrideValue"
+						:clear-all-overrides="clearTigaEnamNolOverrides"
+					/>
 				</q-card>
 			</q-tab-panel>
 		</q-tab-panels>
@@ -429,5 +445,17 @@ function updateOverrideValue(def: { kompetensiId: string; kategori: 'manajerial'
 	if (found) {
 		found.nilaiStandard = val
 	}
+}
+
+function clearManajerialOverrides() {
+	if (!model.value.overrides) return
+	const manajerialIds = new Set(manajerialDefs.value.map(d => d.kompetensiId))
+	model.value.overrides = model.value.overrides.filter(o => !manajerialIds.has(o.kompetensiId))
+}
+
+function clearTigaEnamNolOverrides() {
+	if (!model.value.overrides) return
+	const tigaEnamNolIds = new Set(tigaEnamNolDefs.value.map(d => d.kompetensiId))
+	model.value.overrides = model.value.overrides.filter(o => !tigaEnamNolIds.has(o.kompetensiId))
 }
 </script>
