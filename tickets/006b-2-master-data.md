@@ -1,6 +1,6 @@
 # 006b-2 — Master Data: Kelompok Jabatan & Jabatan
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 > Umbrella: [006b](006b-admin-screens.md). Shared conventions there are canonical.
 
 ## Initial state
@@ -19,11 +19,11 @@ Kelompok Jabatan management with default Manajerial/360 set (U2.4), and Jabatan 
 
 ## Definition of done
 
-- [ ] **Kelompok (`/kelompok`)** — U2.4: CRUD + `DefaultKompetensiEditor` (picker + `nilaiStandard`), jumlah jabatan terkait; incompleteness blocks use-as-default.
-- [ ] **Jabatan list (`/jabatan`)** — U2.5: kode, nama, kelompok, jumlah standar; auto-create badge; CTA "Buat Standar" (→ `/standar/new`, 006b-3b).
-- [ ] **Jabatan detail (`/jabatan/[id]`)** — U2.5: info + standar versions list (versi, aktif badge, tanggal) linking to `/standar/[id]` (006b-3a).
-- [ ] **Auto-review (`/jabatan/auto`)** — list auto-created jabatan; confirm (clears badge) / change kelompok.
-- [ ] `client.ts`: kelompok POST/PATCH/DELETE + kompetensi-default, jabatan POST/PATCH.
+- [x] **Kelompok (`/kelompok`)** — U2.4: CRUD + `DefaultKompetensiEditor` (picker + `nilaiStandard`), jumlah jabatan terkait; incompleteness blocks use-as-default.
+- [x] **Jabatan list (`/jabatan`)** — U2.5: kode, nama, kelompok, jumlah standar; auto-create badge; CTA "Buat Standar" (→ `/standar/new`, 006b-3b).
+- [x] **Jabatan detail (`/jabatan/[id]`)** — U2.5: info + standar versions list (versi, aktif badge, tanggal) linking to `/standar/[id]` (006b-3a).
+- [x] **Auto-review (`/jabatan/auto`)** — list auto-created jabatan; confirm (clears badge) / change kelompok.
+- [x] `client.ts`: kelompok POST/PATCH/DELETE + kompetensi-default, jabatan POST/PATCH.
 
 ## Files
 

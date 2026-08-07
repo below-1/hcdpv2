@@ -19,7 +19,14 @@ import {
 	submitResponseSchema,
 	dashboardResponseSchema,
 	importResponseSchema,
-	type SavePenilaian
+	jabatanSchema,
+	kelompokJabatanSchema,
+	type SavePenilaian,
+	type JabatanCreate,
+	type JabatanUpdate,
+	type KelompokJabatanCreate,
+	type KelompokJabatanUpdate,
+	type KelompokKompetensiDefault
 } from '@hcdp/contract'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
@@ -107,10 +114,24 @@ export const api = {
 	},
 	jabatan: {
 		list: (role?: RolePengguna) => request('/api/jabatan', jabatanListResponseSchema, {}, role),
-		auto: (role?: RolePengguna) => request('/api/jabatan/auto', jabatanAutoResponseSchema, {}, role)
+		auto: (role?: RolePengguna) => request('/api/jabatan/auto', jabatanAutoResponseSchema, {}, role),
+		detail: (id: string, role?: RolePengguna) => request(`/api/jabatan/${id}`, jabatanSchema, {}, role),
+		create: (payload: JabatanCreate, role?: RolePengguna) =>
+			request('/api/jabatan', jabatanSchema, { method: 'POST', body: JSON.stringify(payload) }, role),
+		update: (id: string, payload: JabatanUpdate, role?: RolePengguna) =>
+			request(`/api/jabatan/${id}`, jabatanSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role)
 	},
 	kelompokJabatan: {
-		list: (role?: RolePengguna) => request('/api/kelompok-jabatan', kelompokJabatanListResponseSchema, {}, role)
+		list: (role?: RolePengguna) => request('/api/kelompok-jabatan', kelompokJabatanListResponseSchema, {}, role),
+		detail: (id: string, role?: RolePengguna) => request(`/api/kelompok-jabatan/${id}`, kelompokJabatanSchema, {}, role),
+		create: (payload: KelompokJabatanCreate, role?: RolePengguna) =>
+			request('/api/kelompok-jabatan', kelompokJabatanSchema, { method: 'POST', body: JSON.stringify(payload) }, role),
+		update: (id: string, payload: KelompokJabatanUpdate, role?: RolePengguna) =>
+			request(`/api/kelompok-jabatan/${id}`, kelompokJabatanSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
+		delete: (id: string, role?: RolePengguna) =>
+			request(`/api/kelompok-jabatan/${id}`, z.any(), { method: 'DELETE' }, role),
+		setDefaultKompetensi: (id: string, kompetensi: KelompokKompetensiDefault[], role?: RolePengguna) =>
+			request(`/api/kelompok-jabatan/${id}/kompetensi-default`, kelompokJabatanSchema, { method: 'PUT', body: JSON.stringify({ kompetensi }) }, role)
 	},
 	kompetensi: {
 		list: (role?: RolePengguna) => request('/api/kompetensi', kompetensiListResponseSchema, {}, role)
