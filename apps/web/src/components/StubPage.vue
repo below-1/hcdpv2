@@ -11,7 +11,7 @@
 			<template #avatar>
 				<q-icon name="construction" color="warning" />
 			</template>
-			Halaman ini belum diimplementasikan (stub). Detail layar mengacu pada <code>knowledges/UI-SPEC.md</code>.
+			Halaman ini belum diimplementasikan (stub).
 		</q-banner>
 	</q-page>
 </template>

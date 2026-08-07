@@ -37,7 +37,7 @@ Replace the in-memory repositories with **real Drizzle implementations** and wir
 
 ## Acceptance tests
 
-- Full smoke suite on the real DB: import TSV → build/activate standar → sesi → assign → penilaian save/submit (recompute matches `@hcdp/domain`, §5.12.3 numbers) → finalize → results gating — all pass, no in-memory path.
+- Full smoke suite on the real DB: import TSV → build/activate standar → sesi → assign → penilaian save/submit (recompute matches `@hcdp/domain`, §4.12.3 numbers) → finalize → results gating — all pass, no in-memory path.
 - Repo unit tests per repository (CRUD + relations) using an in-memory/temp libsql DB.
 - No `infra/memory` references remain (grep check).
 - Web flow (006a/006b/006c) works unmodified; `bun run check` passes.

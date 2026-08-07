@@ -60,7 +60,7 @@ function sum(rows: Array<{ nilaiKonversi: number | null }>): number {
 }
 
 describe('penilaian service', () => {
-	test('recompute is consistent with @hcdp/domain and subtotals match §5.12.3', async () => {
+	test('recompute is consistent with @hcdp/domain and subtotals match §4.12.3', async () => {
 		const repos = makeRepos();
 		const penilaian = penilaianService(repos);
 

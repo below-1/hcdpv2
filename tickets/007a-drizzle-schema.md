@@ -9,7 +9,7 @@
 
 ## Goal
 
-Build the real data layer **without swapping it in yet**: define the full Drizzle schema per SPEC §5, add the libsql connection, and generate a working migration. The app keeps running in-memory; 007b swaps the repositories.
+Build the real data layer **without swapping it in yet**: define the full Drizzle schema per SPEC §4, add the libsql connection, and generate a working migration. The app keeps running in-memory; 007b swaps the repositories.
 
 ## Shared conventions (resolved)
 
@@ -20,12 +20,12 @@ Build the real data layer **without swapping it in yet**: define the full Drizzl
 
 ## Definition of done
 
-- [ ] `apps/api/src/db/schema.ts` defines all SPEC §5 tables:
+- [ ] `apps/api/src/db/schema.ts` defines all SPEC §4 tables:
   - [ ] KelompokJabatan, KelompokKompetensi, Jabatan, Standar, StandarDiklat, StandarSyarat,
   - [ ] Kompetensi, StandarKompetensi, StandarKompetensiOverride,
   - [ ] ASN, ASN_JabatanHistory, ImportBatch, Sesi, Penugasan,
   - [ ] PenilaianKompetensi, PenilaianDiklat, PenilaianSyarat, Pengguna.
-- [ ] Fields follow §5 (including `skor`/`label`/`nilaiKonversi`/`skalaNilai`, `alasan`, `kategoriNilaiSKP`, diklat arrays as JSON text, `autoCreated` on Jabatan, `standarSnapshotId`, statuses per §5.8–5.10).
+- [ ] Fields follow §4 (including `skor`/`label`/`nilaiKonversi`/`skalaNilai`, `alasan`, `kategoriNilaiSKP`, diklat arrays as JSON text, `autoCreated` on Jabatan, `standarSnapshotId`, statuses per §4.8–4.10).
 - [ ] `apps/api/drizzle.config.ts` — schema → libsql, reads `DATABASE_URL`.
 - [ ] `apps/api` deps: `drizzle-orm`, `drizzle-kit` (dev), `@libsql/client`; scripts `db:generate`, `db:push`, `db:migrate`, `db:studio`.
 - [ ] Root scripts (`db:generate` etc.) delegate via `bun run --filter './apps/api' …` (already wired in ticket 001).
