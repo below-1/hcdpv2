@@ -25,3 +25,5 @@ writing any UI styles. Web stack is **Vue 3 + Quasar 2** (no Tailwind/React).
 - **Status colors** (success/warning/danger): Quasar `positive` / `warning` / `negative`.
 
 Prefer semantic colors over raw ramps unless a specific shade is intentional.
+
+@RTK.md
