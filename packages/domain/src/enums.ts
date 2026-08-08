@@ -4,8 +4,25 @@ export type KategoriKompetensi = (typeof KATEGORI_KOMPETENSI)[number];
 export const KATEGORI_DEFAULT = ['manajerial', '360'] as const;
 export type KategoriDefault = (typeof KATEGORI_DEFAULT)[number];
 
-export const DIMENSI = ['bidang', 'manajerial', '360', 'diklat', 'syarat'] as const;
+export const DIMENSI = ['bidang', 'manajerial', '360', 'diklat', 'syarat', 'potensi'] as const;
 export type Dimensi = (typeof DIMENSI)[number];
+
+export const POTENSI_ITEM_KEYS = [
+	'KB',
+	'KK',
+	'MM',
+	'PK',
+	'POL',
+	'TEG',
+	'PD',
+	'KD',
+	'TAAT',
+	'SE',
+	'DTS',
+	'MB',
+	'ID'
+] as const;
+export type PotensiItemKey = (typeof POTENSI_ITEM_KEYS)[number];
 
 export const JENIS_DIKLAT = ['teknis', 'manajerial', 'fungsional'] as const;
 export type JenisDiklat = (typeof JENIS_DIKLAT)[number];

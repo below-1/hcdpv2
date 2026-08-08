@@ -12,6 +12,7 @@ import type {
 	LabelManajerial,
 	LevelBidang,
 	ModeKonten,
+	PotensiItemKey,
 	RolePengguna,
 	SkalaDiklat,
 	SkalaSyarat,
@@ -221,4 +222,11 @@ export interface Pengguna {
 	id: string;
 	nama: string;
 	role: RolePengguna;
+}
+
+export interface PenilaianPotensi {
+	id?: string;
+	penugasanId: string;
+	items: Record<PotensiItemKey, number>;
+	skor: number;
 }

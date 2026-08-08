@@ -240,7 +240,8 @@ export function penilaianService(repos: Repositories) {
 					manajerial: sum(rowsK.filter((r) => r.kategori === 'manajerial')),
 					'360': sum(rowsK.filter((r) => r.kategori === '360')),
 					diklat: sum(rowsD),
-					syarat: sum(rowsS)
+					syarat: sum(rowsS),
+					potensi: null
 				}
 			});
 		}

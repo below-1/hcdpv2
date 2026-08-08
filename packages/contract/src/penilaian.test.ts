@@ -138,4 +138,28 @@ describe('penilaian schemas', () => {
 		};
 		expect(hasilDimensiSchema.safeParse(invalidKlasikal).success).toBe(false);
 	});
+
+	test('penilaianPotensiSchema validates 13 items within 0-100 range', () => {
+		const { penilaianPotensiSchema, savePotensiSchema } = require('./penilaian');
+		const validItems = {
+			KB: 80,
+			KK: 75,
+			MM: 90,
+			PK: 85,
+			POL: 70,
+			TEG: 65,
+			PD: 88,
+			KD: 92,
+			TAAT: 100,
+			SE: 60,
+			DTS: 78,
+			MB: 84,
+			ID: 80
+		};
+		expect(savePotensiSchema.safeParse({ items: validItems }).success).toBe(true);
+		expect(penilaianPotensiSchema.safeParse({ penugasanId: 'p1', items: validItems, skor: 80.5 }).success).toBe(true);
+
+		const invalidItems = { ...validItems, KB: 105 };
+		expect(savePotensiSchema.safeParse({ items: invalidItems }).success).toBe(false);
+	});
 });

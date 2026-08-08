@@ -10,6 +10,7 @@ import {
 	LABEL_360,
 	LABEL_MANAJERIAL,
 	LEVEL_BIDANG_ORDER,
+	POTENSI_ITEM_KEYS,
 	SKALA_DIKLAT,
 	SKALA_SYARAT_MANUAL,
 	SKALA_SYARAT_PREDIKAT,
@@ -56,7 +57,8 @@ export const saveHasilDimensiMapSchema = z.object({
 	manajerial: saveHasilDimensiSchema.optional(),
 	'360': saveHasilDimensiSchema.optional(),
 	diklat: saveHasilDimensiSchema.optional(),
-	syarat: saveHasilDimensiSchema.optional()
+	syarat: saveHasilDimensiSchema.optional(),
+	potensi: saveHasilDimensiSchema.optional()
 });
 export type SaveHasilDimensiMap = z.infer<typeof saveHasilDimensiMapSchema>;
 
@@ -151,10 +153,28 @@ export const assessmentContextSchema = z.object({
 		manajerial: hasilDimensiSchema.optional(),
 		'360': hasilDimensiSchema.optional(),
 		diklat: hasilDimensiSchema.optional(),
-		syarat: hasilDimensiSchema.optional()
+		syarat: hasilDimensiSchema.optional(),
+		potensi: hasilDimensiSchema.optional()
 	}).optional()
 });
 export type AssessmentContext = z.infer<typeof assessmentContextSchema>;
+
+export const potensiItemKeySchema = z.enum(POTENSI_ITEM_KEYS);
+export type PotensiItemKeyDTO = z.infer<typeof potensiItemKeySchema>;
+
+export const penilaianPotensiItemsSchema = z.record(potensiItemKeySchema, z.number().int().min(0).max(100));
+
+export const penilaianPotensiSchema = z.object({
+	penugasanId: z.string(),
+	items: penilaianPotensiItemsSchema,
+	skor: z.number()
+});
+export type PenilaianPotensiDTO = z.infer<typeof penilaianPotensiSchema>;
+
+export const savePotensiSchema = z.object({
+	items: penilaianPotensiItemsSchema
+});
+export type SavePotensi = z.infer<typeof savePotensiSchema>;
 
 export const submitResponseSchema = z.object({
 	penugasanId: z.string(),
@@ -167,7 +187,8 @@ export const skorDimensiSchema = z.object({
 	manajerial: z.number().nullable(),
 	'360': z.number().nullable(),
 	diklat: z.number().nullable(),
-	syarat: z.number().nullable()
+	syarat: z.number().nullable(),
+	potensi: z.number().nullable()
 });
 export type SkorDimensi = z.infer<typeof skorDimensiSchema>;
 
