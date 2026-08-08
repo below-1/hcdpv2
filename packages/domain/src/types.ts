@@ -178,6 +178,7 @@ export interface PenilaianKompetensi {
 	label: LabelKompetensi | null;
 	nilaiKonversi: number | null;
 	alasan: string | null;
+	deskripsi?: string | null;
 }
 
 export interface PenilaianDiklat {

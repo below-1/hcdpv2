@@ -2,6 +2,7 @@ import {
 	compareAsnPangkat,
 	compareBidang,
 	bidangNilai,
+	bidangDeskripsi,
 	compareJenjang,
 	compareManajerial,
 	manajerialNilai,
@@ -28,18 +29,20 @@ export interface ItemPreview {
 }
 
 export function calcBidangItemPreview(
+	kompetensiId: string,
 	skor: LevelBidang | null,
 	levelWajib: LevelBidang | null,
 	manualLabel: LabelBidang | 'something wrong' | null
-): ItemPreview {
+): ItemPreview & { deskripsi: string | null } {
 	if (manualLabel === 'something wrong') {
-		return { computedLabel: 'something wrong', nilaiKonversi: 0, hasConflict: false }
+		return { computedLabel: 'something wrong', nilaiKonversi: 0, hasConflict: false, deskripsi: null }
 	}
 	const computed = skor && levelWajib ? compareBidang(skor, levelWajib) : null
 	const effectiveLabel = manualLabel ?? computed
 	const nilaiKonversi = bidangNilai(effectiveLabel)
 	const hasConflict = manualLabel !== null && computed !== null && manualLabel !== computed
-	return { computedLabel: computed, nilaiKonversi, hasConflict }
+	const deskripsi = bidangDeskripsi(kompetensiId, effectiveLabel)
+	return { computedLabel: computed, nilaiKonversi, hasConflict, deskripsi }
 }
 
 function calcSkorLabelPreview(

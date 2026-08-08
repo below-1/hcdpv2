@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { bidangNilai, compareBidang } from './bidang';
+import { bidangDeskripsi, bidangNilai, compareBidang } from './bidang';
 import type { LabelBidang, LevelBidang } from '../enums';
 
 interface Row {
@@ -44,5 +44,24 @@ describe('bidang', () => {
 			return sum + bidangNilai(row.override ?? auto);
 		}, 0);
 		expect(total).toBe(15);
+	});
+
+	test('bidangDeskripsi returns correct description for each kompetensiId and label', () => {
+		expect(bidangDeskripsi('k-bidang-1', null)).toBeNull();
+		expect(bidangDeskripsi('k-bidang-1', 'something wrong')).toBeNull();
+
+		expect(bidangDeskripsi('k-bidang-1', 'Diatas Standar')).toBe('Memahami regulasi secara mendalam dan melebihi standar yang ditetapkan.');
+		expect(bidangDeskripsi('k-bidang-1', 'Sesuai Standar')).toBe('Memahami regulasi secara memadai sesuai tuntutan jabatan.');
+		expect(bidangDeskripsi('k-bidang-1', 'Dibawah Standar -1')).toBe('Tidak memahami atau minim penguasaan terhadap regulasi yang relevan.');
+		expect(bidangDeskripsi('k-bidang-1', 'Dibawah Standar -2')).toBe('Tidak memahami atau minim penguasaan terhadap regulasi yang relevan.');
+
+		expect(bidangDeskripsi('k-bidang-2', 'Dibawah Standar -1')).toBe('Tidak mampu atau minim kemampuan dalam menggunakan TIK untuk pekerjaan.');
+		expect(bidangDeskripsi('k-bidang-8', 'Diatas Standar')).toBe('Sangat terampil dalam multitasking tanpa mengurangi kualitas pekerjaan.');
+
+		// Accepts numeric string ID directly
+		expect(bidangDeskripsi('3', 'Sesuai Standar')).toBe('Mampu membuat konsep surat sesuai ketentuan dengan tingkat kesalahan minimal.');
+
+		// Returns null for unknown competency key
+		expect(bidangDeskripsi('99', 'Sesuai Standar')).toBeNull();
 	});
 });

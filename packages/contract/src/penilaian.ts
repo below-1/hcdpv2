@@ -36,7 +36,8 @@ export const penilaianKompetensiSchema = z.object({
 	skor: skorKompetensiSchema,
 	label: labelKompetensiSchema,
 	nilaiKonversi: z.number().nullable(),
-	alasan: z.string().nullable()
+	alasan: z.string().nullable(),
+	deskripsi: z.string().nullable().optional()
 });
 export type PenilaianKompetensiDTO = z.infer<typeof penilaianKompetensiSchema>;
 

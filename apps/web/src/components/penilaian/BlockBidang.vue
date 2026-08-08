@@ -39,6 +39,9 @@
                 :disable="locked || item.label === 'something wrong'"
                 :options="levelOptions"
               />
+              <div class="text-caption text-grey-4 q-mt-xs deskripsi-text">
+                <span class="text-weight-medium text-grey-5">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
+              </div>
             </div>
           </template>
 
@@ -95,7 +98,7 @@ function getPreview(item: SaveKompetensi) {
   const lw = getLevelWajib(item.kompetensiId)
   const skorVal = item.skor as LevelBidang | null
   const labelVal = item.label as LabelBidang | 'something wrong' | null
-  return calcBidangItemPreview(skorVal, lw, labelVal)
+  return calcBidangItemPreview(item.kompetensiId, skorVal, lw, labelVal)
 }
 
 const subtotal = computed(() => {

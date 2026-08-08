@@ -50,8 +50,8 @@ function assessmentContext() {
 		snapshot: snapshot(),
 		nilai: {
 			kompetensi: [
-				{ penugasanId: 'p1', kompetensiId: 'k1', kategori: 'bidang', skor: 'BAIK', label: 'Sesuai Standar', nilaiKonversi: 2.5, alasan: null },
-				{ penugasanId: 'p1', kompetensiId: 'k2', kategori: 'bidang', skor: 'KURANG', label: 'Dibawah Standar -1', nilaiKonversi: 2, alasan: null },
+				{ penugasanId: 'p1', kompetensiId: 'k-bidang-1', kategori: 'bidang', skor: 'BAIK', label: 'Sesuai Standar', nilaiKonversi: 2.5, alasan: null, deskripsi: 'Memahami regulasi secara memadai sesuai tuntutan jabatan.' },
+				{ penugasanId: 'p1', kompetensiId: 'k-bidang-2', kategori: 'bidang', skor: 'KURANG', label: 'Dibawah Standar -1', nilaiKonversi: 2, alasan: null, deskripsi: 'Tidak mampu atau minim kemampuan dalam menggunakan TIK untuk pekerjaan.' },
 				{ penugasanId: 'p1', kompetensiId: 'm1', kategori: 'manajerial', skor: 5, label: 'Diatas Standar', nilaiKonversi: 4, alasan: null }
 			],
 			diklat: [

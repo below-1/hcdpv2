@@ -73,10 +73,13 @@ describe('penilaian service', () => {
 
 		const b3 = rowsK.find((r) => r.kompetensiId === 'k-bidang-3');
 		expect(b3?.label).toBe(compareBidang('CUKUP', 'BAIK'));
+		expect(b3?.deskripsi).toBe('Tidak mampu atau sering membuat kesalahan dalam konsep surat atau tata naskah.');
 		const b5 = rowsK.find((r) => r.kompetensiId === 'k-bidang-5');
 		expect(b5?.label).toBe(compareBidang('BAIK SEKALI', 'CUKUP'));
+		expect(b5?.deskripsi).toBe('Sangat cermat dan detail, hampir tidak pernah membuat kesalahan.');
 		const m1 = rowsK.find((r) => r.kompetensiId === 'k-manajerial-1');
 		expect(m1?.label).toBe(compareManajerial(5, 4));
+		expect(m1?.deskripsi).toBeNull();
 		const sw = rowsK.find((r) => r.kompetensiId === 'k-manajerial-4');
 		expect(sw?.label).toBe('something wrong');
 		expect(sw?.nilaiKonversi).toBe(0);

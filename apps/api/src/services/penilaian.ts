@@ -1,4 +1,5 @@
 import {
+	bidangDeskripsi,
 	bidangNilai,
 	compareAsnPangkat,
 	compareBidang,
@@ -41,7 +42,8 @@ function recomputeKompetensi(snapshot: Standar, item: SaveKompetensi): Omit<Peni
 			? bidangNilai(labelFinal as LabelBidang | 'something wrong')
 			: manajerialNilai(labelFinal as LabelManajerial | 'something wrong')
 		: null;
-	return { penugasanId: '', kompetensiId, kategori, skor: skor ?? null, label: labelFinal, nilaiKonversi, alasan: alasan ?? null };
+	const deskripsi = kategori === 'bidang' ? bidangDeskripsi(kompetensiId, labelFinal as LabelBidang | 'something wrong' | null) : null;
+	return { penugasanId: '', kompetensiId, kategori, skor: skor ?? null, label: labelFinal, nilaiKonversi, alasan: alasan ?? null, deskripsi };
 }
 
 function recomputeDiklat(snapshot: Standar, item: SaveDiklat): Omit<PenilaianDiklat, 'id'> {
@@ -86,6 +88,10 @@ export function penilaianService(repos: Repositories) {
 			repos.penilaian.listDiklat(penugasanId),
 			repos.penilaian.listSyarat(penugasanId)
 		]);
+		const kompetensiWithDeskripsi = kompetensi.map((k) => ({
+			...k,
+			deskripsi: k.deskripsi ?? (k.kategori === 'bidang' ? bidangDeskripsi(k.kompetensiId, k.label as LabelBidang | 'something wrong' | null) : null)
+		}));
 		const diklatWithDeskripsi = diklat.map((d) => ({
 			...d,
 			deskripsi: d.deskripsi ?? diklatDeskripsi(d.jenis, d.skalaNilai)
@@ -101,7 +107,7 @@ export function penilaianService(repos: Repositories) {
 			asn: { id: asn.id, nip: asn.nip, nama: asn.nama, jabatanId: asn.jabatanId, jabatanNama: jabatan?.nama ?? null },
 			asnSnapshot: penugasan.asnSnapshot,
 			snapshot,
-			nilai: { kompetensi, diklat: diklatWithDeskripsi, syarat: syaratWithDeskripsi }
+			nilai: { kompetensi: kompetensiWithDeskripsi, diklat: diklatWithDeskripsi, syarat: syaratWithDeskripsi }
 		};
 	}
 
