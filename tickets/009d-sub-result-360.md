@@ -16,10 +16,20 @@ Add automatic calculation and manual assessor overrides for the **Sub Result** o
    - `klasikal`: `JalurKlasikal[]` (Multi-select)
    - `nonKlasikal`: `JalurNonKlasikal[]` (Multi-select)
 
-## Information Gaps / Required Specs from User
+## Formula Specifications
 
-- [ ] Exact score thresholds and default automatic string formulas for `keterangan` (Assessment 360°).
-- [ ] Exact score thresholds and default automatic string formulas for `rekomendasi` (Assessment 360°).
+- **Keterangan Formula** (based on average item score `avg = subtotal / count`):
+  - `avg <= 1`: `"Kurang"`
+  - `1 < avg < 2`: `"Cukup"`
+  - `2 <= avg <= 3`: `"Baik"`
+  - `avg > 3`: `"Sangat Baik"`
+
+- **Rekomendasi Formula**:
+  - `"Sangat Baik"`: `"pegawai menunjukkan kinerja kompetensi yang sangat unggul di semua aspek."`
+  - `"Baik"`: `"pegawai memiliki kompetensi memadai, dengan ruang kecil untuk perbaikan"`
+  - `"Cukup"`: `"kompetensi pegawai cukup, tetapi membutuhkan pengembangan signifikan."`
+  - `"Kurang"`: `"pegawai kurang memenuhi standar kompetensi, perlu perbaikan besar."`
+
 
 ## UI Real-Time Reactivity & Reset-to-Auto
 
