@@ -8,12 +8,13 @@ import type {
 	Pengguna,
 	Penugasan,
 	Sesi,
-	Standar,
-	StandarKompetensiOverride
+	Standar
 } from '@hcdp/domain';
-import type { KategoriKompetensi, LevelBidang, TingkatKepentingan } from '@hcdp/domain';
+import type { KategoriKompetensi } from '@hcdp/domain';
 import { diklatDeskripsi } from '@hcdp/domain';
 import { MemoryDb } from './infra/memory';
+import { seedJabatanList } from './seed/jabatan-data';
+import { createStandarSeedList } from './seed/standar-data';
 
 export interface SeedResult {
 	db: MemoryDb;
@@ -78,95 +79,10 @@ export function createSeed(): SeedResult {
 	];
 	for (const k of kelompokList) db.kelompokJabatan.set(k.id, k);
 
-	const jabatanList: Jabatan[] = [
-		{ id: 'j-1', kode: '1', nama: 'Analis Layanan Umum', kelompokJabatanId: 'kel-1', autoCreated: false },
-		{ id: 'j-2', kode: '2', nama: 'Analis Pelanggaran Disiplin', kelompokJabatanId: 'kel-1', autoCreated: false },
-		{ id: 'j-3', kode: '3', nama: 'Analis Pengembangan Karir', kelompokJabatanId: 'kel-1', autoCreated: false },
-		{ id: 'j-4', kode: '4', nama: 'Pengadministrasi Umum', kelompokJabatanId: 'kel-1', autoCreated: false },
-		{ id: 'j-5', kode: '5', nama: 'Arsiparis Ahli Muda', kelompokJabatanId: 'kel-3', autoCreated: false },
-		{ id: 'j-99', kode: '99', nama: 'Analis Kebijakan Baru', kelompokJabatanId: null, autoCreated: true }
-	];
+	const jabatanList: Jabatan[] = seedJabatanList;
 	for (const j of jabatanList) db.jabatan.set(j.id, j);
 
-	function levelUntuk(kode: number): LevelBidang {
-		const levels: LevelBidang[] = ['BAIK SEKALI', 'BAIK', 'BAIK', 'CUKUP', 'CUKUP', 'CUKUP', 'KURANG', 'KURANG'];
-		return levels[(kode - 1) % levels.length];
-	}
-
-	const diklatKepentingan: TingkatKepentingan = 'Penting';
-	const mutlak: TingkatKepentingan = 'Mutlak';
-
-	function overridesFor(kelompok: KelompokJabatan, standarId: string): StandarKompetensiOverride[] {
-		return kelompok.defaultKompetensi.map((kk) => ({
-			id: `so-${standarId}-${kk.kompetensiId}`,
-			standarId,
-			kompetensiId: kk.kompetensiId,
-			kategori: kk.kategori,
-			nilaiStandard: kk.nilaiStandard
-		}));
-	}
-
-	const overridesS1 = overridesFor(kelompokList[0], 's-1');
-	const overridesS2 = overridesFor(kelompokList[0], 's-2');
-
-	const standarList: Standar[] = [
-		{
-			id: 's-1',
-			jabatanId: 'j-1',
-			versi: 1,
-			aktif: true,
-			ikhtisar: 'Melakukan kegiatan pengumpulan, pengklasifikasian dan penelaahan di bidang layanan umum.',
-			urusanPemerintah: 'Tata Usaha',
-			createdAt: '2026-08-01T00:00:00.000Z',
-			bidangs: bidang.map((b, i) => ({
-				id: `sb-1-${b.id}`,
-				standarId: 's-1',
-				kompetensiId: b.id,
-				levelWajib: levelUntuk(i + 1)
-			})),
-			diklats: [
-				{ id: 'sd-1-teknis', standarId: 's-1', jenis: 'teknis', modeKonten: 'daftar', daftar: ['Pelayanan Prima', 'Teknologi Informasi'], deskripsi: null, kepentingan: diklatKepentingan },
-				{ id: 'sd-1-manajerial', standarId: 's-1', jenis: 'manajerial', modeKonten: 'daftar', daftar: ['Diklatpim IV'], deskripsi: null, kepentingan: diklatKepentingan },
-				{ id: 'sd-1-fungsional', standarId: 's-1', jenis: 'fungsional', modeKonten: 'daftar', daftar: [], deskripsi: null, kepentingan: mutlak }
-			],
-			syarats: [
-				{ id: 'ss-1-pengalaman', standarId: 's-1', item: 'pengalaman', nilai: 'Pengalaman Kepegawaian', kepentingan: diklatKepentingan },
-				{ id: 'ss-1-pangkat', standarId: 's-1', item: 'pangkat', nilai: 'Penata Muda', kepentingan: diklatKepentingan },
-				{ id: 'ss-1-pendidikan', standarId: 's-1', item: 'jenjangPendidikan', nilai: 'S1/D4', kepentingan: diklatKepentingan },
-				{ id: 'ss-1-bidangIlmu', standarId: 's-1', item: 'bidangIlmu', nilai: 'Manajemen/Ekonomi/Administrasi', kepentingan: diklatKepentingan },
-				{ id: 'ss-1-predikat', standarId: 's-1', item: 'predikatSKP', nilai: 'Baik', kepentingan: diklatKepentingan }
-			],
-			overrides: overridesS1
-		},
-		{
-			id: 's-2',
-			jabatanId: 'j-2',
-			versi: 1,
-			aktif: true,
-			ikhtisar: 'Melakukan kegiatan penelaahan di bidang pelanggaran disiplin.',
-			urusanPemerintah: 'Pengawasan',
-			createdAt: '2026-08-01T00:00:00.000Z',
-			bidangs: bidang.map((b, i) => ({
-				id: `sb-2-${b.id}`,
-				standarId: 's-2',
-				kompetensiId: b.id,
-				levelWajib: i % 2 === 0 ? 'CUKUP' : 'BAIK'
-			})),
-			diklats: [
-				{ id: 'sd-2-teknis', standarId: 's-2', jenis: 'teknis', modeKonten: 'daftar', daftar: ['Manajemen Kepegawaian', 'Teknologi Informasi'], deskripsi: null, kepentingan: diklatKepentingan },
-				{ id: 'sd-2-manajerial', standarId: 's-2', jenis: 'manajerial', modeKonten: 'daftar', daftar: [], deskripsi: null, kepentingan: diklatKepentingan },
-				{ id: 'sd-2-fungsional', standarId: 's-2', jenis: 'fungsional', modeKonten: 'daftar', daftar: [], deskripsi: null, kepentingan: mutlak }
-			],
-			syarats: [
-				{ id: 'ss-2-pengalaman', standarId: 's-2', item: 'pengalaman', nilai: 'Pengalaman Kepegawaian', kepentingan: diklatKepentingan },
-				{ id: 'ss-2-pangkat', standarId: 's-2', item: 'pangkat', nilai: 'Penata Muda', kepentingan: diklatKepentingan },
-				{ id: 'ss-2-pendidikan', standarId: 's-2', item: 'jenjangPendidikan', nilai: 'S1/D4', kepentingan: diklatKepentingan },
-				{ id: 'ss-2-bidangIlmu', standarId: 's-2', item: 'bidangIlmu', nilai: 'Manajemen/Ekonomi/Administrasi', kepentingan: diklatKepentingan },
-				{ id: 'ss-2-predikat', standarId: 's-2', item: 'predikatSKP', nilai: 'Baik', kepentingan: diklatKepentingan }
-			],
-			overrides: overridesS2
-		}
-	];
+	const standarList: Standar[] = createStandarSeedList(kelompokList, bidang);
 	for (const s of standarList) db.standar.set(s.id, s);
 
 	function asn(id: string, nip: string, nama: string, jabatanId: string | null, partial: Partial<ASN>): ASN {
@@ -230,7 +146,7 @@ export function createSeed(): SeedResult {
 			kategoriNilaiSKP: 'Baik',
 			predikatKinerja: 'Sesuai Ekspektasi'
 		}),
-		asn('a-3', '197905012007011002', 'Agus Wibowo', 'j-1', {
+		asn('a-3', '197905012007011002', 'Agus Wibowo', 'j-6', {
 			pangkat: 'Pengatur Tingkat I',
 			golonganRuang: 'IIc',
 			pendidikanTerakhir: 'D3',
@@ -244,163 +160,163 @@ export function createSeed(): SeedResult {
 			bidangKeilmuan: 'Ilmu Pemerintahan',
 			kategoriNilaiSKP: 'Baik'
 		}),
-		asn('a-5', '198807212010122005', 'Rina Marlina', 'j-1', {
+		asn('a-5', '198807212010122005', 'Rina Marlina', 'j-10', {
 			pangkat: 'Pengatur Muda',
 			golonganRuang: 'X',
 			pendidikanTerakhir: 'TK',
 			bidangKeilmuan: 'Akuntansi',
 			kategoriNilaiSKP: null
 		}),
-		asn('a-6', '199104122014031002', 'Eko Prasetyo', 'j-1', {
+		asn('a-6', '199104122014031002', 'Eko Prasetyo', 'j-21', {
 			pangkat: 'Penata Muda',
 			golonganRuang: 'IId',
 			pendidikanTerakhir: 'S1/D4',
 			bidangKeilmuan: 'Teknik Informatika',
-			diklatTeknis: ['Teknologi Informasi'],
+			diklatTeknis: ['Software Development Lifecycle'],
 			pengalamanJabatan: '4 tahun di bidang sistem informasi',
 			kategoriNilaiSKP: 'Baik',
 			predikatKinerja: 'Sesuai Ekspektasi'
 		}),
-		asn('a-7', '198708232011012004', 'Fitri Handayani', 'j-2', {
+		asn('a-7', '198708232011012004', 'Fitri Handayani', 'j-22', {
 			pangkat: 'Penata',
 			golonganRuang: 'IIIb',
 			pendidikanTerakhir: 'S1/D4',
-			bidangKeilmuan: 'Hukum',
-			diklatTeknis: ['Manajemen Kepegawaian'],
-			pengalamanJabatan: '6 tahun di bidang hukum & pengawasan',
+			bidangKeilmuan: 'Kearsipan',
+			diklatTeknis: ['Digitalisasi & Preservasi Arsip'],
+			pengalamanJabatan: '6 tahun di bidang pengawasan & kearsipan',
 			kategoriNilaiSKP: 'Sangat Baik',
 			predikatKinerja: 'Diatas Ekspektasi'
 		}),
-		asn('a-8', '199302142016021001', 'Hendra Wijaya', 'j-3', {
+		asn('a-8', '199302142016021001', 'Hendra Wijaya', 'j-23', {
 			pangkat: 'Pengatur Tingkat I',
 			golonganRuang: 'IIc',
-			pendidikanTerakhir: 'D3',
-			bidangKeilmuan: 'Manajemen',
+			pendidikanTerakhir: 'S1',
+			bidangKeilmuan: 'Ilmu Pemerintahan',
 			diklatTeknis: [],
 			pengalamanJabatan: '2 tahun di bidang SDM',
 			kategoriNilaiSKP: 'Butuh Perbaikan',
 			predikatKinerja: 'Perlu Perbaikan'
 		}),
-		asn('a-9', '199511052018012002', 'Indah Permata', 'j-4', {
+		asn('a-9', '199511052018012002', 'Indah Permata', 'j-24', {
 			pangkat: 'Pengatur Muda',
 			golonganRuang: 'IIa',
-			pendidikanTerakhir: 'SLTA',
-			bidangKeilmuan: 'Administrasi',
-			diklatTeknis: ['Pelayanan Prima'],
-			pengalamanJabatan: '3 tahun di umum',
+			pendidikanTerakhir: 'S1',
+			bidangKeilmuan: 'Ekonomi Pembangunan',
+			diklatTeknis: ['Penyusunan RPJMD/Renstra'],
+			pengalamanJabatan: '3 tahun di perencanaan',
 			kategoriNilaiSKP: 'Baik',
 			predikatKinerja: 'Sesuai Ekspektasi'
 		}),
-		asn('a-10', '198206182005011003', 'Joko Widodo', 'j-5', {
+		asn('a-10', '198206182005011003', 'Joko Widodo', 'j-25', {
 			pangkat: 'Pembina',
 			golonganRuang: 'IVa',
 			pendidikanTerakhir: 'S2',
-			bidangKeilmuan: 'Kearsipan',
-			diklatTeknis: ['Manajemen Kearsipan'],
+			bidangKeilmuan: 'Akuntansi',
+			diklatTeknis: ['Audit Kinerja Pemerintah'],
 			diklatManajerial: ['Diklatpim III'],
-			pengalamanJabatan: '12 tahun sebagai kearsipan',
+			pengalamanJabatan: '12 tahun sebagai auditor',
 			kategoriNilaiSKP: 'Sangat Baik',
 			predikatKinerja: 'Diatas Ekspektasi'
 		}),
-		asn('a-11', '198909122012042006', 'Kartika Putri', 'j-1', {
+		asn('a-11', '198909122012042006', 'Kartika Putri', 'j-26', {
 			pangkat: 'Penata Muda Tingkat I',
 			golonganRuang: 'IIIa',
 			pendidikanTerakhir: 'S1/D4',
 			bidangKeilmuan: 'Administrasi Publik',
-			diklatTeknis: ['Pelayanan Prima'],
-			pengalamanJabatan: '4 tahun di bidang tata usaha',
+			diklatTeknis: ['Penyusunan Anjab & ABK'],
+			pengalamanJabatan: '4 tahun di bidang kepegawaian',
 			kategoriNilaiSKP: 'Baik',
 			predikatKinerja: 'Sesuai Ekspektasi'
 		}),
-		asn('a-12', '198403252008021004', 'Lukman Hakim', 'j-2', {
+		asn('a-12', '198403252008021004', 'Lukman Hakim', 'j-27', {
 			pangkat: 'Penata Tingkat I',
 			golonganRuang: 'IIIc',
 			pendidikanTerakhir: 'S1/D4',
-			bidangKeilmuan: 'Hukum Administrasi Negara',
-			diklatTeknis: ['Audit Investigasi'],
-			pengalamanJabatan: '8 tahun di bidang pelanggaran disiplin',
-			kategoriNilaiSKP: 'Baik',
-			predikatKinerja: 'Sesuai Ekspektasi'
-		}),
-		asn('a-13', '199201302015032001', 'Maya Sari', 'j-3', {
-			pangkat: 'Penata Muda',
-			golonganRuang: 'IIIa',
-			pendidikanTerakhir: 'S1/D4',
 			bidangKeilmuan: 'Psikologi',
-			diklatTeknis: ['Assessment Center'],
-			pengalamanJabatan: '5 tahun di pengembangan karir',
-			kategoriNilaiSKP: 'Sangat Baik',
-			predikatKinerja: 'Diatas Ekspektasi'
-		}),
-		asn('a-14', '199407152017041003', 'Ahmad Fauzi', 'j-4', {
-			pangkat: 'Pengatur',
-			golonganRuang: 'IIc',
-			pendidikanTerakhir: 'D3',
-			bidangKeilmuan: 'Sekretaris',
-			diklatTeknis: ['Pengelolaan Surat & Arsip'],
-			pengalamanJabatan: '4 tahun di pengadministrasian umum',
+			diklatTeknis: ['Metode Assessment Center BEI'],
+			pengalamanJabatan: '8 tahun di assessment center',
 			kategoriNilaiSKP: 'Baik',
 			predikatKinerja: 'Sesuai Ekspektasi'
 		}),
-		asn('a-15', '198610102009032005', 'Nurul Hidayah', 'j-5', {
-			pangkat: 'Penata',
-			golonganRuang: 'IIIb',
-			pendidikanTerakhir: 'S1/D4',
-			bidangKeilmuan: 'Ilmu Perpustakaan & Informasi',
-			diklatTeknis: ['Digitalisasi Dokumentasi'],
-			pengalamanJabatan: '7 tahun di pengarsipan',
-			kategoriNilaiSKP: 'Baik',
-			predikatKinerja: 'Sesuai Ekspektasi'
-		}),
-		asn('a-16', '197804122002121001', 'Bambang Haryanto', 'j-1', {
-			pangkat: 'Pembina Tingkat I',
-			golonganRuang: 'IVb',
-			pendidikanTerakhir: 'S1/D4',
-			bidangKeilmuan: 'Ekonomi Pembangunan',
-			diklatTeknis: ['Perencanaan Strategis'],
-			diklatManajerial: ['Diklatpim II'],
-			pengalamanJabatan: '15 tahun di bidang manajemen publik',
-			kategoriNilaiSKP: 'Sangat Baik',
-			predikatKinerja: 'Diatas Ekspektasi'
-		}),
-		asn('a-17', '199008082014022003', 'Christine Wijaya', 'j-2', {
-			pangkat: 'Penata Muda',
-			golonganRuang: 'IIIa',
-			pendidikanTerakhir: 'S1/D4',
-			bidangKeilmuan: 'Manajemen Keuangan',
-			diklatTeknis: ['Pengawasan Internal'],
-			pengalamanJabatan: '3 tahun di disiplin & kepatuhan',
-			kategoriNilaiSKP: 'Baik',
-			predikatKinerja: 'Sesuai Ekspektasi'
-		}),
-		asn('a-18', '198312012007011005', 'Dedi Supriadi', 'j-3', {
-			pangkat: 'Pembina',
-			golonganRuang: 'IVa',
-			pendidikanTerakhir: 'S2',
-			bidangKeilmuan: 'Manajemen SDM',
-			diklatTeknis: ['Manajemen Talenta'],
-			diklatManajerial: ['Diklatpim III'],
-			pengalamanJabatan: '10 tahun di pengembangan karir',
-			kategoriNilaiSKP: 'Sangat Baik',
-			predikatKinerja: 'Diatas Ekspektasi'
-		}),
-		asn('a-19', '199605202019012001', 'Endang Kurnia', 'j-4', {
-			pangkat: 'Pengatur Muda Tingkat I',
-			golonganRuang: 'IIb',
-			pendidikanTerakhir: 'SLTA',
-			bidangKeilmuan: 'IPS',
-			diklatTeknis: [],
-			pengalamanJabatan: '2 tahun di pengadministrasian',
-			kategoriNilaiSKP: 'Butuh Perbaikan',
-			predikatKinerja: 'Perlu Perbaikan'
-		}),
-		asn('a-20', '199103142015031004', 'Farhan Saputra', 'j-5', {
+		asn('a-13', '199201302015032001', 'Maya Sari', 'j-28', {
 			pangkat: 'Penata Muda',
 			golonganRuang: 'IIIa',
 			pendidikanTerakhir: 'S1/D4',
 			bidangKeilmuan: 'Ilmu Komunikasi',
-			diklatTeknis: ['Manajemen Informasi & Publikasi'],
-			pengalamanJabatan: '4 tahun di bidang kearsipan & informasi',
+			diklatTeknis: ['Manajemen Komunikasi Krisis'],
+			pengalamanJabatan: '5 tahun di kehumasan',
+			kategoriNilaiSKP: 'Sangat Baik',
+			predikatKinerja: 'Diatas Ekspektasi'
+		}),
+		asn('a-14', '199407152017041003', 'Ahmad Fauzi', 'j-29', {
+			pangkat: 'Pengatur',
+			golonganRuang: 'IIc',
+			pendidikanTerakhir: 'S1',
+			bidangKeilmuan: 'Hukum',
+			diklatTeknis: ['Pengawasan Pemerintahan Daerah (P2UPD)'],
+			pengalamanJabatan: '4 tahun di pengawasan',
+			kategoriNilaiSKP: 'Baik',
+			predikatKinerja: 'Sesuai Ekspektasi'
+		}),
+		asn('a-15', '198610102009032005', 'Nurul Hidayah', 'j-41', {
+			pangkat: 'Penata',
+			golonganRuang: 'IIIb',
+			pendidikanTerakhir: 'S1/D4',
+			bidangKeilmuan: 'Manajemen',
+			diklatTeknis: ['Manajemen Perkantoran Modern'],
+			pengalamanJabatan: '7 tahun di kepala subbagian',
+			kategoriNilaiSKP: 'Baik',
+			predikatKinerja: 'Sesuai Ekspektasi'
+		}),
+		asn('a-16', '197804122002121001', 'Bambang Haryanto', 'j-43', {
+			pangkat: 'Pembina Tingkat I',
+			golonganRuang: 'IVb',
+			pendidikanTerakhir: 'S1/D4',
+			bidangKeilmuan: 'Manajemen SDM',
+			diklatTeknis: ['Manajemen Pelatihan & Bangkom ASN'],
+			diklatManajerial: ['Diklatpim II / Kepemimpinan Nasional'],
+			pengalamanJabatan: '15 tahun di manajemen publik',
+			kategoriNilaiSKP: 'Sangat Baik',
+			predikatKinerja: 'Diatas Ekspektasi'
+		}),
+		asn('a-17', '199008082014022003', 'Christine Wijaya', 'j-44', {
+			pangkat: 'Penata Muda',
+			golonganRuang: 'IIIa',
+			pendidikanTerakhir: 'S1/D4',
+			bidangKeilmuan: 'Manajemen',
+			diklatTeknis: ['Sistem Penilaian Kinerja Permenpan'],
+			pengalamanJabatan: '3 tahun di penilaian kinerja',
+			kategoriNilaiSKP: 'Baik',
+			predikatKinerja: 'Sesuai Ekspektasi'
+		}),
+		asn('a-18', '198312012007011005', 'Dedi Supriadi', 'j-45', {
+			pangkat: 'Pembina',
+			golonganRuang: 'IVa',
+			pendidikanTerakhir: 'S2',
+			bidangKeilmuan: 'Teknik Informatika',
+			diklatTeknis: ['Manajemen SPBE (Sistem Pemerintahan Berbasis Elektronik)'],
+			diklatManajerial: ['Diklatpim III'],
+			pengalamanJabatan: '10 tahun di pusdatin',
+			kategoriNilaiSKP: 'Sangat Baik',
+			predikatKinerja: 'Diatas Ekspektasi'
+		}),
+		asn('a-19', '199605202019012001', 'Endang Kurnia', 'j-46', {
+			pangkat: 'Pengatur Muda Tingkat I',
+			golonganRuang: 'IIb',
+			pendidikanTerakhir: 'S1',
+			bidangKeilmuan: 'Hukum',
+			diklatTeknis: [],
+			pengalamanJabatan: '2 tahun di bagian hukum',
+			kategoriNilaiSKP: 'Butuh Perbaikan',
+			predikatKinerja: 'Perlu Perbaikan'
+		}),
+		asn('a-20', '199103142015031004', 'Farhan Saputra', 'j-50', {
+			pangkat: 'Penata Muda',
+			golonganRuang: 'IIIa',
+			pendidikanTerakhir: 'S1/D4',
+			bidangKeilmuan: 'Administrasi Publik',
+			diklatTeknis: ['Standar Pelayanan Publik & Indeks Kepuasan'],
+			pengalamanJabatan: '4 tahun di pelayanan publik',
 			kategoriNilaiSKP: 'Baik',
 			predikatKinerja: 'Sesuai Ekspektasi'
 		})
@@ -426,24 +342,24 @@ export function createSeed(): SeedResult {
 		{ id: 'p-1', sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[0]), status: 'belum', inputLocked: false },
 		{ id: 'p-2', sesiId: 'se-1', asnId: 'a-2', penilaiId: 'u-1', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[1]), status: 'disubmit', inputLocked: false },
 
-		// Sesi se-2 (18 penugasans: 1 disubmit, 17 belum)
-		{ id: 'p-3', sesiId: 'se-2', asnId: 'a-3', penilaiId: 'u-2', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[2]), status: 'belum', inputLocked: false },
-		{ id: 'p-4', sesiId: 'se-2', asnId: 'a-6', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[5]), status: 'belum', inputLocked: false },
-		{ id: 'p-5', sesiId: 'se-2', asnId: 'a-7', penilaiId: 'u-1', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[6]), status: 'belum', inputLocked: false },
-		{ id: 'p-6', sesiId: 'se-2', asnId: 'a-8', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[7]), status: 'belum', inputLocked: false },
-		{ id: 'p-7', sesiId: 'se-2', asnId: 'a-9', penilaiId: 'u-2', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[8]), status: 'belum', inputLocked: false },
-		{ id: 'p-8', sesiId: 'se-2', asnId: 'a-10', penilaiId: 'u-2', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[9]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-9', sesiId: 'se-2', asnId: 'a-11', penilaiId: 'u-2', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[10]), status: 'belum', inputLocked: false },
-		{ id: 'p-10', sesiId: 'se-2', asnId: 'a-12', penilaiId: 'u-2', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[11]), status: 'belum', inputLocked: false },
-		{ id: 'p-11', sesiId: 'se-2', asnId: 'a-13', penilaiId: 'u-2', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[12]), status: 'belum', inputLocked: false },
-		{ id: 'p-12', sesiId: 'se-2', asnId: 'a-14', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[13]), status: 'belum', inputLocked: false },
-		{ id: 'p-13', sesiId: 'se-2', asnId: 'a-15', penilaiId: 'u-1', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[14]), status: 'belum', inputLocked: false },
-		{ id: 'p-14', sesiId: 'se-2', asnId: 'a-16', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[15]), status: 'belum', inputLocked: false },
-		{ id: 'p-15', sesiId: 'se-2', asnId: 'a-17', penilaiId: 'u-2', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[16]), status: 'belum', inputLocked: false },
-		{ id: 'p-16', sesiId: 'se-2', asnId: 'a-18', penilaiId: 'u-2', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[17]), status: 'belum', inputLocked: false },
-		{ id: 'p-17', sesiId: 'se-2', asnId: 'a-19', penilaiId: 'u-2', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[18]), status: 'belum', inputLocked: false },
-		{ id: 'p-18', sesiId: 'se-2', asnId: 'a-20', penilaiId: 'u-2', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[19]), status: 'belum', inputLocked: false },
-		{ id: 'p-19', sesiId: 'se-2', asnId: 'a-5', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[4]), status: 'belum', inputLocked: false }
+		// Sesi se-2 (17 penugasans: 1 disubmit, 16 belum)
+		{ id: 'p-3', sesiId: 'se-2', asnId: 'a-3', penilaiId: 'u-2', standarSnapshotId: 's-6', asnSnapshot: snapshotOf(asnList[2]), status: 'belum', inputLocked: false },
+		{ id: 'p-4', sesiId: 'se-2', asnId: 'a-6', penilaiId: 'u-1', standarSnapshotId: 's-21', asnSnapshot: snapshotOf(asnList[5]), status: 'belum', inputLocked: false },
+		{ id: 'p-5', sesiId: 'se-2', asnId: 'a-7', penilaiId: 'u-1', standarSnapshotId: 's-22', asnSnapshot: snapshotOf(asnList[6]), status: 'belum', inputLocked: false },
+		{ id: 'p-6', sesiId: 'se-2', asnId: 'a-8', penilaiId: 'u-1', standarSnapshotId: 's-23', asnSnapshot: snapshotOf(asnList[7]), status: 'belum', inputLocked: false },
+		{ id: 'p-7', sesiId: 'se-2', asnId: 'a-9', penilaiId: 'u-2', standarSnapshotId: 's-24', asnSnapshot: snapshotOf(asnList[8]), status: 'belum', inputLocked: false },
+		{ id: 'p-8', sesiId: 'se-2', asnId: 'a-10', penilaiId: 'u-2', standarSnapshotId: 's-25', asnSnapshot: snapshotOf(asnList[9]), status: 'disubmit', inputLocked: false },
+		{ id: 'p-9', sesiId: 'se-2', asnId: 'a-11', penilaiId: 'u-2', standarSnapshotId: 's-26', asnSnapshot: snapshotOf(asnList[10]), status: 'belum', inputLocked: false },
+		{ id: 'p-10', sesiId: 'se-2', asnId: 'a-12', penilaiId: 'u-2', standarSnapshotId: 's-27', asnSnapshot: snapshotOf(asnList[11]), status: 'belum', inputLocked: false },
+		{ id: 'p-11', sesiId: 'se-2', asnId: 'a-13', penilaiId: 'u-2', standarSnapshotId: 's-28', asnSnapshot: snapshotOf(asnList[12]), status: 'belum', inputLocked: false },
+		{ id: 'p-12', sesiId: 'se-2', asnId: 'a-14', penilaiId: 'u-1', standarSnapshotId: 's-29', asnSnapshot: snapshotOf(asnList[13]), status: 'belum', inputLocked: false },
+		{ id: 'p-13', sesiId: 'se-2', asnId: 'a-15', penilaiId: 'u-1', standarSnapshotId: 's-41', asnSnapshot: snapshotOf(asnList[14]), status: 'belum', inputLocked: false },
+		{ id: 'p-14', sesiId: 'se-2', asnId: 'a-16', penilaiId: 'u-1', standarSnapshotId: 's-43', asnSnapshot: snapshotOf(asnList[15]), status: 'belum', inputLocked: false },
+		{ id: 'p-15', sesiId: 'se-2', asnId: 'a-17', penilaiId: 'u-2', standarSnapshotId: 's-44', asnSnapshot: snapshotOf(asnList[16]), status: 'belum', inputLocked: false },
+		{ id: 'p-16', sesiId: 'se-2', asnId: 'a-18', penilaiId: 'u-2', standarSnapshotId: 's-45', asnSnapshot: snapshotOf(asnList[17]), status: 'belum', inputLocked: false },
+		{ id: 'p-17', sesiId: 'se-2', asnId: 'a-19', penilaiId: 'u-2', standarSnapshotId: 's-46', asnSnapshot: snapshotOf(asnList[18]), status: 'belum', inputLocked: false },
+		{ id: 'p-18', sesiId: 'se-2', asnId: 'a-20', penilaiId: 'u-2', standarSnapshotId: 's-50', asnSnapshot: snapshotOf(asnList[19]), status: 'belum', inputLocked: false },
+		{ id: 'p-19', sesiId: 'se-2', asnId: 'a-5', penilaiId: 'u-1', standarSnapshotId: 's-10', asnSnapshot: snapshotOf(asnList[4]), status: 'belum', inputLocked: false }
 	];
 	for (const p of penugasanList) db.penugasan.set(p.id, p);
 
@@ -508,6 +424,6 @@ export function createSeed(): SeedResult {
 		sesi: sesiList,
 		penugasan: penugasanList,
 		pengguna: penggunaList,
-		jabatanTanpaStandar: jabatanList[5]
+		jabatanTanpaStandar: jabatanList.find((j) => j.id === 'j-99') ?? jabatanList[50]
 	};
 }
