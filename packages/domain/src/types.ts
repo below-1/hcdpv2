@@ -1,6 +1,9 @@
 import type {
 	JenisDiklat,
 	ItemSyarat,
+	JalurKlasikal,
+	JalurNonKlasikal,
+	JalurPendidikan,
 	KategoriDefault,
 	KategoriKompetensi,
 	KategoriNilaiSKP,
@@ -17,6 +20,19 @@ import type {
 	StatusSesi,
 	TingkatKepentingan
 } from './enums';
+
+export interface JalurPengembangan {
+	pendidikan: JalurPendidikan | null;
+	klasikal: JalurKlasikal[];
+	nonKlasikal: JalurNonKlasikal[];
+}
+
+export interface HasilDimensi {
+	totalSkor: number | null;
+	keterangan: string | null;
+	rekomendasi: string | null;
+	jalurPengembangan: JalurPengembangan;
+}
 
 export type LabelKompetensi = LabelBidang | LabelManajerial | Label360 | 'something wrong';
 

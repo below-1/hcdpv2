@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { assessmentContextSchema, savePenilaianSchema, skalaSyaratSchema, labelKompetensiSchema } from './penilaian';
+import { assessmentContextSchema, savePenilaianSchema, skalaSyaratSchema, labelKompetensiSchema, hasilDimensiSchema } from './penilaian';
 
 function snapshot() {
 	return {
@@ -114,5 +114,28 @@ describe('penilaian schemas', () => {
 		expect(skalaSyaratSchema.safeParse('something wrong').success).toBe(true);
 		expect(skalaSyaratSchema.safeParse('Lebih Rendah').success).toBe(true);
 		expect(skalaSyaratSchema.safeParse('empty').success).toBe(false);
+	});
+
+	test('hasilDimensiSchema parses valid sub result payload', () => {
+		const validHasil = {
+			totalSkor: 18.5,
+			keterangan: 'Kompetensi bidang memenuhi standar',
+			rekomendasi: 'Diberikan pelatihan teknis lanjutan',
+			jalurPengembangan: {
+				pendidikan: 'Tugas Belajar',
+				klasikal: ['Pelatihan teknis', 'Seminar/konferensi/sarasehan'],
+				nonKlasikal: ['Coaching', 'Mentoring']
+			}
+		};
+		expect(hasilDimensiSchema.safeParse(validHasil).success).toBe(true);
+
+		const invalidKlasikal = {
+			...validHasil,
+			jalurPengembangan: {
+				...validHasil.jalurPengembangan,
+				klasikal: ['Pelatihan Tidak Ada']
+			}
+		};
+		expect(hasilDimensiSchema.safeParse(invalidKlasikal).success).toBe(false);
 	});
 });

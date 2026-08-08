@@ -177,3 +177,39 @@ export type StatusPenugasan = (typeof STATUS_PENUGASAN)[number];
 
 export const STATUS_IMPORT_BATCH = ['berhasil', 'sebagian', 'gagal'] as const;
 export type StatusImportBatch = (typeof STATUS_IMPORT_BATCH)[number];
+
+export const JALUR_PENDIDIKAN = ['Tugas Belajar'] as const;
+export type JalurPendidikan = (typeof JALUR_PENDIDIKAN)[number];
+
+export const JALUR_KLASIKAL = [
+	'Pelatihan struktural kepemimpinan',
+	'Pelatihan manajerial',
+	'Pelatihan teknis',
+	'Pelatihan fungsional',
+	'Pelatihan sosial kultural',
+	'Seminar/konferensi/sarasehan',
+	'Workshop atau lokakarya',
+	'Kursus',
+	'Penataran',
+	'Bimbingan teknis',
+	'Sosialisasi',
+	'Jalur pengembangan kompetensi dalam bentuk klasikal lainnya'
+] as const;
+export type JalurKlasikal = (typeof JALUR_KLASIKAL)[number];
+
+export const JALUR_NON_KLASIKAL = [
+	'Coaching',
+	'Mentoring',
+	'E-learning',
+	'Pelatihan Jarak Jauh',
+	'Datasering (secondment)',
+	'Pembelajaran alam terbuka (outbond)',
+	'Patok banding (benchmarking)',
+	'Pertukaran antar PNS dengan pegawai swasta/BUMN/BUMD',
+	'Belajar mandiri (self development)',
+	'Komunitas belajar (community of practices)',
+	'Bimbingan di tempat kerja',
+	'Magang/praktik kerja',
+	'Jalur pengembangan kompetensi dalam bentuk pelatihan non klasikal lainnya'
+] as const;
+export type JalurNonKlasikal = (typeof JALUR_NON_KLASIKAL)[number];

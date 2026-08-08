@@ -2,6 +2,9 @@ import { z } from 'zod';
 import {
 	JENIS_DIKLAT,
 	ITEM_SYARAT,
+	JALUR_KLASIKAL,
+	JALUR_NON_KLASIKAL,
+	JALUR_PENDIDIKAN,
 	KATEGORI_KOMPETENSI,
 	LABEL_BIDANG,
 	LABEL_360,
@@ -16,6 +19,46 @@ import {
 import { asnSummarySchema } from './api';
 import { asnSnapshotSchema } from './penugasan';
 import { standarSchema } from './standar';
+
+export const jalurPendidikanSchema = z.enum(JALUR_PENDIDIKAN).nullable();
+export type JalurPendidikan = z.infer<typeof jalurPendidikanSchema>;
+
+export const jalurKlasikalSchema = z.enum(JALUR_KLASIKAL);
+export type JalurKlasikal = z.infer<typeof jalurKlasikalSchema>;
+
+export const jalurNonKlasikalSchema = z.enum(JALUR_NON_KLASIKAL);
+export type JalurNonKlasikal = z.infer<typeof jalurNonKlasikalSchema>;
+
+export const jalurPengembanganSchema = z.object({
+	pendidikan: jalurPendidikanSchema,
+	klasikal: z.array(jalurKlasikalSchema),
+	nonKlasikal: z.array(jalurNonKlasikalSchema)
+});
+export type JalurPengembanganDTO = z.infer<typeof jalurPengembanganSchema>;
+
+export const hasilDimensiSchema = z.object({
+	totalSkor: z.number().nullable(),
+	keterangan: z.string().nullable(),
+	rekomendasi: z.string().nullable(),
+	jalurPengembangan: jalurPengembanganSchema
+});
+export type HasilDimensiDTO = z.infer<typeof hasilDimensiSchema>;
+
+export const saveHasilDimensiSchema = z.object({
+	keterangan: z.string().nullable().optional(),
+	rekomendasi: z.string().nullable().optional(),
+	jalurPengembangan: jalurPengembanganSchema.optional()
+});
+export type SaveHasilDimensi = z.infer<typeof saveHasilDimensiSchema>;
+
+export const saveHasilDimensiMapSchema = z.object({
+	bidang: saveHasilDimensiSchema.optional(),
+	manajerial: saveHasilDimensiSchema.optional(),
+	'360': saveHasilDimensiSchema.optional(),
+	diklat: saveHasilDimensiSchema.optional(),
+	syarat: saveHasilDimensiSchema.optional()
+});
+export type SaveHasilDimensiMap = z.infer<typeof saveHasilDimensiMapSchema>;
 
 export const skorKompetensiSchema = z.union([z.number(), z.enum(LEVEL_BIDANG_ORDER), z.null()]);
 export type SkorKompetensi = z.infer<typeof skorKompetensiSchema>;
@@ -87,7 +130,8 @@ export type SaveSyarat = z.infer<typeof saveSyaratSchema>;
 export const savePenilaianSchema = z.object({
 	kompetensi: z.array(saveKompetensiSchema),
 	diklat: z.array(saveDiklatSchema),
-	syarat: z.array(saveSyaratSchema)
+	syarat: z.array(saveSyaratSchema),
+	hasilDimensi: saveHasilDimensiMapSchema.optional()
 });
 export type SavePenilaian = z.infer<typeof savePenilaianSchema>;
 
@@ -101,7 +145,14 @@ export const assessmentContextSchema = z.object({
 		kompetensi: z.array(penilaianKompetensiSchema),
 		diklat: z.array(penilaianDiklatSchema),
 		syarat: z.array(penilaianSyaratSchema)
-	})
+	}),
+	hasilDimensi: z.object({
+		bidang: hasilDimensiSchema.optional(),
+		manajerial: hasilDimensiSchema.optional(),
+		'360': hasilDimensiSchema.optional(),
+		diklat: hasilDimensiSchema.optional(),
+		syarat: hasilDimensiSchema.optional()
+	}).optional()
 });
 export type AssessmentContext = z.infer<typeof assessmentContextSchema>;
 
