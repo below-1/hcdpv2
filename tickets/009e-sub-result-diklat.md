@@ -16,10 +16,18 @@ Add automatic calculation and manual assessor overrides for the **Sub Result** o
    - `klasikal`: `JalurKlasikal[]` (Multi-select)
    - `nonKlasikal`: `JalurNonKlasikal[]` (Multi-select)
 
-## Information Gaps / Required Specs from User
+## Formula Specifications
 
-- [ ] Exact score thresholds and default automatic string formulas for `keterangan` (Diklat Kompetensi).
-- [ ] Exact score thresholds and default automatic string formulas for `rekomendasi` (Diklat Kompetensi).
+- **Keterangan Formula** (based on total score `totalScore`):
+  - `totalScore <= 3`: `"Kurang"`
+  - `4 <= totalScore <= 6`: `"Baik"`
+  - `totalScore >= 7`: `"Sangat Baik"`
+
+- **Rekomendasi Formula**:
+  - `"Sangat Baik"`: `"Pegawai menunjukkan kompetensi unggul dari semua diklat."`
+  - `"Baik"`: `"Pegawai cukup kompeten, ada beberapa kekurangan kecil."`
+  - `"Kurang"`: `"Pegawai tidak memenuhi kebutuhan kompetensi."`
+
 
 ## UI Real-Time Reactivity & Reset-to-Auto
 
