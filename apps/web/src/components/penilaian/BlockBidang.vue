@@ -210,12 +210,71 @@
 
       <!-- Group 2: Jalur Pengembangan (Priority 2) -->
       <q-card flat bordered class="bg-stone-900 text-white rounded-borders q-pa-md result-box-secondary">
-        <div class="row items-center q-gutter-x-sm q-mb-md">
-          <q-icon name="school" color="primary" size="22px" />
-          <span class="text-subtitle1 text-weight-bold text-primary">B. Jalur Pengembangan</span>
+        <div class="row items-center justify-between q-mb-md wrap">
+          <div class="row items-center q-gutter-x-sm">
+            <q-icon name="school" color="primary" size="22px" />
+            <span class="text-subtitle1 text-weight-bold text-primary">B. Jalur Pengembangan</span>
+          </div>
+          <div>
+            <q-btn
+              v-if="!isEditingJalur && !locked"
+              outline
+              dense
+              no-caps
+              icon="edit"
+              color="primary"
+              label="Ubah"
+              @click="isEditingJalur = true"
+            />
+            <q-btn
+              v-else-if="isEditingJalur"
+              color="primary"
+              text-color="dark"
+              dense
+              no-caps
+              icon="check"
+              label="Selesai Edit"
+              @click="isEditingJalur = false"
+              unelevated
+            />
+          </div>
         </div>
 
-        <div class="row q-col-gutter-md q-mb-md">
+        <!-- Display Mode: 3 Equal Columns -->
+        <div v-if="!isEditingJalur" class="row q-col-gutter-md">
+          <div class="col-12 col-md-4">
+            <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary full-height">
+              <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-xs">Jalur Pendidikan</div>
+              <div v-if="jalurPendidikan">
+                <q-chip color="primary" text-color="dark" dense icon="school">{{ jalurPendidikan }}</q-chip>
+              </div>
+              <div v-else class="text-body2 text-grey-5 italic">- Belum dipilih</div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary full-height">
+              <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-xs">Pelatihan Klasikal</div>
+              <div v-if="jalurKlasikal.length > 0" class="row wrap q-gutter-xs">
+                <q-chip v-for="item in jalurKlasikal" :key="item" color="stone-7" text-color="white" dense size="sm">{{ item }}</q-chip>
+              </div>
+              <div v-else class="text-body2 text-grey-5 italic">- Belum dipilih</div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary full-height">
+              <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-xs">Pelatihan Non Klasikal</div>
+              <div v-if="jalurNonKlasikal.length > 0" class="row wrap q-gutter-xs">
+                <q-chip v-for="item in jalurNonKlasikal" :key="item" color="stone-7" text-color="white" dense size="sm">{{ item }}</q-chip>
+              </div>
+              <div v-else class="text-body2 text-grey-5 italic">- Belum dipilih</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Edit Mode: 3 Equal Columns -->
+        <div v-else class="row q-col-gutter-md">
           <div class="col-12 col-md-4">
             <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Jalur Pendidikan:</div>
             <q-select
@@ -229,8 +288,8 @@
               placeholder="Pilih Jalur Pendidikan..."
             />
           </div>
-          <div class="col-12 col-md-8">
-            <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Jalur Pelatihan — Klasikal (Multiple):</div>
+          <div class="col-12 col-md-4">
+            <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Pelatihan Klasikal (Multiple):</div>
             <q-select
               v-model="jalurKlasikal"
               multiple
@@ -240,24 +299,23 @@
               dark
               :disable="locked"
               :options="optionsKlasikal"
-              placeholder="Pilih pelatihan klasikal..."
+              placeholder="Pilih klasikal..."
             />
           </div>
-        </div>
-
-        <div>
-          <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Jalur Pelatihan — Non Klasikal (Multiple):</div>
-          <q-select
-            v-model="jalurNonKlasikal"
-            multiple
-            use-chips
-            dense
-            outlined
-            dark
-            :disable="locked"
-            :options="optionsNonKlasikal"
-            placeholder="Pilih pelatihan non klasikal..."
-          />
+          <div class="col-12 col-md-4">
+            <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Pelatihan Non Klasikal (Multiple):</div>
+            <q-select
+              v-model="jalurNonKlasikal"
+              multiple
+              use-chips
+              dense
+              outlined
+              dark
+              :disable="locked"
+              :options="optionsNonKlasikal"
+              placeholder="Pilih non klasikal..."
+            />
+          </div>
         </div>
       </q-card>
     </div>
@@ -280,6 +338,7 @@ const props = defineProps<{
 }>()
 
 const isEditingSubResult = ref(false)
+const isEditingJalur = ref(false)
 
 const levelOptions = LEVEL_BIDANG_ORDER.map(l => ({ label: l, value: l }))
 const labelOptions = LABEL_BIDANG
