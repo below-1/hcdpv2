@@ -59,14 +59,27 @@ function sum(rows: Array<{ nilaiKonversi: number | null }>): number {
 	return rows.reduce((acc, r) => acc + (r.nilaiKonversi ?? 0), 0);
 }
 
+async function freshAktifSesi(repos: Repositories): Promise<string> {
+	const sesi = sesiService(repos);
+	const created = await sesi.create({ nama: `Sesi Test ${crypto.randomUUID().slice(0, 8)}`, periode: '2026' });
+	return (await sesi.setStatus(created.id, 'aktif')).id;
+}
+
+async function freshPenugasan(repos: Repositories): Promise<{ penugasanId: string; sesiId: string }> {
+	const sesiId = await freshAktifSesi(repos);
+	const p = await penugasanService(repos).create({ sesiId, asnId: 'a-1', penilaiId: 'u-1' });
+	return { penugasanId: p.id, sesiId };
+}
+
 describe('penilaian service', () => {
 	test('recompute is consistent with @hcdp/domain and subtotals match §4.12.3', async () => {
 		const repos = makeRepos();
 		const penilaian = penilaianService(repos);
+		const { penugasanId: id } = await freshPenugasan(repos);
 
-		await penilaian.saveDraft('p-1', fullSave());
+		await penilaian.saveDraft(id, fullSave());
 
-		const rowsK = await repos.penilaian.listKompetensi('p-1');
+		const rowsK = await repos.penilaian.listKompetensi(id);
 		expect(sum(rowsK.filter((r) => r.kategori === 'bidang'))).toBe(15);
 		expect(sum(rowsK.filter((r) => r.kategori === 'manajerial'))).toBe(20);
 		expect(sum(rowsK.filter((r) => r.kategori === '360'))).toBe(20);
@@ -84,7 +97,7 @@ describe('penilaian service', () => {
 		expect(sw?.label).toBe('something wrong');
 		expect(sw?.nilaiKonversi).toBe(0);
 
-		const rowsD = await repos.penilaian.listDiklat('p-1');
+		const rowsD = await repos.penilaian.listDiklat(id);
 		expect(sum(rowsD)).toBe(7);
 		const teknis = rowsD.find((r) => r.jenis === 'teknis');
 		expect(teknis?.deskripsi).toContain('memberikan pengetahuan atau keterampilan yang berguna');
@@ -93,7 +106,7 @@ describe('penilaian service', () => {
 		expect(fungsional?.nilaiKonversi).toBe(0);
 		expect(fungsional?.deskripsi).toBeNull();
 
-		const ctx = await penilaian.buildContext('p-1');
+		const ctx = await penilaian.buildContext(id);
 		const ctxTeknis = ctx.nilai.diklat.find((d) => d.jenis === 'teknis');
 		expect(ctxTeknis?.deskripsi).toContain('memberikan pengetahuan atau keterampilan yang berguna');
 		expect(ctx.hasilDimensi?.diklat?.totalSkor).toBe(7);
@@ -105,7 +118,7 @@ describe('penilaian service', () => {
 		const ctxPengalaman = ctx.nilai.syarat.find((s) => s.item === 'pengalaman');
 		expect(ctxPengalaman?.deskripsi).toBe('Pengalaman mendukung langsung tugas jabatan secara spesifik.');
 
-		const rowsS = await repos.penilaian.listSyarat('p-1');
+		const rowsS = await repos.penilaian.listSyarat(id);
 		expect(sum(rowsS)).toBe(120);
 		const predikat = rowsS.find((r) => r.item === 'predikatSKP');
 		expect(predikat?.skalaNilai).toBe('Diatas Standar');
@@ -118,9 +131,10 @@ describe('penilaian service', () => {
 	test('blocks assignment for ASN without an active standar (BLOCKED + jabatanId)', async () => {
 		const repos = makeRepos();
 		const penugasan = penugasanService(repos);
+		const sesiId = await freshAktifSesi(repos);
 		let error: unknown;
 		try {
-			await penugasan.create({ sesiId: 'se-2', asnId: 'a-4', penilaiId: 'u-1' });
+			await penugasan.create({ sesiId, asnId: 'a-4', penilaiId: 'u-1' });
 		} catch (e) {
 			error = e;
 		}
@@ -133,9 +147,11 @@ describe('penilaian service', () => {
 	test('enforces 1 ASN : 1 penilai within a sesi (CONFLICT)', async () => {
 		const repos = makeRepos();
 		const penugasan = penugasanService(repos);
+		const sesiId = await freshAktifSesi(repos);
+		await penugasan.create({ sesiId, asnId: 'a-1', penilaiId: 'u-1' });
 		let error: unknown;
 		try {
-			await penugasan.create({ sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-2' });
+			await penugasan.create({ sesiId, asnId: 'a-1', penilaiId: 'u-2' });
 		} catch (e) {
 			error = e;
 		}
@@ -184,9 +200,10 @@ describe('penilaian service', () => {
 	test('submit is blocked when required items are missing', async () => {
 		const repos = makeRepos();
 		const penilaian = penilaianService(repos);
+		const { penugasanId: id } = await freshPenugasan(repos);
 		let error: unknown;
 		try {
-			await penilaian.submit('p-1');
+			await penilaian.submit(id);
 		} catch (e) {
 			error = e;
 		}
@@ -197,25 +214,27 @@ describe('penilaian service', () => {
 		const repos = makeRepos();
 		const penilaian = penilaianService(repos);
 		const sesi = sesiService(repos);
+		const { penugasanId: id, sesiId } = await freshPenugasan(repos);
 
-		await penilaian.saveDraft('p-1', fullSave());
-		const updated = await penilaian.submit('p-1');
+		await penilaian.saveDraft(id, fullSave());
+		const updated = await penilaian.submit(id);
 		expect(updated.status).toBe('disubmit');
-		expect((await sesi.get('se-1')).status).toBe('menunggu_finalisasi');
+		expect((await sesi.get(sesiId)).status).toBe('menunggu_finalisasi');
 	});
 
 	test('reopen locks input values and only allows label edits', async () => {
 		const repos = makeRepos();
 		const penilaian = penilaianService(repos);
 		const penugasan = penugasanService(repos);
+		const { penugasanId: id } = await freshPenugasan(repos);
 
-		await penilaian.saveDraft('p-1', fullSave());
-		await penilaian.submit('p-1');
-		const reopened = await penugasan.reopen('p-1');
+		await penilaian.saveDraft(id, fullSave());
+		await penilaian.submit(id);
+		const reopened = await penugasan.reopen(id);
 		expect(reopened.status).toBe('belum');
 		expect(reopened.inputLocked).toBe(true);
 
-		const context = await penilaian.buildContext('p-1');
+		const context = await penilaian.buildContext(id);
 		expect(context.inputLocked).toBe(true);
 
 		const changed = fullSave();
@@ -223,7 +242,7 @@ describe('penilaian service', () => {
 		b3.skor = 'BAIK';
 		let lockError: unknown;
 		try {
-			await penilaian.saveDraft('p-1', changed);
+			await penilaian.saveDraft(id, changed);
 		} catch (e) {
 			lockError = e;
 		}
@@ -231,8 +250,8 @@ describe('penilaian service', () => {
 
 		const labelOnly = fullSave();
 		labelOnly.kompetensi.find((k) => k.kompetensiId === 'k-bidang-3')!.label = 'Diatas Standar';
-		await penilaian.saveDraft('p-1', labelOnly);
-		const rowsK = await repos.penilaian.listKompetensi('p-1');
+		await penilaian.saveDraft(id, labelOnly);
+		const rowsK = await repos.penilaian.listKompetensi(id);
 		const b3After = rowsK.find((r) => r.kompetensiId === 'k-bidang-3');
 		expect(b3After?.label).toBe('Diatas Standar');
 		expect(b3After?.skor).toBe('CUKUP');
@@ -242,28 +261,29 @@ describe('penilaian service', () => {
 		const repos = makeRepos();
 		const sesi = sesiService(repos);
 		const penilaian = penilaianService(repos);
+		const { penugasanId: id, sesiId } = await freshPenugasan(repos);
 
 		let earlyError: unknown;
 		try {
-			await sesi.finalize('se-1');
+			await sesi.finalize(sesiId);
 		} catch (e) {
 			earlyError = e;
 		}
 		expect(earlyError).toBeDefined();
 
-		await penilaian.saveDraft('p-1', fullSave());
-		await penilaian.submit('p-1');
-		expect((await sesi.get('se-1')).status).toBe('menunggu_finalisasi');
+		await penilaian.saveDraft(id, fullSave());
+		await penilaian.submit(id);
+		expect((await sesi.get(sesiId)).status).toBe('menunggu_finalisasi');
 
 		expect(await penilaian.getHasilForAsn('a-1')).toHaveLength(0);
 
-		const finalized = await sesi.finalize('se-1');
+		const finalized = await sesi.finalize(sesiId);
 		expect(finalized.status).toBe('selesai');
 		expect(finalized.finalizedAt).not.toBeNull();
 
 		const hasil = await penilaian.getHasilForAsn('a-1');
 		expect(hasil).toHaveLength(1);
-		expect(hasil[0].sesiId).toBe('se-1');
+		expect(hasil[0].sesiId).toBe(sesiId);
 		expect(hasil[0].skor.bidang).toBe(15);
 		expect(hasil[0].skor.diklat).toBe(7);
 		expect(hasil[0].skor.syarat).toBe(120);

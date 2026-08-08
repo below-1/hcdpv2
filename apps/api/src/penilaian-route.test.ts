@@ -14,7 +14,9 @@ describe('sesi & penilaian routes', () => {
 		expect(body.snapshot.bidangs).toHaveLength(8);
 		expect(body.snapshot.diklats).toHaveLength(3);
 		expect(body.snapshot.syarats).toHaveLength(5);
-		expect(body.nilai.kompetensi).toHaveLength(0);
+		expect(body.nilai.kompetensi).toHaveLength(24);
+		expect(body.nilai.diklat).toHaveLength(3);
+		expect(body.nilai.syarat).toHaveLength(5);
 	});
 
 	test('POST /api/penugasan/p-1/submit is blocked while incomplete (400)', async () => {
@@ -24,8 +26,16 @@ describe('sesi & penilaian routes', () => {
 		expect(body.error.code).toBe('VALIDATION');
 	});
 
-	test('POST /api/sesi/se-2/penugasan blocks ASN without active standar (409 BLOCKED)', async () => {
-		const res = await app.request('/api/sesi/se-2/penugasan', {
+	test('POST /api/sesi/:id/penugasan blocks ASN without active standar (409 BLOCKED)', async () => {
+		const sesiRes = await app.request('/api/sesi', {
+			method: 'POST',
+			headers: { ...admin, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ nama: 'Sesi Blocked Test', periode: '2026' })
+		});
+		expect(sesiRes.status).toBe(201);
+		const sesi = await sesiRes.json();
+
+		const res = await app.request(`/api/sesi/${sesi.id}/penugasan`, {
 			method: 'POST',
 			headers: { ...admin, 'Content-Type': 'application/json' },
 			body: JSON.stringify({ asnId: 'a-4', penilaiId: 'u-1' })
@@ -53,8 +63,17 @@ describe('sesi & penilaian routes', () => {
 		expect(body.penugasan[0].progres).toHaveProperty('360');
 	});
 
-	test('POST /api/sesi/se-1/finalisasi is rejected before all submitted (400)', async () => {
-		const res = await app.request('/api/sesi/se-1/finalisasi', { method: 'POST', headers: admin });
+	test('POST /api/sesi/:id/finalisasi is rejected while sesi is not menunggu_finalisasi (400)', async () => {
+		const sesiRes = await app.request('/api/sesi', {
+			method: 'POST',
+			headers: { ...admin, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ nama: 'Sesi Finalisasi Test', periode: '2026' })
+		});
+		expect(sesiRes.status).toBe(201);
+		const sesi = await sesiRes.json();
+		expect(sesi.status).toBe('draft');
+
+		const res = await app.request(`/api/sesi/${sesi.id}/finalisasi`, { method: 'POST', headers: admin });
 		expect(res.status).toBe(400);
 		const body = await res.json();
 		expect(body.error.code).toBe('VALIDATION');
