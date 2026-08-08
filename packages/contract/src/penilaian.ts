@@ -55,7 +55,8 @@ export const penilaianSyaratSchema = z.object({
 	item: z.enum(ITEM_SYARAT),
 	skalaNilai: skalaSyaratSchema.nullable(),
 	nilaiKonversi: z.number().nullable(),
-	catatan: z.string().nullable()
+	catatan: z.string().nullable(),
+	deskripsi: z.string().nullable().optional()
 });
 export type PenilaianSyaratDTO = z.infer<typeof penilaianSyaratSchema>;
 

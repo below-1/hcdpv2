@@ -23,6 +23,35 @@ export function syaratNilai(item: ItemSyarat, skala: SkalaSyarat | null): number
 	}
 }
 
+export function syaratDeskripsi(item: ItemSyarat, skala: SkalaSyarat | null): string | null {
+	if (!skala || skala === 'something wrong') return null;
+
+	switch (item) {
+		case 'pengalaman':
+			if (skala === 'Sesuai') return 'Pengalaman mendukung langsung tugas jabatan secara spesifik.';
+			if (skala === 'Relevan') return 'Pengalaman mendukung sebagian besar tugas, tetapi tidak spesifik.';
+			return 'Pengalaman tidak mendukung tugas jabatan.';
+		case 'pangkat':
+			if (skala === 'Lebih Tinggi') return 'Pangkat lebih tinggi dari standar jabatan, menunjukkan kompetensi tambahan.';
+			if (skala === 'Sesuai') return 'Pangkat memenuhi syarat untuk jabatan yang diemban.';
+			return 'Pangkat di bawah standar minimal, memerlukan promosi atau pengembangan.';
+		case 'jenjangPendidikan':
+			if (skala === 'Lebih Tinggi') return 'Pendidikan di atas standar minimal, memberikan nilai tambah kompetitif.';
+			if (skala === 'Sesuai') return 'Pendidikan memenuhi standar minimal.';
+			return 'Pendidikan di bawah standar, memerlukan pengembangan.';
+		case 'bidangIlmu':
+			if (skala === 'Sesuai') return 'Bidang ilmu sangat mendukung tugas dan tanggung jawab jabatan.';
+			if (skala === 'Relevan') return 'Bidang ilmu mendukung sebagian besar tugas, tetapi tidak sepenuhnya spesifik.';
+			return 'Bidang ilmu tidak mendukung kebutuhan tugas jabatan.';
+		case 'predikatSKP':
+			if (skala === 'Diatas Standar')
+				return 'Pegawai dengan kategori ini memiliki nilai SKP ≥ 90, yang mencerminkan kinerja sangat memuaskan. Mereka menunjukkan dedikasi tinggi, produktivitas optimal, dan konsistensi dalam pencapaian target. Hasil kerja mereka menjadi teladan bagi rekan kerja dan mendukung pencapaian tujuan organisasi secara signifikan.';
+			if (skala === 'Sesuai Standar')
+				return 'Pegawai dalam kategori ini memiliki nilai SKP 76–89, yang menunjukkan kinerja yang baik. Mereka mampu menyelesaikan tugas dengan hasil yang memadai dan memenuhi sebagian besar ekspektasi. Meskipun demikian, masih terdapat ruang untuk perbaikan, terutama dalam aspek tertentu yang bisa ditingkatkan untuk mencapai level yang lebih tinggi.';
+			return 'Pegawai dengan kategori ini memiliki nilai SKP ≤ 75, yang mencerminkan kinerja yang belum memadai. Mereka mengalami kesulitan dalam memenuhi target atau standar kerja yang ditetapkan. Perlu adanya pendampingan, pelatihan, atau motivasi tambahan untuk membantu mereka memperbaiki kinerja agar dapat berkontribusi lebih baik bagi organisasi.';
+	}
+}
+
 export function rankGolonganRuang(golonganRuang: string | null): number | null {
 	return pangkatIndex(golonganRuang);
 }

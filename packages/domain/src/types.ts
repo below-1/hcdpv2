@@ -197,6 +197,7 @@ export interface PenilaianSyarat {
 	skalaNilai: SkalaSyarat | null;
 	nilaiKonversi: number | null;
 	catatan: string | null;
+	deskripsi?: string | null;
 }
 
 export interface Pengguna {

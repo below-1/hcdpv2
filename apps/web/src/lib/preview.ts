@@ -7,6 +7,7 @@ import {
 	manajerialNilai,
 	comparePredikatSKP,
 	syaratNilai,
+	syaratDeskripsi,
 	diklatNilai,
 	diklatDeskripsi,
 	type LevelBidang,
@@ -98,11 +99,11 @@ export function calcSyaratItemPreview(
 	item: ItemSyarat,
 	skalaNilai: SkalaSyarat | null,
 	standardKosong: boolean
-): { nilaiKonversi: number; isKosong: boolean } {
+): { nilaiKonversi: number; deskripsi: string | null; isKosong: boolean } {
 	if (standardKosong) {
-		return { nilaiKonversi: 0, isKosong: true }
+		return { nilaiKonversi: 0, deskripsi: null, isKosong: true }
 	}
-	return { nilaiKonversi: syaratNilai(item, skalaNilai), isKosong: false }
+	return { nilaiKonversi: syaratNilai(item, skalaNilai), deskripsi: syaratDeskripsi(item, skalaNilai), isKosong: false }
 }
 
 export function calcBlockSubtotal(nilaiKonversiList: Array<number | null>): number | null {

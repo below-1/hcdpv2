@@ -93,12 +93,17 @@ describe('penilaian service', () => {
 		const ctx = await penilaian.buildContext('p-1');
 		const ctxTeknis = ctx.nilai.diklat.find((d) => d.jenis === 'teknis');
 		expect(ctxTeknis?.deskripsi).toContain('memberikan pengetahuan atau keterampilan yang berguna');
+		const ctxPengalaman = ctx.nilai.syarat.find((s) => s.item === 'pengalaman');
+		expect(ctxPengalaman?.deskripsi).toBe('Pengalaman mendukung langsung tugas jabatan secara spesifik.');
 
 		const rowsS = await repos.penilaian.listSyarat('p-1');
 		expect(sum(rowsS)).toBe(120);
 		const predikat = rowsS.find((r) => r.item === 'predikatSKP');
 		expect(predikat?.skalaNilai).toBe('Diatas Standar');
 		expect(predikat?.nilaiKonversi).toBe(30);
+		expect(predikat?.deskripsi).toContain('nilai SKP ≥ 90');
+		const pengalaman = rowsS.find((r) => r.item === 'pengalaman');
+		expect(pengalaman?.deskripsi).toBe('Pengalaman mendukung langsung tugas jabatan secara spesifik.');
 	});
 
 	test('blocks assignment for ASN without an active standar (BLOCKED + jabatanId)', async () => {

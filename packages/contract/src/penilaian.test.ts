@@ -60,11 +60,11 @@ function assessmentContext() {
 				{ penugasanId: 'p1', jenis: 'fungsional', skalaNilai: 'empty', nilaiKonversi: 0, catatan: null }
 			],
 			syarat: [
-				{ penugasanId: 'p1', item: 'pengalaman', skalaNilai: 'Sesuai', nilaiKonversi: 25, catatan: null },
-				{ penugasanId: 'p1', item: 'pangkat', skalaNilai: 'Sesuai', nilaiKonversi: 20, catatan: null },
-				{ penugasanId: 'p1', item: 'jenjangPendidikan', skalaNilai: 'Lebih Tinggi', nilaiKonversi: 20, catatan: null },
-				{ penugasanId: 'p1', item: 'bidangIlmu', skalaNilai: 'Sesuai', nilaiKonversi: 25, catatan: null },
-				{ penugasanId: 'p1', item: 'predikatSKP', skalaNilai: 'Diatas Standar', nilaiKonversi: 30, catatan: null }
+				{ penugasanId: 'p1', item: 'pengalaman', skalaNilai: 'Sesuai', nilaiKonversi: 25, catatan: null, deskripsi: 'Pengalaman mendukung langsung tugas jabatan secara spesifik.' },
+				{ penugasanId: 'p1', item: 'pangkat', skalaNilai: 'Sesuai', nilaiKonversi: 20, catatan: null, deskripsi: 'Pangkat memenuhi syarat untuk jabatan yang diemban.' },
+				{ penugasanId: 'p1', item: 'jenjangPendidikan', skalaNilai: 'Lebih Tinggi', nilaiKonversi: 20, catatan: null, deskripsi: 'Pendidikan di atas standar minimal, memberikan nilai tambah kompetitif.' },
+				{ penugasanId: 'p1', item: 'bidangIlmu', skalaNilai: 'Sesuai', nilaiKonversi: 25, catatan: null, deskripsi: 'Bidang ilmu sangat mendukung tugas dan tanggung jawab jabatan.' },
+				{ penugasanId: 'p1', item: 'predikatSKP', skalaNilai: 'Diatas Standar', nilaiKonversi: 30, catatan: null, deskripsi: 'Pegawai dengan kategori ini memiliki nilai SKP ≥ 90, yang mencerminkan kinerja sangat memuaskan. Mereka menunjukkan dedikasi tinggi, produktivitas optimal, dan konsistensi dalam pencapaian target. Hasil kerja mereka menjadi teladan bagi rekan kerja dan mendukung pencapaian tujuan organisasi secara signifikan.' }
 			]
 		}
 	};

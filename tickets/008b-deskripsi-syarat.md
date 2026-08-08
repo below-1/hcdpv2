@@ -1,6 +1,6 @@
 # 008b — Deskripsi Penilaian Syarat
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Initial state
 
@@ -13,12 +13,12 @@ Add dynamic calculation of optional `deskripsi` for Penilaian Syarat based on `i
 
 ## Definition of done
 
-- [ ] `packages/domain/src/scoring/syarat.ts`: add and export `syaratDeskripsi(item, skala)`.
-- [ ] `packages/domain/src/types.ts`: add `deskripsi?: string | null` to `PenilaianSyarat`.
-- [ ] `packages/contract/src/penilaian.ts`: add `deskripsi: z.string().nullable().optional()` to `penilaianSyaratSchema`.
-- [ ] `apps/api/src/services/penilaian.ts`: update `recomputeSyarat` to calculate `deskripsi` on-the-fly.
-- [ ] `apps/web/src/components/penilaian/BlockSyarat.vue`: render dynamic `deskripsi` text below selection control (or `"-"` fallback when unselected).
-- [ ] Add unit tests in `@hcdp/domain`, `@hcdp/contract`, and `apps/api`.
+- [x] `packages/domain/src/scoring/syarat.ts`: add and export `syaratDeskripsi(item, skala)`.
+- [x] `packages/domain/src/types.ts`: add `deskripsi?: string | null` to `PenilaianSyarat`.
+- [x] `packages/contract/src/penilaian.ts`: add `deskripsi: z.string().nullable().optional()` to `penilaianSyaratSchema`.
+- [x] `apps/api/src/services/penilaian.ts`: update `recomputeSyarat` to calculate `deskripsi` on-the-fly.
+- [x] `apps/web/src/components/penilaian/BlockSyarat.vue`: render dynamic `deskripsi` text below selection control (or `"-"` fallback when unselected).
+- [x] Add unit tests in `@hcdp/domain`, `@hcdp/contract`, and `apps/api`.
 
 ## Files
 
@@ -27,3 +27,4 @@ Add dynamic calculation of optional `deskripsi` for Penilaian Syarat based on `i
 - `packages/contract/src/penilaian.ts`
 - `apps/api/src/services/penilaian.ts`
 - `apps/web/src/components/penilaian/BlockSyarat.vue`
+

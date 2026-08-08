@@ -1,4 +1,3 @@
-import type { Standar } from '@hcdp/domain';
 import {
 	bidangNilai,
 	compareAsnPangkat,
@@ -9,9 +8,10 @@ import {
 	diklatDeskripsi,
 	diklatNilai,
 	manajerialNilai,
+	syaratDeskripsi,
 	syaratNilai
 } from '@hcdp/domain';
-import type { KategoriKompetensi, LabelBidang, LabelKompetensi, LabelManajerial, LevelBidang, SkalaSyarat } from '@hcdp/domain';
+import type { KategoriKompetensi, LabelBidang, LabelKompetensi, LabelManajerial, LevelBidang, SkalaSyarat, Standar } from '@hcdp/domain';
 import type { AssessmentContext, HasilSesi, SaveDiklat, SaveKompetensi, SavePenilaian, SaveSyarat } from '@hcdp/contract';
 import type { ASN, AsnSnapshot, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat, Penugasan } from '@hcdp/domain';
 import type { Repositories } from '../domain/ports';
@@ -57,7 +57,7 @@ function recomputeSyarat(snapshot: Standar, asnSnapshot: AsnSnapshot, item: Save
 	const std = snapshot.syarats.find((s) => s.item === item.item);
 	const empty = std ? isSyaratEmpty(std) : true;
 	if (empty) {
-		return { penugasanId: '', item: item.item, skalaNilai: null, nilaiKonversi: syaratNilai(item.item, null), catatan: item.catatan ?? null };
+		return { penugasanId: '', item: item.item, skalaNilai: null, nilaiKonversi: syaratNilai(item.item, null), catatan: item.catatan ?? null, deskripsi: syaratDeskripsi(item.item, null) };
 	}
 
 	let skala: SkalaSyarat | null;
@@ -72,7 +72,8 @@ function recomputeSyarat(snapshot: Standar, asnSnapshot: AsnSnapshot, item: Save
 	}
 
 	const nilaiKonversi = skala ? syaratNilai(item.item, skala) : null;
-	return { penugasanId: '', item: item.item, skalaNilai: skala, nilaiKonversi, catatan: item.catatan ?? null };
+	const deskripsi = syaratDeskripsi(item.item, skala);
+	return { penugasanId: '', item: item.item, skalaNilai: skala, nilaiKonversi, catatan: item.catatan ?? null, deskripsi };
 }
 
 export function penilaianService(repos: Repositories) {
@@ -89,6 +90,10 @@ export function penilaianService(repos: Repositories) {
 			...d,
 			deskripsi: d.deskripsi ?? diklatDeskripsi(d.jenis, d.skalaNilai)
 		}));
+		const syaratWithDeskripsi = syarat.map((s) => ({
+			...s,
+			deskripsi: s.deskripsi ?? syaratDeskripsi(s.item, s.skalaNilai)
+		}));
 		const jabatan = asn.jabatanId ? await repos.jabatan.get(asn.jabatanId) : null;
 		return {
 			penugasanId,
@@ -96,7 +101,7 @@ export function penilaianService(repos: Repositories) {
 			asn: { id: asn.id, nip: asn.nip, nama: asn.nama, jabatanId: asn.jabatanId, jabatanNama: jabatan?.nama ?? null },
 			asnSnapshot: penugasan.asnSnapshot,
 			snapshot,
-			nilai: { kompetensi, diklat: diklatWithDeskripsi, syarat }
+			nilai: { kompetensi, diklat: diklatWithDeskripsi, syarat: syaratWithDeskripsi }
 		};
 	}
 

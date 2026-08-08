@@ -50,6 +50,10 @@
                   {{ getAutoLabel(item.item) || 'Beberapa data kosong' }}
                 </q-chip>
               </div>
+
+              <div class="text-caption text-grey-4 q-mt-xs deskripsi-text">
+                <span class="text-weight-medium text-grey-5">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
+              </div>
             </div>
             <div v-else class="text-caption text-grey-6 italic">
               Syarat kosong - tidak perlu dinilai

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { jenjangIndex, pangkatIndex, asnPangkatIndex } from '../enums';
-import { compareAsnPangkat, compareJenjang, comparePangkat, comparePredikatSKP, rankGolonganRuang, rankPendidikan, syaratNilai } from './syarat';
+import { compareAsnPangkat, compareJenjang, comparePangkat, comparePredikatSKP, rankGolonganRuang, rankPendidikan, syaratDeskripsi, syaratNilai } from './syarat';
 
 describe('syarat', () => {
 	test('converts manual items (pengalaman, bidangIlmu) 25/15/5 with lowest on else', () => {
@@ -182,5 +182,29 @@ describe('syarat', () => {
 			syaratNilai('bidangIlmu', 'something wrong') +
 			syaratNilai('predikatSKP', 'Dibawah Standar');
 		expect(total).toBe(40);
+	});
+
+	test('syaratDeskripsi returns correct description per item and skala', () => {
+		expect(syaratDeskripsi('pengalaman', null)).toBeNull();
+		expect(syaratDeskripsi('pengalaman', 'something wrong')).toBeNull();
+		expect(syaratDeskripsi('pengalaman', 'Sesuai')).toBe('Pengalaman mendukung langsung tugas jabatan secara spesifik.');
+		expect(syaratDeskripsi('pengalaman', 'Relevan')).toBe('Pengalaman mendukung sebagian besar tugas, tetapi tidak spesifik.');
+		expect(syaratDeskripsi('pengalaman', 'Tidak Sesuai')).toBe('Pengalaman tidak mendukung tugas jabatan.');
+
+		expect(syaratDeskripsi('pangkat', 'Lebih Tinggi')).toBe('Pangkat lebih tinggi dari standar jabatan, menunjukkan kompetensi tambahan.');
+		expect(syaratDeskripsi('pangkat', 'Sesuai')).toBe('Pangkat memenuhi syarat untuk jabatan yang diemban.');
+		expect(syaratDeskripsi('pangkat', 'Lebih Rendah')).toBe('Pangkat di bawah standar minimal, memerlukan promosi atau pengembangan.');
+
+		expect(syaratDeskripsi('jenjangPendidikan', 'Lebih Tinggi')).toBe('Pendidikan di atas standar minimal, memberikan nilai tambah kompetitif.');
+		expect(syaratDeskripsi('jenjangPendidikan', 'Sesuai')).toBe('Pendidikan memenuhi standar minimal.');
+		expect(syaratDeskripsi('jenjangPendidikan', 'Lebih Rendah')).toBe('Pendidikan di bawah standar, memerlukan pengembangan.');
+
+		expect(syaratDeskripsi('bidangIlmu', 'Sesuai')).toBe('Bidang ilmu sangat mendukung tugas dan tanggung jawab jabatan.');
+		expect(syaratDeskripsi('bidangIlmu', 'Relevan')).toBe('Bidang ilmu mendukung sebagian besar tugas, tetapi tidak sepenuhnya spesifik.');
+		expect(syaratDeskripsi('bidangIlmu', 'Tidak Sesuai')).toBe('Bidang ilmu tidak mendukung kebutuhan tugas jabatan.');
+
+		expect(syaratDeskripsi('predikatSKP', 'Diatas Standar')).toContain('SKP ≥ 90');
+		expect(syaratDeskripsi('predikatSKP', 'Sesuai Standar')).toContain('76–89');
+		expect(syaratDeskripsi('predikatSKP', 'Dibawah Standar')).toContain('SKP ≤ 75');
 	});
 });
