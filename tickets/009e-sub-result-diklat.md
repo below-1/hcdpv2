@@ -21,9 +21,17 @@ Add automatic calculation and manual assessor overrides for the **Sub Result** o
 - [ ] Exact score thresholds and default automatic string formulas for `keterangan` (Diklat Kompetensi).
 - [ ] Exact score thresholds and default automatic string formulas for `rekomendasi` (Diklat Kompetensi).
 
+## UI Real-Time Reactivity & Reset-to-Auto
+
+- Real-time reactive updates: `totalSkor`, default `keterangan`, and default `rekomendasi` must update in real-time as item values change.
+- Manual override tracking: Show `Manual Override` / `Otomatis` badges for `keterangan` and `rekomendasi`.
+- Per-field reset button: Render `icon="autorenew"` reset button in input slot when field is overridden.
+- Card reset button: Render `Reset Semua ke Otomatis` button in Sub Result header card.
+
 ## Definition of Done
 
-- [ ] `packages/domain/src/scoring/diklat.ts`: Add `diklatSubResult(scores, overrideKeterangan, overrideRekomendasi, jalur)`.
+- [ ] `packages/domain/src/scoring/diklat.ts`: Add `diklatKeterangan`, `diklatRekomendasi`, `diklatSubResult`.
 - [ ] `apps/api/src/services/penilaian.ts`: Integrate Sub Result calculation into `buildContext` and `saveDraft`.
-- [ ] `apps/web/src/components/penilaian/BlockDiklat.vue`: Render Sub Result card at the bottom of BlockDiklat.
-- [ ] Add unit tests in `@hcdp/domain` and `apps/api`.
+- [ ] `apps/web/src/components/penilaian/BlockDiklat.vue`: Render Sub Result card at the bottom of BlockDiklat with real-time reactivity and `autorenew` reset buttons.
+- [ ] Add unit tests in `@hcdp/domain` (`diklat.test.ts`) and `apps/api` (`penilaian.test.ts`).
+
