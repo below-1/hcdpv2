@@ -66,117 +66,116 @@
 
     <!-- Sub Result Section -->
     <q-separator />
-    <q-card-section class="q-pa-md bg-stone-900 text-white">
-      <div class="row items-center justify-between">
-        <div>
-          <div class="text-subtitle1 text-weight-bold">Sub Hasil Dimensi — Kompetensi Bidang</div>
-          <div class="text-caption text-grey-4">Ringkasan skor, keterangan, rekomendasi, dan jalur pengembangan</div>
-        </div>
-        <div class="row items-center q-gutter-x-sm">
-          <q-btn
-            v-if="isKeteranganOverridden || isRekomendasiOverridden"
-            flat
-            dense
-            no-caps
-            icon="autorenew"
-            color="warning"
-            label="Reset Semua ke Otomatis"
-            @click="resetAllSubResult"
-            class="q-mr-sm"
-          />
-          <div class="text-right">
-            <div class="text-caption text-grey-4">Total Skor (Skala Level)</div>
-            <div class="text-h6 text-weight-bold text-primary">{{ totalSkorLevel !== null ? totalSkorLevel : '-' }}</div>
-          </div>
-        </div>
-      </div>
-    </q-card-section>
 
-    <q-card-section class="q-pa-md q-gutter-y-md">
-      <div class="row q-col-gutter-md">
-        <div class="col-12 col-md-6">
-          <div class="row items-center justify-between q-mb-xs">
-            <span class="text-caption text-grey-5 text-weight-medium">Keterangan:</span>
-            <q-badge v-if="isKeteranganOverridden" color="warning" text-color="dark" dense size="sm" class="text-caption">
-              Manual Override
-            </q-badge>
-            <q-badge v-else color="positive" dense size="sm" class="text-caption">
-              Otomatis
-            </q-badge>
-          </div>
-          <q-input
-            :model-value="effectiveKeterangan"
-            @update:model-value="onKeteranganInput"
-            dense
-            outlined
-            :disable="locked"
-            placeholder="Otomatis terisi..."
-          >
-            <template #append v-if="isKeteranganOverridden">
-              <q-btn flat round dense icon="autorenew" color="warning" @click="resetKeterangan">
-                <q-tooltip>Reset Keterangan ke Otomatis</q-tooltip>
-              </q-btn>
-            </template>
-          </q-input>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pendidikan:</div>
-          <q-select
-            v-model="jalurPendidikan"
-            dense
-            outlined
-            clearable
-            :disable="locked"
-            :options="['Tugas Belajar']"
-            placeholder="Pilih Jalur Pendidikan"
-          />
-        </div>
-      </div>
-
+    <div class="q-pa-md q-gutter-y-lg">
+      <!-- Group 1: Hasil & Evaluasi Dimensi -->
       <div>
-        <div class="row items-center justify-between q-mb-xs">
-          <span class="text-caption text-grey-5 text-weight-medium">Rekomendasi:</span>
-          <q-badge v-if="isRekomendasiOverridden" color="warning" text-color="dark" dense size="sm" class="text-caption">
-            Manual Override
-          </q-badge>
-          <q-badge v-else color="positive" dense size="sm" class="text-caption">
-            Otomatis
-          </q-badge>
+        <div class="row items-center justify-between q-mb-sm">
+          <div class="row items-center q-gutter-x-sm">
+            <span class="text-subtitle1 text-weight-bold text-primary">A. Hasil & Evaluasi Dimensi</span>
+          </div>
+          <div class="row items-center q-gutter-x-sm">
+            <q-btn
+              v-if="isKeteranganOverridden || isRekomendasiOverridden"
+              flat
+              dense
+              no-caps
+              icon="autorenew"
+              color="warning"
+              label="Reset ke Otomatis"
+              @click="resetAllSubResult"
+              class="q-mr-sm"
+            />
+            <div class="text-right">
+              <span class="text-caption text-grey-4 q-mr-xs">Total Skor (Skala Level):</span>
+              <span class="text-subtitle1 text-weight-bold text-primary">{{ totalSkorLevel !== null ? totalSkorLevel : '-' }}</span>
+            </div>
+          </div>
         </div>
-        <q-input
-          :model-value="effectiveRekomendasi"
-          @update:model-value="onRekomendasiInput"
-          type="textarea"
-          rows="3"
-          dense
-          outlined
-          :disable="locked"
-          placeholder="Otomatis terisi..."
-        >
-          <template #append v-if="isRekomendasiOverridden">
-            <q-btn flat round dense icon="autorenew" color="warning" @click="resetRekomendasi">
-              <q-tooltip>Reset Rekomendasi ke Otomatis</q-tooltip>
-            </q-btn>
-          </template>
-        </q-input>
+
+        <div class="row q-col-gutter-md">
+          <div class="col-12 col-md-5">
+            <div class="row items-center justify-between q-mb-xs">
+              <span class="text-caption text-grey-5 text-weight-medium">Keterangan Dimensi:</span>
+              <q-badge v-if="isKeteranganOverridden" color="warning" text-color="dark" dense size="sm">Override</q-badge>
+              <q-badge v-else color="positive" dense size="sm">Otomatis</q-badge>
+            </div>
+            <q-select
+              :model-value="effectiveKeterangan"
+              @update:model-value="onKeteranganSelect"
+              dense
+              outlined
+              :disable="locked"
+              :options="optionsKeterangan"
+              placeholder="Pilih Keterangan..."
+            >
+              <template #append v-if="isKeteranganOverridden">
+                <q-btn flat round dense icon="autorenew" color="warning" @click="resetKeterangan">
+                  <q-tooltip>Reset Keterangan ke Otomatis</q-tooltip>
+                </q-btn>
+              </template>
+            </q-select>
+          </div>
+
+          <div class="col-12 col-md-7">
+            <div class="row items-center justify-between q-mb-xs">
+              <span class="text-caption text-grey-5 text-weight-medium">Rekomendasi Dimensi:</span>
+              <q-badge v-if="isRekomendasiOverridden" color="warning" text-color="dark" dense size="sm">Override</q-badge>
+              <q-badge v-else color="positive" dense size="sm">Otomatis</q-badge>
+            </div>
+            <q-select
+              :model-value="effectiveRekomendasi"
+              @update:model-value="onRekomendasiSelect"
+              dense
+              outlined
+              :disable="locked"
+              :options="optionsRekomendasi"
+              placeholder="Pilih Rekomendasi..."
+            >
+              <template #append v-if="isRekomendasiOverridden">
+                <q-btn flat round dense icon="autorenew" color="warning" @click="resetRekomendasi">
+                  <q-tooltip>Reset Rekomendasi ke Otomatis</q-tooltip>
+                </q-btn>
+              </template>
+            </q-select>
+          </div>
+        </div>
       </div>
 
-      <div class="row q-col-gutter-md">
-        <div class="col-12 col-md-6">
-          <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pelatihan — Klasikal (Pilihan Ganda):</div>
-          <q-select
-            v-model="jalurKlasikal"
-            multiple
-            use-chips
-            dense
-            outlined
-            :disable="locked"
-            :options="optionsKlasikal"
-            placeholder="Pilih pelatihan klasikal..."
-          />
+      <!-- Group 2: Jalur Pengembangan -->
+      <div>
+        <div class="text-subtitle1 text-weight-bold text-primary q-mb-sm">B. Jalur Pengembangan</div>
+
+        <div class="row q-col-gutter-md q-mb-md">
+          <div class="col-12 col-md-4">
+            <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pendidikan:</div>
+            <q-select
+              v-model="jalurPendidikan"
+              dense
+              outlined
+              clearable
+              :disable="locked"
+              :options="['Tugas Belajar']"
+              placeholder="Pilih Jalur Pendidikan..."
+            />
+          </div>
+          <div class="col-12 col-md-8">
+            <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pelatihan — Klasikal (Multiple):</div>
+            <q-select
+              v-model="jalurKlasikal"
+              multiple
+              use-chips
+              dense
+              outlined
+              :disable="locked"
+              :options="optionsKlasikal"
+              placeholder="Pilih pelatihan klasikal..."
+            />
+          </div>
         </div>
-        <div class="col-12 col-md-6">
-          <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pelatihan — Non Klasikal (Pilihan Ganda):</div>
+
+        <div>
+          <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pelatihan — Non Klasikal (Multiple):</div>
           <q-select
             v-model="jalurNonKlasikal"
             multiple
@@ -189,7 +188,7 @@
           />
         </div>
       </div>
-    </q-card-section>
+    </div>
   </q-card>
 </template>
 
@@ -197,7 +196,7 @@
 import { ref, computed } from 'vue'
 import type { SaveKompetensi, StandarDTO, KompetensiDTO } from '@hcdp/contract'
 import type { LevelBidang, LabelBidang, JalurPendidikan, JalurKlasikal, JalurNonKlasikal } from '@hcdp/domain'
-import { LEVEL_BIDANG_ORDER, LABEL_BIDANG, JALUR_KLASIKAL, JALUR_NON_KLASIKAL } from '@hcdp/domain'
+import { LEVEL_BIDANG_ORDER, LABEL_BIDANG, JALUR_KLASIKAL, JALUR_NON_KLASIKAL, bidangRekomendasi } from '@hcdp/domain'
 import { calcBidangItemPreview, calcBlockSubtotal, calcSubResultBidang } from '../../lib/preview'
 import ItemRow from './ItemRow.vue'
 
@@ -213,6 +212,15 @@ const labelOptions = LABEL_BIDANG
 const optionsKlasikal = JALUR_KLASIKAL
 const optionsNonKlasikal = JALUR_NON_KLASIKAL
 
+const optionsKeterangan = ['Kurang Unggul', 'Cukup Unggul', 'Unggul', 'Sangat Unggul']
+const optionsRekomendasiMap: Record<string, string> = {
+  'Sangat Unggul': bidangRekomendasi('Sangat Unggul') || '',
+  'Unggul': bidangRekomendasi('Unggul') || '',
+  'Cukup Unggul': bidangRekomendasi('Cukup Unggul') || '',
+  'Kurang Unggul': bidangRekomendasi('Kurang Unggul') || ''
+}
+const optionsRekomendasi = Object.values(optionsRekomendasiMap)
+
 const customKeterangan = ref<string | null>(null)
 const customRekomendasi = ref<string | null>(null)
 const jalurPendidikan = ref<JalurPendidikan | null>(null)
@@ -225,27 +233,29 @@ const autoSubResult = computed(() => calcSubResultBidang(levels.value))
 
 const totalSkorLevel = computed(() => autoSubResult.value.totalSkor)
 
+const activeAutoKeterangan = computed(() => customKeterangan.value ?? autoSubResult.value.keterangan)
+
+const autoRekomendasiFromKet = computed(() => bidangRekomendasi(activeAutoKeterangan.value))
+
 const isKeteranganOverridden = computed(() => customKeterangan.value !== null && customKeterangan.value !== autoSubResult.value.keterangan)
-const isRekomendasiOverridden = computed(() => customRekomendasi.value !== null && customRekomendasi.value !== autoSubResult.value.rekomendasi)
+const isRekomendasiOverridden = computed(() => customRekomendasi.value !== null && customRekomendasi.value !== autoRekomendasiFromKet.value)
 
 const effectiveKeterangan = computed(() => customKeterangan.value ?? autoSubResult.value.keterangan ?? '')
-const effectiveRekomendasi = computed(() => customRekomendasi.value ?? autoSubResult.value.rekomendasi ?? '')
+const effectiveRekomendasi = computed(() => customRekomendasi.value ?? autoRekomendasiFromKet.value ?? '')
 
-function onKeteranganInput(val: string | number | null) {
-  const strVal = String(val ?? '')
-  if (strVal === autoSubResult.value.keterangan) {
+function onKeteranganSelect(val: string | null) {
+  if (!val || val === autoSubResult.value.keterangan) {
     customKeterangan.value = null
   } else {
-    customKeterangan.value = strVal
+    customKeterangan.value = val
   }
 }
 
-function onRekomendasiInput(val: string | number | null) {
-  const strVal = String(val ?? '')
-  if (strVal === autoSubResult.value.rekomendasi) {
+function onRekomendasiSelect(val: string | null) {
+  if (!val || val === autoRekomendasiFromKet.value) {
     customRekomendasi.value = null
   } else {
-    customRekomendasi.value = strVal
+    customRekomendasi.value = val
   }
 }
 
