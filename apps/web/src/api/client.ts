@@ -14,6 +14,7 @@ import {
 	penggunaMeResponseSchema,
 	sesiListResponseSchema,
 	sesiDetailResponseSchema,
+	sesiRekapResponseSchema,
 	penugasanListResponseSchema,
 	assessmentContextSchema,
 	submitResponseSchema,
@@ -178,7 +179,8 @@ export const api = {
 		update: (id: string, payload: SesiUpdate, role?: RolePengguna) =>
 			request(`/api/sesi/${id}`, sesiSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
 		finalize: (id: string, role?: RolePengguna) =>
-			request(`/api/sesi/${id}/finalisasi`, sesiSchema, { method: 'POST' }, role)
+			request(`/api/sesi/${id}/finalisasi`, sesiSchema, { method: 'POST' }, role),
+		rekap: (id: string, role?: RolePengguna) => request(`/api/sesi/${id}/rekap`, sesiRekapResponseSchema, {}, role)
 	},
 	penugasan: {
 		list: (sesiId: string, role?: RolePengguna) => request(`/api/sesi/${sesiId}/penugasan`, penugasanListResponseSchema, {}, role),

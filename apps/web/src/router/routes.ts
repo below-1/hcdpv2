@@ -24,6 +24,7 @@ export const appRoutes: RouteRecordRaw[] = [
 	{ path: '/sesi', name: 'sesi-list', component: () => import('@/pages/SesiListPage.vue'), meta: { title: 'Daftar Sesi', roles: ['admin', 'penilai'] } },
 	{ path: '/sesi/new', name: 'sesi-new', component: () => import('@/pages/SesiNewPage.vue'), meta: { title: 'Buat Sesi', roles: ['admin'] } },
 	{ path: '/sesi/:id', name: 'sesi-detail', component: () => import('@/pages/SesiDetailPage.vue'), meta: { title: 'Detail Sesi', roles: ['admin', 'penilai'] } },
+	{ path: '/sesi/:id/rekap', name: 'sesi-rekap', component: () => import('@/pages/SesiRekapPage.vue'), meta: { title: 'Rekap Nilai', roles: ['admin', 'penilai'] } },
 	{ path: '/sesi/:id/nilai', name: 'sesi-nilai', component: () => import('@/pages/penilai/PenilaianListPage.vue'), meta: { title: 'Menilai', roles: ['penilai'] } },
 	{ path: '/sesi/:id/nilai/:penugasanId', name: 'sesi-nilai-detail', component: () => import('@/pages/penilai/PenilaianDetailPage.vue'), meta: { title: 'Menilai ASN', roles: ['penilai'] } },
 	{ path: '/sesi/:id/finalisasi', name: 'sesi-finalisasi', component: () => import('@/pages/FinalisasiPage.vue'), meta: { title: 'Finalisasi Sesi', roles: ['admin'] } },

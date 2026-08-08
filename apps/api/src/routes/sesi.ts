@@ -1,10 +1,11 @@
 import { Hono } from 'hono';
-import { penugasanCreateSchema, sesiCreateSchema, sesiDetailResponseSchema, sesiListResponseSchema, sesiSchema, sesiUpdateSchema } from '@hcdp/contract';
+import { penugasanCreateSchema, sesiCreateSchema, sesiDetailResponseSchema, sesiListResponseSchema, sesiRekapResponseSchema, sesiSchema, sesiUpdateSchema } from '@hcdp/contract';
 import type { AppEnv } from '../context';
 import type { Repositories } from '../domain/ports';
 import { requireRole } from '../auth/rbac';
 import { sesiService } from '../services/sesi';
 import { penugasanService } from '../services/penugasan';
+import { rekapService } from '../services/rekap';
 
 export function sesiRoutes(repos: Repositories) {
 	const app = new Hono<AppEnv>();
@@ -51,6 +52,12 @@ export function sesiRoutes(repos: Repositories) {
 		requireRole(c, ['admin']);
 		const updated = await sesi.finalize(c.req.param('id'));
 		return c.json(sesiSchema.parse(updated));
+	});
+
+	app.get('/:id/rekap', async (c) => {
+		requireRole(c, ['admin', 'penilai']);
+		const data = await rekapService(repos).getSesiRekap(c.req.param('id'));
+		return c.json(sesiRekapResponseSchema.parse(data));
 	});
 
 	app.get('/:id/penugasan', async (c) => {

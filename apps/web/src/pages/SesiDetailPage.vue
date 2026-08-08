@@ -51,6 +51,13 @@
 							:to="`/sesi/${sesi.id}/finalisasi`"
 							unelevated
 						/>
+						<q-btn
+							flat
+							color="primary"
+							icon="table_chart"
+							label="Rekap Nilai"
+							:to="`/sesi/${sesi.id}/rekap`"
+						/>
 					</template>
 					<template v-else-if="role === 'penilai'">
 						<q-btn
