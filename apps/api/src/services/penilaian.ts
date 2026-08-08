@@ -12,7 +12,7 @@ import {
 } from '@hcdp/domain';
 import type { KategoriKompetensi, LabelBidang, LabelKompetensi, LabelManajerial, LevelBidang, SkalaSyarat } from '@hcdp/domain';
 import type { AssessmentContext, HasilSesi, SaveDiklat, SaveKompetensi, SavePenilaian, SaveSyarat } from '@hcdp/contract';
-import type { ASN, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat, Penugasan } from '@hcdp/domain';
+import type { ASN, AsnSnapshot, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat, Penugasan } from '@hcdp/domain';
 import type { Repositories } from '../domain/ports';
 import { validation } from '../domain/errors';
 import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';
@@ -51,7 +51,7 @@ function recomputeDiklat(snapshot: Standar, item: SaveDiklat): Omit<PenilaianDik
 	return { penugasanId: '', jenis: item.jenis, skalaNilai: skala, nilaiKonversi, catatan: item.catatan ?? null };
 }
 
-function recomputeSyarat(snapshot: Standar, asn: ASN, item: SaveSyarat): Omit<PenilaianSyarat, 'id'> {
+function recomputeSyarat(snapshot: Standar, asnSnapshot: AsnSnapshot, item: SaveSyarat): Omit<PenilaianSyarat, 'id'> {
 	const std = snapshot.syarats.find((s) => s.item === item.item);
 	const empty = std ? isSyaratEmpty(std) : true;
 	if (empty) {
@@ -60,11 +60,11 @@ function recomputeSyarat(snapshot: Standar, asn: ASN, item: SaveSyarat): Omit<Pe
 
 	let skala: SkalaSyarat | null;
 	if (item.item === 'pangkat') {
-		skala = item.skalaNilai ?? comparePangkat(asn.golonganRuang, std?.nilai ?? null);
+		skala = item.skalaNilai ?? comparePangkat(asnSnapshot.golonganRuang, std?.nilai ?? null);
 	} else if (item.item === 'jenjangPendidikan') {
-		skala = item.skalaNilai ?? compareJenjang(asn.pendidikanTerakhir, std?.nilai ?? null);
+		skala = item.skalaNilai ?? compareJenjang(asnSnapshot.pendidikanTerakhir, std?.nilai ?? null);
 	} else if (item.item === 'predikatSKP') {
-		skala = comparePredikatSKP(asn.kategoriNilaiSKP, std?.nilai ?? null);
+		skala = comparePredikatSKP(asnSnapshot.kategoriNilaiSKP, std?.nilai ?? null);
 	} else {
 		skala = item.skalaNilai ?? null;
 	}
@@ -88,6 +88,7 @@ export function penilaianService(repos: Repositories) {
 			penugasanId,
 			inputLocked: penugasan.inputLocked,
 			asn: { id: asn.id, nip: asn.nip, nama: asn.nama, jabatanId: asn.jabatanId, jabatanNama: jabatan?.nama ?? null },
+			asnSnapshot: penugasan.asnSnapshot,
 			snapshot,
 			nilai: { kompetensi, diklat, syarat }
 		};
@@ -97,7 +98,6 @@ export function penilaianService(repos: Repositories) {
 		const penugasan = await repos.penugasan.get(penugasanId);
 		if (penugasan.status === 'disubmit') throw validation('Penugasan sudah disubmit dan tidak dapat diubah');
 
-		const asn = await repos.asn.get(penugasan.asnId);
 		const snapshot = await repos.standar.get(penugasan.standarSnapshotId);
 		const existing = await repos.penilaian.listKompetensi(penugasanId);
 
@@ -114,7 +114,7 @@ export function penilaianService(repos: Repositories) {
 			await repos.penilaian.upsertDiklat({ ...recomputeDiklat(snapshot, item), penugasanId });
 		}
 		for (const item of body.syarat) {
-			await repos.penilaian.upsertSyarat({ ...recomputeSyarat(snapshot, asn, item), penugasanId });
+			await repos.penilaian.upsertSyarat({ ...recomputeSyarat(snapshot, penugasan.asnSnapshot, item), penugasanId });
 		}
 
 		return buildContext(penugasanId);

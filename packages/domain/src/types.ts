@@ -145,12 +145,26 @@ export interface Sesi {
 	finalizedAt: string | null;
 }
 
+export interface AsnSnapshot {
+	pangkat: string | null;
+	golonganRuang: string | null;
+	pendidikanTerakhir: string | null;
+	bidangKeilmuan: string | null;
+	pengalamanJabatan: string | null;
+	kategoriNilaiSKP: KategoriNilaiSKP | null;
+	predikatKinerja: string | null;
+	diklatTeknis: string[];
+	diklatManajerial: string[];
+	diklatFungsional: string[];
+}
+
 export interface Penugasan {
 	id: string;
 	sesiId: string;
 	asnId: string;
 	penilaiId: string;
 	standarSnapshotId: string;
+	asnSnapshot: AsnSnapshot;
 	status: StatusPenugasan;
 	inputLocked: boolean;
 }

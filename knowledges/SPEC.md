@@ -51,7 +51,8 @@ Aplikasi untuk mengelola penilaian ASN (Aparatur Sipil Negara) di sebuah instans
 | Penugasan | Kaitan satu ASN ke dalam sesi (termasuk snapshot standar yang dipakai). |
 | Penilai (assessor) | Pengguna yang menilai ASN dalam sesi (1 ASN : 1 penilai). |
 | Finalisasi | Tindakan admin menutup hasil sehingga terlihat ASN. |
-| Snapshot standar | Salinan versi standar yang dikunci saat sesi berjalan — perubahan standar setelahnya tidak mengubah hasil sesi. |
+| Snapshot standar | Salinan versi standar yang dikunci saat penugasan dibuat — perubahan standar setelahnya tidak mengubah hasil sesi. |
+| Snapshot ASN | Salinan field penilaian ASN (`diklat*`, `pangkat`/`golonganRuang`, `pendidikanTerakhir`, `bidangKeilmuan`, `pengalamanJabatan`, `kategoriNilaiSKP`, `predikatKinerja`) yang dikunci di penugasan — penilai melihat & perhitungan syarat memakai data ini, bukan data ASN live. |
 
 ---
 
@@ -264,6 +265,7 @@ Audit tiap impor ASN.
 | asnId | FK → ASN | |
 | penilaiId | FK → Pengguna | Tepat satu penilai per ASN |
 | standarSnapshotId | FK → Standar | Versi standar yang dikunci saat penugasan dibuat |
+| asnSnapshot | JSON | Salinan field penilaian ASN (diklat per jenis, pangkat/golonganRuang, pendidikanTerakhir, bidangKeilmuan, pengalamanJabatan, kategoriNilaiSKP, predikatKinerja) yang dikunci saat penugasan dibuat |
 | status | enum | `belum` → `disubmit` `[USULAN]` |
 
 ### 4.11 Penilaian Kompetensi (per penugasan × kompetensi)
@@ -321,6 +323,10 @@ skor dimensi Syarat = **130**.
 
 Catatan `predikatSKP`: otomatis penuh (tanpa override), membandingkan `kategoriNilaiSKP` ASN vs
 nilai `predikatSKP` standar.
+
+Perhitungan **auto** item syarat (`pangkat` / `jenjangPendidikan` / `predikatSKP`) memakai
+**snapshot ASN** penugasan (lihat §4.10) — bukan data ASN live, sehingga hasil tidak berubah bila
+data ASN diimpor ulang di tengah sesi. Penilai melihat nilai snapshot tsb di layar saat menilai.
 
 Urutan `kategoriNilaiSKP` (dipakai utk auto `predikatSKP`):
 `Kurang` < `Cukup` < `Baik` < `Sangat Baik` — label `Diatas Standar` bila > nilai standar,
@@ -429,13 +435,14 @@ Formula gabungan antar-dimensi → **predikat akhir** `[TBD]`.
 ### 5.5 Sesi Penilaian
 
 1. Admin buat sesi (`draft`) → set aktif.
-2. Admin tugaskan ASN ke sesi (dan penilai). Saat penugasan dibuat, **snapshot** standar
-   diambil dari jabatan ASN → `standarSnapshotId`.
+2. Admin tugaskan ASN ke sesi (dan penilai). Saat penugasan dibuat, **snapshot** diambil:
+   **standar** aktif jabatan ASN → `standarSnapshotId`, dan **data penilaian ASN** →
+   `asnSnapshot` (dikunci; lihat §4.10).
 3. Penilai menilai; untuk tiap ASN:
    - **Bidang**: tiap kompetensi → `skor` (nilai ASN level); label & angka dihitung otomatis (bisa disesuaikan penilai).
    - **Manajerial** & **360**: tiap kompetensi → `skor` (1–5); label & angka dihitung otomatis (bisa di-override penilai).
-   - **Diklat Kompetensi**: tiap jenis (teknis/manajerial/fungsional) → `skalaNilai` (`Sesuai`/`Relevan`/`Tidak Sesuai`/`empty`).
-   - **Syarat Jabatan**: tiap item → `skalaNilai` (per item: manual/auto, override per item; predikat auto penuh).
+   - **Diklat Kompetensi**: tiap jenis (teknis/manajerial/fungsional) → `skalaNilai` (`Sesuai`/`Relevan`/`Tidak Sesuai`/`empty`); penilai membandingkan riwayat diklat **snapshot ASN** vs syarat standar.
+   - **Syarat Jabatan**: tiap item → `skalaNilai` (per item: manual/auto, override per item; predikat auto penuh); auto memakai **snapshot ASN**.
 4. Penilai submit penugasannya.
 5. Semua penugasan disubmit → sesi masuk `menunggu_finalisasi`.
 6. Admin finalisasi → hasil terlihat ASN. Sesi `selesai`.

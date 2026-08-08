@@ -21,6 +21,18 @@ describe('penugasan schemas', () => {
 			asnId: 'a1',
 			penilaiId: 'u1',
 			standarSnapshotId: 'st1',
+			asnSnapshot: {
+				pangkat: 'Penata Muda',
+				golonganRuang: 'IIIa',
+				pendidikanTerakhir: 'S1/D4',
+				bidangKeilmuan: 'Manajemen',
+				pengalamanJabatan: null,
+				kategoriNilaiSKP: 'Baik',
+				predikatKinerja: null,
+				diklatTeknis: ['Pelayanan Prima'],
+				diklatManajerial: [],
+				diklatFungsional: []
+			},
 			status: 'belum',
 			inputLocked: false
 		};

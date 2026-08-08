@@ -14,6 +14,7 @@ import {
 	STATUS_SESI
 } from '@hcdp/domain';
 import { asnSummarySchema } from './api';
+import { asnSnapshotSchema } from './penugasan';
 import { standarSchema } from './standar';
 
 export const skorKompetensiSchema = z.union([z.number(), z.enum(LEVEL_BIDANG_ORDER), z.null()]);
@@ -91,6 +92,7 @@ export const assessmentContextSchema = z.object({
 	penugasanId: z.string(),
 	inputLocked: z.boolean(),
 	asn: asnSummarySchema,
+	asnSnapshot: asnSnapshotSchema,
 	snapshot: standarSchema,
 	nilai: z.object({
 		kompetensi: z.array(penilaianKompetensiSchema),

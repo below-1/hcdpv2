@@ -28,6 +28,18 @@ describe('sesi schemas', () => {
 					id: 'p1',
 					sesiId: 's1',
 					standarSnapshotId: 'st1',
+					asnSnapshot: {
+						pangkat: 'Penata Muda',
+						golonganRuang: 'IIIa',
+						pendidikanTerakhir: 'S1/D4',
+						bidangKeilmuan: 'Manajemen',
+						pengalamanJabatan: null,
+						kategoriNilaiSKP: 'Baik',
+						predikatKinerja: null,
+						diklatTeknis: ['Pelayanan Prima'],
+						diklatManajerial: [],
+						diklatFungsional: []
+					},
 					status: 'belum',
 					inputLocked: false,
 					asn: { id: 'a1', nip: '198001012006041001', nama: 'Budi', jabatanId: 'j1', jabatanNama: 'Analis' },

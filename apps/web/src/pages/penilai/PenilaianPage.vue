@@ -116,6 +116,7 @@
           <BlockDiklat
             :items="draft.diklat"
             :snapshot="context.snapshot"
+            :asn-snapshot="context.asnSnapshot"
             :locked="context.inputLocked"
           />
 
@@ -123,7 +124,7 @@
           <BlockSyarat
             :items="draft.syarat"
             :snapshot="context.snapshot"
-            :asn-detail="asnDetail"
+            :asn-snapshot="context.asnSnapshot"
             :locked="context.inputLocked"
           />
         </div>
@@ -157,14 +158,13 @@ import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { api, ApiError } from '../../api/client'
 import type {
-  PenugasanListItem,
-  AssessmentContext,
-  SavePenilaian,
-  SaveKompetensi,
-  SaveDiklat,
-  SaveSyarat,
-  KompetensiDTO,
-  AsnDTO
+	PenugasanListItem,
+	AssessmentContext,
+	SavePenilaian,
+	SaveKompetensi,
+	SaveDiklat,
+	SaveSyarat,
+	KompetensiDTO
 } from '@hcdp/contract'
 import { JENIS_DIKLAT, ITEM_SYARAT } from '@hcdp/domain'
 import AssignmentList from '../../components/penilaian/AssignmentList.vue'
@@ -188,7 +188,6 @@ const mismatchWarning = ref<string | null>(null)
 const assignments = ref<PenugasanListItem[]>([])
 const selectedPenugasanId = ref<string | null>(null)
 const context = ref<AssessmentContext | null>(null)
-const asnDetail = ref<AsnDTO | null>(null)
 const kompetensiList = ref<KompetensiDTO[]>([])
 
 const draft = reactive<SavePenilaian>({
@@ -242,23 +241,15 @@ async function selectAssignment(id: string) {
   loadingContext.value = true
   mismatchWarning.value = null
   isDirty.value = false
-  try {
-    const ctx = await api.penilaian.context(id, 'penilai')
-    context.value = ctx
-    initDraft(ctx)
-
-    // Also fetch detail ASN for syarat info
-    try {
-      const asnRes = await api.asn.detail(ctx.asn.id, 'penilai')
-      asnDetail.value = asnRes.asn
-    } catch {
-      asnDetail.value = null
-    }
-  } catch (err) {
-    errorMsg.value = err instanceof ApiError ? err.message : 'Gagal memuat detail penilaian'
-  } finally {
-    loadingContext.value = false
-  }
+	try {
+		const ctx = await api.penilaian.context(id, 'penilai')
+		context.value = ctx
+		initDraft(ctx)
+	} catch (err) {
+		errorMsg.value = err instanceof ApiError ? err.message : 'Gagal memuat detail penilaian'
+	} finally {
+		loadingContext.value = false
+	}
 }
 
 function initDraft(ctx: AssessmentContext) {

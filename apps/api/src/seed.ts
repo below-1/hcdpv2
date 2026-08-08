@@ -1,5 +1,6 @@
 import type {
 	ASN,
+	AsnSnapshot,
 	Jabatan,
 	KelompokJabatan,
 	KelompokKompetensi,
@@ -191,6 +192,21 @@ export function createSeed(): SeedResult {
 		};
 	}
 
+	function snapshotOf(a: ASN): AsnSnapshot {
+		return {
+			pangkat: a.pangkat,
+			golonganRuang: a.golonganRuang,
+			pendidikanTerakhir: a.pendidikanTerakhir,
+			bidangKeilmuan: a.bidangKeilmuan,
+			pengalamanJabatan: a.pengalamanJabatan,
+			kategoriNilaiSKP: a.kategoriNilaiSKP,
+			predikatKinerja: a.predikatKinerja,
+			diklatTeknis: a.diklatTeknis,
+			diklatManajerial: a.diklatManajerial,
+			diklatFungsional: a.diklatFungsional
+		};
+	}
+
 	const asnList: ASN[] = [
 		asn('a-1', '198001012006041001', 'Budi Santoso', 'j-1', {
 			pangkat: 'Penata Muda',
@@ -252,9 +268,9 @@ export function createSeed(): SeedResult {
 	for (const s of sesiList) db.sesi.set(s.id, s);
 
 	const penugasanList: Penugasan[] = [
-		{ id: 'p-1', sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-1', standarSnapshotId: 's-1', status: 'belum', inputLocked: false },
-		{ id: 'p-2', sesiId: 'se-1', asnId: 'a-2', penilaiId: 'u-1', standarSnapshotId: 's-2', status: 'disubmit', inputLocked: false },
-		{ id: 'p-3', sesiId: 'se-2', asnId: 'a-3', penilaiId: 'u-2', standarSnapshotId: 's-1', status: 'belum', inputLocked: false }
+		{ id: 'p-1', sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[0]), status: 'belum', inputLocked: false },
+		{ id: 'p-2', sesiId: 'se-1', asnId: 'a-2', penilaiId: 'u-1', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[1]), status: 'disubmit', inputLocked: false },
+		{ id: 'p-3', sesiId: 'se-2', asnId: 'a-3', penilaiId: 'u-2', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[2]), status: 'belum', inputLocked: false }
 	];
 	for (const p of penugasanList) db.penugasan.set(p.id, p);
 

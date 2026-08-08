@@ -35,6 +35,18 @@ function assessmentContext() {
 		penugasanId: 'p1',
 		inputLocked: false,
 		asn: { id: 'a1', nip: '198001012006041001', nama: 'Budi Santoso', jabatanId: 'j1', jabatanNama: 'Analis Layanan Umum' },
+		asnSnapshot: {
+			pangkat: 'Penata Muda',
+			golonganRuang: 'IIIa',
+			pendidikanTerakhir: 'S1/D4',
+			bidangKeilmuan: 'Manajemen',
+			pengalamanJabatan: '5 tahun',
+			kategoriNilaiSKP: 'Sangat Baik',
+			predikatKinerja: 'Diatas Ekspektasi',
+			diklatTeknis: ['Pelayanan Prima'],
+			diklatManajerial: ['Diklatpim IV'],
+			diklatFungsional: []
+		},
 		snapshot: snapshot(),
 		nilai: {
 			kompetensi: [

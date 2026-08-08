@@ -121,6 +121,45 @@ describe('penilaian service', () => {
 		expect((error as { code: string }).code).toBe('CONFLICT');
 	});
 
+	test('syarat auto labels derive from the frozen ASN snapshot, not live ASN', async () => {
+		const repos = makeRepos();
+		const sesi = sesiService(repos);
+		const penugasan = penugasanService(repos);
+		const penilaian = penilaianService(repos);
+
+		const sesiBaru = await sesi.create({ nama: 'Sesi Snapshot', periode: '2026' });
+		const p = await penugasan.create({ sesiId: sesiBaru.id, asnId: 'a-1', penilaiId: 'u-1' });
+		expect(p.asnSnapshot.kategoriNilaiSKP).toBe('Sangat Baik');
+		expect(p.asnSnapshot.golonganRuang).toBe('IIIa');
+		expect(p.asnSnapshot.diklatTeknis).toEqual(['Pelayanan Prima']);
+
+		const autoSyarat: SavePenilaian = {
+			kompetensi: [],
+			diklat: [],
+			syarat: [
+				{ item: 'pengalaman', skalaNilai: null, catatan: null },
+				{ item: 'pangkat', skalaNilai: null, catatan: null },
+				{ item: 'jenjangPendidikan', skalaNilai: null, catatan: null },
+				{ item: 'bidangIlmu', skalaNilai: null, catatan: null },
+				{ item: 'predikatSKP', skalaNilai: null, catatan: null }
+			]
+		};
+		await penilaian.saveDraft(p.id, autoSyarat);
+		const awal = (await repos.penilaian.listSyarat(p.id)).find((r) => r.item === 'predikatSKP');
+		expect(awal?.skalaNilai).toBe('Diatas Standar');
+
+		const live = await repos.asn.get('a-1');
+		await repos.asn.upsert({ ...live, kategoriNilaiSKP: 'Cukup', golonganRuang: 'IVa' });
+
+		await penilaian.saveDraft(p.id, autoSyarat);
+		const akhir = (await repos.penilaian.listSyarat(p.id)).find((r) => r.item === 'predikatSKP');
+		expect(akhir?.skalaNilai).toBe('Diatas Standar');
+
+		const ctx = await penilaian.buildContext(p.id);
+		expect(ctx.asnSnapshot.kategoriNilaiSKP).toBe('Sangat Baik');
+		expect(ctx.asnSnapshot.golonganRuang).toBe('IIIa');
+	});
+
 	test('submit is blocked when required items are missing', async () => {
 		const repos = makeRepos();
 		const penilaian = penilaianService(repos);

@@ -30,6 +30,7 @@ async function toListItem(repos: Repositories, p: Penugasan): Promise<PenugasanL
 		id: p.id,
 		sesiId: p.sesiId,
 		standarSnapshotId: p.standarSnapshotId,
+		asnSnapshot: p.asnSnapshot,
 		status: p.status,
 		inputLocked: p.inputLocked,
 		asn: { id: asn.id, nip: asn.nip, nama: asn.nama, jabatanId: asn.jabatanId, jabatanNama: jabatan?.nama ?? null },
@@ -84,6 +85,18 @@ export function penugasanService(repos: Repositories) {
 				asnId: asn.id,
 				penilaiId: penilai.id,
 				standarSnapshotId: active.id,
+				asnSnapshot: {
+					pangkat: asn.pangkat,
+					golonganRuang: asn.golonganRuang,
+					pendidikanTerakhir: asn.pendidikanTerakhir,
+					bidangKeilmuan: asn.bidangKeilmuan,
+					pengalamanJabatan: asn.pengalamanJabatan,
+					kategoriNilaiSKP: asn.kategoriNilaiSKP,
+					predikatKinerja: asn.predikatKinerja,
+					diklatTeknis: asn.diklatTeknis,
+					diklatManajerial: asn.diklatManajerial,
+					diklatFungsional: asn.diklatFungsional
+				},
 				status: 'belum',
 				inputLocked: false
 			};

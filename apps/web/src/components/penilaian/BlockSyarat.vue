@@ -16,6 +16,7 @@
         <ItemRow
           :title="getItemTitle(item.item)"
           :standard-text="isKosong(item.item) ? 'no requirement' : getStandarText(item.item)"
+          :subtitle="`Nilai ASN: ${getAsnValue(item.item)}`"
           :computed-label="getComputedLabel(item)"
           :nilai-konversi="getPreview(item).nilaiKonversi"
           :is-wrong="item.skalaNilai === 'something wrong'"
@@ -77,7 +78,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { SaveSyarat, StandarDTO, AsnDTO } from '@hcdp/contract'
+import type { SaveSyarat, StandarDTO, AsnSnapshotDTO } from '@hcdp/contract'
 import type { ItemSyarat, SkalaSyarat } from '@hcdp/domain'
 import { SKALA_SYARAT_MANUAL, SKALA_SYARAT_RANK } from '@hcdp/domain'
 import { calcSyaratAutoLabel, calcSyaratItemPreview, calcBlockSubtotal } from '../../lib/preview'
@@ -86,7 +87,7 @@ import ItemRow from './ItemRow.vue'
 const props = defineProps<{
   items: SaveSyarat[]
   snapshot: StandarDTO
-  asnDetail: AsnDTO | null
+  asnSnapshot: AsnSnapshotDTO
   locked?: boolean
 }>()
 
@@ -116,11 +117,26 @@ function isKosong(item: ItemSyarat): boolean {
 function getAutoLabel(item: ItemSyarat): string | null {
   const syaratText = getStandarText(item)
   const asnData = {
-    golonganRuang: props.asnDetail?.golonganRuang ?? null,
-    pendidikanTerakhir: props.asnDetail?.pendidikanTerakhir ?? null,
-    kategoriNilaiSKP: props.asnDetail?.kategoriNilaiSKP ?? null
+    golonganRuang: props.asnSnapshot.golonganRuang ?? null,
+    pendidikanTerakhir: props.asnSnapshot.pendidikanTerakhir ?? null,
+    kategoriNilaiSKP: props.asnSnapshot.kategoriNilaiSKP ?? null
   }
   return calcSyaratAutoLabel(item, asnData, syaratText)
+}
+
+function getAsnValue(item: ItemSyarat): string {
+  const a = props.asnSnapshot
+  switch (item) {
+    case 'pangkat': {
+      const pangkat = a.pangkat ?? '-'
+      const golongan = a.golonganRuang ?? '-'
+      return `${pangkat} (${golongan})`
+    }
+    case 'jenjangPendidikan': return a.pendidikanTerakhir ?? '-'
+    case 'bidangIlmu': return a.bidangKeilmuan ?? '-'
+    case 'pengalaman': return a.pengalamanJabatan ?? '-'
+    case 'predikatSKP': return a.kategoriNilaiSKP ?? '-'
+  }
 }
 
 function getComputedLabel(item: SaveSyarat): string | null {

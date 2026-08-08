@@ -25,6 +25,21 @@
                 </span>
                 <span v-else class="text-weight-medium text-white">{{ getStandarText(item.jenis) }}</span>
               </div>
+              <div class="q-mt-xs">
+                <span class="text-caption text-grey-5">Riwayat ASN:</span>
+                <template v-if="getAsnDiklat(item.jenis).length > 0">
+                  <q-chip
+                    v-for="d in getAsnDiklat(item.jenis)"
+                    :key="d"
+                    dense
+                    size="sm"
+                    color="primary"
+                    text-color="dark"
+                    class="q-ml-xs text-weight-medium"
+                  >{{ d }}</q-chip>
+                </template>
+                <span v-else class="text-caption text-grey-6 italic"> tidak ada data</span>
+              </div>
             </div>
 
             <!-- Input Skala -->
@@ -85,7 +100,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { SaveDiklat, StandarDTO } from '@hcdp/contract'
+import type { SaveDiklat, StandarDTO, AsnSnapshotDTO } from '@hcdp/contract'
 import type { JenisDiklat, SkalaDiklat } from '@hcdp/domain'
 import { SKALA_DIKLAT } from '@hcdp/domain'
 import { calcDiklatItemPreview, calcBlockSubtotal } from '../../lib/preview'
@@ -94,6 +109,7 @@ import SomethingWrong from './SomethingWrong.vue'
 const props = defineProps<{
   items: SaveDiklat[]
   snapshot: StandarDTO
+  asnSnapshot: AsnSnapshotDTO
   locked?: boolean
 }>()
 
@@ -106,6 +122,14 @@ function getStandarObj(jenis: JenisDiklat) {
 function getStandarText(jenis: JenisDiklat): string {
   const d = getStandarObj(jenis)
   return d?.deskripsi || ''
+}
+
+function getAsnDiklat(jenis: JenisDiklat): string[] {
+  switch (jenis) {
+    case 'teknis': return props.asnSnapshot.diklatTeknis
+    case 'manajerial': return props.asnSnapshot.diklatManajerial
+    case 'fungsional': return props.asnSnapshot.diklatFungsional
+  }
 }
 
 function isKosong(jenis: JenisDiklat): boolean {
