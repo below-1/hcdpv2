@@ -123,21 +123,34 @@
               <q-badge v-if="isRekomendasiOverridden" color="warning" text-color="dark" dense size="sm">Override</q-badge>
               <q-badge v-else color="positive" dense size="sm">Otomatis</q-badge>
             </div>
-            <q-select
-              :model-value="effectiveRekomendasi"
-              @update:model-value="onRekomendasiSelect"
-              dense
-              outlined
-              :disable="locked"
-              :options="optionsRekomendasi"
-              placeholder="Pilih Rekomendasi..."
-            >
-              <template #append v-if="isRekomendasiOverridden">
-                <q-btn flat round dense icon="autorenew" color="warning" @click="resetRekomendasi">
-                  <q-tooltip>Reset Rekomendasi ke Otomatis</q-tooltip>
-                </q-btn>
-              </template>
-            </q-select>
+            <div class="q-gutter-y-xs">
+              <q-select
+                :model-value="selectedRekomendasiCategory"
+                @update:model-value="onRekomendasiCategorySelect"
+                dense
+                outlined
+                :disable="locked"
+                :options="optionsKeterangan"
+                label="Pilih Template Rekomendasi..."
+                class="q-mb-xs"
+              />
+              <q-input
+                :model-value="effectiveRekomendasi"
+                @update:model-value="onRekomendasiInput"
+                type="textarea"
+                autogrow
+                dense
+                outlined
+                :disable="locked"
+                placeholder="Rekomendasi terisi otomatis..."
+              >
+                <template #append v-if="isRekomendasiOverridden">
+                  <q-btn flat round dense icon="autorenew" color="warning" @click="resetRekomendasi">
+                    <q-tooltip>Reset Rekomendasi ke Otomatis</q-tooltip>
+                  </q-btn>
+                </template>
+              </q-input>
+            </div>
           </div>
         </div>
       </div>
@@ -219,7 +232,6 @@ const optionsRekomendasiMap: Record<string, string> = {
   'Cukup Unggul': bidangRekomendasi('Cukup Unggul') || '',
   'Kurang Unggul': bidangRekomendasi('Kurang Unggul') || ''
 }
-const optionsRekomendasi = Object.values(optionsRekomendasiMap)
 
 const customKeterangan = ref<string | null>(null)
 const customRekomendasi = ref<string | null>(null)
@@ -237,6 +249,14 @@ const activeAutoKeterangan = computed(() => customKeterangan.value ?? autoSubRes
 
 const autoRekomendasiFromKet = computed(() => bidangRekomendasi(activeAutoKeterangan.value))
 
+const selectedRekomendasiCategory = computed(() => {
+  const currentText = customRekomendasi.value ?? autoRekomendasiFromKet.value
+  for (const [catKey, text] of Object.entries(optionsRekomendasiMap)) {
+    if (text === currentText) return catKey
+  }
+  return null
+})
+
 const isKeteranganOverridden = computed(() => customKeterangan.value !== null && customKeterangan.value !== autoSubResult.value.keterangan)
 const isRekomendasiOverridden = computed(() => customRekomendasi.value !== null && customRekomendasi.value !== autoRekomendasiFromKet.value)
 
@@ -251,11 +271,20 @@ function onKeteranganSelect(val: string | null) {
   }
 }
 
-function onRekomendasiSelect(val: string | null) {
-  if (!val || val === autoRekomendasiFromKet.value) {
+function onRekomendasiCategorySelect(catKey: string | null) {
+  if (!catKey) return
+  const text = optionsRekomendasiMap[catKey]
+  if (text) {
+    onRekomendasiInput(text)
+  }
+}
+
+function onRekomendasiInput(val: string | number | null) {
+  const strVal = String(val ?? '')
+  if (strVal === autoRekomendasiFromKet.value) {
     customRekomendasi.value = null
   } else {
-    customRekomendasi.value = val
+    customRekomendasi.value = strVal
   }
 }
 
