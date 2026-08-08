@@ -1,6 +1,7 @@
 # 009c — Sub Result Penilaian Kompetensi Manajerial & Sosial Kultural
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
+
 
 ## Goal
 

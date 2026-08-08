@@ -9,6 +9,7 @@ import {
 	compareJenjang,
 	compareManajerial,
 	manajerialNilai,
+	manajerialSubResult,
 	comparePredikatSKP,
 	syaratNilai,
 	syaratDeskripsi,
@@ -127,5 +128,15 @@ export function calcSubResultBidang(
 	overrideRekomendasi?: string | null,
 	jalur?: JalurPengembangan | null
 ): HasilDimensi {
-	return bidangSubResult(levels, overrideKeterangan, overrideRekomendasi, jalur)
+	return bidangSubResult(levels, overrideKeterangan, overrideRekomendasi, jalur ?? undefined)
 }
+
+export function calcSubResultManajerial(
+	scores: (number | null)[],
+	overrideKeterangan?: string | null,
+	overrideRekomendasi?: string | null,
+	jalur?: JalurPengembangan | null
+): HasilDimensi {
+	return manajerialSubResult(scores, overrideKeterangan, overrideRekomendasi, jalur ?? undefined)
+}
+

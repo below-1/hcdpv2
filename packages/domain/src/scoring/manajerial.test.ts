@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { compareManajerial, manajerialNilai } from './manajerial';
+import { compareManajerial, manajerialNilai, manajerialKeterangan, manajerialRekomendasi, manajerialSubResult } from './manajerial';
 import type { LabelManajerial } from '../enums';
 
 interface Row {
@@ -45,4 +45,26 @@ describe('manajerial', () => {
 	test('worked example sums to 20', () => {
 		expect(score(example)).toBe(20);
 	});
+
+	test('manajerialKeterangan and manajerialRekomendasi return correct text', () => {
+		expect(manajerialKeterangan(8, 8)).toBe('Tidak Sesuai');
+		expect(manajerialKeterangan(12, 8)).toBe('Kurang Sesuai');
+		expect(manajerialKeterangan(20, 8)).toBe('Cukup Sesuai');
+		expect(manajerialKeterangan(28, 8)).toBe('Sangat Sesuai');
+
+		expect(manajerialRekomendasi('Sangat Sesuai')).toContain('sangat baik');
+		expect(manajerialRekomendasi('Cukup Sesuai')).toContain('signifikan');
+	});
+
+	test('manajerialSubResult calculates total score and default/override result', () => {
+		const result = manajerialSubResult([4, 3, 4, 3, 3, 3, 3, 3]);
+		expect(result.totalSkor).toBe(26);
+		expect(result.keterangan).toBe('Sangat Sesuai');
+		expect(result.rekomendasi).toContain('sangat baik');
+
+		const overrideResult = manajerialSubResult([4, 3, 4, 3, 3, 3, 3, 3], 'Cukup Sesuai', 'Custom Rec');
+		expect(overrideResult.keterangan).toBe('Cukup Sesuai');
+		expect(overrideResult.rekomendasi).toBe('Custom Rec');
+	});
 });
+

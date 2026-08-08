@@ -10,6 +10,7 @@ import {
 	diklatDeskripsi,
 	diklatNilai,
 	manajerialNilai,
+	manajerialSubResult,
 	syaratDeskripsi,
 	syaratNilai
 } from '@hcdp/domain';
@@ -101,11 +102,15 @@ export function penilaianService(repos: Repositories) {
 			...s,
 			deskripsi: s.deskripsi ?? syaratDeskripsi(s.item, s.skalaNilai)
 		}));
+
 		const bidangLevels = snapshot.bidangs.map((b) => {
 			const row = kompetensi.find((k) => k.kategori === 'bidang' && k.kompetensiId === b.kompetensiId);
 			return (row?.skor as LevelBidang | null) ?? null;
 		});
 		const bidangHasil = bidangSubResult(bidangLevels);
+
+		const manajerialScores = kompetensi.filter((k) => k.kategori === 'manajerial').map((k) => k.nilaiKonversi);
+		const manajerialHasil = manajerialSubResult(manajerialScores);
 
 		const jabatan = asn.jabatanId ? await repos.jabatan.get(asn.jabatanId) : null;
 		return {
@@ -116,7 +121,8 @@ export function penilaianService(repos: Repositories) {
 			snapshot,
 			nilai: { kompetensi: kompetensiWithDeskripsi, diklat: diklatWithDeskripsi, syarat: syaratWithDeskripsi },
 			hasilDimensi: {
-				bidang: bidangHasil
+				bidang: bidangHasil,
+				manajerial: manajerialHasil
 			}
 		};
 	}
