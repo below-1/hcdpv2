@@ -149,7 +149,7 @@ describe('penilaian service', () => {
 		expect(awal?.skalaNilai).toBe('Diatas Standar');
 
 		const live = await repos.asn.get('a-1');
-		await repos.asn.upsert({ ...live, kategoriNilaiSKP: 'Cukup', golonganRuang: 'IVa' });
+		await repos.asn.upsert({ ...live, kategoriNilaiSKP: 'Butuh Perbaikan', golonganRuang: 'IVa' });
 
 		await penilaian.saveDraft(p.id, autoSyarat);
 		const akhir = (await repos.penilaian.listSyarat(p.id)).find((r) => r.item === 'predikatSKP');

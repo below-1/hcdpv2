@@ -257,6 +257,17 @@
 										emit-value
 										map-options
 									/>
+									<q-select
+										v-else-if="item.item === 'predikatSKP'"
+										v-model="item.nilai"
+										:options="skpOptions"
+										label="Predikat SKP (minimal)"
+										outlined
+										dense
+										clearable
+										emit-value
+										map-options
+									/>
 									<q-input
 										v-else
 										v-model="item.nilai"
@@ -310,7 +321,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { KelompokJabatanDTO, KompetensiDTO, StandarUpdate } from '@hcdp/contract'
-import { JENJANG_PENDIDIKAN_ORDER, PANGKAT_GOLONGAN_ORDER } from '@hcdp/domain'
+import { JENJANG_PENDIDIKAN_ORDER, KATEGORI_NILAI_SKP_ORDER, PANGKAT_GOLONGAN_ORDER } from '@hcdp/domain'
 import KategoriDefaultList from './KategoriDefaultList.vue'
 
 const props = defineProps<{
@@ -348,6 +359,7 @@ function getKompetensiNama(id: string) {
 
 const pangkatOptions = PANGKAT_GOLONGAN_ORDER.map((p) => ({ label: `${p.nama} (${p.golongan})`, value: p.nama }))
 const jenjangOptions = JENJANG_PENDIDIKAN_ORDER.map((j) => ({ label: `${j.kode} — ${j.label}`, value: j.kode }))
+const skpOptions = KATEGORI_NILAI_SKP_ORDER.map((s) => ({ label: s, value: s }))
 
 function getSyaratLabel(item: string) {
 	const map: Record<string, string> = {

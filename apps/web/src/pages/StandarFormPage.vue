@@ -103,7 +103,7 @@ function defaultFormModel(): StandarUpdate {
 			{ item: 'pangkat', nilai: '', kepentingan: 'Penting' },
 			{ item: 'jenjangPendidikan', nilai: '', kepentingan: 'Penting' },
 			{ item: 'bidangIlmu', nilai: '', kepentingan: 'Penting' },
-			{ item: 'predikatSKP', nilai: '', kepentingan: 'Penting' }
+			{ item: 'predikatSKP', nilai: 'Baik', kepentingan: 'Penting' }
 		],
 		overrides: []
 	}

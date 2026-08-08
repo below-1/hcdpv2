@@ -158,7 +158,7 @@ describe('syarat', () => {
 	test('comparePredikatSKP uses kategoriNilaiSKP order', () => {
 		expect(comparePredikatSKP('Sangat Baik', 'Baik')).toBe('Diatas Standar');
 		expect(comparePredikatSKP('Baik', 'Baik')).toBe('Sesuai Standar');
-		expect(comparePredikatSKP('Kurang', 'Baik')).toBe('Dibawah Standar');
+		expect(comparePredikatSKP('Butuh Perbaikan', 'Baik')).toBe('Dibawah Standar');
 		expect(comparePredikatSKP('Baik', 'Baik')).toBe('Sesuai Standar');
 		expect(comparePredikatSKP('Baik', 'sesuatu')).toBe('something wrong');
 		expect(comparePredikatSKP(null, 'Baik')).toBe('something wrong');

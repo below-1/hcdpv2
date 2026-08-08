@@ -234,7 +234,7 @@ export function createSeed(): SeedResult {
 			golonganRuang: 'IIc',
 			pendidikanTerakhir: 'D3',
 			bidangKeilmuan: 'Administrasi Perkantoran',
-			kategoriNilaiSKP: 'Cukup'
+			kategoriNilaiSKP: 'Butuh Perbaikan'
 		}),
 		asn('a-4', '199003152012042003', 'Dewi Lestari', 'j-99', {
 			pangkat: 'Penata Muda Tingkat I',

@@ -149,13 +149,12 @@ export function jenjangIndex(value: string | null): number | null {
 	return min;
 }
 
-export const KATEGORI_NILAI_SKP_ORDER = ['Kurang', 'Cukup', 'Baik', 'Sangat Baik'] as const;
+export const KATEGORI_NILAI_SKP_ORDER = ['Butuh Perbaikan', 'Baik', 'Sangat Baik'] as const;
 export type KategoriNilaiSKP = (typeof KATEGORI_NILAI_SKP_ORDER)[number];
 
 export function normalizeKategoriNilaiSKP(value: string): KategoriNilaiSKP | null {
 	const norm = value.trim().toLowerCase().replace(/\s+/g, ' ');
-	if (norm === 'kurang') return 'Kurang';
-	if (norm === 'cukup') return 'Cukup';
+	if (norm === 'butuh perbaikan' || norm === 'perlu perbaikan' || norm === 'kurang' || norm === 'cukup') return 'Butuh Perbaikan';
 	if (norm === 'baik') return 'Baik';
 	if (norm === 'sangat baik') return 'Sangat Baik';
 	return null;
