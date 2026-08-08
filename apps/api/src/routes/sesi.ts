@@ -55,7 +55,11 @@ export function sesiRoutes(repos: Repositories) {
 
 	app.get('/:id/penugasan', async (c) => {
 		requireRole(c, ['admin', 'penilai']);
-		const items = await penugasan.listItems(c.req.param('id'));
+		const role = c.get('role');
+		const userId = c.get('userId');
+		const items = role === 'penilai' && userId
+			? await penugasan.listItemsByPenilaiInSesi(c.req.param('id'), userId)
+			: await penugasan.listItems(c.req.param('id'));
 		return c.json({ items, meta: { total: items.length } });
 	});
 

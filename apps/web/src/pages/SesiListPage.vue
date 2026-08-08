@@ -23,7 +23,8 @@
 			</template>
 
 			<template v-slot:body-cell-actions="props">
-				<q-td :props="props">
+				<q-td :props="props" class="q-gutter-x-xs">
+					<q-btn v-if="role === 'penilai'" color="primary" size="sm" icon="edit" label="Menilai" :to="`/sesi/${props.row.id}/nilai`" unelevated />
 					<q-btn flat round size="sm" color="primary" icon="visibility" :to="`/sesi/${props.row.id}`">
 						<q-tooltip>Detail Sesi</q-tooltip>
 					</q-btn>
@@ -34,10 +35,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { api } from '@/api/client'
+import { useRoleStore } from '@/stores/role'
 import type { SesiDTO } from '@hcdp/contract'
 
+const roleStore = useRoleStore()
+const role = computed(() => roleStore.role)
 const loading = ref(false)
 const sesiList = ref<SesiDTO[]>([])
 

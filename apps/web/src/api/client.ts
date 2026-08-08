@@ -22,6 +22,7 @@ import {
 	jabatanSchema,
 	kelompokJabatanSchema,
 	penggunaListResponseSchema,
+	switcherAccountListResponseSchema,
 	penugasanListItemSchema,
 	sesiSchema,
 	type SavePenilaian,
@@ -63,7 +64,12 @@ export class ContractError extends Error {
 
 async function request<T>(path: string, schema: z.ZodType<T>, init: RequestInit = {}, role?: RolePengguna): Promise<T> {
 	const headers = new Headers(init.headers)
-	headers.set('X-Dev-Role', role ?? 'admin')
+	const effectiveRole = role ?? (typeof localStorage !== 'undefined' ? localStorage.getItem('hcdp.dev-role') as RolePengguna : null) ?? 'admin'
+	headers.set('X-Dev-Role', effectiveRole)
+	const userId = typeof localStorage !== 'undefined' ? localStorage.getItem('hcdp.dev-user-id') : null
+	if (userId) {
+		headers.set('X-Dev-User-Id', userId)
+	}
 	if (init.body !== undefined && !headers.has('Content-Type') && !(init.body instanceof FormData)) {
 		headers.set('Content-Type', 'application/json')
 	}
@@ -108,7 +114,8 @@ export const api = {
 		list: (params: { role?: RolePengguna } = {}, role?: RolePengguna) => {
 			const query = params.role ? `?role=${params.role}` : ''
 			return request(`/api/pengguna${query}`, penggunaListResponseSchema, {}, role)
-		}
+		},
+		switcher: (role?: RolePengguna) => request('/api/pengguna/switcher', switcherAccountListResponseSchema, {}, role)
 	},
 	dashboard: (role?: RolePengguna) => request('/api/dashboard', dashboardResponseSchema, {}, role),
 	asn: {

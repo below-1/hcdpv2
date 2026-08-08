@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ROLE_PENGGUNA } from '@hcdp/domain';
 
 export { z };
 
@@ -34,3 +35,19 @@ export const asnSummarySchema = z.object({
 	jabatanNama: z.string().nullable()
 });
 export type AsnSummary = z.infer<typeof asnSummarySchema>;
+
+export const switcherAccountSchema = z.object({
+	id: z.string(),
+	nama: z.string(),
+	role: z.enum(ROLE_PENGGUNA),
+	nip: z.string().nullable().optional(),
+	jabatanNama: z.string().nullable().optional(),
+	unitOrganisasi: z.string().nullable().optional()
+});
+export type SwitcherAccount = z.infer<typeof switcherAccountSchema>;
+
+export const switcherAccountListResponseSchema = z.object({
+	items: z.array(switcherAccountSchema)
+});
+export type SwitcherAccountListResponse = z.infer<typeof switcherAccountListResponseSchema>;
+

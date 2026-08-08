@@ -52,6 +52,11 @@ export function penugasanService(repos: Repositories) {
 			const items = await repos.penugasan.listByPenilai(penilaiId);
 			return Promise.all(items.map((p) => toListItem(repos, p)));
 		},
+		async listItemsByPenilaiInSesi(sesiId: string, penilaiId: string): Promise<PenugasanListItem[]> {
+			const items = await repos.penugasan.listByPenilai(penilaiId);
+			const filtered = items.filter((p) => p.sesiId === sesiId);
+			return Promise.all(filtered.map((p) => toListItem(repos, p)));
+		},
 		async item(id: string): Promise<PenugasanListItem> {
 			return toListItem(repos, await repos.penugasan.get(id));
 		},

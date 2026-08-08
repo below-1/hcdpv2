@@ -47,4 +47,23 @@ describe('GET /api/pengguna', () => {
 		});
 		expect(res.status).toBe(403);
 	});
+
+	test('GET /api/pengguna/switcher returns all accounts including ASNs', async () => {
+		const res = await app.request('/api/pengguna/switcher', {
+			headers: { 'X-Dev-Role': 'admin' }
+		});
+		expect(res.status).toBe(200);
+
+		const json = (await res.json()) as { items: Array<{ id: string; role: string }> };
+		expect(json.items.length).toBe(24);
+		expect(json.items.filter((i) => i.role === 'asn').length).toBe(21);
+	});
+
+	test('GET /api/penugasan/:id/penilaian returns 403 when penilai accesses another penilai assignment', async () => {
+		// p-1 is assigned to u-1
+		const res = await app.request('/api/penugasan/p-1/penilaian', {
+			headers: { 'X-Dev-Role': 'penilai', 'X-Dev-User-Id': 'u-2' }
+		});
+		expect(res.status).toBe(403);
+	});
 });

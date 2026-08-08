@@ -18,17 +18,83 @@
 					<q-spinner size="12px" color="grey" />
 				</q-btn>
 
-				<q-btn-dropdown dense flat :label="roleLabel(role)">
-					<q-list>
-						<q-item v-for="r in ROLES" :key="r" clickable v-close-popup @click="roleStore.setRole(r)">
-							<q-item-section>
-								<q-item-label>{{ roleLabel(r) }}</q-item-label>
-							</q-item-section>
-							<q-item-section side v-if="r === role">
-								<q-icon name="check" />
-							</q-item-section>
-						</q-item>
-					</q-list>
+				<!-- Dev Account Switcher -->
+				<q-btn-dropdown id="dev-account-switcher" dense flat class="q-px-sm">
+					<template #label>
+						<div class="row items-center no-wrap q-gutter-x-xs">
+							<q-badge :color="roleBadgeColor(role)" size="sm" class="text-caption">
+								{{ roleLabel(role) }}
+							</q-badge>
+							<span class="text-weight-bold text-caption text-truncate" style="max-width: 140px;">
+								{{ currentAccountLabel }}
+							</span>
+						</div>
+					</template>
+
+					<div class="q-pa-sm" style="width: 320px; max-width: 90vw;">
+						<!-- Sticky Search Bar -->
+						<q-input
+							v-model="switcherSearch"
+							dense
+							outlined
+							placeholder="Cari akun (nama, NIP, role)..."
+							class="q-mb-xs"
+							clearable
+						>
+							<template #prepend>
+								<q-icon name="search" size="18px" />
+							</template>
+						</q-input>
+
+						<!-- Role Filter Tabs -->
+						<q-tabs
+							v-model="activeTab"
+							dense
+							no-caps
+							class="text-grey-6 text-caption q-mb-xs"
+							active-color="primary"
+							indicator-color="primary"
+						>
+							<q-tab name="all" label="Semua" />
+							<q-tab name="admin" label="Admin" />
+							<q-tab name="penilai" label="Penilai" />
+							<q-tab name="asn" label="ASN" />
+						</q-tabs>
+
+						<q-separator class="q-mb-xs" />
+
+						<!-- Accounts List -->
+						<q-list style="max-height: 280px; overflow-y: auto;" separator dense>
+							<q-item
+								v-for="acc in filteredAccounts"
+								:key="acc.id"
+								clickable
+								v-close-popup
+								@click="selectAccount(acc)"
+								:active="acc.id === activeUserId || (!activeUserId && acc.role === role)"
+								active-class="bg-grey-9 text-primary"
+							>
+								<q-item-section avatar style="min-width: 36px;">
+									<q-icon :name="roleIcon(acc.role)" size="20px" :color="roleBadgeColor(acc.role)" />
+								</q-item-section>
+								<q-item-section>
+									<q-item-label class="text-weight-medium text-caption">{{ acc.nama }}</q-item-label>
+									<q-item-label caption class="text-grey-5" style="font-size: 11px;">
+										<span v-if="acc.nip">NIP: {{ acc.nip }} &bull; </span>
+										<span>{{ acc.jabatanNama || roleLabel(acc.role) }}</span>
+									</q-item-label>
+								</q-item-section>
+								<q-item-section side v-if="acc.id === activeUserId || (!activeUserId && acc.role === role)">
+									<q-icon name="check" color="primary" size="18px" />
+								</q-item-section>
+							</q-item>
+							<q-item v-if="filteredAccounts.length === 0">
+								<q-item-section class="text-center text-grey-5 text-caption q-pa-sm">
+									Akun tidak ditemukan
+								</q-item-section>
+							</q-item>
+						</q-list>
+					</div>
 				</q-btn-dropdown>
 			</q-toolbar>
 		</q-header>
@@ -55,29 +121,81 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { ROLE_PENGGUNA } from '@hcdp/domain'
 import type { RolePengguna } from '@hcdp/domain'
+import type { SwitcherAccount } from '@hcdp/contract'
 import { useRoleStore } from '@/stores/role'
 import { appRoutes } from '@/router/routes'
 import { api } from '@/api/client'
-
-const ROLES: RolePengguna[] = [...ROLE_PENGGUNA]
 
 const drawer = ref(false)
 const route = useRoute()
 const roleStore = useRoleStore()
 const role = computed(() => roleStore.role)
+const activeUserId = computed(() => roleStore.userId)
 const health = ref<string | null>(null)
+
+const switcherSearch = ref('')
+const activeTab = ref<'all' | 'admin' | 'penilai' | 'asn'>('all')
+const accounts = ref<SwitcherAccount[]>([])
+
+async function loadSwitcherAccounts() {
+	try {
+		const res = await api.pengguna.switcher(role.value)
+		accounts.value = res.items
+	} catch {
+		// fallback
+	}
+}
+
+const currentAccountLabel = computed(() => {
+	if (roleStore.userName) return roleStore.userName
+	if (activeUserId.value) {
+		const match = accounts.value.find((a) => a.id === activeUserId.value)
+		if (match) return match.nama
+	}
+	return roleLabel(role.value)
+})
 
 function roleLabel(r: RolePengguna): string {
 	return { admin: 'Admin', penilai: 'Penilai', asn: 'ASN' }[r] ?? r
 }
 
+function roleBadgeColor(r: RolePengguna): string {
+	return { admin: 'negative', penilai: 'primary', asn: 'positive' }[r] ?? 'grey'
+}
+
+function roleIcon(r: RolePengguna): string {
+	return { admin: 'admin_panel_settings', penilai: 'rate_review', asn: 'badge' }[r] ?? 'person'
+}
+
+const filteredAccounts = computed(() => {
+	let list = accounts.value
+	if (activeTab.value !== 'all') {
+		list = list.filter((a) => a.role === activeTab.value)
+	}
+	const q = switcherSearch.value.trim().toLowerCase()
+	if (q) {
+		list = list.filter(
+			(a) =>
+				a.nama.toLowerCase().includes(q) ||
+				(a.nip && a.nip.toLowerCase().includes(q)) ||
+				(a.jabatanNama && a.jabatanNama.toLowerCase().includes(q)) ||
+				a.role.toLowerCase().includes(q)
+		)
+	}
+	return list
+})
+
+function selectAccount(acc: SwitcherAccount) {
+	roleStore.setUser(acc.role, acc.id, acc.nama)
+}
+
 function resolveNavPath(path: string): string {
+	const curUser = roleStore.userId ?? 'a-1'
 	if (path === '/standar/:id') return '/standar/s-1'
 	if (path === '/sesi/:id') return '/sesi/se-1'
 	if (path === '/sesi/:id/nilai') return '/sesi/se-1/nilai'
-	if (path === '/asn/:id') return '/asn/a-1'
+	if (path === '/asn/:id') return `/asn/${curUser.startsWith('a-') ? curUser : 'a-1'}`
 	if (path === '/jabatan/:id') return '/jabatan/j-1'
 	return path
 }
@@ -114,6 +232,7 @@ onMounted(async () => {
 	} catch {
 		health.value = 'down'
 	}
+	await loadSwitcherAccounts()
 })
 </script>
 

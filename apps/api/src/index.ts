@@ -27,7 +27,7 @@ export function createApp() {
 		cors({
 			origin: (origin) => (origin === config.corsOrigin ? origin : null),
 			allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-			allowHeaders: ['Content-Type', 'X-Dev-Role'],
+			allowHeaders: ['Content-Type', 'X-Dev-Role', 'X-Dev-User-Id'],
 			maxAge: 600
 		})
 	);
