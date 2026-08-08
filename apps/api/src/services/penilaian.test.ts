@@ -96,6 +96,9 @@ describe('penilaian service', () => {
 		const ctx = await penilaian.buildContext('p-1');
 		const ctxTeknis = ctx.nilai.diklat.find((d) => d.jenis === 'teknis');
 		expect(ctxTeknis?.deskripsi).toContain('memberikan pengetahuan atau keterampilan yang berguna');
+		expect(ctx.hasilDimensi?.diklat?.totalSkor).toBe(7);
+		expect(ctx.hasilDimensi?.diklat?.keterangan).toBe('Sangat Baik');
+		expect(ctx.hasilDimensi?.diklat?.rekomendasi).toBe('Pegawai menunjukkan kompetensi unggul dari semua diklat.');
 		const ctxPengalaman = ctx.nilai.syarat.find((s) => s.item === 'pengalaman');
 		expect(ctxPengalaman?.deskripsi).toBe('Pengalaman mendukung langsung tugas jabatan secara spesifik.');
 

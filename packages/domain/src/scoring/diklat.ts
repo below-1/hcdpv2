@@ -1,4 +1,5 @@
 import type { JenisDiklat, SkalaDiklat } from '../enums';
+import type { HasilDimensi, JalurPengembangan } from '../types';
 
 export function diklatNilai(skala: SkalaDiklat | null): number {
 	switch (skala) {
@@ -58,5 +59,51 @@ export function diklatDeskripsi(jenis: JenisDiklat, skala: SkalaDiklat | null): 
 	}
 
 	return null;
+}
+
+export function diklatKeterangan(totalScore: number | null): string | null {
+	if (totalScore === null) return null;
+	if (totalScore >= 7) return 'Sangat Baik';
+	if (totalScore >= 4) return 'Baik';
+	return 'Kurang';
+}
+
+export function diklatRekomendasi(keterangan: string | null): string | null {
+	switch (keterangan) {
+		case 'Sangat Baik':
+			return 'Pegawai menunjukkan kompetensi unggul dari semua diklat.';
+		case 'Baik':
+			return 'Pegawai cukup kompeten, ada beberapa kekurangan kecil.';
+		case 'Kurang':
+			return 'Pegawai tidak memenuhi kebutuhan kompetensi.';
+		default:
+			return null;
+	}
+}
+
+export function diklatSubResult(
+	scores: Array<number | null>,
+	overrideKeterangan?: string | null,
+	overrideRekomendasi?: string | null,
+	jalur?: JalurPengembangan
+): HasilDimensi {
+	const validScores = scores.filter((s): s is number => s !== null);
+	const totalSkor = scores.length > 0 && validScores.length === scores.length
+		? validScores.reduce((a, b) => a + b, 0)
+		: null;
+
+	const autoKet = diklatKeterangan(totalSkor);
+	const autoRekomendasi = diklatRekomendasi(autoKet);
+
+	return {
+		totalSkor,
+		keterangan: overrideKeterangan ?? autoKet,
+		rekomendasi: overrideRekomendasi ?? autoRekomendasi,
+		jalurPengembangan: {
+			pendidikan: jalur?.pendidikan ?? null,
+			klasikal: jalur?.klasikal ?? [],
+			nonKlasikal: jalur?.nonKlasikal ?? []
+		}
+	};
 }
 

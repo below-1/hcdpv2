@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { diklatDeskripsi, diklatNilai } from './diklat';
+import { diklatDeskripsi, diklatKeterangan, diklatNilai, diklatRekomendasi, diklatSubResult } from './diklat';
 
 describe('diklat', () => {
 	test('converts each skalaNilai correctly', () => {
@@ -29,6 +29,39 @@ describe('diklat', () => {
 
 		expect(diklatDeskripsi('manajerial', 'Sesuai')).toContain('sangat relevan dan mendukung pengembangan keterampilan manajerial');
 		expect(diklatDeskripsi('fungsional', 'Sesuai')).toContain('sangat sesuai dan mendukung tugas spesifik');
+	});
+
+	test('diklatKeterangan follows total score thresholds', () => {
+		expect(diklatKeterangan(null)).toBeNull();
+		expect(diklatKeterangan(0)).toBe('Kurang');
+		expect(diklatKeterangan(3)).toBe('Kurang');
+		expect(diklatKeterangan(4)).toBe('Baik');
+		expect(diklatKeterangan(6)).toBe('Baik');
+		expect(diklatKeterangan(7)).toBe('Sangat Baik');
+		expect(diklatKeterangan(12)).toBe('Sangat Baik');
+	});
+
+	test('diklatRekomendasi returns text per keterangan', () => {
+		expect(diklatRekomendasi('Sangat Baik')).toBe('Pegawai menunjukkan kompetensi unggul dari semua diklat.');
+		expect(diklatRekomendasi('Baik')).toBe('Pegawai cukup kompeten, ada beberapa kekurangan kecil.');
+		expect(diklatRekomendasi('Kurang')).toBe('Pegawai tidak memenuhi kebutuhan kompetensi.');
+		expect(diklatRekomendasi(null)).toBeNull();
+	});
+
+	test('diklatSubResult calculates total score and default/override result', () => {
+		const result = diklatSubResult([3, 4, 0]);
+		expect(result.totalSkor).toBe(7);
+		expect(result.keterangan).toBe('Sangat Baik');
+		expect(result.rekomendasi).toContain('kompetensi unggul');
+
+		const baik = diklatSubResult([1, 4, 1]);
+		expect(baik.totalSkor).toBe(6);
+		expect(baik.keterangan).toBe('Baik');
+		expect(baik.rekomendasi).toContain('kekurangan kecil');
+
+		const overrideResult = diklatSubResult([3, 4, 0], 'Baik', 'Custom Rec');
+		expect(overrideResult.keterangan).toBe('Baik');
+		expect(overrideResult.rekomendasi).toBe('Custom Rec');
 	});
 });
 

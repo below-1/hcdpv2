@@ -9,6 +9,7 @@ import {
 	comparePredikatSKP,
 	diklatDeskripsi,
 	diklatNilai,
+	diklatSubResult,
 	manajerialNilai,
 	manajerialSubResult,
 	sub360SubResult,
@@ -116,6 +117,9 @@ export function penilaianService(repos: Repositories) {
 		const tigaEnamNolScores = kompetensi.filter((k) => k.kategori === '360').map((k) => k.nilaiKonversi);
 		const tigaEnamNolHasil = sub360SubResult(tigaEnamNolScores);
 
+		const diklatScores = diklat.map((d) => d.nilaiKonversi);
+		const diklatHasil = diklatSubResult(diklatScores);
+
 		const jabatan = asn.jabatanId ? await repos.jabatan.get(asn.jabatanId) : null;
 		return {
 			penugasanId,
@@ -127,7 +131,8 @@ export function penilaianService(repos: Repositories) {
 			hasilDimensi: {
 				bidang: bidangHasil,
 				manajerial: manajerialHasil,
-				'360': tigaEnamNolHasil
+				'360': tigaEnamNolHasil,
+				diklat: diklatHasil
 			}
 		};
 	}
