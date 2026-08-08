@@ -187,6 +187,7 @@ export interface PenilaianDiklat {
 	skalaNilai: SkalaDiklat | null;
 	nilaiKonversi: number | null;
 	catatan: string | null;
+	deskripsi?: string | null;
 }
 
 export interface PenilaianSyarat {

@@ -1,0 +1,18 @@
+# deskripsi field
+
+in penilaian, we will have new field. deskripsi.
+it will take label from penilaian, and map it to text.
+
+## Diklat
+
+### Diklat Teknis
+
+assume O11 is diklat teknis, =IF(O11=4;"Diklat teknis yang sepenuhnya mendukung keterampilan praktis yang dibutuhkan oleh pegawai untuk melaksanakan tugas mereka dalam jabatan yang diemban.";IF(O11=3;"Diklat teknis yang memberikan pengetahuan atau keterampilan yang berguna, meskipun tidak sepenuhnya langsung berhubungan dengan tugas utama jabatan.";IF(O11=1;"Diklat teknis yang tidak memiliki keterkaitan langsung dengan keahlian atau pekerjaan yang dibutuhkan dalam jabatan pegawai.";"-")))
+
+### Diklat Manajerial
+
+assume T11 is diklat manajerial, label=IF(T11=4;"Diklat manajerial yang sangat relevan dan mendukung pengembangan keterampilan manajerial seperti kepemimpinan, perencanaan, dan pengambilan keputusan yang diperlukan dalam jabatan.";IF(T11=3;"Diklat manajerial yang bermanfaat, meskipun tidak sepenuhnya langsung berhubungan dengan tugas atau peran manajerial yang diemban.";IF(T11=1;"Diklat manajerial yang tidak mendukung pengembangan keterampilan kepemimpinan dan manajerial dalam jabatan yang diemban.";"-")))
+
+### Diklat Fungsional
+
+assume Y11 is diklat fungsional, =IF(Y11=4;"Diklat fungsional yang sangat sesuai dan mendukung tugas spesifik yang dijalankan dalam jabatan pegawai. Pelatihan ini membantu pengembangan keterampilan yang relevan dengan bidang pekerjaan.";IF(Y11=3;"Diklat fungsional yang masih memberikan kontribusi positif meskipun tidak sepenuhnya berfokus pada tugas pokok yang diemban pegawai.";IF(Y11=1;"Diklat fungsional yang tidak terkait langsung dengan pekerjaan yang diemban, sehingga tidak memberikan kontribusi berarti bagi pengembangan kompetensi pegawai dalam bidang fungsional.";"-")))

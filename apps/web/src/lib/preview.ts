@@ -8,6 +8,7 @@ import {
 	comparePredikatSKP,
 	syaratNilai,
 	diklatNilai,
+	diklatDeskripsi,
 	type LevelBidang,
 	type LabelBidang,
 	type LabelManajerial,
@@ -15,6 +16,7 @@ import {
 	type ItemSyarat,
 	type SkalaSyarat,
 	type SkalaDiklat,
+	type JenisDiklat,
 	type KategoriNilaiSKP
 } from '@hcdp/domain'
 
@@ -71,13 +73,14 @@ export function calc360ItemPreview(
 }
 
 export function calcDiklatItemPreview(
+	jenis: JenisDiklat,
 	skalaNilai: SkalaDiklat | null,
 	standardKosong: boolean
-): { nilaiKonversi: number; isKosong: boolean } {
+): { nilaiKonversi: number; deskripsi: string | null; isKosong: boolean } {
 	if (standardKosong) {
-		return { nilaiKonversi: 0, isKosong: true }
+		return { nilaiKonversi: 0, deskripsi: null, isKosong: true }
 	}
-	return { nilaiKonversi: diklatNilai(skalaNilai), isKosong: false }
+	return { nilaiKonversi: diklatNilai(skalaNilai), deskripsi: diklatDeskripsi(jenis, skalaNilai), isKosong: false }
 }
 
 export function calcSyaratAutoLabel(

@@ -45,7 +45,8 @@ export const penilaianDiklatSchema = z.object({
 	jenis: z.enum(JENIS_DIKLAT),
 	skalaNilai: skalaDiklatSchema.nullable(),
 	nilaiKonversi: z.number().nullable(),
-	catatan: z.string().nullable()
+	catatan: z.string().nullable(),
+	deskripsi: z.string().nullable().optional()
 });
 export type PenilaianDiklatDTO = z.infer<typeof penilaianDiklatSchema>;
 

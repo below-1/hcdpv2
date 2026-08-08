@@ -56,6 +56,9 @@
                   :disable="locked"
                   :options="skalaOptions"
                 />
+                <div class="text-caption text-grey-4 q-mt-xs deskripsi-text">
+                  <span class="text-weight-medium text-grey-5">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
+                </div>
               </div>
               <div v-else class="text-caption text-grey-6 italic">
                 Standar kosong - tidak perlu dinilai
@@ -145,7 +148,7 @@ function isKosong(jenis: JenisDiklat): boolean {
 
 function getPreview(item: SaveDiklat) {
   const empty = isKosong(item.jenis)
-  return calcDiklatItemPreview(item.skalaNilai, empty)
+  return calcDiklatItemPreview(item.jenis, item.skalaNilai ?? null, empty)
 }
 
 const subtotal = computed(() => {

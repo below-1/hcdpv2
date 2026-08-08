@@ -83,9 +83,16 @@ describe('penilaian service', () => {
 
 		const rowsD = await repos.penilaian.listDiklat('p-1');
 		expect(sum(rowsD)).toBe(7);
+		const teknis = rowsD.find((r) => r.jenis === 'teknis');
+		expect(teknis?.deskripsi).toContain('memberikan pengetahuan atau keterampilan yang berguna');
 		const fungsional = rowsD.find((r) => r.jenis === 'fungsional');
 		expect(fungsional?.skalaNilai).toBe('empty');
 		expect(fungsional?.nilaiKonversi).toBe(0);
+		expect(fungsional?.deskripsi).toBeNull();
+
+		const ctx = await penilaian.buildContext('p-1');
+		const ctxTeknis = ctx.nilai.diklat.find((d) => d.jenis === 'teknis');
+		expect(ctxTeknis?.deskripsi).toContain('memberikan pengetahuan atau keterampilan yang berguna');
 
 		const rowsS = await repos.penilaian.listSyarat('p-1');
 		expect(sum(rowsS)).toBe(120);

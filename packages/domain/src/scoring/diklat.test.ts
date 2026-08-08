@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { diklatNilai } from './diklat';
+import { diklatDeskripsi, diklatNilai } from './diklat';
 
 describe('diklat', () => {
 	test('converts each skalaNilai correctly', () => {
@@ -19,4 +19,16 @@ describe('diklat', () => {
 		const total = diklatNilai('something wrong') + diklatNilai('Sesuai') + diklatNilai('Tidak Sesuai');
 		expect(total).toBe(6);
 	});
+
+	test('returns correct deskripsi for each jenis and skalaNilai', () => {
+		expect(diklatDeskripsi('teknis', 'Sesuai')).toContain('sepenuhnya mendukung keterampilan praktis');
+		expect(diklatDeskripsi('teknis', 'Relevan')).toContain('memberikan pengetahuan atau keterampilan yang berguna');
+		expect(diklatDeskripsi('teknis', 'Tidak Sesuai')).toContain('tidak memiliki keterkaitan langsung');
+		expect(diklatDeskripsi('teknis', null)).toBeNull();
+		expect(diklatDeskripsi('teknis', 'empty')).toBeNull();
+
+		expect(diklatDeskripsi('manajerial', 'Sesuai')).toContain('sangat relevan dan mendukung pengembangan keterampilan manajerial');
+		expect(diklatDeskripsi('fungsional', 'Sesuai')).toContain('sangat sesuai dan mendukung tugas spesifik');
+	});
 });
+
