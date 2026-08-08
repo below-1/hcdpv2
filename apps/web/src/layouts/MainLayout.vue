@@ -86,7 +86,7 @@ const navItems = computed(() =>
 	appRoutes
 		.filter((r) => {
 			const roles = r.meta?.roles ?? ['admin', 'penilai', 'asn']
-			return roles.includes(role.value) && r.name !== 'not-found'
+			return roles.includes(role.value) && r.name !== 'not-found' && r.name !== 'sesi-nilai-detail'
 		})
 		.map((r) => ({
 			path: resolveNavPath(r.path as string),
