@@ -1,4 +1,4 @@
-import { asnPangkatIndex, KATEGORI_NILAI_SKP_ORDER, normalizeKategoriNilaiSKP, pangkatIndex } from '../enums';
+import { asnPangkatIndex, jenjangIndex, KATEGORI_NILAI_SKP_ORDER, normalizeKategoriNilaiSKP, pangkatIndex } from '../enums';
 import type { ItemSyarat, KategoriNilaiSKP, SkalaSyarat, SkalaSyaratPredikat, SkalaSyaratRank } from '../enums';
 
 export function syaratNilai(item: ItemSyarat, skala: SkalaSyarat | null): number {
@@ -45,36 +45,19 @@ export function compareAsnPangkat(
 	return comparePangkatIndex(asnPangkatIndex(asn), pangkatIndex(syarat));
 }
 
-const PENDIDIKAN_RANKS: ReadonlyArray<{ pattern: string; rank: number }> = [
-	{ pattern: 'SLTA', rank: 0 },
-	{ pattern: 'SMA', rank: 0 },
-	{ pattern: 'SLTP', rank: 0 },
-	{ pattern: 'SMK', rank: 0 },
-	{ pattern: 'D1', rank: 1 },
-	{ pattern: 'D2', rank: 2 },
-	{ pattern: 'D3', rank: 3 },
-	{ pattern: 'S1', rank: 4 },
-	{ pattern: 'D4', rank: 4 },
-	{ pattern: 'S2', rank: 5 },
-	{ pattern: 'S3', rank: 6 }
-];
-
 export function rankPendidikan(pendidikan: string | null): number | null {
-	if (!pendidikan) return null;
-	const norm = pendidikan.trim().toUpperCase().replace(/[\s/\\,.-]/g, '');
-	for (const { pattern, rank } of PENDIDIKAN_RANKS) {
-		if (norm.includes(pattern)) return rank;
-	}
-	return null;
+	return jenjangIndex(pendidikan);
+}
+
+export function compareJenjangIndex(a: number | null, b: number | null): SkalaSyaratRank | 'something wrong' {
+	if (a === null || b === null) return 'something wrong';
+	if (a > b) return 'Lebih Tinggi';
+	if (a === b) return 'Sesuai';
+	return 'Lebih Rendah';
 }
 
 export function compareJenjang(pendidikanTerakhirASN: string | null, syarat: string | null): SkalaSyaratRank | 'something wrong' {
-	const a = rankPendidikan(pendidikanTerakhirASN);
-	const s = rankPendidikan(syarat);
-	if (a === null || s === null) return 'something wrong';
-	if (a > s) return 'Lebih Tinggi';
-	if (a === s) return 'Sesuai';
-	return 'Lebih Rendah';
+	return compareJenjangIndex(jenjangIndex(pendidikanTerakhirASN), jenjangIndex(syarat));
 }
 
 export function comparePredikatSKP(kategoriASN: KategoriNilaiSKP | null, syarat: string | null): SkalaSyaratPredikat | 'something wrong' {

@@ -335,6 +335,12 @@ terhadap nilai standar (boleh berupa nama atau golongan). Input dinormalisasi lo
 (huruf besar/kecil, spasi, titik/slash, alias `Tk.I` → `Tingkat I`); nilai tak dikenali →
 `something wrong`. Nilai `pangkat` standar diisi dari enum (dropdown saat kelola standar).
 
+Auto `jenjangPendidikan` memakai **enum berurutan** `JENJANG_PENDIDIKAN_ORDER` (jenjang penuh
+`SD` → `S3`; `D4` setara `S1`). Input dipilah per token (kode/alias: `SLTP`/`SMP`/`MTs`,
+`SLTA`/`SMA`/`SMK`/`MA`, `Sarjana`→`S1`, `Magister`→`S2`, `Doktor`→`S3`); bentuk majemuk seperti
+`SLTA/D1/D2/D3` dianggap **level terendah** (syarat minimum); nilai tak dikenali → `something
+wrong`. Nilai `jenjangPendidikan` standar diisi dari enum (kode, mis. `S1/D4`).
+
 Urutan `kategoriNilaiSKP` (dipakai utk auto `predikatSKP`):
 `Kurang` < `Cukup` < `Baik` < `Sangat Baik` — label `Diatas Standar` bila > nilai standar,
 `Sesuai Standar` bila sama, `Dibawah Standar` bila < nilai standar.

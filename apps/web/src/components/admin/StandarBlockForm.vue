@@ -246,6 +246,17 @@
 										emit-value
 										map-options
 									/>
+									<q-select
+										v-else-if="item.item === 'jenjangPendidikan'"
+										v-model="item.nilai"
+										:options="jenjangOptions"
+										label="Jenjang Pendidikan (minimal)"
+										outlined
+										dense
+										clearable
+										emit-value
+										map-options
+									/>
 									<q-input
 										v-else
 										v-model="item.nilai"
@@ -299,7 +310,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { KelompokJabatanDTO, KompetensiDTO, StandarUpdate } from '@hcdp/contract'
-import { PANGKAT_GOLONGAN_ORDER } from '@hcdp/domain'
+import { JENJANG_PENDIDIKAN_ORDER, PANGKAT_GOLONGAN_ORDER } from '@hcdp/domain'
 import KategoriDefaultList from './KategoriDefaultList.vue'
 
 const props = defineProps<{
@@ -336,6 +347,7 @@ function getKompetensiNama(id: string) {
 }
 
 const pangkatOptions = PANGKAT_GOLONGAN_ORDER.map((p) => ({ label: `${p.nama} (${p.golongan})`, value: p.nama }))
+const jenjangOptions = JENJANG_PENDIDIKAN_ORDER.map((j) => ({ label: `${j.kode} — ${j.label}`, value: j.kode }))
 
 function getSyaratLabel(item: string) {
 	const map: Record<string, string> = {

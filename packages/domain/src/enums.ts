@@ -96,6 +96,59 @@ export function asnPangkatIndex(asn: { pangkat: string | null; golonganRuang: st
 	return pangkatIndex(asn.golonganRuang) ?? pangkatIndex(asn.pangkat);
 }
 
+export const JENJANG_PENDIDIKAN_ORDER = [
+	{ kode: 'SD', label: 'SD / SD Sederajat', nilai: 0 },
+	{ kode: 'SLTP', label: 'SMP / SLTP Sederajat', nilai: 1 },
+	{ kode: 'SLTA', label: 'SMA / SMK / SLTA Sederajat', nilai: 2 },
+	{ kode: 'D1', label: 'D1 / Diploma I', nilai: 3 },
+	{ kode: 'D2', label: 'D2 / Diploma II', nilai: 4 },
+	{ kode: 'D3', label: 'D3 / Diploma III', nilai: 5 },
+	{ kode: 'S1/D4', label: 'S1 / D4 — Sarjana & Sarjana Terapan', nilai: 6 },
+	{ kode: 'S2', label: 'S2 / Magister', nilai: 7 },
+	{ kode: 'S3', label: 'S3 / Doktor', nilai: 8 }
+] as const;
+export type JenjangPendidikan = (typeof JENJANG_PENDIDIKAN_ORDER)[number];
+
+const JENJANG_TOKEN_NILAI: ReadonlyArray<{ token: string; nilai: number }> = [
+	{ token: 'DASAR', nilai: 0 },
+	{ token: 'SD', nilai: 0 },
+	{ token: 'SDLB', nilai: 0 },
+	{ token: 'SLTP', nilai: 1 },
+	{ token: 'SMP', nilai: 1 },
+	{ token: 'MTS', nilai: 1 },
+	{ token: 'SLTA', nilai: 2 },
+	{ token: 'SMA', nilai: 2 },
+	{ token: 'SMK', nilai: 2 },
+	{ token: 'MA', nilai: 2 },
+	{ token: 'MADRASAH', nilai: 2 },
+	{ token: 'D1', nilai: 3 },
+	{ token: 'D2', nilai: 4 },
+	{ token: 'D3', nilai: 5 },
+	{ token: 'S1', nilai: 6 },
+	{ token: 'D4', nilai: 6 },
+	{ token: 'SARJANA', nilai: 6 },
+	{ token: 'S2', nilai: 7 },
+	{ token: 'MAGISTER', nilai: 7 },
+	{ token: 'S3', nilai: 8 },
+	{ token: 'DOKTOR', nilai: 8 },
+	{ token: 'DOKTORAL', nilai: 8 }
+];
+
+export function jenjangIndex(value: string | null): number | null {
+	if (!value) return null;
+	const tokens = value.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+	let min: number | null = null;
+	for (const t of tokens) {
+		for (const { token, nilai } of JENJANG_TOKEN_NILAI) {
+			if (t === token) {
+				min = min === null ? nilai : Math.min(min, nilai);
+				break;
+			}
+		}
+	}
+	return min;
+}
+
 export const KATEGORI_NILAI_SKP_ORDER = ['Kurang', 'Cukup', 'Baik', 'Sangat Baik'] as const;
 export type KategoriNilaiSKP = (typeof KATEGORI_NILAI_SKP_ORDER)[number];
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { pangkatIndex, asnPangkatIndex } from '../enums';
+import { jenjangIndex, pangkatIndex, asnPangkatIndex } from '../enums';
 import { compareAsnPangkat, compareJenjang, comparePangkat, comparePredikatSKP, rankGolonganRuang, rankPendidikan, syaratNilai } from './syarat';
 
 describe('syarat', () => {
@@ -96,13 +96,56 @@ describe('syarat', () => {
 	});
 
 	test('rankPendidikan orders jenjang correctly', () => {
-		expect(rankPendidikan('SMA')).toBe(0);
-		expect(rankPendidikan('SLTA/D1/D2/D3')).toBe(0);
-		expect(rankPendidikan('D1')).toBe(1);
-		expect(rankPendidikan('S1/D4')).toBe(4);
-		expect(rankPendidikan('S2')).toBe(5);
-		expect(rankPendidikan('S3')).toBe(6);
+		expect(rankPendidikan('SD')).toBe(0);
+		expect(rankPendidikan('SMP')).toBe(1);
+		expect(rankPendidikan('SMA')).toBe(2);
+		expect(rankPendidikan('SLTA/D1/D2/D3')).toBe(2);
+		expect(rankPendidikan('D1')).toBe(3);
+		expect(rankPendidikan('S1/D4')).toBe(6);
+		expect(rankPendidikan('S2')).toBe(7);
+		expect(rankPendidikan('S3')).toBe(8);
 		expect(rankPendidikan('TK')).toBeNull();
+	});
+
+	test('jenjangIndex resolves the full ladder with aliases and minimum requirement', () => {
+		expect(jenjangIndex('SD')).toBe(0);
+		expect(jenjangIndex('SDLB')).toBe(0);
+		expect(jenjangIndex('SEKOLAH DASAR')).toBe(0);
+		expect(jenjangIndex('SLTP')).toBe(1);
+		expect(jenjangIndex('SMP')).toBe(1);
+		expect(jenjangIndex('MTs')).toBe(1);
+		expect(jenjangIndex('SLTA')).toBe(2);
+		expect(jenjangIndex('SMA')).toBe(2);
+		expect(jenjangIndex('SMK')).toBe(2);
+		expect(jenjangIndex('MA')).toBe(2);
+		expect(jenjangIndex('D1')).toBe(3);
+		expect(jenjangIndex('D2')).toBe(4);
+		expect(jenjangIndex('D3')).toBe(5);
+		expect(jenjangIndex('S1')).toBe(6);
+		expect(jenjangIndex('D4')).toBe(6);
+		expect(jenjangIndex('SARJANA')).toBe(6);
+		expect(jenjangIndex('S2')).toBe(7);
+		expect(jenjangIndex('MAGISTER')).toBe(7);
+		expect(jenjangIndex('S3')).toBe(8);
+		expect(jenjangIndex('DOKTOR')).toBe(8);
+	});
+
+	test('jenjangIndex treats compound requirements as their lowest level and unknown as null', () => {
+		expect(jenjangIndex('SLTA/D1/D2/D3')).toBe(2);
+		expect(jenjangIndex('S1/D4')).toBe(6);
+		expect(jenjangIndex('D4/S1')).toBe(6);
+		expect(jenjangIndex('SMA Sederajat')).toBe(2);
+		expect(jenjangIndex('MADRASAH ALIYAH')).toBe(2);
+		expect(jenjangIndex('TK')).toBeNull();
+		expect(jenjangIndex(null)).toBeNull();
+		expect(jenjangIndex('Bukan Jenjang')).toBeNull();
+	});
+
+	test('compareJenjang treats D4 and S1 as equivalent', () => {
+		expect(compareJenjang('D4', 'S1')).toBe('Sesuai');
+		expect(compareJenjang('S1', 'S1/D4')).toBe('Sesuai');
+		expect(compareJenjang('D3', 'S1')).toBe('Lebih Rendah');
+		expect(compareJenjang('S2', 'S1/D4')).toBe('Lebih Tinggi');
 	});
 
 	test('compareJenjang produces correct labels incl. unknown', () => {
