@@ -58,7 +58,7 @@ describe('sesi & penilaian routes', () => {
 		const res = await app.request('/api/sesi/se-1', { headers: admin });
 		expect(res.status).toBe(200);
 		const body = await res.json();
-		expect(body.penugasan).toHaveLength(2);
+		expect(body.penugasan).toHaveLength(350);
 		expect(body.penugasan[0].progres).toHaveProperty('bidang');
 		expect(body.penugasan[0].progres).toHaveProperty('360');
 	});

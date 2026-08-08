@@ -94,6 +94,25 @@ function roundHalf(v: number): number {
 	return Math.round(v * 2) / 2;
 }
 
+const NAMA_DEPAN = ['Agus', 'Budi', 'Citra', 'Dewi', 'Eko', 'Fitri', 'Gita', 'Hendra', 'Indah', 'Joko', 'Kartika', 'Lukman', 'Maya', 'Nurul', 'Oka', 'Putri', 'Rizky', 'Sari', 'Teguh', 'Wulan'];
+const NAMA_BELAKANG = ['Santoso', 'Rahayu', 'Wibowo', 'Lestari', 'Marlina', 'Prasetyo', 'Handayani', 'Wijaya', 'Permata', 'Saputra', 'Putri', 'Hakim', 'Sari', 'Hidayah', 'Haryanto', 'Kurnia', 'Utami', 'Setiawan', 'Nugroho', 'Anggraini'];
+const GOLONGAN_SEED: Array<{ nama: string; golongan: string }> = [
+	{ nama: 'Juru Muda', golongan: 'Ia' },
+	{ nama: 'Juru', golongan: 'Ic' },
+	{ nama: 'Pengatur Muda', golongan: 'IIa' },
+	{ nama: 'Pengatur', golongan: 'IIc' },
+	{ nama: 'Pengatur Tingkat I', golongan: 'IId' },
+	{ nama: 'Penata Muda', golongan: 'IIIa' },
+	{ nama: 'Penata', golongan: 'IIIb' },
+	{ nama: 'Penata Tingkat I', golongan: 'IIIc' },
+	{ nama: 'Pembina', golongan: 'IVa' },
+	{ nama: 'Pembina Tingkat I', golongan: 'IVb' }
+];
+const PENDIDIKAN_SEED = ['S1/D4', 'S2', 'D3', 'SLTA', 'S3', 'D1', 'SLTP'];
+const BIDANG_ILMU_SEED = ['Manajemen', 'Akuntansi', 'Hukum', 'Ekonomi', 'Teknik Informatika', 'Administrasi Publik', 'Kesehatan Masyarakat', 'Pendidikan', 'Ilmu Pemerintahan', 'Psikologi', 'Statistik', 'Komunikasi'];
+const UNIT_SEED = ['SDM', 'Keuangan', 'Hukum', 'Perencanaan'];
+const SKP_SEED = ['Sangat Baik', 'Baik', 'Butuh Perbaikan'] as const;
+
 function kompetensi(kategori: KategoriKompetensi, kode: number, nama: string): Kompetensi {
 	return { id: `k-${kategori}-${kode}`, kategori, kode, nama };
 }
@@ -165,6 +184,30 @@ export function createSeed(): SeedResult {
 			diklatManajerial: a.diklatManajerial,
 			diklatFungsional: a.diklatFungsional
 		};
+	}
+
+	function generatedAsn(index: number): ASN {
+		const g = GOLONGAN_SEED[index % GOLONGAN_SEED.length];
+		const skp = SKP_SEED[index % SKP_SEED.length];
+		return asn(
+			`a-${index}`,
+			`1988${String(index).padStart(14, '0')}`,
+			`${NAMA_DEPAN[(index * 3) % NAMA_DEPAN.length]} ${NAMA_BELAKANG[(index * 5) % NAMA_BELAKANG.length]}`,
+			`j-${1 + (index % 50)}`,
+			{
+				pangkat: g.nama,
+				golonganRuang: g.golongan,
+				pendidikanTerakhir: PENDIDIKAN_SEED[index % PENDIDIKAN_SEED.length],
+				bidangKeilmuan: BIDANG_ILMU_SEED[(index * 7) % BIDANG_ILMU_SEED.length],
+				unitOrganisasi: `Biro ${UNIT_SEED[index % UNIT_SEED.length]}`,
+				pengalamanJabatan: `${2 + (index % 14)} tahun di bidang kepegawaian`,
+				kategoriNilaiSKP: skp,
+				predikatKinerja: skp === 'Sangat Baik' ? 'Diatas Ekspektasi' : skp === 'Baik' ? 'Sesuai Ekspektasi' : 'Perlu Perbaikan',
+				diklatTeknis: index % 4 === 0 ? ['Pelatihan Umum'] : [],
+				diklatManajerial: [],
+				diklatFungsional: []
+			}
+		);
 	}
 
 	const asnList: ASN[] = [
@@ -404,12 +447,41 @@ export function createSeed(): SeedResult {
 		{ id: 'p-18', sesiId: 'se-2', asnId: 'a-20', penilaiId: 'u-2', standarSnapshotId: 's-50', asnSnapshot: snapshotOf(asnList[19]), status: 'disubmit', inputLocked: false },
 		{ id: 'p-19', sesiId: 'se-2', asnId: 'a-5', penilaiId: 'u-1', standarSnapshotId: 's-10', asnSnapshot: snapshotOf(asnList[4]), status: 'disubmit', inputLocked: false }
 	];
+
+	// Bulk-generate hundreds of ASN + submitted penugasan per sesi for a fuller rekap demo
+	const TARGET_PENUGASAN_PER_SESI = 350;
+	const se1Needed = Math.max(0, TARGET_PENUGASAN_PER_SESI - penugasanList.filter((p) => p.sesiId === 'se-1').length);
+	const se2Needed = Math.max(0, TARGET_PENUGASAN_PER_SESI - penugasanList.filter((p) => p.sesiId === 'se-2').length);
+	const standarByJabatan = new Map(standarList.map((s) => [s.jabatanId, s]));
+	const generatedPenugasan: Penugasan[] = [];
+	let asnIdx = 21;
+	for (const [sesiId, needed] of [['se-1', se1Needed], ['se-2', se2Needed]] as const) {
+		for (let k = 0; k < needed; k++, asnIdx++) {
+			const a = generatedAsn(asnIdx);
+			asnList.push(a);
+			generatedPenugasan.push({
+				id: `p-gen-${asnIdx}`,
+				sesiId,
+				asnId: a.id,
+				penilaiId: asnIdx % 2 === 0 ? 'u-1' : 'u-2',
+				standarSnapshotId: a.jabatanId ? standarByJabatan.get(a.jabatanId)?.id ?? 's-1' : 's-1',
+				asnSnapshot: snapshotOf(a),
+				status: 'disubmit',
+				inputLocked: false
+			});
+		}
+	}
+	penugasanList.push(...generatedPenugasan);
+
+	for (const a of asnList) db.asn.set(a.id, a);
 	for (const p of penugasanList) db.penugasan.set(p.id, p);
 
 	// Generate complete Penilaian rows for every penugasan (varied but deterministic)
+	const asnById = new Map(asnList.map((a) => [a.id, a]));
+	const standarById = new Map(standarList.map((s) => [s.id, s]));
 	for (const [pi, p] of penugasanList.entries()) {
-		const std = standarList.find((s) => s.id === p.standarSnapshotId) ?? standarList[0];
-		const asn = asnList.find((a) => a.id === p.asnId) ?? asnList[0];
+		const std = standarById.get(p.standarSnapshotId) ?? standarList[0];
+		const asn = asnById.get(p.asnId) ?? asnList[0];
 		const tier = pi % 3;
 		const standarNilai = new Map(std.overrides.map((o) => [o.kompetensiId, o.nilaiStandard]));
 

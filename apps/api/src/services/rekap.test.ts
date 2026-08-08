@@ -17,7 +17,7 @@ describe('rekap service', () => {
 		const data = await rekapService(makeRepos()).getSesiRekap('se-1');
 
 		expect(data.sesiId).toBe('se-1');
-		expect(data.rows).toHaveLength(2);
+		expect(data.rows).toHaveLength(350);
 		expect(data.columns.bidang).toHaveLength(8);
 		expect(data.columns.manajerial).toHaveLength(8);
 		expect(data.columns['360']).toHaveLength(8);
@@ -31,7 +31,7 @@ describe('rekap service', () => {
 	test('populates a full matrix for every submitted penugasan', async () => {
 		const data = await rekapService(makeRepos()).getSesiRekap('se-2');
 
-		expect(data.rows).toHaveLength(17);
+		expect(data.rows).toHaveLength(350);
 		expect(data.rows.every((r) => r.status === 'disubmit')).toBe(true);
 
 		for (const row of data.rows) {

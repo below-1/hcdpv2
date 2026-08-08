@@ -55,8 +55,8 @@ describe('GET /api/pengguna', () => {
 		expect(res.status).toBe(200);
 
 		const json = (await res.json()) as { items: Array<{ id: string; role: string }> };
-		expect(json.items.length).toBe(24);
-		expect(json.items.filter((i) => i.role === 'asn').length).toBe(21);
+		expect(json.items.length).toBe(705);
+		expect(json.items.filter((i) => i.role === 'asn').length).toBe(702);
 	});
 
 	test('GET /api/penugasan/:id/penilaian returns 403 when penilai accesses another penilai assignment', async () => {
