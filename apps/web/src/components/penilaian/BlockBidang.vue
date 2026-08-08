@@ -254,20 +254,24 @@
 
           <div class="col-12 col-md-4">
             <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary full-height">
-              <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-xs">Pelatihan Klasikal</div>
-              <div v-if="jalurKlasikal.length > 0" class="row wrap q-gutter-xs">
-                <q-chip v-for="item in jalurKlasikal" :key="item" color="stone-7" text-color="white" dense size="sm">{{ item }}</q-chip>
-              </div>
+              <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-sm">Pelatihan Klasikal</div>
+              <ul v-if="jalurKlasikal.length > 0" class="q-pl-md q-my-none text-body2 text-grey-2 q-gutter-y-xs">
+                <li v-for="item in jalurKlasikal" :key="item" class="text-weight-medium">
+                  {{ item }}
+                </li>
+              </ul>
               <div v-else class="text-body2 text-grey-5 italic">- Belum dipilih</div>
             </div>
           </div>
 
           <div class="col-12 col-md-4">
             <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary full-height">
-              <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-xs">Pelatihan Non Klasikal</div>
-              <div v-if="jalurNonKlasikal.length > 0" class="row wrap q-gutter-xs">
-                <q-chip v-for="item in jalurNonKlasikal" :key="item" color="stone-7" text-color="white" dense size="sm">{{ item }}</q-chip>
-              </div>
+              <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-sm">Pelatihan Non Klasikal</div>
+              <ul v-if="jalurNonKlasikal.length > 0" class="q-pl-md q-my-none text-body2 text-grey-2 q-gutter-y-xs">
+                <li v-for="item in jalurNonKlasikal" :key="item" class="text-weight-medium">
+                  {{ item }}
+                </li>
+              </ul>
               <div v-else class="text-body2 text-grey-5 italic">- Belum dipilih</div>
             </div>
           </div>
