@@ -1,5 +1,5 @@
 <template>
-	<q-page class="q-pa-md">
+	<q-page class="q-pa-md rekap-page">
 		<div v-if="loading" class="flex flex-center q-pa-xl">
 			<q-spinner color="primary" size="3em" />
 		</div>
@@ -234,13 +234,25 @@ onMounted(loadData)
 </script>
 
 <style scoped lang="scss">
+.rekap-page {
+	height: calc(100vh - 50px);
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
 .rekap-card {
-	border-radius: 8px;
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
 	overflow: hidden;
+	border-radius: 8px;
 }
 
 .rekap-grid {
-	height: 72vh;
+	flex: 1 1 auto;
+	min-height: 0;
 	width: 100%;
 }
 
