@@ -25,33 +25,56 @@
 				</div>
 
 				<div class="row q-gutter-x-sm items-center">
-					<q-btn
-						v-if="sesi.status === 'draft'"
-						color="positive"
-						icon="play_arrow"
-						label="Aktifkan Sesi"
-						unelevated
-						@click="changeStatus('aktif')"
-					/>
-					<q-btn
-						v-if="sesi.status === 'aktif'"
-						color="grey-7"
-						icon="pause"
-						label="Kembalikan ke Draft"
-						outline
-						@click="changeStatus('draft')"
-					/>
-					<q-btn
-						v-if="sesi.status === 'menunggu_finalisasi'"
-						color="warning"
-						text-color="dark"
-						icon="gavel"
-						label="Finalisasi Sesi"
-						:to="`/sesi/${sesi.id}/finalisasi`"
-						unelevated
-					/>
+					<template v-if="role === 'admin'">
+						<q-btn
+							v-if="sesi.status === 'draft'"
+							color="positive"
+							icon="play_arrow"
+							label="Aktifkan Sesi"
+							unelevated
+							@click="changeStatus('aktif')"
+						/>
+						<q-btn
+							v-if="sesi.status === 'aktif'"
+							color="grey-7"
+							icon="pause"
+							label="Kembalikan ke Draft"
+							outline
+							@click="changeStatus('draft')"
+						/>
+						<q-btn
+							v-if="sesi.status === 'menunggu_finalisasi'"
+							color="warning"
+							text-color="dark"
+							icon="gavel"
+							label="Finalisasi Sesi"
+							:to="`/sesi/${sesi.id}/finalisasi`"
+							unelevated
+						/>
+					</template>
+					<template v-else-if="role === 'penilai'">
+						<q-btn
+							color="primary"
+							icon="edit_note"
+							label="Daftar Penilaian Saya"
+							:to="`/sesi/${sesi.id}/nilai`"
+							unelevated
+						/>
+					</template>
 				</div>
 			</div>
+
+			<!-- Banner Penilai -->
+			<q-banner v-if="role === 'penilai'" class="bg-blue-1 text-primary q-mb-md rounded-borders">
+				<template #avatar>
+					<q-icon name="rate_review" color="primary" />
+				</template>
+				<div class="text-weight-bold">Daftar Penugasan Menilai ASN</div>
+				<div class="text-caption">Anda memiliki penugasan penilaian di sesi ini. Gunakan tombol 'Menilai' pada tabel atau buka Halaman Penilaian.</div>
+				<template #action>
+					<q-btn flat color="primary" label="Buka Halaman Penilaian" :to="`/sesi/${sesi.id}/nilai`" />
+				</template>
+			</q-banner>
 
 			<!-- Tabs -->
 			<q-tabs v-model="tab" dense class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator>
@@ -65,7 +88,7 @@
 				<!-- Penugasan Tab -->
 				<q-tab-panel name="penugasan" class="q-pa-none">
 					<div class="q-gutter-y-md">
-						<AssignForm v-if="sesi.status !== 'selesai'" :sesi-id="sesi.id" @assigned="fetchData" />
+						<AssignForm v-if="role === 'admin' && sesi.status !== 'selesai'" :sesi-id="sesi.id" @assigned="fetchData" />
 
 						<q-table
 							:rows="penugasanList"
@@ -95,30 +118,42 @@
 
 							<template v-slot:body-cell-actions="props">
 								<q-td :props="props" class="q-gutter-x-xs">
-									<q-btn
-										flat
-										round
-										size="sm"
-										color="primary"
-										icon="edit"
-										:disabled="props.row.status === 'disubmit'"
-										@click="openChangePenilaiDialog(props.row)"
-									>
-										<q-tooltip v-if="props.row.status !== 'disubmit'">Ganti Penilai</q-tooltip>
-										<q-tooltip v-else>Tidak dapat diubah (Sudah disubmit)</q-tooltip>
-									</q-btn>
-									<q-btn
-										flat
-										round
-										size="sm"
-										color="negative"
-										icon="delete"
-										:disabled="props.row.status === 'disubmit'"
-										@click="confirmDeletePenugasan(props.row)"
-									>
-										<q-tooltip v-if="props.row.status !== 'disubmit'">Hapus Penugasan</q-tooltip>
-										<q-tooltip v-else>Tidak dapat dihapus (Sudah disubmit)</q-tooltip>
-									</q-btn>
+									<template v-if="role === 'admin'">
+										<q-btn
+											flat
+											round
+											size="sm"
+											color="primary"
+											icon="edit"
+											:disabled="props.row.status === 'disubmit'"
+											@click="openChangePenilaiDialog(props.row)"
+										>
+											<q-tooltip v-if="props.row.status !== 'disubmit'">Ganti Penilai</q-tooltip>
+											<q-tooltip v-else>Tidak dapat diubah (Sudah disubmit)</q-tooltip>
+										</q-btn>
+										<q-btn
+											flat
+											round
+											size="sm"
+											color="negative"
+											icon="delete"
+											:disabled="props.row.status === 'disubmit'"
+											@click="confirmDeletePenugasan(props.row)"
+										>
+											<q-tooltip v-if="props.row.status !== 'disubmit'">Hapus Penugasan</q-tooltip>
+											<q-tooltip v-else>Tidak dapat dihapus (Sudah disubmit)</q-tooltip>
+										</q-btn>
+									</template>
+									<template v-else-if="role === 'penilai'">
+										<q-btn
+											color="primary"
+											size="sm"
+											icon="edit"
+											label="Menilai"
+											:to="`/sesi/${sesi.id}/nilai/${props.row.id}`"
+											unelevated
+										/>
+									</template>
 								</q-td>
 							</template>
 						</q-table>
@@ -174,16 +209,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { api } from '@/api/client'
+import { useRoleStore } from '@/stores/role'
 import type { SesiDTO, PenugasanListItem, PenggunaDTO } from '@hcdp/contract'
 import AssignForm from '@/components/admin/AssignForm.vue'
 import ResultSummary from '@/components/admin/ResultSummary.vue'
 
 const route = useRoute()
 const $q = useQuasar()
+const roleStore = useRoleStore()
+const role = computed(() => roleStore.role)
 
 const loading = ref(true)
 const error = ref(false)

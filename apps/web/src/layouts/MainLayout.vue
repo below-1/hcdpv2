@@ -194,7 +194,7 @@ function resolveNavPath(path: string): string {
 	const curUser = roleStore.userId ?? 'a-1'
 	if (path === '/standar/:id') return '/standar/s-1'
 	if (path === '/sesi/:id') return '/sesi/se-1'
-	if (path === '/sesi/:id/nilai') return '/sesi/se-1/nilai'
+	if (path === '/sesi/:id/nilai') return '/sesi/se-2/nilai'
 	if (path === '/asn/:id') return `/asn/${curUser.startsWith('a-') ? curUser : 'a-1'}`
 	if (path === '/jabatan/:id') return '/jabatan/j-1'
 	return path

@@ -2,7 +2,7 @@
 	<q-page class="q-pa-md">
 		<div class="row items-center justify-between q-mb-md">
 			<div class="text-h5">Daftar Sesi Penilaian</div>
-			<q-btn color="primary" label="Buat Sesi Baru" icon="add" to="/sesi/new" unelevated />
+			<q-btn v-if="role === 'admin'" color="primary" label="Buat Sesi Baru" icon="add" to="/sesi/new" unelevated />
 		</div>
 
 		<q-table
@@ -24,7 +24,25 @@
 
 			<template v-slot:body-cell-actions="props">
 				<q-td :props="props" class="q-gutter-x-xs">
-					<q-btn v-if="role === 'penilai'" color="primary" size="sm" icon="edit" label="Menilai" :to="`/sesi/${props.row.id}/nilai`" unelevated />
+					<q-btn
+						v-if="role === 'admin' && props.row.status === 'menunggu_finalisasi'"
+						color="warning"
+						text-color="dark"
+						size="sm"
+						icon="gavel"
+						label="Finalisasi"
+						:to="`/sesi/${props.row.id}/finalisasi`"
+						unelevated
+					/>
+					<q-btn
+						v-if="role === 'penilai' && (props.row.status === 'aktif' || props.row.status === 'menunggu_finalisasi')"
+						color="primary"
+						size="sm"
+						icon="edit"
+						label="Menilai"
+						:to="`/sesi/${props.row.id}/nilai`"
+						unelevated
+					/>
 					<q-btn flat round size="sm" color="primary" icon="visibility" :to="`/sesi/${props.row.id}`">
 						<q-tooltip>Detail Sesi</q-tooltip>
 					</q-btn>
