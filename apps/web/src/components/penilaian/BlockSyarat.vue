@@ -65,6 +65,8 @@
                 dense
                 outlined
                 clearable
+                emit-value
+                map-options
                 :disable="locked || item.skalaNilai === 'something wrong'"
                 :options="rankOptions"
                 placeholder="Auto kalkulasi"
@@ -142,7 +144,11 @@ function getAsnValue(item: ItemSyarat): string {
 
 function getComputedLabel(item: SaveSyarat): string | null {
   if (item.skalaNilai === 'something wrong') return 'something wrong'
-  if (item.skalaNilai) return item.skalaNilai
+  if (item.skalaNilai) {
+    return typeof item.skalaNilai === 'string'
+      ? item.skalaNilai
+      : ((item.skalaNilai as any).value ?? String(item.skalaNilai))
+  }
   return getAutoLabel(item.item)
 }
 

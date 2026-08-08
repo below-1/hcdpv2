@@ -93,10 +93,11 @@ defineEmits<{
 }>()
 
 const labelColor = computed(() => {
-  if (props.isWrong || props.computedLabel === 'something wrong') return 'negative'
-  if (!props.computedLabel) return 'grey-7'
-  if (props.computedLabel.includes('Diatas')) return 'positive'
-  if (props.computedLabel.includes('Sesuai') || props.computedLabel.includes('Lebih Tinggi')) return 'primary'
+  const lbl = typeof props.computedLabel === 'string' ? props.computedLabel : (props.computedLabel ? String(props.computedLabel) : '')
+  if (props.isWrong || lbl === 'something wrong') return 'negative'
+  if (!lbl) return 'grey-7'
+  if (lbl.includes('Diatas')) return 'positive'
+  if (lbl.includes('Sesuai') || lbl.includes('Lebih Tinggi')) return 'primary'
   return 'warning'
 })
 </script>
