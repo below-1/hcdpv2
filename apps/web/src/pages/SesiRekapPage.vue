@@ -56,6 +56,7 @@
 				>
 					<ag-grid-vue
 						style="height: 100%; width: 100%;"
+						theme="legacy"
 						:column-defs="columnDefs"
 						:row-data="rowData"
 						:default-col-def="defaultColDef"
