@@ -9,12 +9,14 @@ import type {
 	Pengguna,
 	PenilaianDiklat,
 	PenilaianKompetensi,
+	PenilaianPotensi,
 	PenilaianSyarat,
 	Penugasan,
 	Sesi,
 	Standar
 } from '@hcdp/domain';
-import type { KategoriKompetensi, RolePengguna } from '@hcdp/domain';
+import type { KategoriKompetensi, PotensiItemKey, RolePengguna } from '@hcdp/domain';
+import { scorePotensi } from '@hcdp/domain';
 import { notFound } from '../domain/errors';
 import type {
 	ASNRepo,
@@ -43,6 +45,7 @@ export class MemoryDb {
 	penilaianKompetensi = new Map<string, PenilaianKompetensi>();
 	penilaianDiklat = new Map<string, PenilaianDiklat>();
 	penilaianSyarat = new Map<string, PenilaianSyarat>();
+	penilaianPotensi = new Map<string, PenilaianPotensi>();
 	pengguna = new Map<string, Pengguna>();
 }
 
@@ -372,6 +375,19 @@ export class MemoryPenilaianRepo implements PenilaianRepo {
 		const key = existing?.id ?? uid();
 		const stored = { ...item, id: key };
 		this.db.penilaianSyarat.set(key, stored);
+		return stored;
+	}
+
+	async getPotensi(penugasanId: string): Promise<PenilaianPotensi | null> {
+		return this.db.penilaianPotensi.get(penugasanId) ?? null;
+	}
+
+	async upsertPotensi(penugasanId: string, items: Record<PotensiItemKey, number>): Promise<PenilaianPotensi> {
+		const { skor } = scorePotensi(items);
+		const existing = this.db.penilaianPotensi.get(penugasanId);
+		const key = existing?.id ?? uid();
+		const stored: PenilaianPotensi = { id: key, penugasanId, items, skor };
+		this.db.penilaianPotensi.set(penugasanId, stored);
 		return stored;
 	}
 }

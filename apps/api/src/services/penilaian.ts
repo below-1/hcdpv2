@@ -225,10 +225,11 @@ export function penilaianService(repos: Repositories) {
 		for (const p of penugasans) {
 			const sesi = await repos.sesi.get(p.sesiId);
 			if (sesi.status !== 'selesai') continue;
-			const [rowsK, rowsD, rowsS] = await Promise.all([
+			const [rowsK, rowsD, rowsS, potensi] = await Promise.all([
 				repos.penilaian.listKompetensi(p.id),
 				repos.penilaian.listDiklat(p.id),
-				repos.penilaian.listSyarat(p.id)
+				repos.penilaian.listSyarat(p.id),
+				repos.penilaian.getPotensi(p.id)
 			]);
 			const sum = (rows: Array<{ nilaiKonversi: number | null }>) => rows.reduce((acc, r) => acc + (r.nilaiKonversi ?? 0), 0);
 			hasil.push({
@@ -241,7 +242,7 @@ export function penilaianService(repos: Repositories) {
 					'360': sum(rowsK.filter((r) => r.kategori === '360')),
 					diklat: sum(rowsD),
 					syarat: sum(rowsS),
-					potensi: null
+					potensi: potensi?.skor ?? null
 				}
 			});
 		}

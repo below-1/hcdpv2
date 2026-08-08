@@ -9,12 +9,13 @@ import type {
 	Pengguna,
 	PenilaianDiklat,
 	PenilaianKompetensi,
+	PenilaianPotensi,
 	PenilaianSyarat,
 	Penugasan,
 	Sesi,
 	Standar
 } from '@hcdp/domain';
-import type { KategoriKompetensi, RolePengguna } from '@hcdp/domain';
+import type { KategoriKompetensi, PotensiItemKey, RolePengguna } from '@hcdp/domain';
 
 export interface KompetensiRepo {
 	list(): Promise<Kompetensi[]>;
@@ -87,6 +88,8 @@ export interface PenilaianRepo {
 	upsertDiklat(item: Omit<PenilaianDiklat, 'id'>): Promise<PenilaianDiklat>;
 	listSyarat(penugasanId: string): Promise<PenilaianSyarat[]>;
 	upsertSyarat(item: Omit<PenilaianSyarat, 'id'>): Promise<PenilaianSyarat>;
+	getPotensi(penugasanId: string): Promise<PenilaianPotensi | null>;
+	upsertPotensi(penugasanId: string, items: Record<PotensiItemKey, number>): Promise<PenilaianPotensi>;
 }
 
 export interface PenggunaRepo {

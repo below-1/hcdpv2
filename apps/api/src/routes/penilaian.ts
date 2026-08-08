@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { assessmentContextSchema, penugasanSchema, savePenilaianSchema, submitResponseSchema } from '@hcdp/contract';
+import { assessmentContextSchema, penilaianPotensiSchema, penugasanSchema, savePenilaianSchema, savePotensiSchema, submitResponseSchema } from '@hcdp/contract';
 import type { AppEnv } from '../context';
 import type { Repositories } from '../domain/ports';
 import { forbidden } from '../domain/errors';
@@ -49,6 +49,24 @@ export function penilaianRoutes(repos: Repositories) {
 		requireRole(c, ['admin']);
 		const updated = await penugasan.reopen(c.req.param('id'));
 		return c.json(penugasanSchema.parse(updated));
+	});
+
+	app.get('/:id/potensi', async (c) => {
+		requireRole(c, ['admin', 'penilai']);
+		await checkPenilaiAccess(c, c.req.param('id'));
+		const record = await repos.penilaian.getPotensi(c.req.param('id'));
+		if (!record) {
+			return c.json({ penugasanId: c.req.param('id'), items: null, skor: null });
+		}
+		return c.json(penilaianPotensiSchema.parse(record));
+	});
+
+	app.put('/:id/potensi', async (c) => {
+		requireRole(c, ['admin', 'penilai']);
+		await checkPenilaiAccess(c, c.req.param('id'));
+		const body = savePotensiSchema.parse(await c.req.json());
+		const stored = await repos.penilaian.upsertPotensi(c.req.param('id'), body.items);
+		return c.json(penilaianPotensiSchema.parse(stored));
 	});
 
 	return app;

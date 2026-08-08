@@ -6,6 +6,7 @@ import { requireRole } from '../auth/rbac';
 import { sesiService } from '../services/sesi';
 import { penugasanService } from '../services/penugasan';
 import { rekapService } from '../services/rekap';
+import { potensiBatchService } from '../services/potensiBatch';
 
 export function sesiRoutes(repos: Repositories) {
 	const app = new Hono<AppEnv>();
@@ -75,6 +76,21 @@ export function sesiRoutes(repos: Repositories) {
 		const body = penugasanCreateSchema.parse(await c.req.json());
 		const created = await penugasan.create({ sesiId: c.req.param('id'), asnId: body.asnId, penilaiId: body.penilaiId });
 		return c.json(await penugasan.item(created.id), 201);
+	});
+
+	app.post('/:id/potensi/import', async (c) => {
+		requireRole(c, ['admin']);
+		const text = await c.req.text();
+		const result = await potensiBatchService(repos).importBatchCsv(c.req.param('id'), text);
+		return c.json(result);
+	});
+
+	app.get('/:id/potensi/export', async (c) => {
+		requireRole(c, ['admin', 'penilai']);
+		const csvText = await potensiBatchService(repos).exportBatchCsv(c.req.param('id'));
+		c.header('Content-Type', 'text/csv');
+		c.header('Content-Disposition', `attachment; filename="potensi-sesi-${c.req.param('id')}.csv"`);
+		return c.text(csvText);
 	});
 
 	return app;

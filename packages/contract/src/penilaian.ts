@@ -162,7 +162,21 @@ export type AssessmentContext = z.infer<typeof assessmentContextSchema>;
 export const potensiItemKeySchema = z.enum(POTENSI_ITEM_KEYS);
 export type PotensiItemKeyDTO = z.infer<typeof potensiItemKeySchema>;
 
-export const penilaianPotensiItemsSchema = z.record(potensiItemKeySchema, z.number().int().min(0).max(100));
+export const penilaianPotensiItemsSchema = z.object({
+	KB: z.number().int().min(0).max(100),
+	KK: z.number().int().min(0).max(100),
+	MM: z.number().int().min(0).max(100),
+	PK: z.number().int().min(0).max(100),
+	POL: z.number().int().min(0).max(100),
+	TEG: z.number().int().min(0).max(100),
+	PD: z.number().int().min(0).max(100),
+	KD: z.number().int().min(0).max(100),
+	TAAT: z.number().int().min(0).max(100),
+	SE: z.number().int().min(0).max(100),
+	DTS: z.number().int().min(0).max(100),
+	MB: z.number().int().min(0).max(100),
+	ID: z.number().int().min(0).max(100)
+});
 
 export const penilaianPotensiSchema = z.object({
 	penugasanId: z.string(),
