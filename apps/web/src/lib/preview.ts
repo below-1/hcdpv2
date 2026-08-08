@@ -10,6 +10,7 @@ import {
 	compareManajerial,
 	manajerialNilai,
 	manajerialSubResult,
+	sub360SubResult,
 	comparePredikatSKP,
 	syaratNilai,
 	syaratDeskripsi,
@@ -138,5 +139,14 @@ export function calcSubResultManajerial(
 	jalur?: JalurPengembangan | null
 ): HasilDimensi {
 	return manajerialSubResult(scores, overrideKeterangan, overrideRekomendasi, jalur ?? undefined)
+}
+
+export function calcSubResult360(
+	scores: (number | null)[],
+	overrideKeterangan?: string | null,
+	overrideRekomendasi?: string | null,
+	jalur?: JalurPengembangan | null
+): HasilDimensi {
+	return sub360SubResult(scores, overrideKeterangan, overrideRekomendasi, jalur ?? undefined)
 }
 

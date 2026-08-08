@@ -11,6 +11,7 @@ import {
 	diklatNilai,
 	manajerialNilai,
 	manajerialSubResult,
+	sub360SubResult,
 	syaratDeskripsi,
 	syaratNilai
 } from '@hcdp/domain';
@@ -112,6 +113,9 @@ export function penilaianService(repos: Repositories) {
 		const manajerialScores = kompetensi.filter((k) => k.kategori === 'manajerial').map((k) => k.nilaiKonversi);
 		const manajerialHasil = manajerialSubResult(manajerialScores);
 
+		const tigaEnamNolScores = kompetensi.filter((k) => k.kategori === '360').map((k) => k.nilaiKonversi);
+		const tigaEnamNolHasil = sub360SubResult(tigaEnamNolScores);
+
 		const jabatan = asn.jabatanId ? await repos.jabatan.get(asn.jabatanId) : null;
 		return {
 			penugasanId,
@@ -122,7 +126,8 @@ export function penilaianService(repos: Repositories) {
 			nilai: { kompetensi: kompetensiWithDeskripsi, diklat: diklatWithDeskripsi, syarat: syaratWithDeskripsi },
 			hasilDimensi: {
 				bidang: bidangHasil,
-				manajerial: manajerialHasil
+				manajerial: manajerialHasil,
+				'360': tigaEnamNolHasil
 			}
 		};
 	}
