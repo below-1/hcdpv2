@@ -130,7 +130,11 @@ function getStandarObj(jenis: JenisDiklat) {
 
 function getStandarText(jenis: JenisDiklat): string {
   const d = getStandarObj(jenis)
-  return d?.deskripsi || ''
+  if (!d) return ''
+  if (d.modeKonten === 'daftar') {
+    return d.daftar.length > 0 ? d.daftar.join(', ') : ''
+  }
+  return d.deskripsi || ''
 }
 
 function getAsnDiklat(jenis: JenisDiklat): string[] {
@@ -143,7 +147,11 @@ function getAsnDiklat(jenis: JenisDiklat): string[] {
 
 function isKosong(jenis: JenisDiklat): boolean {
   const d = getStandarObj(jenis)
-  return !d || !d.deskripsi || d.deskripsi.trim() === ''
+  if (!d) return true
+  if (d.modeKonten === 'daftar') {
+    return d.daftar.length === 0
+  }
+  return !d.deskripsi || d.deskripsi.trim() === ''
 }
 
 function getPreview(item: SaveDiklat) {
