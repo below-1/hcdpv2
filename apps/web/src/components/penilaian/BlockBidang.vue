@@ -19,6 +19,7 @@
           :computed-label="getPreview(item).computedLabel"
           :nilai-konversi="getPreview(item).nilaiKonversi"
           :has-conflict="getPreview(item).hasConflict"
+          :has-override="item.label !== null && item.label !== 'something wrong'"
           :is-wrong="item.label === 'something wrong'"
           :alasan="item.alasan ?? null"
           :disabled="locked"
@@ -42,15 +43,14 @@
           </template>
 
           <template #override>
-            <div class="row items-center q-gutter-x-sm justify-end">
-              <span class="text-caption text-grey-5">Override Label:</span>
+            <div>
+              <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Override Label Hasil:</div>
               <q-select
                 :model-value="item.label === 'something wrong' ? null : item.label"
                 @update:model-value="item.label = $event"
                 dense
                 outlined
                 clearable
-                style="min-width: 180px;"
                 :disable="locked || item.label === 'something wrong'"
                 :options="labelOptions"
                 placeholder="Auto kalkulasi"

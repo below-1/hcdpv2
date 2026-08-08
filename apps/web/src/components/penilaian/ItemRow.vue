@@ -2,27 +2,35 @@
   <q-card flat bordered class="q-mb-md item-row-card" :class="{ 'bg-grey-10': $q.dark.isActive }">
     <q-card-section class="q-pa-md">
       <div class="row items-center justify-between q-col-gutter-sm">
-        <!-- Title & StandardInfo -->
+        <!-- 1. Title & Standard / ASN Snapshot -->
         <div class="col-12 col-md-5">
           <div class="text-subtitle1 text-weight-bold">{{ title }}</div>
-          <div v-if="standardText" class="text-caption text-grey-6 q-mt-xs">
-            Standar: <q-chip size="sm" dense color="stone" text-color="white">{{ standardText }}</q-chip>
+          <div class="row items-center q-gutter-x-xs q-mt-xs wrap">
+            <q-chip v-if="standardText" size="sm" dense color="stone" text-color="white" class="q-ma-none">
+              Standar: {{ standardText }}
+            </q-chip>
+            <span v-if="subtitle" class="text-caption text-grey-5 q-ml-xs">{{ subtitle }}</span>
           </div>
-          <div v-if="subtitle" class="text-caption text-grey-5 q-mt-xs">{{ subtitle }}</div>
         </div>
 
-        <!-- Inputs / Controls Slot -->
+        <!-- 2. Main Evaluator Input -->
         <div class="col-12 col-md-4">
           <slot name="input"></slot>
         </div>
 
-        <!-- Live Label & Conversion Score -->
-        <div class="col-12 col-md-3 text-right">
-          <div class="row items-center justify-end q-gutter-x-xs">
-            <q-badge
-              :color="labelColor"
-              class="q-px-sm q-py-xs text-caption"
-            >
+        <!-- 3. Result, Conversion Score, & 3-Dots Action Menu -->
+        <div class="col-12 col-md-3 row items-center justify-end no-wrap q-gutter-x-xs">
+          <!-- Active Status Indicator Badges -->
+          <div class="row items-center q-gutter-x-xs">
+            <q-chip v-if="isWrong || computedLabel === 'something wrong'" dense size="xs" color="negative" text-color="white">
+              Masalah
+            </q-chip>
+            <q-chip v-else-if="hasOverride" dense size="xs" color="warning" text-color="dark">
+              Override
+            </q-chip>
+
+            <!-- Result Label & Conversion Score -->
+            <q-badge :color="labelColor" class="q-px-sm q-py-xs text-caption">
               {{ computedLabel || 'Belum dinilai' }}
             </q-badge>
             <q-chip dense size="sm" outline color="primary" class="text-weight-bold">
@@ -30,36 +38,41 @@
             </q-chip>
           </div>
 
-          <!-- Conflict Hint Banner -->
-          <div v-if="hasConflict" class="text-caption text-warning q-mt-xs text-weight-medium">
-            <q-icon name="warning" size="xs" /> Override tidak sesuai kalkulasi
-          </div>
+          <!-- 3-Dots Menu Button -->
+          <q-btn flat round dense icon="more_vert" color="grey-6">
+            <q-tooltip>Opsi Lanjutan & Override</q-tooltip>
+            <q-menu anchor="bottom end" self="top end" class="q-pa-md" style="min-width: 260px;">
+              <div class="text-subtitle2 text-weight-bold q-mb-sm">Opsi Lanjutan</div>
+
+              <!-- Optional Override Selector Slot -->
+              <div v-if="$slots.override" class="q-mb-md">
+                <slot name="override"></slot>
+              </div>
+
+              <!-- Something Wrong / Anomaly Reporting Section -->
+              <SomethingWrong
+                :is-wrong="isWrong"
+                :alasan="alasan"
+                :disabled="disabled"
+                @update:is-wrong="$emit('update:isWrong', $event)"
+                @update:alasan="$emit('update:alasan', $event)"
+              />
+            </q-menu>
+          </q-btn>
         </div>
       </div>
 
-      <!-- Optional Override Select Slot -->
-      <div v-if="$slots.override" class="q-mt-sm row justify-end">
-        <div class="col-12 col-md-6">
-          <slot name="override"></slot>
-        </div>
+      <!-- Conflict Warning Banner (if override doesn't match auto calculation) -->
+      <div v-if="hasConflict" class="text-caption text-warning q-mt-xs text-weight-medium text-right">
+        <q-icon name="warning" size="xs" /> Override tidak sesuai kalkulasi
       </div>
-
-      <!-- Something Wrong Section -->
-      <q-separator class="q-my-sm" />
-      <SomethingWrong
-        :is-wrong="isWrong"
-        :alasan="alasan"
-        :disabled="disabled"
-        @update:is-wrong="$emit('update:isWrong', $event)"
-        @update:alasan="$emit('update:alasan', $event)"
-      />
     </q-card-section>
   </q-card>
 </template>
 
 <script setup lang="ts">
-import SomethingWrong from './SomethingWrong.vue'
 import { computed } from 'vue'
+import SomethingWrong from './SomethingWrong.vue'
 
 const props = defineProps<{
   title: string
@@ -71,6 +84,7 @@ const props = defineProps<{
   isWrong: boolean
   alasan?: string | null | undefined
   disabled?: boolean
+  hasOverride?: boolean
 }>()
 
 defineEmits<{

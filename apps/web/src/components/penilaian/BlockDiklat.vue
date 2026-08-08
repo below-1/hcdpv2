@@ -62,34 +62,40 @@
               </div>
             </div>
 
-            <!-- Conversion Score -->
-            <div class="col-12 col-md-3 text-right">
+            <!-- Conversion Score & 3-Dots Action Menu -->
+            <div class="col-12 col-md-3 row items-center justify-end no-wrap q-gutter-x-xs">
+              <q-chip v-if="item.skalaNilai === 'something wrong'" dense size="xs" color="negative" text-color="white">
+                Masalah
+              </q-chip>
+
               <q-chip dense size="sm" outline color="primary" class="text-weight-bold">
                 Konversi: {{ getPreview(item).nilaiKonversi }}
               </q-chip>
-            </div>
-          </div>
 
-          <!-- Catatan -->
-          <div v-if="!isKosong(item.jenis)" class="q-mt-sm row q-col-gutter-sm items-center">
-            <div class="col-12 col-md-8">
-              <q-input
-                :model-value="item.catatan || ''"
-                @update:model-value="item.catatan = $event as string"
-                dense
-                outlined
-                label="Catatan diklat (opsional)"
-                :disable="locked"
-              />
-            </div>
-            <div class="col-12 col-md-4">
-              <SomethingWrong
-                :is-wrong="item.skalaNilai === 'something wrong'"
-                :alasan="item.catatan ?? null"
-                :disabled="locked"
-                @update:is-wrong="onWrongToggle(item, $event)"
-                @update:alasan="item.catatan = $event"
-              />
+              <!-- 3-Dots Menu Button -->
+              <q-btn v-if="!isKosong(item.jenis)" flat round dense icon="more_vert" color="grey-6">
+                <q-tooltip>Catatan & Flag Masalah</q-tooltip>
+                <q-menu anchor="bottom end" self="top end" class="q-pa-md" style="min-width: 260px;">
+                  <div class="text-subtitle2 text-weight-bold q-mb-sm">Opsi Diklat</div>
+                  <div class="q-mb-md">
+                    <q-input
+                      :model-value="item.catatan || ''"
+                      @update:model-value="item.catatan = $event as string"
+                      dense
+                      outlined
+                      label="Catatan diklat (opsional)"
+                      :disable="locked"
+                    />
+                  </div>
+                  <SomethingWrong
+                    :is-wrong="item.skalaNilai === 'something wrong'"
+                    :alasan="item.catatan ?? null"
+                    :disabled="locked"
+                    @update:is-wrong="onWrongToggle(item, $event)"
+                    @update:alasan="item.catatan = $event"
+                  />
+                </q-menu>
+              </q-btn>
             </div>
           </div>
         </q-card>

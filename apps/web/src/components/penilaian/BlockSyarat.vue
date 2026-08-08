@@ -19,6 +19,7 @@
           :subtitle="`Nilai ASN: ${getAsnValue(item.item)}`"
           :computed-label="getComputedLabel(item)"
           :nilai-konversi="getPreview(item).nilaiKonversi"
+          :has-override="(item.item === 'pangkat' || item.item === 'jenjangPendidikan') && !!item.skalaNilai && item.skalaNilai !== 'something wrong'"
           :is-wrong="item.skalaNilai === 'something wrong'"
           :alasan="item.catatan ?? null"
           :disabled="locked"
@@ -42,25 +43,9 @@
                 />
               </div>
 
-              <!-- Auto + Override for pangkat & jenjangPendidikan -->
-              <div v-else-if="item.item === 'pangkat' || item.item === 'jenjangPendidikan'" class="q-gutter-xs">
-                <div class="text-caption text-grey-5">Kalkulasi Auto & Override:</div>
-                <q-select
-                  :model-value="item.skalaNilai === 'something wrong' ? null : item.skalaNilai"
-                  @update:model-value="item.skalaNilai = $event as SkalaSyarat"
-                  dense
-                  outlined
-                  clearable
-                  style="min-width: 180px;"
-                  :disable="locked || item.skalaNilai === 'something wrong'"
-                  :options="rankOptions"
-                  placeholder="Auto kalkulasi"
-                />
-              </div>
-
-              <!-- Readonly Auto for predikatSKP -->
-              <div v-else-if="item.item === 'predikatSKP'" class="q-gutter-xs">
-                <div class="text-caption text-grey-5">Kalkulasi Auto (Read-only):</div>
+              <!-- Auto calculation for pangkat, jenjangPendidikan, predikatSKP -->
+              <div v-else class="q-gutter-xs">
+                <div class="text-caption text-grey-5">Kalkulasi Auto:</div>
                 <q-chip dense color="stone" text-color="white" class="text-weight-bold">
                   {{ getAutoLabel(item.item) || 'Beberapa data kosong' }}
                 </q-chip>
@@ -68,6 +53,22 @@
             </div>
             <div v-else class="text-caption text-grey-6 italic">
               Syarat kosong - tidak perlu dinilai
+            </div>
+          </template>
+
+          <template #override v-if="!isKosong(item.item) && (item.item === 'pangkat' || item.item === 'jenjangPendidikan')">
+            <div>
+              <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Override Hasil Syarat:</div>
+              <q-select
+                :model-value="item.skalaNilai === 'something wrong' ? null : item.skalaNilai"
+                @update:model-value="item.skalaNilai = $event as SkalaSyarat"
+                dense
+                outlined
+                clearable
+                :disable="locked || item.skalaNilai === 'something wrong'"
+                :options="rankOptions"
+                placeholder="Auto kalkulasi"
+              />
             </div>
           </template>
         </ItemRow>
