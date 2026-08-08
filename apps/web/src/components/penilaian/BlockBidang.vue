@@ -70,12 +70,35 @@
     <div class="q-pa-md q-gutter-y-md">
       <!-- Group 1: Hasil & Evaluasi Dimensi (Priority 1) -->
       <q-card flat bordered class="bg-stone-900 text-white rounded-borders q-pa-md result-box-primary">
-        <div class="row items-center justify-between q-mb-md">
+        <div class="row items-center justify-between q-mb-md wrap">
           <div class="row items-center q-gutter-x-sm">
             <q-icon name="stars" color="primary" size="24px" />
             <span class="text-h6 text-weight-bold text-primary">A. Hasil & Evaluasi Dimensi</span>
           </div>
-          <div class="row items-center q-gutter-x-sm">
+          <div class="row items-center q-gutter-x-sm wrap">
+            <q-btn
+              v-if="!isEditingSubResult && !locked"
+              outline
+              dense
+              no-caps
+              icon="edit"
+              color="primary"
+              label="Ubah / Override"
+              @click="isEditingSubResult = true"
+              class="q-mr-xs"
+            />
+            <q-btn
+              v-else-if="isEditingSubResult"
+              color="primary"
+              text-color="dark"
+              dense
+              no-caps
+              icon="check"
+              label="Selesai Edit"
+              @click="isEditingSubResult = false"
+              class="q-mr-xs"
+              unelevated
+            />
             <q-btn
               v-if="isKeteranganOverridden || isRekomendasiOverridden"
               flat
@@ -85,7 +108,7 @@
               color="warning"
               label="Reset ke Otomatis"
               @click="resetAllSubResult"
-              class="q-mr-sm"
+              class="q-mr-xs"
             />
             <div class="text-right bg-stone-800 q-px-md q-py-xs rounded-borders">
               <span class="text-caption text-grey-4 q-mr-xs">Total Skor Level:</span>
@@ -94,7 +117,33 @@
           </div>
         </div>
 
-        <div class="row q-col-gutter-md">
+        <!-- Display Mode: Visually Distinct Callout Blocks -->
+        <div v-if="!isEditingSubResult" class="q-gutter-y-md">
+          <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary">
+            <div class="row items-center justify-between q-mb-xs">
+              <span class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide">Keterangan Dimensi</span>
+              <q-chip v-if="isKeteranganOverridden" color="warning" text-color="dark" dense size="sm" icon="edit">Manual Override</q-chip>
+              <q-chip v-else color="positive" text-color="white" dense size="sm" icon="auto_awesome">Otomatis</q-chip>
+            </div>
+            <div class="text-h6 text-weight-bold text-primary">
+              {{ effectiveKeterangan || 'Belum ada penilaian' }}
+            </div>
+          </div>
+
+          <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary">
+            <div class="row items-center justify-between q-mb-xs">
+              <span class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide">Rekomendasi Dimensi</span>
+              <q-chip v-if="isRekomendasiOverridden" color="warning" text-color="dark" dense size="sm" icon="edit">Manual Override</q-chip>
+              <q-chip v-else color="positive" text-color="white" dense size="sm" icon="auto_awesome">Otomatis</q-chip>
+            </div>
+            <div class="text-body1 text-grey-2 style-rekomendasi-text">
+              {{ effectiveRekomendasi || 'Belum ada rekomendasi' }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Mode: Inline Form Controls -->
+        <div v-else class="row q-col-gutter-md">
           <div class="col-12 col-md-5">
             <div class="row items-center justify-between q-mb-xs">
               <span class="text-caption text-grey-3 text-weight-medium">Keterangan Dimensi:</span>
@@ -230,6 +279,8 @@ const props = defineProps<{
   locked?: boolean
 }>()
 
+const isEditingSubResult = ref(false)
+
 const levelOptions = LEVEL_BIDANG_ORDER.map(l => ({ label: l, value: l }))
 const labelOptions = LABEL_BIDANG
 const optionsKlasikal = JALUR_KLASIKAL
@@ -350,5 +401,18 @@ function onWrongToggle(item: SaveKompetensi, isWrong: boolean) {
 <style scoped>
 .block-card {
   border-radius: 8px;
+}
+.border-left-primary {
+  border-left: 4px solid var(--q-primary, #f59e0b);
+}
+.style-rekomendasi-text {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.tracking-wide {
+  letter-spacing: 0.05em;
 }
 </style>
