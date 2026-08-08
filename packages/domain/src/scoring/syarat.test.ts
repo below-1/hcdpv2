@@ -1,6 +1,18 @@
 import { describe, expect, test } from 'bun:test';
 import { jenjangIndex, pangkatIndex, asnPangkatIndex } from '../enums';
-import { compareAsnPangkat, compareJenjang, comparePangkat, comparePredikatSKP, rankGolonganRuang, rankPendidikan, syaratDeskripsi, syaratNilai } from './syarat';
+import {
+	compareAsnPangkat,
+	compareJenjang,
+	comparePangkat,
+	comparePredikatSKP,
+	rankGolonganRuang,
+	rankPendidikan,
+	syaratDeskripsi,
+	syaratKeterangan,
+	syaratNilai,
+	syaratRekomendasi,
+	syaratSubResult
+} from './syarat';
 
 describe('syarat', () => {
 	test('converts manual items (pengalaman, bidangIlmu) 25/15/5 with lowest on else', () => {
@@ -206,5 +218,41 @@ describe('syarat', () => {
 		expect(syaratDeskripsi('predikatSKP', 'Diatas Standar')).toContain('SKP ≥ 90');
 		expect(syaratDeskripsi('predikatSKP', 'Sesuai Standar')).toContain('76–89');
 		expect(syaratDeskripsi('predikatSKP', 'Dibawah Standar')).toContain('SKP ≤ 75');
+	});
+
+	test('syaratKeterangan follows total score thresholds', () => {
+		expect(syaratKeterangan(null)).toBeNull();
+		expect(syaratKeterangan(0)).toBe('Tidak Sesuai');
+		expect(syaratKeterangan(60)).toBe('Tidak Sesuai');
+		expect(syaratKeterangan(61)).toBe('Kurang Sesuai');
+		expect(syaratKeterangan(75)).toBe('Kurang Sesuai');
+		expect(syaratKeterangan(76)).toBe('Cukup Sesuai');
+		expect(syaratKeterangan(100)).toBe('Cukup Sesuai');
+		expect(syaratKeterangan(101)).toBe('Sangat Sesuai');
+		expect(syaratKeterangan(120)).toBe('Sangat Sesuai');
+	});
+
+	test('syaratRekomendasi returns text per keterangan', () => {
+		expect(syaratRekomendasi('Sangat Sesuai')).toBe('dinilai sangat unggul dalam memenuhi seluruh kriteria yang ditetapkan untuk jabatan. Ia menunjukkan kompetensi, pengalaman, dan kualifikasi yang tepat, sehingga dianggap siap menduduki jabatan tanpa memerlukan pengembangan tambahan.');
+		expect(syaratRekomendasi('Cukup Sesuai')).toContain('dasar kompetensi yang baik');
+		expect(syaratRekomendasi('Kurang Sesuai')).toContain('membutuhkan pengembangan besar');
+		expect(syaratRekomendasi('Tidak Sesuai')).toContain('tidak memenuhi kriteria utama');
+		expect(syaratRekomendasi(null)).toBeNull();
+	});
+
+	test('syaratSubResult calculates total score and default/override result', () => {
+		const result = syaratSubResult([25, 20, 20, 25, 30]);
+		expect(result.totalSkor).toBe(120);
+		expect(result.keterangan).toBe('Sangat Sesuai');
+		expect(result.rekomendasi).toContain('sangat unggul');
+
+		const rendah = syaratSubResult([5, 10, 10, 5, 10]);
+		expect(rendah.totalSkor).toBe(40);
+		expect(rendah.keterangan).toBe('Tidak Sesuai');
+		expect(rendah.rekomendasi).toContain('tidak memenuhi kriteria utama');
+
+		const overrideResult = syaratSubResult([25, 20, 20, 25, 30], 'Cukup Sesuai', 'Custom Rec');
+		expect(overrideResult.keterangan).toBe('Cukup Sesuai');
+		expect(overrideResult.rekomendasi).toBe('Custom Rec');
 	});
 });

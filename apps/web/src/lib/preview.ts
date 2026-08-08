@@ -14,6 +14,7 @@ import {
 	comparePredikatSKP,
 	syaratNilai,
 	syaratDeskripsi,
+	syaratSubResult,
 	diklatNilai,
 	diklatDeskripsi,
 	diklatSubResult,
@@ -158,5 +159,14 @@ export function calcSubResultDiklat(
 	jalur?: JalurPengembangan | null
 ): HasilDimensi {
 	return diklatSubResult(scores, overrideKeterangan, overrideRekomendasi, jalur ?? undefined)
+}
+
+export function calcSubResultSyarat(
+	scores: (number | null)[],
+	overrideKeterangan?: string | null,
+	overrideRekomendasi?: string | null,
+	jalur?: JalurPengembangan | null
+): HasilDimensi {
+	return syaratSubResult(scores, overrideKeterangan, overrideRekomendasi, jalur ?? undefined)
 }
 

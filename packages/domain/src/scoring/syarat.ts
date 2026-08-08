@@ -1,5 +1,6 @@
 import { asnPangkatIndex, jenjangIndex, KATEGORI_NILAI_SKP_ORDER, normalizeKategoriNilaiSKP, pangkatIndex } from '../enums';
 import type { ItemSyarat, KategoriNilaiSKP, SkalaSyarat, SkalaSyaratPredikat, SkalaSyaratRank } from '../enums';
+import type { HasilDimensi, JalurPengembangan } from '../types';
 
 export function syaratNilai(item: ItemSyarat, skala: SkalaSyarat | null): number {
 	switch (item) {
@@ -98,4 +99,53 @@ export function comparePredikatSKP(kategoriASN: KategoriNilaiSKP | null, syarat:
 	if (aIndex > sIndex) return 'Diatas Standar';
 	if (aIndex === sIndex) return 'Sesuai Standar';
 	return 'Dibawah Standar';
+}
+
+export function syaratKeterangan(totalScore: number | null): string | null {
+	if (totalScore === null) return null;
+	if (totalScore <= 60) return 'Tidak Sesuai';
+	if (totalScore < 76) return 'Kurang Sesuai';
+	if (totalScore <= 100) return 'Cukup Sesuai';
+	return 'Sangat Sesuai';
+}
+
+export function syaratRekomendasi(keterangan: string | null): string | null {
+	switch (keterangan) {
+		case 'Sangat Sesuai':
+			return 'dinilai sangat unggul dalam memenuhi seluruh kriteria yang ditetapkan untuk jabatan. Ia menunjukkan kompetensi, pengalaman, dan kualifikasi yang tepat, sehingga dianggap siap menduduki jabatan tanpa memerlukan pengembangan tambahan.';
+		case 'Cukup Sesuai':
+			return 'dinilai cukup memenuhi kriteria untuk jabatan yang dimaksud. Ia memiliki dasar kompetensi yang baik, namun terdapat beberapa aspek yang membutuhkan pengembangan kecil agar dapat beradaptasi secara optimal dalam posisi tersebut.';
+		case 'Kurang Sesuai':
+			return 'dinilai belum memenuhi standar yang diperlukan untuk jabatan. Ia menunjukkan adanya potensi, tetapi membutuhkan pengembangan besar dalam hal keterampilan, pengalaman, atau kualifikasi untuk dapat memenuhi tuntutan jabatan secara efektif.';
+		case 'Tidak Sesuai':
+			return 'dinilai tidak memenuhi kriteria utama yang diperlukan untuk jabatan. Kinerja, pengalaman, atau kualifikasi mereka berada di bawah standar minimum, sehingga dianggap tidak siap untuk menduduki posisi tersebut.';
+		default:
+			return null;
+	}
+}
+
+export function syaratSubResult(
+	scores: Array<number | null>,
+	overrideKeterangan?: string | null,
+	overrideRekomendasi?: string | null,
+	jalur?: JalurPengembangan
+): HasilDimensi {
+	const validScores = scores.filter((s): s is number => s !== null);
+	const totalSkor = scores.length > 0 && validScores.length === scores.length
+		? validScores.reduce((a, b) => a + b, 0)
+		: null;
+
+	const autoKet = syaratKeterangan(totalSkor);
+	const autoRekomendasi = syaratRekomendasi(autoKet);
+
+	return {
+		totalSkor,
+		keterangan: overrideKeterangan ?? autoKet,
+		rekomendasi: overrideRekomendasi ?? autoRekomendasi,
+		jalurPengembangan: {
+			pendidikan: jalur?.pendidikan ?? null,
+			klasikal: jalur?.klasikal ?? [],
+			nonKlasikal: jalur?.nonKlasikal ?? []
+		}
+	};
 }

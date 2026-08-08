@@ -1,6 +1,6 @@
 # 009f — Sub Result Penilaian Syarat Jabatan
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Goal
 
@@ -18,8 +18,23 @@ Add automatic calculation and manual assessor overrides for the **Sub Result** o
 
 ## Information Gaps / Required Specs from User
 
-- [ ] Exact score thresholds and default automatic string formulas for `keterangan` (Syarat Jabatan).
-- [ ] Exact score thresholds and default automatic string formulas for `rekomendasi` (Syarat Jabatan).
+- [x] Exact score thresholds and default automatic string formulas for `keterangan` (Syarat Jabatan).
+- [x] Exact score thresholds and default automatic string formulas for `rekomendasi` (Syarat Jabatan).
+
+## Formula Specifications (from user)
+
+- **Keterangan** (based on total score `totalScore`, max 130):
+  - `totalScore <= 60`: `"Tidak Sesuai"`
+  - `61 <= totalScore <= 75`: `"Kurang Sesuai"`
+  - `76 <= totalScore <= 100`: `"Cukup Sesuai"`
+  - `totalScore > 100`: `"Sangat Sesuai"`
+  - (Derived from the Excel formula `IF(AN<=60;"Tidak Sesuai";IF(AN>=51 AND AN<76;"Kurang Sesuai";IF(AN>=76 AND AN<=100;"Cukup Sesuai";"Sangat Sesuai")))`; the `>=51` bound is redundant given the earlier `<=60` check.)
+
+- **Rekomendasi**:
+  - `"Sangat Sesuai"`: `"dinilai sangat unggul dalam memenuhi seluruh kriteria yang ditetapkan untuk jabatan. Ia menunjukkan kompetensi, pengalaman, dan kualifikasi yang tepat, sehingga dianggap siap menduduki jabatan tanpa memerlukan pengembangan tambahan."`
+  - `"Cukup Sesuai"`: `"dinilai cukup memenuhi kriteria untuk jabatan yang dimaksud. Ia memiliki dasar kompetensi yang baik, namun terdapat beberapa aspek yang membutuhkan pengembangan kecil agar dapat beradaptasi secara optimal dalam posisi tersebut."`
+  - `"Kurang Sesuai"`: `"dinilai belum memenuhi standar yang diperlukan untuk jabatan. Ia menunjukkan adanya potensi, tetapi membutuhkan pengembangan besar dalam hal keterampilan, pengalaman, atau kualifikasi untuk dapat memenuhi tuntutan jabatan secara efektif."`
+  - `"Tidak Sesuai"`: `"dinilai tidak memenuhi kriteria utama yang diperlukan untuk jabatan. Kinerja, pengalaman, atau kualifikasi mereka berada di bawah standar minimum, sehingga dianggap tidak siap untuk menduduki posisi tersebut."`
 
 ## UI Real-Time Reactivity & Reset-to-Auto
 
@@ -48,9 +63,19 @@ Add automatic calculation and manual assessor overrides for the **Sub Result** o
 
 ## Definition of Done
 
-- [ ] `packages/domain/src/scoring/syarat.ts`: Add `syaratKeterangan`, `syaratRekomendasi`, `syaratSubResult`.
-- [ ] `apps/api/src/services/penilaian.ts`: Integrate Sub Result calculation into `buildContext` and `saveDraft`.
-- [ ] `apps/web/src/components/penilaian/BlockSyarat.vue`: Render Sub Result card at the bottom of BlockSyarat with real-time reactivity, formatted callouts, Ubah edit toggles, and 3-column Jalur Pengembangan list.
-- [ ] Add unit tests in `@hcdp/domain` (`syarat.test.ts`) and `apps/api` (`penilaian.test.ts`).
+- [x] `packages/domain/src/scoring/syarat.ts`: Add `syaratKeterangan`, `syaratRekomendasi`, `syaratSubResult`.
+- [x] `apps/api/src/services/penilaian.ts`: Integrate Sub Result calculation into `buildContext` and `saveDraft`.
+- [x] `apps/web/src/components/penilaian/BlockSyarat.vue`: Render Sub Result card at the bottom of BlockSyarat with real-time reactivity, formatted callouts, Ubah edit toggles, and 3-column Jalur Pengembangan list.
+- [x] Add unit tests in `@hcdp/domain` (`syarat.test.ts`) and `apps/api` (`penilaian.test.ts`).
+
+## What Was Implemented
+
+- `syaratKeterangan(totalScore)`: `<=60` → `Tidak Sesuai`, `61..75` → `Kurang Sesuai`, `76..100` → `Cukup Sesuai`, `>100` → `Sangat Sesuai`.
+- `syaratRekomendasi(keterangan)`: maps the four keterangan values to the user-specified recommendation texts.
+- `syaratSubResult(scores, overrideKeterangan?, overrideRekomendasi?, jalur?)`: returns `HasilDimensi` with sum `totalSkor` (null unless all scores present) and auto/overridden `keterangan`, `rekomendasi`, `jalurPengembangan`.
+- API `buildContext` now includes `hasilDimensi.syarat` (surfaces via `saveDraft` → `buildContext`); contract schema already had the `syarat` key.
+- Web `BlockSyarat.vue`: Priority 1 (Hasil & Evaluasi Dimensi) + Priority 2 (Jalur Pengembangan) dark container cards with gold headers, `Otomatis`/`Manual Override` chips, `Ubah / Override` and dedicated `Ubah` toggles, `autorenew` per-field + `Reset ke Otomatis` card reset, callout text display, and 3-column Jalur Pengembangan display/edit.
+- Added `calcSubResultSyarat` to `apps/web/src/lib/preview.ts`.
+- Tests: 3 new domain tests in `syarat.test.ts`, API assertion for `ctx.hasilDimensi.syarat` in `penilaian.test.ts`. All 131 tests pass.
 
 
