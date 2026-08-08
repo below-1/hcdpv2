@@ -16,6 +16,7 @@ import {
 	syaratDeskripsi,
 	diklatNilai,
 	diklatDeskripsi,
+	diklatSubResult,
 	type LevelBidang,
 	type LabelBidang,
 	type LabelManajerial,
@@ -148,5 +149,14 @@ export function calcSubResult360(
 	jalur?: JalurPengembangan | null
 ): HasilDimensi {
 	return sub360SubResult(scores, overrideKeterangan, overrideRekomendasi, jalur ?? undefined)
+}
+
+export function calcSubResultDiklat(
+	scores: (number | null)[],
+	overrideKeterangan?: string | null,
+	overrideRekomendasi?: string | null,
+	jalur?: JalurPengembangan | null
+): HasilDimensi {
+	return diklatSubResult(scores, overrideKeterangan, overrideRekomendasi, jalur ?? undefined)
 }
 

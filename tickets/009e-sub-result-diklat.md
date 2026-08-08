@@ -1,6 +1,6 @@
 # 009e — Sub Result Penilaian Diklat Kompetensi
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Goal
 
@@ -56,9 +56,19 @@ Add automatic calculation and manual assessor overrides for the **Sub Result** o
 
 ## Definition of Done
 
-- [ ] `packages/domain/src/scoring/diklat.ts`: Add `diklatKeterangan`, `diklatRekomendasi`, `diklatSubResult`.
-- [ ] `apps/api/src/services/penilaian.ts`: Integrate Sub Result calculation into `buildContext` and `saveDraft`.
-- [ ] `apps/web/src/components/penilaian/BlockDiklat.vue`: Render Sub Result card at the bottom of BlockDiklat with real-time reactivity, formatted callouts, Ubah edit toggles, and 3-column Jalur Pengembangan list.
-- [ ] Add unit tests in `@hcdp/domain` (`diklat.test.ts`) and `apps/api` (`penilaian.test.ts`).
+- [x] `packages/domain/src/scoring/diklat.ts`: Add `diklatKeterangan`, `diklatRekomendasi`, `diklatSubResult`.
+- [x] `apps/api/src/services/penilaian.ts`: Integrate Sub Result calculation into `buildContext` and `saveDraft`.
+- [x] `apps/web/src/components/penilaian/BlockDiklat.vue`: Render Sub Result card at the bottom of BlockDiklat with real-time reactivity, formatted callouts, Ubah edit toggles, and 3-column Jalur Pengembangan list.
+- [x] Add unit tests in `@hcdp/domain` (`diklat.test.ts`) and `apps/api` (`penilaian.test.ts`).
+
+## What Was Implemented
+
+- `diklatKeterangan(totalScore)`: `null` when no score, else `>= 7` → `Sangat Baik`, `4..6` → `Baik`, `<= 3` → `Kurang`.
+- `diklatRekomendasi(keterangan)`: maps `Sangat Baik` / `Baik` / `Kurang` to the ticket's recommendation texts.
+- `diklatSubResult(scores, overrideKeterangan?, overrideRekomendasi?, jalur?)`: returns `HasilDimensi` with sum `totalSkor` (null unless all scores present) and auto/overridden `keterangan`, `rekomendasi`, `jalurPengembangan`.
+- API `buildContext` now includes `hasilDimensi.diklat` (surfaces via `saveDraft` → `buildContext`); contract schema already had the `diklat` key.
+- Web `BlockDiklat.vue`: Priority 1 (Hasil & Evaluasi Dimensi) + Priority 2 (Jalur Pengembangan) dark container cards with gold headers, `Otomatis`/`Manual Override` chips, `Ubah / Override` and dedicated `Ubah` toggles, `autorenew` per-field + `Reset ke Otomatis` card reset, callout text display, and 3-column Jalur Pengembangan display/edit.
+- Added `calcSubResultDiklat` to `apps/web/src/lib/preview.ts`.
+- Tests: 3 new domain tests in `diklat.test.ts`, API assertion for `ctx.hasilDimensi.diklat` in `penilaian.test.ts`. All 128 tests pass.
 
 
