@@ -42,10 +42,11 @@ Aplikasi untuk mengelola penilaian ASN (Aparatur Sipil Negara) di sebuah instans
 | Kelompok Jabatan | Gabungan jenis/kelompok jabatan (mis. `Pelaksana`, `Ahli Muda`). Penyedia set default kompetensi Manajerial & 360. |
 | Standar | Profil kompetensi sebuah jabatan: **dimensi Bidang** (8, level wajib), **Manajerial** & **360** (default kelompok / override), **Diklat Kompetensi**, dan **Syarat Jabatan**. Ber-versi, **satu aktif** per jabatan. |
 | Kompetensi | Butir kemampuan yang dinilai, ber-kategori `bidang` / `manajerial` / `360`. `kategori` hanya dipakai utk master Kompetensi — bukan sinonim dimensi. |
-| Dimensi Penilaian | Salah satu dari **5 kelompok penilaian** yang menghasilkan skor tersendiri dan diagregasikan ke predikat akhir: `Bidang`, `Manajerial`, `360`, `Diklat Kompetensi`, `Syarat Jabatan`. Tiap dimensi berisi **Item Penilaian**; skor dimensi = jumlah nilai konversi seluruh item-nya. |
-| Item Penilaian | Butir yang dinilai di dalam sebuah dimensi: 8 kompetensi (Bidang/Manajerial/360), 3 jenis (Diklat), 5 item (Syarat). Tiap item → label → nilai konversi. |
+| Dimensi Penilaian | Salah satu dari **6 kelompok penilaian** yang menghasilkan skor tersendiri dan diagregasikan ke predikat akhir: `Bidang`, `Manajerial`, `360`, `Diklat Kompetensi`, `Syarat Jabatan`, `Potensi`. Tiap dimensi berisi **Item Penilaian**; skor dimensi = jumlah/rata-rata nilai item-nya. |
+| Item Penilaian | Butir yang dinilai di dalam sebuah dimensi: 8 kompetensi (Bidang/Manajerial/360), 3 jenis (Diklat), 5 item (Syarat), 13 item (Potensi). Tiap item → label → nilai konversi. |
 | Diklat Kompetensi | Dimensi penilaian utk tiap jenis diklat (`teknis` / `manajerial` / `fungsional`); tiap jenis berupa **daftar** diklat ATAU **deskripsi** kebutuhan, plus tingkat kepentingan. |
 | Syarat Jabatan | Dimensi penilaian berisi syarat: Pengalaman Jabatan, Pangkat Minimal, Jenjang Pendidikan Minimal, Bidang Ilmu, Predikat Nilai SKP. |
+| Potensi Dimensi | Dimensi penilaian berisi 13 item integer 0–100 (`KB`, `KK`, `MM`, `PK`, `POL`, `TEG`, `PD`, `KD`, `TAAT`, `SE`, `DTS`, `MB`, `ID`). Tanpa standar baseline; skor dimensi = rata-rata 13 item. |
 | Penilaian Diklat/Syarat | Penilaian **dimensi** diklat & syarat memakai output **berskala** (bukan ya/tidak): diklat `Sesuai`/`Relevan`/`Tidak Sesuai`; syarat per-item. |
 | Sesi Penilaian | Satu putaran penilaian untuk sekelompok ASN. |
 | Penugasan | Kaitan satu ASN ke dalam sesi (termasuk snapshot standar yang dipakai). |

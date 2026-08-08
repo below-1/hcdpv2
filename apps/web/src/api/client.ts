@@ -17,6 +17,7 @@ import {
 	sesiRekapResponseSchema,
 	penugasanListResponseSchema,
 	assessmentContextSchema,
+	penilaianPotensiSchema,
 	submitResponseSchema,
 	dashboardResponseSchema,
 	importResponseSchema,
@@ -180,7 +181,10 @@ export const api = {
 			request(`/api/sesi/${id}`, sesiSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
 		finalize: (id: string, role?: RolePengguna) =>
 			request(`/api/sesi/${id}/finalisasi`, sesiSchema, { method: 'POST' }, role),
-		rekap: (id: string, role?: RolePengguna) => request(`/api/sesi/${id}/rekap`, sesiRekapResponseSchema, {}, role)
+		rekap: (id: string, role?: RolePengguna) => request(`/api/sesi/${id}/rekap`, sesiRekapResponseSchema, {}, role),
+		importPotensi: (sesiId: string, csvText: string, role?: RolePengguna) =>
+			request(`/api/sesi/${sesiId}/potensi/import`, z.object({ importedCount: z.number(), errors: z.array(z.string()) }), { method: 'POST', body: csvText, headers: { 'Content-Type': 'text/csv' } }, role),
+		exportPotensiUrl: (sesiId: string) => `${API_URL}/api/sesi/${sesiId}/potensi/export`
 	},
 	penugasan: {
 		list: (sesiId: string, role?: RolePengguna) => request(`/api/sesi/${sesiId}/penugasan`, penugasanListResponseSchema, {}, role),
@@ -196,6 +200,10 @@ export const api = {
 		save: (penugasanId: string, payload: SavePenilaian, role?: RolePengguna) =>
 			request(`/api/penugasan/${penugasanId}/penilaian`, assessmentContextSchema, { method: 'PUT', body: JSON.stringify(payload) }, role),
 		submit: (penugasanId: string, role?: RolePengguna) =>
-			request(`/api/penugasan/${penugasanId}/submit`, submitResponseSchema, { method: 'POST' }, role)
+			request(`/api/penugasan/${penugasanId}/submit`, submitResponseSchema, { method: 'POST' }, role),
+		getPotensi: (penugasanId: string, role?: RolePengguna) =>
+			request(`/api/penugasan/${penugasanId}/potensi`, z.any(), {}, role),
+		savePotensi: (penugasanId: string, payload: { items: Record<string, number> }, role?: RolePengguna) =>
+			request(`/api/penugasan/${penugasanId}/potensi`, penilaianPotensiSchema, { method: 'PUT', body: JSON.stringify(payload) }, role)
 	}
 }

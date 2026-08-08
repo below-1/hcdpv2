@@ -1,6 +1,6 @@
 # 008 — Potensi Dimensi (Master Ticket)
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Summary
 
@@ -8,6 +8,6 @@ Feature to add the 6th dimension (`potensi`) consisting of 13 integer items (ran
 
 ## Sub-tickets
 
-- [ ] **[`tickets/008a-domain-contract.md`](file:///home/jorda/hcdpv2/tickets/008a-domain-contract.md)** — Core domain enum, keys, scoring logic, Zod contracts.
-- [ ] **[`tickets/008b-db-api.md`](file:///home/jorda/hcdpv2/tickets/008b-db-api.md)** — Repository interface (`memory.ts`), API route handlers, batch CSV import/export handlers.
-- [ ] **[`tickets/008c-web-ui.md`](file:///home/jorda/hcdpv2/tickets/008c-web-ui.md)** — Assessor form UI, Admin CSV upload/export UI, `SPEC.md` documentation update.
+- [x] **[`tickets/008a-domain-contract.md`](file:///home/jorda/hcdpv2/tickets/008a-domain-contract.md)** — Core domain enum, keys, scoring logic, Zod contracts.
+- [x] **[`tickets/008b-db-api.md`](file:///home/jorda/hcdpv2/tickets/008b-db-api.md)** — Repository interface (`memory.ts`), API route handlers, batch CSV import/export handlers.
+- [x] **[`tickets/008c-web-ui.md`](file:///home/jorda/hcdpv2/tickets/008c-web-ui.md)** — Assessor form UI, Admin CSV upload/export UI, `SPEC.md` documentation update.

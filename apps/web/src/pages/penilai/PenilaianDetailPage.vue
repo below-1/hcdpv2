@@ -152,6 +152,15 @@
               </q-badge>
             </div>
           </q-tab>
+
+          <q-tab name="potensi" no-caps>
+            <div class="row items-center q-gutter-x-xs">
+              <span class="text-weight-bold">6. Potensi</span>
+              <q-badge color="primary" text-color="dark" dense class="text-weight-bold q-ml-xs">
+                {{ subtotalPotensi !== null ? subtotalPotensi : '-' }}
+              </q-badge>
+            </div>
+          </q-tab>
         </q-tabs>
       </q-card>
 
@@ -222,6 +231,18 @@
           />
           <div class="row items-center justify-between q-mt-md">
             <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Diklat)" @click="activeTab = 'diklat'" />
+            <q-btn color="primary" text-color="dark" icon-right="chevron_right" label="Lanjut ke Potensi" @click="activeTab = 'potensi'" unelevated />
+          </div>
+        </q-tab-panel>
+
+        <!-- Tab 6: Potensi -->
+        <q-tab-panel name="potensi" class="q-pa-none">
+          <BlockPotensi
+            v-model:items="potensiItems"
+            :locked="locked"
+          />
+          <div class="row items-center justify-between q-mt-md">
+            <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Syarat)" @click="activeTab = 'syarat'" />
             <q-btn
               v-if="penugasanStatus !== 'disubmit'"
               color="primary"
@@ -272,8 +293,8 @@ import type {
   SaveSyarat,
   KompetensiDTO
 } from '@hcdp/contract'
-import { JENIS_DIKLAT, ITEM_SYARAT } from '@hcdp/domain'
-import type { LevelBidang, LabelBidang, SkalaSyarat } from '@hcdp/domain'
+import { JENIS_DIKLAT, ITEM_SYARAT, POTENSI_ITEM_KEYS } from '@hcdp/domain'
+import type { LevelBidang, LabelBidang, SkalaSyarat, PotensiItemKey } from '@hcdp/domain'
 import {
   calcBidangItemPreview,
   calcManajerialItemPreview,
@@ -288,13 +309,14 @@ import BlockManajerial from '../../components/penilaian/BlockManajerial.vue'
 import Block360 from '../../components/penilaian/Block360.vue'
 import BlockDiklat from '../../components/penilaian/BlockDiklat.vue'
 import BlockSyarat from '../../components/penilaian/BlockSyarat.vue'
+import BlockPotensi from '../../components/penilaian/BlockPotensi.vue'
 
 const route = useRoute()
 const router = useRouter()
 const sesiId = computed(() => route.params.id as string)
 const penugasanId = computed(() => route.params.penugasanId as string)
 
-const activeTab = ref<'bidang' | 'manajerial' | '360' | 'diklat' | 'syarat'>('bidang')
+const activeTab = ref<'bidang' | 'manajerial' | '360' | 'diklat' | 'syarat' | 'potensi'>('bidang')
 
 const loadingAssignments = ref(false)
 const loadingContext = ref(false)
@@ -399,8 +421,22 @@ const subtotalSyarat = computed(() => {
   return calcBlockSubtotal(scores)
 })
 
+const potensiItems = reactive<Record<PotensiItemKey, number>>({
+  KB: 0, KK: 0, MM: 0, PK: 0, POL: 0, TEG: 0, PD: 0, KD: 0, TAAT: 0, SE: 0, DTS: 0, MB: 0, ID: 0
+})
+
+const subtotalPotensi = computed(() => {
+  let sum = 0
+  for (const k of POTENSI_ITEM_KEYS) {
+    const val = potensiItems[k]
+    if (val === undefined || val === null || isNaN(val) || val < 0 || val > 100) return null
+    sum += Number(val)
+  }
+  return Number((sum / POTENSI_ITEM_KEYS.length).toFixed(2))
+})
+
 const overallTotal = computed(() => {
-  const valid = [subtotalBidang.value, subtotalManajerial.value, subtotal360.value, subtotalDiklat.value, subtotalSyarat.value].filter((v): v is number => v !== null)
+  const valid = [subtotalBidang.value, subtotalManajerial.value, subtotal360.value, subtotalDiklat.value, subtotalSyarat.value, subtotalPotensi.value].filter((v): v is number => v !== null)
   if (valid.length === 0) return null
   const sum = valid.reduce((acc, v) => acc + v, 0)
   return Math.round((sum / valid.length) * 100) / 100
@@ -451,9 +487,17 @@ async function loadContext() {
   mismatchWarning.value = null
   isDirty.value = false
   try {
-    const ctx = await api.penilaian.context(penugasanId.value, 'penilai')
+    const [ctx, resPotensi] = await Promise.all([
+      api.penilaian.context(penugasanId.value, 'penilai'),
+      api.penilaian.getPotensi(penugasanId.value, 'penilai').catch(() => null)
+    ])
     context.value = ctx
     initDraft(ctx)
+    if (resPotensi && resPotensi.items) {
+      for (const k of POTENSI_ITEM_KEYS) {
+        potensiItems[k] = resPotensi.items[k] ?? 0
+      }
+    }
   } catch (err) {
     errorMsg.value = err instanceof ApiError ? err.message : 'Gagal memuat detail penilaian'
   } finally {
@@ -520,11 +564,16 @@ watch(draft, () => {
   isDirty.value = true
 }, { deep: true })
 
+watch(potensiItems, () => {
+  isDirty.value = true
+}, { deep: true })
+
 async function saveDraft() {
   saving.value = true
   mismatchWarning.value = null
   try {
     const updatedCtx = await api.penilaian.save(penugasanId.value, draft, 'penilai')
+    await api.penilaian.savePotensi(penugasanId.value, { items: { ...potensiItems } }, 'penilai')
     context.value = updatedCtx
     isDirty.value = false
 
@@ -556,6 +605,7 @@ async function doSubmit() {
   mismatchWarning.value = null
   try {
     await api.penilaian.save(penugasanId.value, draft, 'penilai')
+    await api.penilaian.savePotensi(penugasanId.value, { items: { ...potensiItems } }, 'penilai')
     await api.penilaian.submit(penugasanId.value, 'penilai')
     router.push(`/sesi/${sesiId.value}/nilai`)
   } catch (err) {

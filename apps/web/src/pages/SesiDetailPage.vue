@@ -58,6 +58,21 @@
 							label="Rekap Nilai"
 							:to="`/sesi/${sesi.id}/rekap`"
 						/>
+						<q-btn
+							flat
+							color="purple-4"
+							icon="upload_file"
+							label="Import Potensi"
+							@click="showImportPotensiModal = true"
+						/>
+						<q-btn
+							flat
+							color="purple-4"
+							icon="download"
+							label="Export Potensi"
+							:href="api.sesi.exportPotensiUrl(sesi.id)"
+							target="_blank"
+						/>
 					</template>
 					<template v-else-if="role === 'penilai'">
 						<q-btn
@@ -206,8 +221,15 @@
 					</q-card-section>
 
 					<q-card-actions align="right">
-						<q-btn flat label="Batal" v-close-popup />
-						<q-btn color="primary" label="Simpan" :loading="updatingPenilai" unelevated @click="saveChangePenilai" />
+						<q-btn flat label="Tutup" v-close-popup />
+						<q-btn
+							color="primary"
+							text-color="dark"
+							label="Proses Import"
+							:loading="importingPotensi"
+							:disable="!importFile"
+							@click="doImportPotensi"
+						/>
 					</q-card-actions>
 				</q-card>
 			</q-dialog>
@@ -341,6 +363,28 @@ function confirmDeletePenugasan(row: PenugasanListItem) {
 			$q.notify({ type: 'negative', message: err.message || 'Gagal menghapus penugasan' })
 		}
 	})
+}
+
+const showImportPotensiModal = ref(false)
+const importFile = ref<File | null>(null)
+const importingPotensi = ref(false)
+const importResult = ref<{ importedCount: number; errors: string[] } | null>(null)
+
+async function doImportPotensi() {
+	if (!importFile.value || !sesi.value) return
+	importingPotensi.value = true
+	importResult.value = null
+	try {
+		const text = await importFile.value.text()
+		const res = await api.sesi.importPotensi(sesi.value.id, text)
+		importResult.value = res
+		$q.notify({ type: 'positive', message: `Berhasil mengimpor ${res.importedCount} data potensi` })
+		fetchData()
+	} catch (err: any) {
+		$q.notify({ type: 'negative', message: err.message || 'Gagal mengimpor file CSV' })
+	} finally {
+		importingPotensi.value = false
+	}
 }
 
 onMounted(fetchData)
