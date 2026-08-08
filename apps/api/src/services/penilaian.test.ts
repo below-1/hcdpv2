@@ -130,7 +130,7 @@ describe('penilaian service', () => {
 		const sesiBaru = await sesi.create({ nama: 'Sesi Snapshot', periode: '2026' });
 		const p = await penugasan.create({ sesiId: sesiBaru.id, asnId: 'a-1', penilaiId: 'u-1' });
 		expect(p.asnSnapshot.kategoriNilaiSKP).toBe('Sangat Baik');
-		expect(p.asnSnapshot.golonganRuang).toBe('IIIa');
+		expect(p.asnSnapshot.golonganRuang).toBe('IId');
 		expect(p.asnSnapshot.diklatTeknis).toEqual(['Pelayanan Prima']);
 
 		const autoSyarat: SavePenilaian = {
@@ -157,7 +157,7 @@ describe('penilaian service', () => {
 
 		const ctx = await penilaian.buildContext(p.id);
 		expect(ctx.asnSnapshot.kategoriNilaiSKP).toBe('Sangat Baik');
-		expect(ctx.asnSnapshot.golonganRuang).toBe('IIIa');
+		expect(ctx.asnSnapshot.golonganRuang).toBe('IId');
 	});
 
 	test('submit is blocked when required items are missing', async () => {

@@ -235,7 +235,19 @@
 									</div>
 								</div>
 								<div class="col-12 col-md-8">
+									<q-select
+										v-if="item.item === 'pangkat'"
+										v-model="item.nilai"
+										:options="pangkatOptions"
+										label="Pangkat / Golongan (minimal)"
+										outlined
+										dense
+										clearable
+										emit-value
+										map-options
+									/>
 									<q-input
+										v-else
 										v-model="item.nilai"
 										label="Nilai / Standar Syarat"
 										outlined
@@ -287,6 +299,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { KelompokJabatanDTO, KompetensiDTO, StandarUpdate } from '@hcdp/contract'
+import { PANGKAT_GOLONGAN_ORDER } from '@hcdp/domain'
 import KategoriDefaultList from './KategoriDefaultList.vue'
 
 const props = defineProps<{
@@ -321,6 +334,8 @@ const tigaEnamNolDefs = computed(() => (props.kelompok?.defaultKompetensi ?? [])
 function getKompetensiNama(id: string) {
 	return props.masterKompetensi.find(k => k.id === id)?.nama || id
 }
+
+const pangkatOptions = PANGKAT_GOLONGAN_ORDER.map((p) => ({ label: `${p.nama} (${p.golongan})`, value: p.nama }))
 
 function getSyaratLabel(item: string) {
 	const map: Record<string, string> = {

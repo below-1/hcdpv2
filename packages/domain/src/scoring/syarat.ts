@@ -1,4 +1,4 @@
-import { KATEGORI_NILAI_SKP_ORDER, normalizeKategoriNilaiSKP } from '../enums';
+import { asnPangkatIndex, KATEGORI_NILAI_SKP_ORDER, normalizeKategoriNilaiSKP, pangkatIndex } from '../enums';
 import type { ItemSyarat, KategoriNilaiSKP, SkalaSyarat, SkalaSyaratPredikat, SkalaSyaratRank } from '../enums';
 
 export function syaratNilai(item: ItemSyarat, skala: SkalaSyarat | null): number {
@@ -23,27 +23,26 @@ export function syaratNilai(item: ItemSyarat, skala: SkalaSyarat | null): number
 	}
 }
 
-const GOLONGAN_ROMANS = ['I', 'II', 'III', 'IV'] as const;
-const GOLONGAN_SUB = ['A', 'B', 'C', 'D'] as const;
-
 export function rankGolonganRuang(golonganRuang: string | null): number | null {
-	if (!golonganRuang) return null;
-	const norm = golonganRuang.trim().toUpperCase().replace(/[\s/\\-]/g, '');
-	const match = /^(IV|III|II|I)([A-D])?$/.exec(norm);
-	if (!match) return null;
-	const gIndex = GOLONGAN_ROMANS.indexOf(match[1] as (typeof GOLONGAN_ROMANS)[number]);
-	const sub = match[2] ? GOLONGAN_SUB.indexOf(match[2] as (typeof GOLONGAN_SUB)[number]) : 0;
-	if (sub === -1) return null;
-	return gIndex * 4 + sub;
+	return pangkatIndex(golonganRuang);
+}
+
+export function comparePangkatIndex(a: number | null, b: number | null): SkalaSyaratRank | 'something wrong' {
+	if (a === null || b === null) return 'something wrong';
+	if (a > b) return 'Lebih Tinggi';
+	if (a === b) return 'Sesuai';
+	return 'Lebih Rendah';
 }
 
 export function comparePangkat(golonganRuangASN: string | null, syarat: string | null): SkalaSyaratRank | 'something wrong' {
-	const a = rankGolonganRuang(golonganRuangASN);
-	const s = rankGolonganRuang(syarat);
-	if (a === null || s === null) return 'something wrong';
-	if (a > s) return 'Lebih Tinggi';
-	if (a === s) return 'Sesuai';
-	return 'Lebih Rendah';
+	return comparePangkatIndex(pangkatIndex(golonganRuangASN), pangkatIndex(syarat));
+}
+
+export function compareAsnPangkat(
+	asn: { pangkat: string | null; golonganRuang: string | null },
+	syarat: string | null
+): SkalaSyaratRank | 'something wrong' {
+	return comparePangkatIndex(asnPangkatIndex(asn), pangkatIndex(syarat));
 }
 
 const PENDIDIKAN_RANKS: ReadonlyArray<{ pattern: string; rank: number }> = [

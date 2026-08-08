@@ -328,6 +328,13 @@ Perhitungan **auto** item syarat (`pangkat` / `jenjangPendidikan` / `predikatSKP
 **snapshot ASN** penugasan (lihat §4.10) — bukan data ASN live, sehingga hasil tidak berubah bila
 data ASN diimpor ulang di tengah sesi. Penilai melihat nilai snapshot tsb di layar saat menilai.
 
+Auto `pangkat` memakai **enum berurutan** `PANGKAT_GOLONGAN_ORDER` (16 pasang pangkat/golongan
+`Ia`…`IVd`, sumber `knowledges/pangkat-golonga.txt`, terurut terendah→tertinggi). Nilai ASN
+diresolusi **golongan dahulu, lalu nama pangkat** (`asnPangkatIndex`), dibandingkan index-nya
+terhadap nilai standar (boleh berupa nama atau golongan). Input dinormalisasi longgar
+(huruf besar/kecil, spasi, titik/slash, alias `Tk.I` → `Tingkat I`); nilai tak dikenali →
+`something wrong`. Nilai `pangkat` standar diisi dari enum (dropdown saat kelola standar).
+
 Urutan `kategoriNilaiSKP` (dipakai utk auto `predikatSKP`):
 `Kurang` < `Cukup` < `Baik` < `Sangat Baik` — label `Diatas Standar` bila > nilai standar,
 `Sesuai Standar` bila sama, `Dibawah Standar` bila < nilai standar.

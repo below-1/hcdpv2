@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { compareJenjang, comparePangkat, comparePredikatSKP, rankGolonganRuang, rankPendidikan, syaratNilai } from './syarat';
+import { pangkatIndex, asnPangkatIndex } from '../enums';
+import { compareAsnPangkat, compareJenjang, comparePangkat, comparePredikatSKP, rankGolonganRuang, rankPendidikan, syaratNilai } from './syarat';
 
 describe('syarat', () => {
 	test('converts manual items (pengalaman, bidangIlmu) 25/15/5 with lowest on else', () => {
@@ -51,6 +52,47 @@ describe('syarat', () => {
 		expect(comparePangkat('IIa', 'IIIa')).toBe('Lebih Rendah');
 		expect(comparePangkat('X', 'IIIa')).toBe('something wrong');
 		expect(comparePangkat('IIIa', 'X')).toBe('something wrong');
+	});
+
+	test('pangkatIndex resolves golongan or nama to the ordered enum index', () => {
+		expect(pangkatIndex('Ia')).toBe(0);
+		expect(pangkatIndex('Juru Muda')).toBe(0);
+		expect(pangkatIndex('Penata Muda')).toBe(7);
+		expect(pangkatIndex('Penata Muda Tingkat I')).toBe(8);
+		expect(pangkatIndex('IIIa')).toBe(8);
+		expect(pangkatIndex('III/b')).toBe(9);
+		expect(pangkatIndex('IVd')).toBe(15);
+		expect(pangkatIndex('Pembina Utama')).toBe(15);
+		expect(pangkatIndex('X')).toBeNull();
+		expect(pangkatIndex(null)).toBeNull();
+		expect(pangkatIndex('Bukan Pangkat')).toBeNull();
+	});
+
+	test('pangkatIndex tolerates common input variations', () => {
+		expect(pangkatIndex('penata muda')).toBe(7);
+		expect(pangkatIndex('  Penata   Muda  ')).toBe(7);
+		expect(pangkatIndex('Penata Muda Tk.I')).toBe(8);
+		expect(pangkatIndex('Penata Muda Tk. I')).toBe(8);
+		expect(pangkatIndex('Penata Muda I')).toBe(8);
+		expect(pangkatIndex('III a')).toBe(8);
+		expect(pangkatIndex('iii/a')).toBe(8);
+	});
+
+	test('asnPangkatIndex prefers golongan then falls back to nama', () => {
+		expect(asnPangkatIndex({ pangkat: 'Penata Muda', golonganRuang: 'IId' })).toBe(7);
+		expect(asnPangkatIndex({ pangkat: 'Penata Muda', golonganRuang: 'IIIa' })).toBe(8);
+		expect(asnPangkatIndex({ pangkat: 'Penata Muda', golonganRuang: 'X' })).toBe(7);
+		expect(asnPangkatIndex({ pangkat: 'Penata Muda', golonganRuang: null })).toBe(7);
+		expect(asnPangkatIndex({ pangkat: null, golonganRuang: null })).toBeNull();
+		expect(asnPangkatIndex({ pangkat: 'Bukan Pangkat', golonganRuang: 'X' })).toBeNull();
+	});
+
+	test('compareAsnPangkat compares the ASN pair against the standard syarat', () => {
+		const asn = { pangkat: 'Penata Muda', golonganRuang: 'IId' };
+		expect(compareAsnPangkat(asn, 'Penata Muda')).toBe('Sesuai');
+		expect(compareAsnPangkat(asn, 'IIIa')).toBe('Lebih Rendah');
+		expect(compareAsnPangkat({ pangkat: 'Penata Muda', golonganRuang: 'IIIa' }, 'Penata Muda')).toBe('Lebih Tinggi');
+		expect(compareAsnPangkat({ pangkat: null, golonganRuang: 'X' }, 'Penata Muda')).toBe('something wrong');
 	});
 
 	test('rankPendidikan orders jenjang correctly', () => {

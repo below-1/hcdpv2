@@ -1,0 +1,16 @@
+Juru Muda	Ia
+Juru Muda Tingkat I	Ib
+Juru	Ic
+Juru Tingkat I	Id
+Pengatur Muda	IIa
+Pengatur Muda Tingkat I	IIb
+Pengatur Tingkat I	IIc
+Penata Muda	IId
+Penata Muda Tingkat I	IIIa
+Penata	IIIb
+Penata Tingkat I	IIIc
+Pembina	IIId
+Pembina Tingkat I	IVa
+Pembina Utama Muda	IVb
+Pembina Utama Madya	IVc
+Pembina Utama	IVd

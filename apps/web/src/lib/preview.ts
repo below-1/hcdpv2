@@ -1,10 +1,10 @@
 import {
+	compareAsnPangkat,
 	compareBidang,
 	bidangNilai,
+	compareJenjang,
 	compareManajerial,
 	manajerialNilai,
-	comparePangkat,
-	compareJenjang,
 	comparePredikatSKP,
 	syaratNilai,
 	diklatNilai,
@@ -82,10 +82,10 @@ export function calcDiklatItemPreview(
 
 export function calcSyaratAutoLabel(
 	item: ItemSyarat,
-	asnVal: { golonganRuang?: string | null; pendidikanTerakhir?: string | null; kategoriNilaiSKP?: KategoriNilaiSKP | null },
+	asnVal: { pangkat?: string | null; golonganRuang?: string | null; pendidikanTerakhir?: string | null; kategoriNilaiSKP?: KategoriNilaiSKP | null },
 	syaratVal: string | null
 ): SkalaSyarat | 'something wrong' | null {
-	if (item === 'pangkat') return comparePangkat(asnVal.golonganRuang ?? null, syaratVal)
+	if (item === 'pangkat') return compareAsnPangkat({ pangkat: asnVal.pangkat ?? null, golonganRuang: asnVal.golonganRuang ?? null }, syaratVal)
 	if (item === 'jenjangPendidikan') return compareJenjang(asnVal.pendidikanTerakhir ?? null, syaratVal)
 	if (item === 'predikatSKP') return comparePredikatSKP(asnVal.kategoriNilaiSKP ?? null, syaratVal)
 	return null

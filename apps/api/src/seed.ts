@@ -210,7 +210,7 @@ export function createSeed(): SeedResult {
 	const asnList: ASN[] = [
 		asn('a-1', '198001012006041001', 'Budi Santoso', 'j-1', {
 			pangkat: 'Penata Muda',
-			golonganRuang: 'IIIa',
+			golonganRuang: 'IId',
 			pendidikanTerakhir: 'S1/D4',
 			bidangKeilmuan: 'Manajemen',
 			diklatTeknis: ['Pelayanan Prima'],
@@ -221,7 +221,7 @@ export function createSeed(): SeedResult {
 		}),
 		asn('a-2', '198503102010122001', 'Siti Rahayu', 'j-2', {
 			pangkat: 'Penata Muda',
-			golonganRuang: 'IIIa',
+			golonganRuang: 'IId',
 			pendidikanTerakhir: 'S1/D4',
 			bidangKeilmuan: 'Akuntansi',
 			diklatTeknis: ['Manajemen Kepegawaian'],
@@ -230,7 +230,7 @@ export function createSeed(): SeedResult {
 			predikatKinerja: 'Sesuai Ekspektasi'
 		}),
 		asn('a-3', '197905012007011002', 'Agus Wibowo', 'j-1', {
-			pangkat: 'Pengatur',
+			pangkat: 'Pengatur Tingkat I',
 			golonganRuang: 'IIc',
 			pendidikanTerakhir: 'D3',
 			bidangKeilmuan: 'Administrasi Perkantoran',
@@ -238,7 +238,7 @@ export function createSeed(): SeedResult {
 		}),
 		asn('a-4', '199003152012042003', 'Dewi Lestari', 'j-99', {
 			pangkat: 'Penata Muda Tingkat I',
-			golonganRuang: 'IIIb',
+			golonganRuang: 'IIIa',
 			pendidikanTerakhir: 'S2',
 			bidangKeilmuan: 'Ilmu Pemerintahan',
 			kategoriNilaiSKP: 'Baik'

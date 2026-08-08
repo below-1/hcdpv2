@@ -1,10 +1,10 @@
 import type { Standar } from '@hcdp/domain';
 import {
 	bidangNilai,
+	compareAsnPangkat,
 	compareBidang,
 	compareJenjang,
 	compareManajerial,
-	comparePangkat,
 	comparePredikatSKP,
 	diklatNilai,
 	manajerialNilai,
@@ -60,7 +60,7 @@ function recomputeSyarat(snapshot: Standar, asnSnapshot: AsnSnapshot, item: Save
 
 	let skala: SkalaSyarat | null;
 	if (item.item === 'pangkat') {
-		skala = item.skalaNilai ?? comparePangkat(asnSnapshot.golonganRuang, std?.nilai ?? null);
+		skala = item.skalaNilai ?? compareAsnPangkat(asnSnapshot, std?.nilai ?? null);
 	} else if (item.item === 'jenjangPendidikan') {
 		skala = item.skalaNilai ?? compareJenjang(asnSnapshot.pendidikanTerakhir, std?.nilai ?? null);
 	} else if (item.item === 'predikatSKP') {

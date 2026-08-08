@@ -44,6 +44,58 @@ export const SKALA_SYARAT_PREDIKAT = ['Diatas Standar', 'Sesuai Standar', 'Dibaw
 export type SkalaSyaratPredikat = (typeof SKALA_SYARAT_PREDIKAT)[number];
 export type SkalaSyarat = SkalaSyaratManual | SkalaSyaratRank | SkalaSyaratPredikat | 'something wrong';
 
+export const PANGKAT_GOLONGAN_ORDER = [
+	{ nama: 'Juru Muda', golongan: 'Ia' },
+	{ nama: 'Juru Muda Tingkat I', golongan: 'Ib' },
+	{ nama: 'Juru', golongan: 'Ic' },
+	{ nama: 'Juru Tingkat I', golongan: 'Id' },
+	{ nama: 'Pengatur Muda', golongan: 'IIa' },
+	{ nama: 'Pengatur Muda Tingkat I', golongan: 'IIb' },
+	{ nama: 'Pengatur Tingkat I', golongan: 'IIc' },
+	{ nama: 'Penata Muda', golongan: 'IId' },
+	{ nama: 'Penata Muda Tingkat I', golongan: 'IIIa' },
+	{ nama: 'Penata', golongan: 'IIIb' },
+	{ nama: 'Penata Tingkat I', golongan: 'IIIc' },
+	{ nama: 'Pembina', golongan: 'IIId' },
+	{ nama: 'Pembina Tingkat I', golongan: 'IVa' },
+	{ nama: 'Pembina Utama Muda', golongan: 'IVb' },
+	{ nama: 'Pembina Utama Madya', golongan: 'IVc' },
+	{ nama: 'Pembina Utama', golongan: 'IVd' }
+] as const;
+export type PangkatGolongan = (typeof PANGKAT_GOLONGAN_ORDER)[number];
+
+function normalizePangkatNama(value: string): string {
+	let s = value.toUpperCase().replace(/\./g, ' ').replace(/\//g, ' ').replace(/\s+/g, ' ').trim();
+	s = s.replace(/\bTK\b/g, 'TINGKAT');
+	if (!s.endsWith('TINGKAT I')) {
+		s = s.replace(/\bI$/g, 'TINGKAT I');
+	}
+	return s;
+}
+
+function normalizePangkatGolongan(value: string): string {
+	return value.toUpperCase().replace(/[^IVXABCD]/g, '');
+}
+
+export function pangkatIndex(value: string | null): number | null {
+	if (!value) return null;
+	const golongan = normalizePangkatGolongan(value);
+	if (golongan.length > 0) {
+		const byGolongan = PANGKAT_GOLONGAN_ORDER.findIndex((p) => normalizePangkatGolongan(p.golongan) === golongan);
+		if (byGolongan !== -1) return byGolongan;
+	}
+	const nama = normalizePangkatNama(value);
+	if (nama.length > 0) {
+		const byNama = PANGKAT_GOLONGAN_ORDER.findIndex((p) => normalizePangkatNama(p.nama) === nama);
+		if (byNama !== -1) return byNama;
+	}
+	return null;
+}
+
+export function asnPangkatIndex(asn: { pangkat: string | null; golonganRuang: string | null }): number | null {
+	return pangkatIndex(asn.golonganRuang) ?? pangkatIndex(asn.pangkat);
+}
+
 export const KATEGORI_NILAI_SKP_ORDER = ['Kurang', 'Cukup', 'Baik', 'Sangat Baik'] as const;
 export type KategoriNilaiSKP = (typeof KATEGORI_NILAI_SKP_ORDER)[number];
 
