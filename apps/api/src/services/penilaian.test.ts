@@ -99,6 +99,9 @@ describe('penilaian service', () => {
 		expect(ctx.hasilDimensi?.diklat?.totalSkor).toBe(7);
 		expect(ctx.hasilDimensi?.diklat?.keterangan).toBe('Sangat Baik');
 		expect(ctx.hasilDimensi?.diklat?.rekomendasi).toBe('Pegawai menunjukkan kompetensi unggul dari semua diklat.');
+		expect(ctx.hasilDimensi?.syarat?.totalSkor).toBe(120);
+		expect(ctx.hasilDimensi?.syarat?.keterangan).toBe('Sangat Sesuai');
+		expect(ctx.hasilDimensi?.syarat?.rekomendasi).toContain('sangat unggul');
 		const ctxPengalaman = ctx.nilai.syarat.find((s) => s.item === 'pengalaman');
 		expect(ctxPengalaman?.deskripsi).toBe('Pengalaman mendukung langsung tugas jabatan secara spesifik.');
 
