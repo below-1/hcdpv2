@@ -75,7 +75,7 @@
         <!-- Submitted -->
         <div v-if="submitted.length > 0">
           <div class="text-subtitle1 text-weight-bold q-mb-sm">Selesai Dinilai</div>
-          <q-card v-for="item in submitted" :key="item.id" flat bordered class="q-mb-sm opacity-60">
+          <q-card v-for="item in submitted" :key="item.id" flat bordered class="q-mb-sm bg-card-muted">
             <q-card-section class="q-pa-md row items-center justify-between q-col-gutter-sm">
               <div class="row items-center col-12 col-md-8 q-gutter-x-md">
                 <q-avatar color="positive" text-color="dark" size="lg">
@@ -87,8 +87,16 @@
                   <div class="text-caption text-grey-6">{{ item.asn.jabatanNama || 'Tanpa Jabatan' }}</div>
                 </div>
               </div>
-              <div class="col-12 col-md-4 text-right">
+              <div class="col-12 col-md-4 row items-center justify-end q-gutter-x-sm">
                 <q-badge color="positive" class="text-caption">Disubmit</q-badge>
+                <q-btn
+                  outline
+                  color="positive"
+                  icon="visibility"
+                  label="Lihat"
+                  unelevated
+                  :to="`/sesi/${sesi.id}/nilai/${item.id}`"
+                />
               </div>
             </q-card-section>
           </q-card>
@@ -168,7 +176,4 @@ onMounted(loadData)
 </script>
 
 <style scoped>
-.opacity-60 {
-  opacity: 0.6;
-}
 </style>

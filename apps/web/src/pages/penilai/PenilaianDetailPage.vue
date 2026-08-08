@@ -86,12 +86,18 @@
         Penugasan dibuka kembali oleh Admin. Nilai skor dikunci, Anda hanya dapat mengubah override label jika diperlukan.
       </q-banner>
 
+      <!-- Read-only Notice -->
+      <q-banner v-else-if="readOnly" class="bg-positive text-white q-mb-md rounded-borders">
+        <template #avatar><q-icon name="lock" color="white" /></template>
+        Penilaian ini telah disubmit. Tampilan hanya-baca — hasil tidak dapat diubah kecuali dibuka kembali oleh Admin.
+      </q-banner>
+
       <!-- Block 1: Bidang -->
       <BlockBidang
         :items="bidangItems"
         :snapshot="context.snapshot"
         :kompetensi-list="kompetensiList"
-        :locked="context.inputLocked"
+        :locked="locked"
       />
 
       <!-- Block 2: Manajerial -->
@@ -99,7 +105,7 @@
         :items="manajerialItems"
         :snapshot="context.snapshot"
         :kompetensi-list="kompetensiList"
-        :locked="context.inputLocked"
+        :locked="locked"
       />
 
       <!-- Block 3: 360 -->
@@ -107,7 +113,7 @@
         :items="items360"
         :snapshot="context.snapshot"
         :kompetensi-list="kompetensiList"
-        :locked="context.inputLocked"
+        :locked="locked"
       />
 
       <!-- Block 4: Diklat -->
@@ -115,7 +121,7 @@
         :items="draft.diklat"
         :snapshot="context.snapshot"
         :asn-snapshot="context.asnSnapshot"
-        :locked="context.inputLocked"
+        :locked="locked"
       />
 
       <!-- Block 5: Syarat -->
@@ -123,7 +129,7 @@
         :items="draft.syarat"
         :snapshot="context.snapshot"
         :asn-snapshot="context.asnSnapshot"
-        :locked="context.inputLocked"
+        :locked="locked"
       />
     </div>
 
@@ -202,6 +208,9 @@ const penugasanStatus = computed(() => {
   return cur?.status ?? 'draft'
 })
 
+const readOnly = computed(() => penugasanStatus.value === 'disubmit')
+const locked = computed(() => readOnly.value || context.value?.inputLocked === true)
+
 const bidangItems = computed(() => draft.kompetensi.filter(k => k.kategori === 'bidang'))
 const manajerialItems = computed(() => draft.kompetensi.filter(k => k.kategori === 'manajerial'))
 const items360 = computed(() => draft.kompetensi.filter(k => k.kategori === '360'))
@@ -232,7 +241,7 @@ async function loadData() {
     kompetensiList.value = resKompetensi.items
 
     const current = resPenugasan.items.find((a) => a.id === penugasanId.value)
-    if (!current || current.status === 'disubmit') {
+    if (!current) {
       router.replace(`/sesi/${sesiId.value}/nilai`)
       return
     }
