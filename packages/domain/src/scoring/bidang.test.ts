@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { bidangDeskripsi, bidangNilai, compareBidang } from './bidang';
+import { bidangDeskripsi, bidangKeterangan, bidangNilai, bidangRekomendasi, bidangSubResult, compareBidang } from './bidang';
 import type { LabelBidang, LevelBidang } from '../enums';
 
 interface Row {
@@ -63,5 +63,33 @@ describe('bidang', () => {
 
 		// Returns null for unknown competency key
 		expect(bidangDeskripsi('99', 'Sesuai Standar')).toBeNull();
+	});
+
+	test('bidangKeterangan and bidangRekomendasi return correct text per score range', () => {
+		expect(bidangKeterangan(null)).toBeNull();
+		expect(bidangKeterangan(12)).toBe('Kurang Unggul');
+		expect(bidangKeterangan(13)).toBe('Kurang Unggul');
+		expect(bidangKeterangan(14)).toBe('Cukup Unggul');
+		expect(bidangKeterangan(20)).toBe('Cukup Unggul');
+		expect(bidangKeterangan(21)).toBe('Unggul');
+		expect(bidangKeterangan(27)).toBe('Unggul');
+		expect(bidangKeterangan(28)).toBe('Sangat Unggul');
+
+		expect(bidangRekomendasi('Sangat Unggul')).toContain('menunjukkan kompetensi yang sangat tinggi');
+		expect(bidangRekomendasi('Unggul')).toContain('memenuhi sebagian besar kriteria');
+		expect(bidangRekomendasi('Cukup Unggul')).toContain('memiliki kompetensi dasar');
+		expect(bidangRekomendasi('Kurang Unggul')).toContain('belum memenuhi kriteria minimum');
+	});
+
+	test('bidangSubResult calculates total score and default/override result', () => {
+		const levels: LevelBidang[] = ['BAIK SEKALI', 'BAIK SEKALI', 'BAIK SEKALI', 'BAIK SEKALI', 'BAIK SEKALI', 'BAIK SEKALI', 'BAIK SEKALI', 'BAIK SEKALI'];
+		const res = bidangSubResult(levels);
+		expect(res.totalSkor).toBe(32);
+		expect(res.keterangan).toBe('Sangat Unggul');
+		expect(res.rekomendasi).toContain('menunjukkan kompetensi yang sangat tinggi');
+
+		const overrideRes = bidangSubResult(levels, 'Custom Ket', 'Custom Rekom');
+		expect(overrideRes.keterangan).toBe('Custom Ket');
+		expect(overrideRes.rekomendasi).toBe('Custom Rekom');
 	});
 });

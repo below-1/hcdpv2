@@ -3,6 +3,9 @@ import {
 	compareBidang,
 	bidangNilai,
 	bidangDeskripsi,
+	bidangKeterangan,
+	bidangRekomendasi,
+	bidangSubResult,
 	compareJenjang,
 	compareManajerial,
 	manajerialNilai,
@@ -19,7 +22,9 @@ import {
 	type SkalaSyarat,
 	type SkalaDiklat,
 	type JenisDiklat,
-	type KategoriNilaiSKP
+	type KategoriNilaiSKP,
+	type HasilDimensi,
+	type JalurPengembangan
 } from '@hcdp/domain'
 
 export interface ItemPreview {
@@ -114,4 +119,13 @@ export function calcBlockSubtotal(nilaiKonversiList: Array<number | null>): numb
 	if (valid.length === 0) return null
 	const sum = valid.reduce((acc, v) => acc + v, 0)
 	return Math.round((sum / valid.length) * 100) / 100
+}
+
+export function calcSubResultBidang(
+	levels: (LevelBidang | null)[],
+	overrideKeterangan?: string | null,
+	overrideRekomendasi?: string | null,
+	jalur?: JalurPengembangan | null
+): HasilDimensi {
+	return bidangSubResult(levels, overrideKeterangan, overrideRekomendasi, jalur)
 }

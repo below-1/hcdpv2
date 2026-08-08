@@ -1,5 +1,6 @@
 import { LEVEL_BIDANG_ORDER } from '../enums';
 import type { LabelBidang, LevelBidang } from '../enums';
+import type { HasilDimensi, JalurPengembangan } from '../types';
 
 export function compareBidang(nilaiASN: LevelBidang, levelWajib: LevelBidang): LabelBidang {
 	const selisih = LEVEL_BIDANG_ORDER.indexOf(nilaiASN) - LEVEL_BIDANG_ORDER.indexOf(levelWajib);
@@ -72,4 +73,53 @@ export function bidangDeskripsi(kompetensiId: string, label: LabelBidang | 'some
 		default:
 			return null;
 	}
+}
+
+export function levelBidangScore(level: LevelBidang | null): number | null {
+	if (!level) return null;
+	const idx = LEVEL_BIDANG_ORDER.indexOf(level);
+	return idx !== -1 ? idx + 1 : null;
+}
+
+export function bidangKeterangan(totalSkor: number | null): string | null {
+	if (totalSkor === null) return null;
+	if (totalSkor <= 13) return 'Kurang Unggul';
+	if (totalSkor <= 20) return 'Cukup Unggul';
+	if (totalSkor <= 27) return 'Unggul';
+	return 'Sangat Unggul';
+}
+
+export function bidangRekomendasi(keterangan: string | null): string | null {
+	if (!keterangan) return null;
+	switch (keterangan) {
+		case 'Sangat Unggul':
+			return 'menunjukkan kompetensi yang sangat tinggi di seluruh aspek penilaian. Ia tidak hanya memenuhi, tetapi juga melampaui ekspektasi, sehingga dianggap sebagai kandidat terbaik untuk menduduki jabatan.';
+		case 'Unggul':
+			return 'memenuhi sebagian besar kriteria dengan baik. Ia menunjukkan kompetensi yang solid dan dinilai layak untuk menduduki jabatan, meskipun mungkin masih ada ruang kecil untuk penyempurnaan.';
+		case 'Cukup Unggul':
+			return 'memiliki kompetensi dasar yang cukup untuk mendukung pelaksanaan tugas. Namun, ia memerlukan pengembangan lebih lanjut dalam beberapa aspek untuk mencapai kualifikasi yang optimal sesuai dengan tuntutan jabatan.';
+		case 'Kurang Unggul':
+			return 'dianggap belum memenuhi kriteria minimum yang diperlukan untuk menduduki jabatan. Ia membutuhkan peningkatan signifikan dalam keterampilan, pengalaman, atau kualifikasi agar dapat memenuhi standar yang ditetapkan.';
+		default:
+			return null;
+	}
+}
+
+export function bidangSubResult(
+	levels: (LevelBidang | null)[],
+	overrideKeterangan?: string | null,
+	overrideRekomendasi?: string | null,
+	jalur?: JalurPengembangan | null
+): HasilDimensi {
+	const scores = levels.map(levelBidangScore).filter((v): v is number => v !== null);
+	const totalSkor = levels.length > 0 && scores.length === levels.length ? scores.reduce((a, b) => a + b, 0) : null;
+	const autoKet = bidangKeterangan(totalSkor);
+	const autoRekom = bidangRekomendasi(autoKet);
+
+	return {
+		totalSkor,
+		keterangan: overrideKeterangan !== undefined ? overrideKeterangan : autoKet,
+		rekomendasi: overrideRekomendasi !== undefined ? overrideRekomendasi : autoRekom,
+		jalurPengembangan: jalur ?? { pendidikan: null, klasikal: [], nonKlasikal: [] }
+	};
 }

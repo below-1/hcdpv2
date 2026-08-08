@@ -1,6 +1,7 @@
 import {
 	bidangDeskripsi,
 	bidangNilai,
+	bidangSubResult,
 	compareAsnPangkat,
 	compareBidang,
 	compareJenjang,
@@ -100,6 +101,12 @@ export function penilaianService(repos: Repositories) {
 			...s,
 			deskripsi: s.deskripsi ?? syaratDeskripsi(s.item, s.skalaNilai)
 		}));
+		const bidangLevels = snapshot.bidangs.map((b) => {
+			const row = kompetensi.find((k) => k.kategori === 'bidang' && k.kompetensiId === b.kompetensiId);
+			return (row?.skor as LevelBidang | null) ?? null;
+		});
+		const bidangHasil = bidangSubResult(bidangLevels);
+
 		const jabatan = asn.jabatanId ? await repos.jabatan.get(asn.jabatanId) : null;
 		return {
 			penugasanId,
@@ -107,7 +114,10 @@ export function penilaianService(repos: Repositories) {
 			asn: { id: asn.id, nip: asn.nip, nama: asn.nama, jabatanId: asn.jabatanId, jabatanNama: jabatan?.nama ?? null },
 			asnSnapshot: penugasan.asnSnapshot,
 			snapshot,
-			nilai: { kompetensi: kompetensiWithDeskripsi, diklat: diklatWithDeskripsi, syarat: syaratWithDeskripsi }
+			nilai: { kompetensi: kompetensiWithDeskripsi, diklat: diklatWithDeskripsi, syarat: syaratWithDeskripsi },
+			hasilDimensi: {
+				bidang: bidangHasil
+			}
 		};
 	}
 
