@@ -64,15 +64,16 @@
       </div>
     </q-card-section>
 
-    <!-- Sub Result Section -->
-    <q-separator />
+    <!-- Sub Result Section (Priority 1 & Priority 2 Focus) -->
+    <q-separator class="q-my-md" />
 
-    <div class="q-pa-md q-gutter-y-lg">
-      <!-- Group 1: Hasil & Evaluasi Dimensi -->
-      <div>
-        <div class="row items-center justify-between q-mb-sm">
+    <div class="q-pa-md q-gutter-y-md">
+      <!-- Group 1: Hasil & Evaluasi Dimensi (Priority 1) -->
+      <q-card flat bordered class="bg-stone-900 text-white rounded-borders q-pa-md result-box-primary">
+        <div class="row items-center justify-between q-mb-md">
           <div class="row items-center q-gutter-x-sm">
-            <span class="text-subtitle1 text-weight-bold text-primary">A. Hasil & Evaluasi Dimensi</span>
+            <q-icon name="stars" color="primary" size="24px" />
+            <span class="text-h6 text-weight-bold text-primary">A. Hasil & Evaluasi Dimensi</span>
           </div>
           <div class="row items-center q-gutter-x-sm">
             <q-btn
@@ -86,9 +87,9 @@
               @click="resetAllSubResult"
               class="q-mr-sm"
             />
-            <div class="text-right">
-              <span class="text-caption text-grey-4 q-mr-xs">Total Skor (Skala Level):</span>
-              <span class="text-subtitle1 text-weight-bold text-primary">{{ totalSkorLevel !== null ? totalSkorLevel : '-' }}</span>
+            <div class="text-right bg-stone-800 q-px-md q-py-xs rounded-borders">
+              <span class="text-caption text-grey-4 q-mr-xs">Total Skor Level:</span>
+              <span class="text-h6 text-weight-bold text-primary">{{ totalSkorLevel !== null ? totalSkorLevel : '-' }}</span>
             </div>
           </div>
         </div>
@@ -96,15 +97,16 @@
         <div class="row q-col-gutter-md">
           <div class="col-12 col-md-5">
             <div class="row items-center justify-between q-mb-xs">
-              <span class="text-caption text-grey-5 text-weight-medium">Keterangan Dimensi:</span>
-              <q-badge v-if="isKeteranganOverridden" color="warning" text-color="dark" dense size="sm">Override</q-badge>
-              <q-badge v-else color="positive" dense size="sm">Otomatis</q-badge>
+              <span class="text-caption text-grey-3 text-weight-medium">Keterangan Dimensi:</span>
+              <q-chip v-if="isKeteranganOverridden" color="warning" text-color="dark" dense size="sm" icon="edit">Override</q-chip>
+              <q-chip v-else color="positive" text-color="white" dense size="sm" icon="auto_awesome">Otomatis</q-chip>
             </div>
             <q-select
               :model-value="effectiveKeterangan"
               @update:model-value="onKeteranganSelect"
               dense
               outlined
+              dark
               :disable="locked"
               :options="optionsKeterangan"
               placeholder="Pilih Keterangan..."
@@ -119,9 +121,9 @@
 
           <div class="col-12 col-md-7">
             <div class="row items-center justify-between q-mb-xs">
-              <span class="text-caption text-grey-5 text-weight-medium">Rekomendasi Dimensi:</span>
-              <q-badge v-if="isRekomendasiOverridden" color="warning" text-color="dark" dense size="sm">Override</q-badge>
-              <q-badge v-else color="positive" dense size="sm">Otomatis</q-badge>
+              <span class="text-caption text-grey-3 text-weight-medium">Rekomendasi Dimensi:</span>
+              <q-chip v-if="isRekomendasiOverridden" color="warning" text-color="dark" dense size="sm" icon="edit">Override</q-chip>
+              <q-chip v-else color="positive" text-color="white" dense size="sm" icon="auto_awesome">Otomatis</q-chip>
             </div>
             <div class="q-gutter-y-xs">
               <q-select
@@ -129,6 +131,7 @@
                 @update:model-value="onRekomendasiCategorySelect"
                 dense
                 outlined
+                dark
                 :disable="locked"
                 :options="optionsKeterangan"
                 label="Pilih Template Rekomendasi..."
@@ -141,6 +144,7 @@
                 autogrow
                 dense
                 outlined
+                dark
                 :disable="locked"
                 placeholder="Rekomendasi terisi otomatis..."
               >
@@ -153,19 +157,23 @@
             </div>
           </div>
         </div>
-      </div>
+      </q-card>
 
-      <!-- Group 2: Jalur Pengembangan -->
-      <div>
-        <div class="text-subtitle1 text-weight-bold text-primary q-mb-sm">B. Jalur Pengembangan</div>
+      <!-- Group 2: Jalur Pengembangan (Priority 2) -->
+      <q-card flat bordered class="bg-stone-900 text-white rounded-borders q-pa-md result-box-secondary">
+        <div class="row items-center q-gutter-x-sm q-mb-md">
+          <q-icon name="school" color="primary" size="22px" />
+          <span class="text-subtitle1 text-weight-bold text-primary">B. Jalur Pengembangan</span>
+        </div>
 
         <div class="row q-col-gutter-md q-mb-md">
           <div class="col-12 col-md-4">
-            <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pendidikan:</div>
+            <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Jalur Pendidikan:</div>
             <q-select
               v-model="jalurPendidikan"
               dense
               outlined
+              dark
               clearable
               :disable="locked"
               :options="['Tugas Belajar']"
@@ -173,13 +181,14 @@
             />
           </div>
           <div class="col-12 col-md-8">
-            <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pelatihan — Klasikal (Multiple):</div>
+            <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Jalur Pelatihan — Klasikal (Multiple):</div>
             <q-select
               v-model="jalurKlasikal"
               multiple
               use-chips
               dense
               outlined
+              dark
               :disable="locked"
               :options="optionsKlasikal"
               placeholder="Pilih pelatihan klasikal..."
@@ -188,19 +197,20 @@
         </div>
 
         <div>
-          <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Jalur Pelatihan — Non Klasikal (Multiple):</div>
+          <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Jalur Pelatihan — Non Klasikal (Multiple):</div>
           <q-select
             v-model="jalurNonKlasikal"
             multiple
             use-chips
             dense
             outlined
+            dark
             :disable="locked"
             :options="optionsNonKlasikal"
             placeholder="Pilih pelatihan non klasikal..."
           />
         </div>
-      </div>
+      </q-card>
     </div>
   </q-card>
 </template>
