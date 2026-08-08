@@ -579,8 +579,8 @@ watch(() => route.params.penugasanId, () => {
 }
 .sticky-header {
   position: sticky;
-  top: 8px;
-  z-index: 100;
+  top: 50px;
+  z-index: 90;
 }
 .tabs-card {
   border-radius: 8px;
