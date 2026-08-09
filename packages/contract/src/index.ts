@@ -1,4 +1,5 @@
 export * from './api';
+export * from './delete';
 export * from './pengguna';
 export * from './kompetensi';
 export * from './kelompok-jabatan';

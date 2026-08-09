@@ -11,7 +11,7 @@ import type {
   KompetensiDTO
 } from '@hcdp/contract'
 import { JENIS_DIKLAT, ITEM_SYARAT, POTENSI_ITEM_KEYS } from '@hcdp/domain'
-import type { LevelBidang, LabelBidang, SkalaSyarat, PotensiItemKey } from '@hcdp/domain'
+import type { LevelBidang, LabelBidang, LabelManajerial, Label360, SkalaSyarat, PotensiItemKey } from '@hcdp/domain'
 import {
   calcBidangItemPreview,
   calcManajerialItemPreview,
@@ -96,7 +96,7 @@ export function usePenilaianForm() {
     if (!context.value) return null
     const scores = manajerialItems.value.map(item => {
       const std = getNilaiStandard(item.kompetensiId, 'manajerial')
-      return calcManajerialItemPreview(item.skor as number | null, std, item.label as any).nilaiKonversi
+      return calcManajerialItemPreview(item.skor as number | null, std, item.label as LabelManajerial | 'something wrong' | null).nilaiKonversi
     })
     return calcBlockSubtotal(scores)
   })
@@ -105,7 +105,7 @@ export function usePenilaianForm() {
     if (!context.value) return null
     const scores = items360.value.map(item => {
       const std = getNilaiStandard(item.kompetensiId, '360')
-      return calc360ItemPreview(item.skor as number | null, std, item.label as any).nilaiKonversi
+      return calc360ItemPreview(item.skor as number | null, std, item.label as Label360 | 'something wrong' | null).nilaiKonversi
     })
     return calcBlockSubtotal(scores)
   })

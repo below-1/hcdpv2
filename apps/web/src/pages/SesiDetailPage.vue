@@ -264,7 +264,6 @@ const changePenilaiDialog = ref(false)
 const selectedPenugasan = ref<PenugasanListItem | null>(null)
 const newPenilaiId = ref<string | null>(null)
 const penilaiOptions = ref<PenggunaDTO[]>([])
-const updatingPenilai = ref(false)
 
 const penugasanColumns = [
 	{ name: 'asn', label: 'Nama ASN', field: (row: PenugasanListItem) => row.asn.nama, align: 'left' as const, sortable: true },
@@ -330,22 +329,6 @@ async function openChangePenilaiDialog(row: PenugasanListItem) {
 		changePenilaiDialog.value = true
 	} catch (e) {
 		console.error('Failed to load penilai options', e)
-	}
-}
-
-async function saveChangePenilai() {
-	if (!selectedPenugasan.value || !newPenilaiId.value) return
-
-	updatingPenilai.value = true
-	try {
-		await api.penugasan.update(selectedPenugasan.value.id, { penilaiId: newPenilaiId.value })
-		$q.notify({ type: 'positive', message: 'Penilai berhasil diperbarui' })
-		changePenilaiDialog.value = false
-		fetchData()
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal memperbarui penilai' })
-	} finally {
-		updatingPenilai.value = false
 	}
 }
 

@@ -576,7 +576,7 @@ export function createSeed(): SeedResult {
 
 		// Seed Potensi ratings with high variance (3 tier base anchors + sine wave offsets)
 		const BASE_BY_TIER = [85, 70, 55];
-		const potensiItems: Record<PotensiItemKey, number> = {} as any;
+		const potensiItems = {} as Record<PotensiItemKey, number>;
 		for (let ki = 0; ki < POTENSI_ITEM_KEYS.length; ki++) {
 			const key = POTENSI_ITEM_KEYS[ki];
 			const baseAnchor = BASE_BY_TIER[tier];

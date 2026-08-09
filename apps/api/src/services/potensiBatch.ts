@@ -15,7 +15,7 @@ export function potensiBatchService(repos: Repositories) {
 			throw validation('Header CSV harus memiliki kolom NIP');
 		}
 
-		const keyIndices: Record<PotensiItemKey, number> = {} as any;
+		const keyIndices = {} as Record<PotensiItemKey, number>;
 		for (const key of POTENSI_ITEM_KEYS) {
 			const idx = header.indexOf(key);
 			if (idx === -1) {
@@ -45,7 +45,7 @@ export function potensiBatchService(repos: Repositories) {
 				continue;
 			}
 
-			const items: Record<PotensiItemKey, number> = {} as any;
+			const items = {} as Record<PotensiItemKey, number>;
 			let lineValid = true;
 
 			for (const key of POTENSI_ITEM_KEYS) {

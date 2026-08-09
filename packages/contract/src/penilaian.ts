@@ -185,6 +185,12 @@ export const penilaianPotensiSchema = z.object({
 });
 export type PenilaianPotensiDTO = z.infer<typeof penilaianPotensiSchema>;
 
+export const penilaianPotensiResponseSchema = penilaianPotensiSchema.extend({
+	items: penilaianPotensiItemsSchema.nullable(),
+	skor: z.number().nullable()
+});
+export type PenilaianPotensiResponse = z.infer<typeof penilaianPotensiResponseSchema>;
+
 export const savePotensiSchema = z.object({
 	items: penilaianPotensiItemsSchema
 });

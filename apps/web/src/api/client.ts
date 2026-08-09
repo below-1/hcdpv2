@@ -18,6 +18,8 @@ import {
 	penugasanListResponseSchema,
 	assessmentContextSchema,
 	penilaianPotensiSchema,
+	penilaianPotensiResponseSchema,
+	noContentSchema,
 	submitResponseSchema,
 	dashboardResponseSchema,
 	importResponseSchema,
@@ -153,7 +155,7 @@ export const api = {
 		update: (id: string, payload: KelompokJabatanUpdate, role?: RolePengguna) =>
 			request(`/api/kelompok-jabatan/${id}`, kelompokJabatanSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
 		delete: (id: string, role?: RolePengguna) =>
-			request(`/api/kelompok-jabatan/${id}`, z.any(), { method: 'DELETE' }, role),
+			request(`/api/kelompok-jabatan/${id}`, noContentSchema, { method: 'DELETE' }, role),
 		setDefaultKompetensi: (id: string, kompetensi: KelompokKompetensiDefault[], role?: RolePengguna) =>
 			request(`/api/kelompok-jabatan/${id}/kompetensi-default`, kelompokJabatanSchema, { method: 'PUT', body: JSON.stringify({ kompetensi }) }, role)
 	},
@@ -193,7 +195,7 @@ export const api = {
 		update: (id: string, payload: PenugasanUpdate, role?: RolePengguna) =>
 			request(`/api/penugasan/${id}`, penugasanListItemSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
 		delete: (id: string, role?: RolePengguna) =>
-			request(`/api/penugasan/${id}`, z.any(), { method: 'DELETE' }, role)
+			request(`/api/penugasan/${id}`, noContentSchema, { method: 'DELETE' }, role)
 	},
 	penilaian: {
 		context: (penugasanId: string, role?: RolePengguna) => request(`/api/penugasan/${penugasanId}/penilaian`, assessmentContextSchema, {}, role),
@@ -202,7 +204,7 @@ export const api = {
 		submit: (penugasanId: string, role?: RolePengguna) =>
 			request(`/api/penugasan/${penugasanId}/submit`, submitResponseSchema, { method: 'POST' }, role),
 		getPotensi: (penugasanId: string, role?: RolePengguna) =>
-			request(`/api/penugasan/${penugasanId}/potensi`, z.any(), {}, role),
+			request(`/api/penugasan/${penugasanId}/potensi`, penilaianPotensiResponseSchema, {}, role),
 		savePotensi: (penugasanId: string, payload: { items: Record<string, number> }, role?: RolePengguna) =>
 			request(`/api/penugasan/${penugasanId}/potensi`, penilaianPotensiSchema, { method: 'PUT', body: JSON.stringify(payload) }, role)
 	}

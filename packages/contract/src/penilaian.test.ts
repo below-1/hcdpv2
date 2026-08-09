@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { assessmentContextSchema, savePenilaianSchema, skalaSyaratSchema, labelKompetensiSchema, hasilDimensiSchema } from './penilaian';
+import { assessmentContextSchema, savePenilaianSchema, skalaSyaratSchema, labelKompetensiSchema, hasilDimensiSchema, penilaianPotensiSchema, savePotensiSchema } from './penilaian';
 
 function snapshot() {
 	return {
@@ -140,7 +140,6 @@ describe('penilaian schemas', () => {
 	});
 
 	test('penilaianPotensiSchema validates 13 items within 0-100 range', () => {
-		const { penilaianPotensiSchema, savePotensiSchema } = require('./penilaian');
 		const validItems = {
 			KB: 80,
 			KK: 75,

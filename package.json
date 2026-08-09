@@ -11,12 +11,20 @@
 		"dev": "bun run --filter './apps/*' dev",
 		"build": "bun run --filter './apps/*' build",
 		"check": "tsc --noEmit -p apps/api/tsconfig.json && bun run --filter './apps/web' check && tsc --noEmit -p packages/domain/tsconfig.json && tsc --noEmit -p packages/contract/tsconfig.json",
+		"lint": "eslint .",
+		"test": "bun run --filter './apps/api' test && bun run --filter './packages/domain' test && bun run --filter './packages/contract' test",
 		"db:generate": "bun run --filter './apps/api' db:generate",
 		"db:push": "bun run --filter './apps/api' db:push",
 		"db:migrate": "bun run --filter './apps/api' db:migrate",
 		"db:studio": "bun run --filter './apps/api' db:studio"
 	},
 	"devDependencies": {
-		"typescript": "^6.0.3"
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.8.1",
+		"eslint-plugin-vue": "^10.10.0",
+		"globals": "^17.9.0",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.66.0",
+		"vue-eslint-parser": "^10.4.1"
 	}
 }

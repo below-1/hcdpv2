@@ -131,7 +131,7 @@ async function fetchData() {
 	error.value = false
 	try {
 		stats.value = await api.dashboard(role.value)
-	} catch (err) {
+	} catch {
 		error.value = true
 	} finally {
 		loading.value = false

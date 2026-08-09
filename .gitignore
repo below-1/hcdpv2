@@ -26,3 +26,6 @@ quasar.config.*.temporary.compiled*
 .quasar
 # SQLite
 *.db
+
+# Lint
+.eslintcache

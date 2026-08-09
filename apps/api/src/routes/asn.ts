@@ -64,7 +64,7 @@ export function asnRoutes(repos: Repositories) {
 			} else {
 				asn = await repos.asn.get(paramId);
 			}
-		} catch (err) {
+		} catch {
 			const list = await repos.asn.list({});
 			asn = list[0];
 		}

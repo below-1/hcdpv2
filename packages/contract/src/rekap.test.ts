@@ -44,7 +44,8 @@ describe('sesiRekapResponseSchema', () => {
 	test('rejects unknown status value', () => {
 		const bad: unknown = structuredClone(validPayload);
 		if (!isRecord(bad) || !isRecord(bad.rows)) throw new Error('bad shape');
-		const first: any = bad.rows[0];
+		const first = bad.rows[0];
+		if (!isRecord(first)) throw new Error('bad shape');
 		first.status = 'disetujui';
 		expect(sesiRekapResponseSchema.safeParse(bad).success).toBe(false);
 	});
@@ -52,12 +53,17 @@ describe('sesiRekapResponseSchema', () => {
 	test('rejects non-numeric nilai values', () => {
 		const bad: unknown = structuredClone(validPayload);
 		if (!isRecord(bad) || !isRecord(bad.rows)) throw new Error('bad shape');
-		const first: any = bad.rows[0];
-		first.nilai.diklat.teknis = 'empat';
+		const first = bad.rows[0];
+		if (!isRecord(first)) throw new Error('bad shape');
+		const nilai = first.nilai;
+		if (!isRecord(nilai)) throw new Error('bad shape');
+		const diklat = nilai.diklat;
+		if (!isRecord(diklat)) throw new Error('bad shape');
+		diklat.teknis = 'empat';
 		expect(sesiRekapResponseSchema.safeParse(bad).success).toBe(false);
 	});
 });
 
-function isRecord(value: unknown): value is Record<string, any> {
+function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null;
 }

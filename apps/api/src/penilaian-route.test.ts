@@ -63,7 +63,7 @@ describe('sesi & penilaian routes', () => {
 		// Save draft + potensi and submit p-2 first
 		const ctxRes = await app.request('/api/penugasan/p-2/penilaian', { headers: penilai });
 		const ctx = await ctxRes.json();
-		const komBody: any[] = [];
+		const komBody: Array<{ kompetensiId: string; kategori: string; skor: number | string; label: string }> = [];
 		for (const b of ctx.snapshot.bidangs) {
 			komBody.push({ kompetensiId: b.kompetensiId, kategori: 'bidang', skor: 'BAIK', label: 'Sesuai Standar' });
 		}

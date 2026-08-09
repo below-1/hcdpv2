@@ -1,4 +1,4 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { assessmentContextSchema, penilaianPotensiSchema, penugasanSchema, savePenilaianSchema, savePotensiSchema, submitResponseSchema } from '@hcdp/contract';
 import type { AppEnv } from '../context';
 import type { Repositories } from '../domain/ports';
@@ -12,7 +12,7 @@ export function penilaianRoutes(repos: Repositories) {
 	const penilaian = penilaianService(repos);
 	const penugasan = penugasanService(repos);
 
-	async function checkPenilaiAccess(c: any, penugasanId: string) {
+	async function checkPenilaiAccess(c: Context<AppEnv>, penugasanId: string) {
 		const role = c.get('role');
 		if (role === 'penilai') {
 			const userId = c.get('userId');

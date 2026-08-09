@@ -40,7 +40,7 @@ export function standarService(repos: Repositories) {
 
 			const id = crypto.randomUUID();
 			const now = new Date().toISOString();
-			const [bidangs, manajerial, tigaEnamNol] = await Promise.all([
+			const [bidangs] = await Promise.all([
 				repos.kompetensi.listByKategori('bidang'),
 				repos.kompetensi.listByKategori('manajerial'),
 				repos.kompetensi.listByKategori('360')

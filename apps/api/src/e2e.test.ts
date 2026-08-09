@@ -37,7 +37,7 @@ describe('Admin End-to-End Flow (006b-5)', () => {
 		});
 		expect(autoListRes.status).toBe(200);
 		const autoListBody = await autoListRes.json();
-		expect(autoListBody.items.some((j: any) => j.id === createdJabatan.id)).toBe(true);
+		expect(autoListBody.items.some((j: { id: string }) => j.id === createdJabatan.id)).toBe(true);
 
 		// Confirm Jabatan
 		const confirmJabRes = await app.request(`/api/jabatan/${createdJabatan.id}`, {
@@ -110,7 +110,7 @@ describe('Admin End-to-End Flow (006b-5)', () => {
 		const masterKomRes = await app.request('/api/kompetensi', { headers: { 'X-Dev-Role': 'penilai' } });
 		const masterKomBody = await masterKomRes.json();
 
-		const kompetensiBody: any[] = [];
+		const kompetensiBody: Array<{ kompetensiId: string; kategori: string; skor: number | string; label: string }> = [];
 		for (const b of context.snapshot.bidangs) {
 			kompetensiBody.push({
 				kompetensiId: b.kompetensiId,

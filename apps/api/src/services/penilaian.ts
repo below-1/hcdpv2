@@ -19,7 +19,7 @@ import {
 } from '@hcdp/domain';
 import type { KategoriKompetensi, LabelBidang, LabelKompetensi, LabelManajerial, LevelBidang, SkalaSyarat, Standar } from '@hcdp/domain';
 import type { AssessmentContext, HasilSesi, SaveDiklat, SaveKompetensi, SavePenilaian, SaveSyarat } from '@hcdp/contract';
-import type { ASN, AsnSnapshot, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat, Penugasan } from '@hcdp/domain';
+import type { AsnSnapshot, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat, Penugasan } from '@hcdp/domain';
 import type { Repositories } from '../domain/ports';
 import { validation } from '../domain/errors';
 import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';

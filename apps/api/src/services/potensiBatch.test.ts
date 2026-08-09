@@ -39,7 +39,18 @@ describe('potensiBatchService', () => {
 			asnId: 'a1',
 			penilaiId: 'u1',
 			standarSnapshotId: 'st1',
-			asnSnapshot: {} as any,
+			asnSnapshot: {
+				pangkat: null,
+				golonganRuang: null,
+				pendidikanTerakhir: null,
+				bidangKeilmuan: null,
+				pengalamanJabatan: null,
+				kategoriNilaiSKP: null,
+				predikatKinerja: null,
+				diklatTeknis: [],
+				diklatManajerial: [],
+				diklatFungsional: []
+			},
 			status: 'belum',
 			inputLocked: false
 		});

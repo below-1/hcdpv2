@@ -3,8 +3,6 @@ import {
 	compareBidang,
 	bidangNilai,
 	bidangDeskripsi,
-	bidangKeterangan,
-	bidangRekomendasi,
 	bidangSubResult,
 	compareJenjang,
 	compareManajerial,

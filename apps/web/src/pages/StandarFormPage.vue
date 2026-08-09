@@ -170,7 +170,7 @@ async function fetchKelompok(jabatanId: string) {
 	if (jab?.kelompokJabatanId) {
 		try {
 			kelompok.value = await api.kelompokJabatan.detail(jab.kelompokJabatanId)
-		} catch (e) {
+		} catch {
 			kelompok.value = null
 		}
 	} else {
