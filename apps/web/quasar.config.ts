@@ -2,7 +2,7 @@ import { defineConfig } from '#q-app'
 
 export default defineConfig((ctx) => {
 	return {
-		css: ['app.scss'],
+		css: ['app.scss', 'theme.scss'],
 		extras: ['roboto-font', 'material-icons'],
 		framework: {
 			config: {
