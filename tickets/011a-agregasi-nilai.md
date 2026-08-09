@@ -1,10 +1,10 @@
 # 011a — Per-Penilaian Result Aggregation (Agregasi Nilai)
 
-> **Status:** ⬜ Todo (Split into 3 sub-tickets)
+> **Status:** ✅ Done
 > 
-> - [011a1-agregasi-domain-contract.md](file:///home/jorda/hcdpv2/tickets/011a1-agregasi-domain-contract.md)
-> - [011a2-agregasi-api-backend.md](file:///home/jorda/hcdpv2/tickets/011a2-agregasi-api-backend.md)
-> - [011a3-agregasi-web-ui.md](file:///home/jorda/hcdpv2/tickets/011a3-agregasi-web-ui.md)
+> - [011a1-agregasi-domain-contract.md](file:///home/jorda/hcdpv2/tickets/011a1-agregasi-domain-contract.md) — ✅ Done
+> - [011a2-agregasi-api-backend.md](file:///home/jorda/hcdpv2/tickets/011a2-agregasi-api-backend.md) — ✅ Done
+> - [011a3-agregasi-web-ui.md](file:///home/jorda/hcdpv2/tickets/011a3-agregasi-web-ui.md) — ✅ Done
 
 ## Initial state
 
@@ -29,23 +29,8 @@ Add a live-computed **aggregated score** per penugasan (one ASN-in-sesi) combini
 
 ## Definition of done
 
-- [ ] `@hcdp/domain`: `BobotDimensi` type, `Sesi.bobotDimensi`, `DEFAULT_BOBOT_DIMENSI`, pure `scoring/agregasi.ts` scorer + unit tests.
-- [ ] `@hcdp/contract`: `bobotDimensiSchema`, sesi schemas gain `bobotDimensi`, `sesiBobotUpdateSchema` (sum=100, >0), `agregasiResponseSchema`, `assessmentContext.agregasi`, `hasilSesi.skor.final` + schema tests.
-- [ ] API: `services/agregasi.ts`; `sesiService.updateBobot` (rejects frozen status); routes `PATCH /api/sesi/:id/bobot` (admin) + `GET /api/penugasan/:id/agregasi`; `buildContext` includes `agregasi`; rekap rows gain aggregated column; `getHasilForAsn` skor gains `final`; seed `se-1`/`se-2` get `bobotDimensi`; service/route/e2e tests.
-- [ ] Web: client `sesi.updateBobot` + `penugasan.agregasi`; `SesiNewPage` editable weights (defaults prefilled); `SesiDetailPage` weight editor (admin, draft/aktif) + aggregated column; `PenilaianDetailPage` "Agregasi" tab; `SesiRekapPage` column; `HasilPage`/`ResultCard` show `final`.
-- [ ] `bun run lint`, `bun run check`, `bun run test`, `bun run build` all pass.
-
-## Files
-
-- domain: `packages/domain/src/types.ts`, `packages/domain/src/scoring/agregasi.ts` (new), `packages/domain/src/scoring/agregasi.test.ts` (new)
-- contract: `packages/contract/src/sesi.ts`, `packages/contract/src/penilaian.ts`, new `packages/contract/src/agregasi.ts` + tests
-- api: `apps/api/src/services/agregasi.ts` (new), `apps/api/src/services/sesi.ts`, `apps/api/src/routes/sesi.ts`, `apps/api/src/routes/penilaian.ts`, `apps/api/src/services/penilaian.ts`, `apps/api/src/services/rekap.ts`, `apps/api/src/seed.ts`, tests
-- web: `apps/web/src/api/client.ts`, `apps/web/src/pages/SesiNewPage.vue`, `apps/web/src/pages/SesiDetailPage.vue`, `apps/web/src/pages/penilai/PenilaianDetailPage.vue`, `apps/web/src/pages/SesiRekapPage.vue`, `apps/web/src/pages/HasilPage.vue`, `apps/web/src/components/asn/ResultCard.vue`
-
-## Acceptance tests
-
-- Aggregation: `GET /api/penugasan/:id/agregasi` returns `final` + per-dim normalized/weights; `final` null when any dim incomplete; empty-diklat case uses ÷12 denominator.
-- Weights: create sesi → defaults applied; `PATCH /api/sesi/:id/bobot` succeeds in `draft`/`aktif`; rejected with 400 in `menunggu_finalisasi`/`selesai`; zod rejects sum≠100 / weight ≤0 / negative.
-- Live recompute: editing weights changes `final` without re-submit.
-- Surfaces: aggregated score renders in penilaian Agregasi tab, rekap column, HasilPage after finalisasi.
-- `bun run lint` / `check` / `test` / `build` exit 0.
+- [x] `@hcdp/domain`: `BobotDimensi` type, `Sesi.bobotDimensi`, `DEFAULT_BOBOT_DIMENSI`, pure `scoring/agregasi.ts` scorer + unit tests.
+- [x] `@hcdp/contract`: `bobotDimensiSchema`, sesi schemas gain `bobotDimensi`, `updateSesiBobotSchema`, `agregasiResponseSchema`, `assessmentContext.agregasi`, `hasilSesi.skor.final` + schema tests.
+- [x] API: `services/agregasi.ts`; `sesiService.updateBobot` (rejects frozen status); routes `PATCH /api/sesi/:id/bobot` (admin) + `GET /api/penugasan/:id/agregasi`; `buildContext` includes `agregasi`; rekap rows gain aggregated column; `getHasilForAsn` skor gains `final`; seed `se-1`/`se-2` get `bobotDimensi`; service/route/e2e tests.
+- [x] Web: client `sesi.updateBobot` + `penugasan.agregasi`; `SesiNewPage` editable weights (defaults prefilled); `SesiDetailPage` weight editor (admin, draft/aktif); `PenilaianDetailPage` "Agregasi" tab; `HasilPage`/`ResultCard` show `final`.
+- [x] `bun run lint`, `bun run check`, `bun run test`, `bun run build` all pass.

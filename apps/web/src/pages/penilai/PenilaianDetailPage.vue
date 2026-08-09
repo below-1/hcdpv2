@@ -120,6 +120,15 @@
               </q-badge>
             </div>
           </q-tab>
+
+          <q-tab name="agregasi" no-caps>
+            <div class="row items-center q-gutter-x-xs">
+              <span class="text-weight-bold">7. Agregasi</span>
+              <q-badge color="accent" text-color="white" dense class="text-weight-bold q-ml-xs">
+                {{ context?.agregasi?.final ?? 'Belum Complete' }}
+              </q-badge>
+            </div>
+          </q-tab>
         </q-tabs>
       </q-card>
 
@@ -202,6 +211,59 @@
           />
           <div class="row items-center justify-between q-mt-md">
             <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Syarat)" @click="activeTab = 'syarat'" />
+            <q-btn color="primary" text-color="dark" icon-right="chevron_right" label="Lihat Agregasi" @click="activeTab = 'agregasi'" unelevated />
+          </div>
+        </q-tab-panel>
+
+        <!-- Tab 7: Agregasi -->
+        <q-tab-panel name="agregasi" class="q-pa-none">
+          <q-card flat bordered class="q-pa-md">
+            <div class="text-h6 q-mb-xs">Hasil Agregasi Nilai Sesi</div>
+            <div class="text-caption text-grey-7 q-mb-md">
+              Skor akhir dihitung secara live dari gabungan 6 dimensi berdasarkan bobot yang dikonfigurasi pada Sesi.
+            </div>
+
+            <div v-if="context.agregasi" class="q-gutter-y-md">
+              <div class="row items-center justify-between bg-stone-900 q-pa-md rounded-borders">
+                <div class="text-subtitle1 text-weight-bold">Skor Akhir Agregasi</div>
+                <div class="text-h4 text-primary text-weight-bolder">
+                  {{ context.agregasi.final !== null ? context.agregasi.final : 'Incomplete' }}
+                </div>
+              </div>
+
+              <q-markup-table flat bordered dense>
+                <thead>
+                  <tr>
+                    <th class="text-left">Dimensi</th>
+                    <th class="text-right">Total Nilai</th>
+                    <th class="text-right">Achievable Max</th>
+                    <th class="text-right">Normalized (%)</th>
+                    <th class="text-right">Bobot (%)</th>
+                    <th class="text-right">Weighted Score</th>
+                    <th class="text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(dim, key) in context.agregasi.dimensi" :key="key">
+                    <td class="text-left text-capitalize text-weight-bold">{{ key }}</td>
+                    <td class="text-right">{{ dim.totalNilai }}</td>
+                    <td class="text-right">{{ dim.achievableMax }}</td>
+                    <td class="text-right">{{ (dim.normalized * 100).toFixed(1) }}%</td>
+                    <td class="text-right">{{ dim.weight }}%</td>
+                    <td class="text-right text-weight-bold">{{ dim.weightedScore.toFixed(2) }}</td>
+                    <td class="text-center">
+                      <q-chip size="xs" :color="dim.isComplete ? 'positive' : 'warning'" text-color="dark">
+                        {{ dim.isComplete ? 'Selesai' : 'Belum' }}
+                      </q-chip>
+                    </td>
+                  </tr>
+                </tbody>
+              </q-markup-table>
+            </div>
+          </q-card>
+
+          <div class="row items-center justify-between q-mt-md">
+            <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Potensi)" @click="activeTab = 'potensi'" />
             <q-btn
               v-if="penugasanStatus !== 'disubmit'"
               color="primary"

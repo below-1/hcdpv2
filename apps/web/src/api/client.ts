@@ -29,6 +29,7 @@ import {
 	switcherAccountListResponseSchema,
 	penugasanListItemSchema,
 	sesiSchema,
+	agregasiResponseSchema,
 	type SavePenilaian,
 	type JabatanCreate,
 	type JabatanUpdate,
@@ -39,6 +40,7 @@ import {
 	type StandarUpdate,
 	type SesiCreate,
 	type SesiUpdate,
+	type UpdateSesiBobotInput,
 	type PenugasanCreate,
 	type PenugasanUpdate
 } from '@hcdp/contract'
@@ -181,6 +183,8 @@ export const api = {
 			request('/api/sesi', sesiSchema, { method: 'POST', body: JSON.stringify(payload) }, role),
 		update: (id: string, payload: SesiUpdate, role?: RolePengguna) =>
 			request(`/api/sesi/${id}`, sesiSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
+		updateBobot: (id: string, payload: UpdateSesiBobotInput, role?: RolePengguna) =>
+			request(`/api/sesi/${id}/bobot`, sesiSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
 		finalize: (id: string, role?: RolePengguna) =>
 			request(`/api/sesi/${id}/finalisasi`, sesiSchema, { method: 'POST' }, role),
 		rekap: (id: string, role?: RolePengguna) => request(`/api/sesi/${id}/rekap`, sesiRekapResponseSchema, {}, role),
@@ -199,6 +203,7 @@ export const api = {
 	},
 	penilaian: {
 		context: (penugasanId: string, role?: RolePengguna) => request(`/api/penugasan/${penugasanId}/penilaian`, assessmentContextSchema, {}, role),
+		agregasi: (penugasanId: string, role?: RolePengguna) => request(`/api/penugasan/${penugasanId}/agregasi`, agregasiResponseSchema, {}, role),
 		save: (penugasanId: string, payload: SavePenilaian, role?: RolePengguna) =>
 			request(`/api/penugasan/${penugasanId}/penilaian`, assessmentContextSchema, { method: 'PUT', body: JSON.stringify(payload) }, role),
 		submit: (penugasanId: string, role?: RolePengguna) =>

@@ -37,9 +37,37 @@
 					</template>
 				</q-input>
 
-				<div class="row justify-end q-gutter-x-sm">
+				<div class="q-mt-md">
+					<div class="text-subtitle2 q-mb-xs">Bobot Dimensi Penilaian (%)</div>
+					<div class="text-caption text-grey-7 q-mb-sm">Set bobot per dimensi (total harus 100%).</div>
+					<div class="row q-col-gutter-sm">
+						<div class="col-6 col-sm-4">
+							<q-input v-model.number="bobot.bidang" type="number" label="Bidang (%)" outlined dense min="1" max="100" />
+						</div>
+						<div class="col-6 col-sm-4">
+							<q-input v-model.number="bobot.manajerial" type="number" label="Manajerial (%)" outlined dense min="1" max="100" />
+						</div>
+						<div class="col-6 col-sm-4">
+							<q-input v-model.number="bobot['360']" type="number" label="360° (%)" outlined dense min="1" max="100" />
+						</div>
+						<div class="col-6 col-sm-4">
+							<q-input v-model.number="bobot.diklat" type="number" label="Diklat (%)" outlined dense min="1" max="100" />
+						</div>
+						<div class="col-6 col-sm-4">
+							<q-input v-model.number="bobot.syarat" type="number" label="Syarat (%)" outlined dense min="1" max="100" />
+						</div>
+						<div class="col-6 col-sm-4">
+							<q-input v-model.number="bobot.potensi" type="number" label="Potensi (%)" outlined dense min="1" max="100" />
+						</div>
+					</div>
+					<div class="q-mt-xs text-caption" :class="totalBobot === 100 ? 'text-positive' : 'text-negative'">
+						Total Bobot: {{ totalBobot }}% {{ totalBobot !== 100 ? '(harus 100%)' : '✓' }}
+					</div>
+				</div>
+
+				<div class="row justify-end q-gutter-x-sm q-mt-md">
 					<q-btn flat label="Batal" to="/sesi" />
-					<q-btn color="primary" label="Buat Sesi" type="submit" :loading="submitting" unelevated />
+					<q-btn color="primary" label="Buat Sesi" type="submit" :loading="submitting" :disable="totalBobot !== 100" unelevated />
 				</div>
 			</q-form>
 		</q-card>
@@ -47,10 +75,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { api } from '@/api/client'
+import { DEFAULT_BOBOT_DIMENSI } from '@hcdp/domain'
 
 const router = useRouter()
 const $q = useQuasar()
@@ -59,6 +88,12 @@ const nama = ref('')
 const periode = ref('')
 const dateRange = ref<{ from: string; to: string } | string | null>(null)
 const submitting = ref(false)
+
+const bobot = reactive({ ...DEFAULT_BOBOT_DIMENSI })
+
+const totalBobot = computed(() => {
+	return (bobot.bidang || 0) + (bobot.manajerial || 0) + (bobot['360'] || 0) + (bobot.diklat || 0) + (bobot.syarat || 0) + (bobot.potensi || 0)
+})
 
 function onDateUpdate(val: { from: string; to: string } | string | null) {
 	if (val && typeof val === 'object' && val.from && val.to) {
@@ -71,13 +106,14 @@ function onDateUpdate(val: { from: string; to: string } | string | null) {
 }
 
 async function createSesi() {
-	if (!nama.value.trim() || !periode.value.trim()) return
+	if (!nama.value.trim() || !periode.value.trim() || totalBobot.value !== 100) return
 
 	submitting.value = true
 	try {
 		const created = await api.sesi.create({
 			nama: nama.value.trim(),
-			periode: periode.value.trim() || null
+			periode: periode.value.trim() || null,
+			bobotDimensi: { ...bobot }
 		})
 		$q.notify({ type: 'positive', message: 'Sesi penilaian berhasil dibuat' })
 		router.push(`/sesi/${created.id}`)

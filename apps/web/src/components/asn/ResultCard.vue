@@ -71,12 +71,14 @@
 				</q-card>
 			</div>
 
-			<!-- Predikat Akhir -->
+			<!-- Skor Agregasi -->
 			<div class="col-12 col-sm-6 col-md-2">
-				<q-card flat bordered class="bg-blue-1 text-center">
+				<q-card flat bordered class="bg-amber-1 text-center">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Predikat Akhir</div>
-						<div class="text-subtitle1 text-weight-bold text-grey-7">Menyusul</div>
+						<div class="text-caption text-grey-8">Skor Agregasi</div>
+						<div class="text-subtitle1 text-weight-bold text-amber-10">
+							{{ hasil.skor.final !== null && hasil.skor.final !== undefined ? hasil.skor.final : '-' }}
+						</div>
 					</q-card-section>
 				</q-card>
 			</div>

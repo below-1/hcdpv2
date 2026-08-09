@@ -29,7 +29,7 @@ export function usePenilaianForm() {
   const sesiId = computed(() => route.params.id as string)
   const penugasanId = computed(() => route.params.penugasanId as string)
 
-  const activeTab = ref<'bidang' | 'manajerial' | '360' | 'diklat' | 'syarat' | 'potensi'>('bidang')
+  const activeTab = ref<'bidang' | 'manajerial' | '360' | 'diklat' | 'syarat' | 'potensi' | 'agregasi'>('bidang')
 
   const loadingAssignments = ref(false)
   const loadingContext = ref(false)
