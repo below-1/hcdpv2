@@ -1,5 +1,6 @@
 <template>
 	<q-layout view="hHh LpR lff">
+		<q-loading-bar color="primary" size="3px" />
 		<q-header elevated class="text-white" style="background: var(--hcdp-card-muted)">
 			<q-toolbar>
 				<q-btn dense flat round icon="menu" aria-label="Menu" @click="drawer = !drawer" />
@@ -19,13 +20,13 @@
 				</q-btn>
 
 				<!-- Dev Account Switcher -->
-				<q-btn-dropdown id="dev-account-switcher" dense flat class="q-px-sm">
+				<q-btn-dropdown id="dev-account-switcher" dense flat class="q-px-sm" :loading="switcherLoading">
 					<template #label>
 						<div class="row items-center no-wrap q-gutter-x-xs">
 							<q-badge :color="roleBadgeColor(role)" size="sm" class="text-caption">
 								{{ roleLabel(role) }}
 							</q-badge>
-							<span class="text-weight-bold text-caption text-truncate" style="max-width: 140px;">
+							<span v-if="!switcherLoading" class="text-weight-bold text-caption text-truncate" style="max-width: 140px;">
 								{{ currentAccountLabel }}
 							</span>
 						</div>
@@ -65,34 +66,46 @@
 
 						<!-- Accounts List -->
 						<q-list style="max-height: 280px; overflow-y: auto;" separator dense>
-							<q-item
-								v-for="acc in filteredAccounts"
-								:key="acc.id"
-								clickable
-								v-close-popup
-								@click="selectAccount(acc)"
-								:active="acc.id === activeUserId || (!activeUserId && acc.role === role)"
-								active-class="bg-grey-9 text-primary"
-							>
-								<q-item-section avatar style="min-width: 36px;">
-									<q-icon :name="roleIcon(acc.role)" size="20px" :color="roleBadgeColor(acc.role)" />
-								</q-item-section>
-								<q-item-section>
-									<q-item-label class="text-weight-medium text-caption">{{ acc.nama }}</q-item-label>
-									<q-item-label caption class="text-grey-5" style="font-size: 11px;">
-										<span v-if="acc.nip">NIP: {{ acc.nip }} &bull; </span>
-										<span>{{ acc.jabatanNama || roleLabel(acc.role) }}</span>
-									</q-item-label>
-								</q-item-section>
-								<q-item-section side v-if="acc.id === activeUserId || (!activeUserId && acc.role === role)">
-									<q-icon name="check" color="primary" size="18px" />
-								</q-item-section>
-							</q-item>
-							<q-item v-if="filteredAccounts.length === 0">
-								<q-item-section class="text-center text-grey-5 text-caption q-pa-sm">
-									Akun tidak ditemukan
-								</q-item-section>
-							</q-item>
+							<template v-if="switcherLoading">
+								<q-item v-for="i in 5" :key="i">
+									<q-item-section avatar>
+										<q-skeleton type="circle" size="20px" />
+									</q-item-section>
+									<q-item-section>
+										<q-skeleton type="text" width="70%" />
+									</q-item-section>
+								</q-item>
+							</template>
+							<template v-else>
+								<q-item
+									v-for="acc in filteredAccounts"
+									:key="acc.id"
+									clickable
+									v-close-popup
+									@click="selectAccount(acc)"
+									:active="acc.id === activeUserId || (!activeUserId && acc.role === role)"
+									active-class="bg-grey-9 text-primary"
+								>
+									<q-item-section avatar style="min-width: 36px;">
+										<q-icon :name="roleIcon(acc.role)" size="20px" :color="roleBadgeColor(acc.role)" />
+									</q-item-section>
+									<q-item-section>
+										<q-item-label class="text-weight-medium text-caption">{{ acc.nama }}</q-item-label>
+										<q-item-label caption class="text-grey-5" style="font-size: 11px;">
+											<span v-if="acc.nip">NIP: {{ acc.nip }} &bull; </span>
+											<span>{{ acc.jabatanNama || roleLabel(acc.role) }}</span>
+										</q-item-label>
+									</q-item-section>
+									<q-item-section side v-if="acc.id === activeUserId || (!activeUserId && acc.role === role)">
+										<q-icon name="check" color="primary" size="18px" />
+									</q-item-section>
+								</q-item>
+								<q-item v-if="filteredAccounts.length === 0">
+									<q-item-section class="text-center text-grey-5 text-caption q-pa-sm">
+										Akun tidak ditemukan
+									</q-item-section>
+								</q-item>
+							</template>
 						</q-list>
 					</div>
 				</q-btn-dropdown>
@@ -120,7 +133,8 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { useQuasar } from 'quasar'
 import type { RolePengguna } from '@hcdp/domain'
 import type { SwitcherAccount } from '@hcdp/contract'
 import { useRoleStore } from '@/stores/role'
@@ -129,21 +143,34 @@ import { api } from '@/api/client'
 
 const drawer = ref(false)
 const route = useRoute()
+const router = useRouter()
+const $q = useQuasar()
 const roleStore = useRoleStore()
 const role = computed(() => roleStore.role)
 const activeUserId = computed(() => roleStore.userId)
 const health = ref<string | null>(null)
 
+const switcherLoading = ref(false)
 const switcherSearch = ref('')
 const activeTab = ref<'all' | 'admin' | 'penilai' | 'asn'>('all')
 const accounts = ref<SwitcherAccount[]>([])
 
+router.beforeEach(() => {
+	$q.loadingBar.start()
+})
+router.afterEach(() => {
+	$q.loadingBar.stop()
+})
+
 async function loadSwitcherAccounts() {
+	switcherLoading.value = true
 	try {
 		const res = await api.pengguna.switcher(role.value)
 		accounts.value = res.items
 	} catch {
 		// fallback
+	} finally {
+		switcherLoading.value = false
 	}
 }
 

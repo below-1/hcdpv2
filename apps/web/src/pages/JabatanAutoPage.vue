@@ -32,6 +32,7 @@
 						clearable
 						placeholder="Pilih Kelompok"
 						style="min-width: 200px;"
+						:disable="savingId !== null"
 						@update:model-value="(val) => updateKelompok(props.row.id, val)"
 					/>
 				</q-td>
@@ -39,7 +40,7 @@
 
 			<template v-slot:body-cell-actions="props">
 				<q-td :props="props" class="q-gutter-x-xs">
-					<q-btn color="positive" size="sm" label="Konfirmasi" icon="check" unelevated @click="confirmJabatan(props.row)" />
+					<q-btn color="positive" size="sm" label="Konfirmasi" icon="check" unelevated :loading="savingId === props.row.id" :disabled="savingId !== null" @click="confirmJabatan(props.row)" />
 				</q-td>
 			</template>
 		</q-table>
@@ -54,6 +55,7 @@ import type { JabatanDTO, KelompokJabatanDTO } from '@hcdp/contract'
 
 const $q = useQuasar()
 const loading = ref(false)
+const savingId = ref<string | null>(null)
 const autoList = ref<JabatanDTO[]>([])
 const kelompokOptions = ref<KelompokJabatanDTO[]>([])
 
@@ -81,21 +83,29 @@ async function fetchData() {
 }
 
 async function updateKelompok(id: string, kelompokId: string | null) {
+	if (savingId.value !== null) return
+	savingId.value = id
 	try {
 		await api.jabatan.update(id, { kelompokJabatanId: kelompokId })
 		$q.notify({ type: 'positive', message: 'Kelompok jabatan diperbarui' })
 	} catch (err) {
 		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal merubah kelompok' })
+	} finally {
+		savingId.value = null
 	}
 }
 
 async function confirmJabatan(row: JabatanDTO) {
+	if (savingId.value !== null) return
+	savingId.value = row.id
 	try {
 		await api.jabatan.update(row.id, { nama: row.nama })
 		$q.notify({ type: 'positive', message: `Jabatan "${row.nama}" telah dikonfirmasi` })
 		fetchData()
 	} catch (err) {
 		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal mengonfirmasi jabatan' })
+	} finally {
+		savingId.value = null
 	}
 }
 

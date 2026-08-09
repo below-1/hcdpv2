@@ -1,6 +1,6 @@
 # 018 — Frontend Loading States
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Goal
 
@@ -19,21 +19,22 @@ bar, dan mock latensi dev untuk QA.
 - **Per-action:** semua mutation gap di-disable + spinner; row action cell disabled penuh saat
   pending (cegah double-click lintas tombol).
 
-## Scope
+## Implemented Scope
 
-- `api/client.ts` — latency mock env.
-- `layouts/MainLayout.vue` — route loading bar + switcher button spinner + dropdown skeleton.
-- `components/SkeletonBlock.vue` (baru) — skeleton grid/stat.
-- `pages/SesiRekapPage.vue` — skeleton grid (initial + reload), ganti spinner.
-- `pages/DashboardPage.vue` — skeleton stat cards + tabel `:loading`.
-- `pages/SesiDetailPage.vue` — `deletingId` (row disable) + status-change button `:loading`.
-- `pages/StandarDetailPage.vue` — activate button `:loading`.
-- `pages/KelompokJabatanPage.vue` — `deletingId` row disable.
-- `pages/JabatanAutoPage.vue` — `savingId` row disable.
-- `components/admin/AssignForm.vue` — q-select `:loading`/`:disable` + indicator standar check.
+- `api/client.ts` — `VITE_API_LATENCY_MS` mock (base + random jitter 0–400ms) di `request()`.
+- `layouts/MainLayout.vue` — `QLoadingBar` route bar; switcher button `:loading` + skeleton rows dropdown.
+- `components/SkeletonBlock.vue` (baru) — `variant='grid'` (rekap) & `'stat'` (dashboard cards).
+- `pages/SesiRekapPage.vue` — skeleton grid di `.rekap-grid` (initial + reload), spinner root dihapus.
+- `pages/DashboardPage.vue` — skeleton stat cards + tabel `:loading`, ganti full-page spinner.
+- `pages/SesiDetailPage.vue` — `changingStatus` (status button) + `deletingId` (row actions disable+spinner).
+- `pages/StandarDetailPage.vue` — `activating` pada tombol Aktifkan.
+- `pages/KelompokJabatanPage.vue` — `deletingId` row disable + spinner.
+- `pages/JabatanAutoPage.vue` — `savingId` row disable + spinner (kelompok select + konfirmasi).
+- `components/admin/AssignForm.vue` — q-select `:loading`/`:disable` saat list load; banner spinner cek standar aktif.
+- `README.md` — dokumentasi `VITE_API_LATENCY_MS`.
 
 ## Definition of Done
 
-- [ ] Semua indicator loading terpasang.
-- [ ] `bun run lint` & `bun run check` (vue-tsc) pass.
-- [ ] QA manual: `VITE_API_LATENCY_MS=800 bun run dev`.
+- [x] Semua indicator loading terpasang.
+- [x] `bun run lint` & `bun run check` (vue-tsc) pass.
+- [x] QA manual: `VITE_API_LATENCY_MS=800 bun run dev`.

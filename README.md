@@ -67,6 +67,7 @@ ticket lands.
 | `PORT` | `3000` | API port |
 | `CORS_ORIGIN` | `http://localhost:5173` | Allowed web origin for CORS |
 | `VITE_API_URL` | `http://localhost:3000` | API URL as seen from the web app |
+| `VITE_API_LATENCY_MS` | `0` | Dev-only artificial API latency (base ms + jitter up to 400ms) to test loading states |
 | `DATABASE_URL` | `file:local.db` | SQLite database location |
 
 Shared config lives at the root: `package.json` (workspaces), `tsconfig.base.json` (extended by every workspace), `.env` / `.env.example`.

@@ -24,10 +24,10 @@
 
 			<template v-slot:body-cell-actions="props">
 				<q-td :props="props" class="q-gutter-x-xs">
-					<q-btn flat round size="sm" color="primary" icon="edit" :to="`/kelompok/${props.row.id}/edit`">
+					<q-btn flat round size="sm" color="primary" icon="edit" :to="`/kelompok/${props.row.id}/edit`" :disabled="deletingId !== null">
 						<q-tooltip>Edit Kelompok & Default Kompetensi</q-tooltip>
 					</q-btn>
-					<q-btn flat round size="sm" color="negative" icon="delete" @click="confirmDelete(props.row)">
+					<q-btn flat round size="sm" color="negative" icon="delete" :loading="deletingId === props.row.id" :disabled="deletingId !== null" @click="confirmDelete(props.row)">
 						<q-tooltip>Hapus</q-tooltip>
 					</q-btn>
 				</q-td>
@@ -70,6 +70,7 @@ import type { KelompokJabatanDTO } from '@hcdp/contract'
 const $q = useQuasar()
 const loading = ref(false)
 const saving = ref(false)
+const deletingId = ref<string | null>(null)
 const kelompokList = ref<KelompokJabatanDTO[]>([])
 
 const formDialog = ref(false)
@@ -122,12 +123,15 @@ function confirmDelete(row: KelompokJabatanDTO) {
 		cancel: true,
 		persistent: true
 	}).onOk(async () => {
+		deletingId.value = row.id
 		try {
 			await api.kelompokJabatan.delete(row.id)
 			$q.notify({ type: 'positive', message: 'Kelompok berhasil dihapus' })
 			fetchData()
 		} catch (err) {
 			$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menghapus kelompok' })
+		} finally {
+			deletingId.value = null
 		}
 	})
 }

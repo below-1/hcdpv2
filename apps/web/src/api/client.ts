@@ -49,6 +49,18 @@ import {
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 
+const API_LATENCY_MS = Number(import.meta.env.VITE_API_LATENCY_MS ?? 0)
+
+function sleep(ms: number): Promise<void> {
+	return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+async function applyLatencyMock(): Promise<void> {
+	if (API_LATENCY_MS > 0) {
+		await sleep(API_LATENCY_MS + Math.random() * 400)
+	}
+}
+
 export class ApiError extends Error {
 	constructor(
 		public code: string,
@@ -71,6 +83,7 @@ export class ContractError extends Error {
 }
 
 async function request<T>(path: string, schema: z.ZodType<T>, init: RequestInit = {}, role?: RolePengguna): Promise<T> {
+	await applyLatencyMock()
 	const headers = new Headers(init.headers)
 	const effectiveRole = role ?? (typeof localStorage !== 'undefined' ? localStorage.getItem('hcdp.dev-role') as RolePengguna : null) ?? 'admin'
 	headers.set('X-Dev-Role', effectiveRole)

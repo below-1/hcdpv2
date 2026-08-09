@@ -2,8 +2,14 @@
 	<q-page class="q-pa-md">
 		<div class="text-h5 q-mb-md">Dashboard</div>
 
-		<div v-if="loading" class="flex flex-center q-pa-xl">
-			<q-spinner color="primary" size="3em" />
+		<div v-if="loading" class="q-gutter-y-lg">
+			<SkeletonBlock variant="stat" :cols="4" />
+			<div class="text-h6 q-mb-sm">Sesi Terbaru</div>
+			<q-card flat bordered>
+				<div class="q-pa-md q-gutter-y-sm">
+					<q-skeleton v-for="i in 5" :key="i" type="rect" height="32px" />
+				</div>
+			</q-card>
 		</div>
 		<div v-else-if="error" class="text-negative q-pa-md text-center">
 			Gagal memuat dashboard. <q-btn flat color="primary" label="Coba Lagi" @click="fetchData" />
@@ -53,6 +59,7 @@
 				row-key="id"
 				flat
 				bordered
+				:loading="loading"
 				:pagination="{ rowsPerPage: 5 }"
 			>
 				<template v-slot:body-cell-status="props">
@@ -128,6 +135,7 @@ import { api } from '@/api/client'
 import { useRoleStore } from '@/stores/role'
 import { BOX_LABEL } from '@hcdp/domain'
 import type { DashboardResponse } from '@hcdp/contract'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
 
 const router = useRouter()
 const roleStore = useRoleStore()

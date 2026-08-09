@@ -25,7 +25,7 @@
 				</div>
 
 				<div class="row q-gutter-x-sm" v-if="!standar.aktif">
-					<q-btn color="positive" icon="check_circle" label="Aktifkan Standar" unelevated @click="confirmActivate" />
+					<q-btn color="positive" icon="check_circle" label="Aktifkan Standar" unelevated :loading="activating" @click="confirmActivate" />
 					<q-btn color="primary" icon="edit" label="Edit Standar" :to="`/standar/${standar.id}/edit`" outline />
 				</div>
 			</div>
@@ -176,8 +176,9 @@ import type { StandarDTO, StandarKompetensiDTO, JabatanDTO, KelompokJabatanDTO, 
 const route = useRoute()
 const $q = useQuasar()
 
-const loading = ref(true)
-const error = ref(false)
+	const loading = ref(true)
+	const error = ref(false)
+	const activating = ref(false)
 
 const standar = ref<StandarDTO | null>(null)
 const jabatan = ref<JabatanDTO | null>(null)
@@ -292,12 +293,15 @@ function confirmActivate() {
 		cancel: true,
 		persistent: true
 	}).onOk(async () => {
+		activating.value = true
 		try {
 			await api.standar.activate(standar.value!.id)
 			$q.notify({ type: 'positive', message: 'Standar berhasil diaktifkan' })
 			fetchData()
 		} catch (err) {
 			$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal mengaktifkan standar' })
+		} finally {
+			activating.value = false
 		}
 	})
 }

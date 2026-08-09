@@ -1,10 +1,6 @@
 <template>
 	<q-page class="q-pa-md rekap-page">
-		<div v-if="loading" class="flex flex-center q-pa-xl">
-			<q-spinner color="primary" size="3em" />
-		</div>
-
-		<div v-else-if="error" class="text-center text-negative q-pa-xl">
+		<div v-if="error" class="text-center text-negative q-pa-xl">
 			Terjadi kesalahan saat memuat rekap nilai.
 			<br />
 			<q-btn flat color="primary" label="Coba Lagi" @click="loadData" class="q-mt-sm" />
@@ -68,7 +64,9 @@
 					:class="$q.dark.isActive ? 'ag-theme-quartz-dark' : 'ag-theme-quartz'"
 					class="rekap-grid"
 				>
+					<SkeletonBlock v-if="loading" variant="grid" :rows="9" :head-cols="12" :row-cols="12" />
 					<ag-grid-vue
+						v-else
 						style="height: 100%; width: 100%;"
 						theme="legacy"
 						:column-defs="columnDefs"
@@ -100,6 +98,7 @@ import { api } from '../api/client'
 import { BOX_LABEL, JENIS_DIKLAT, ITEM_SYARAT, POTENSI_ITEM_KEYS } from '@hcdp/domain'
 import type { JenisDiklat, ItemSyarat } from '@hcdp/domain'
 import type { KompetensiDTO, SesiRekapResponse } from '@hcdp/contract'
+import SkeletonBlock from '../components/SkeletonBlock.vue'
 
 ModuleRegistry.registerModules([AllCommunityModule])
 

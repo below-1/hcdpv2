@@ -14,6 +14,8 @@
 					dense
 					emit-value
 					map-options
+					:loading="loadingOptions"
+					:disable="loadingOptions || submitting || checkingStandard"
 					@update:model-value="onAsnSelect"
 				>
 					<template v-slot:option="scope">
@@ -38,6 +40,8 @@
 					dense
 					emit-value
 					map-options
+					:loading="loadingOptions"
+					:disable="loadingOptions || submitting"
 				/>
 			</div>
 
@@ -55,8 +59,16 @@
 			</div>
 		</div>
 
+		<!-- Standar check indicator -->
+		<q-banner v-if="checkingStandard" class="bg-grey-2 text-grey-8 q-mt-md" rounded>
+			<template v-slot:avatar>
+				<q-spinner size="18px" color="primary" />
+			</template>
+			Memeriksa Standar Kompetensi aktif...
+		</q-banner>
+
 		<!-- Warning when ASN lacks active standard -->
-		<q-banner v-if="noStandardWarning" class="bg-warning text-dark q-mt-md" rounded>
+		<q-banner v-else-if="noStandardWarning" class="bg-warning text-dark q-mt-md" rounded>
 			<template v-slot:avatar>
 				<q-icon name="warning" color="dark" />
 			</template>
@@ -89,6 +101,8 @@ const emit = defineEmits<{
 
 const $q = useQuasar()
 const submitting = ref(false)
+const loadingOptions = ref(false)
+const checkingStandard = ref(false)
 const asnOptions = ref<AsnDTO[]>([])
 const penilaiOptions = ref<PenggunaDTO[]>([])
 
@@ -105,6 +119,7 @@ const canSubmit = computed(() => {
 })
 
 async function loadData() {
+	loadingOptions.value = true
 	try {
 		const [asnRes, penilaiRes] = await Promise.all([
 			api.asn.list({ pageSize: 100 }),
@@ -114,6 +129,8 @@ async function loadData() {
 		penilaiOptions.value = penilaiRes.items
 	} catch (e) {
 		console.error('Failed to load assign options', e)
+	} finally {
+		loadingOptions.value = false
 	}
 }
 
@@ -127,6 +144,7 @@ async function onAsnSelect(asnId: string) {
 		return
 	}
 
+	checkingStandard.value = true
 	try {
 		const res = await api.standar.list({ jabatanId: asn.jabatanId })
 		const hasActive = res.items.some(s => s.aktif)
@@ -135,6 +153,8 @@ async function onAsnSelect(asnId: string) {
 		}
 	} catch (e) {
 		console.error('Failed to check active standard', e)
+	} finally {
+		checkingStandard.value = false
 	}
 }
 

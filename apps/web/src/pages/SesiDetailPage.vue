@@ -32,6 +32,7 @@
 							icon="play_arrow"
 							label="Aktifkan Sesi"
 							unelevated
+							:loading="changingStatus"
 							@click="changeStatus('aktif')"
 						/>
 						<q-btn
@@ -40,6 +41,7 @@
 							icon="pause"
 							label="Kembalikan ke Draft"
 							outline
+							:loading="changingStatus"
 							@click="changeStatus('draft')"
 						/>
 						<q-btn
@@ -148,7 +150,8 @@
 											size="sm"
 											color="primary"
 											icon="edit"
-											:disabled="props.row.status === 'disubmit'"
+											:loading="deletingId === props.row.id"
+											:disabled="props.row.status === 'disubmit' || deletingId !== null"
 											@click="openChangePenilaiDialog(props.row)"
 										>
 											<q-tooltip v-if="props.row.status !== 'disubmit'">Ganti Penilai</q-tooltip>
@@ -160,7 +163,8 @@
 											size="sm"
 											color="negative"
 											icon="delete"
-											:disabled="props.row.status === 'disubmit'"
+											:loading="deletingId === props.row.id"
+											:disabled="props.row.status === 'disubmit' || deletingId !== null"
 											@click="confirmDeletePenugasan(props.row)"
 										>
 											<q-tooltip v-if="props.row.status !== 'disubmit'">Hapus Penugasan</q-tooltip>
@@ -260,9 +264,11 @@ const sesi = ref<SesiDTO | null>(null)
 const penugasanList = ref<PenugasanListItem[]>([])
 const tab = ref('penugasan')
 
-const changePenilaiDialog = ref(false)
-const selectedPenugasan = ref<PenugasanListItem | null>(null)
-const newPenilaiId = ref<string | null>(null)
+	const changePenilaiDialog = ref(false)
+	const selectedPenugasan = ref<PenugasanListItem | null>(null)
+	const newPenilaiId = ref<string | null>(null)
+	const changingStatus = ref(false)
+	const deletingId = ref<string | null>(null)
 const penilaiOptions = ref<PenggunaDTO[]>([])
 
 const penugasanColumns = [
@@ -310,13 +316,16 @@ async function fetchData() {
 }
 
 async function changeStatus(newStatus: 'draft' | 'aktif') {
-	if (!sesi.value) return
+	if (!sesi.value || changingStatus.value) return
+	changingStatus.value = true
 	try {
 		await api.sesi.update(sesi.value.id, { status: newStatus })
 		$q.notify({ type: 'positive', message: `Status sesi diubah menjadi ${newStatus}` })
 		fetchData()
 	} catch (err) {
 		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal mengubah status' })
+	} finally {
+		changingStatus.value = false
 	}
 }
 
@@ -339,12 +348,15 @@ function confirmDeletePenugasan(row: PenugasanListItem) {
 		cancel: true,
 		persistent: true
 	}).onOk(async () => {
+		deletingId.value = row.id
 		try {
 			await api.penugasan.delete(row.id)
 			$q.notify({ type: 'positive', message: 'Penugasan berhasil dihapus' })
 			fetchData()
 		} catch (err) {
 			$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menghapus penugasan' })
+		} finally {
+			deletingId.value = null
 		}
 	})
 }
