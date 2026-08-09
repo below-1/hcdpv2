@@ -124,8 +124,8 @@
           <q-tab name="agregasi" no-caps>
             <div class="row items-center q-gutter-x-xs">
               <span class="text-weight-bold">7. Agregasi</span>
-              <q-badge color="accent" text-color="white" dense class="text-weight-bold q-ml-xs">
-                {{ context?.agregasi?.final ?? 'Belum Complete' }}
+              <q-badge color="primary" text-color="dark" dense class="text-weight-bold q-ml-xs">
+                {{ context?.agregasi?.final !== null ? fmtMax3(context.agregasi?.final) : 'Belum Complete' }}
               </q-badge>
             </div>
           </q-tab>
@@ -262,11 +262,11 @@
                 <tbody>
                   <tr v-for="(dim, key) in context.agregasi.dimensi" :key="key">
                     <td class="text-left text-capitalize text-weight-bold">{{ key }}</td>
-                    <td class="text-right">{{ dim.totalNilai }}</td>
-                    <td class="text-right">{{ dim.achievableMax }}</td>
-                    <td class="text-right">{{ (dim.normalized * 100).toFixed(1) }}%</td>
-                    <td class="text-right">{{ dim.weight }}%</td>
-                    <td class="text-right text-weight-bold">{{ dim.weightedScore.toFixed(2) }}</td>
+                    <td class="text-right">{{ fmtMax3(dim.totalNilai) }}</td>
+                    <td class="text-right">{{ fmtMax3(dim.achievableMax) }}</td>
+                    <td class="text-right">{{ fmtMax3(dim.normalized * 100) }}%</td>
+                    <td class="text-right">{{ fmtMax3(dim.weight) }}%</td>
+                    <td class="text-right text-weight-bold">{{ fmtMax3(dim.weightedScore) }}</td>
                     <td class="text-center">
                       <q-chip size="xs" :color="dim.isComplete ? 'positive' : 'warning'" text-color="dark">
                         {{ dim.isComplete ? 'Selesai' : 'Belum' }}
@@ -315,6 +315,12 @@ import BoxChip from '../../components/BoxChip.vue'
 import { usePenilaianForm } from '../../composables/usePenilaianForm'
 
 const route = useRoute()
+
+function fmtMax3(n: number | null | undefined): string {
+  if (n === null || n === undefined || !Number.isFinite(n)) return '-'
+  return Number(n.toFixed(3)).toString()
+}
+
 
 const {
   sesiId,
