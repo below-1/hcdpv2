@@ -18,10 +18,24 @@
 
 				<q-input
 					v-model="periode"
-					label="Periode Sesi (mis. Semester 1 2026 / 2026-Q1)"
+					label="Periode Sesi *"
 					outlined
 					dense
-				/>
+					readonly
+					:rules="[val => !!val || 'Periode sesi wajib diisi']"
+				>
+					<template v-slot:append>
+						<q-icon name="event" class="cursor-pointer">
+							<q-popup-proxy cover transition-show="scale" transition-hide="scale">
+								<q-date v-model="dateRange" range mask="YYYY-MM-DD" @update:model-value="onDateUpdate">
+									<div class="row items-center justify-end">
+										<q-btn v-close-popup label="Tutup" color="primary" flat />
+									</div>
+								</q-date>
+							</q-popup-proxy>
+						</q-icon>
+					</template>
+				</q-input>
 
 				<div class="row justify-end q-gutter-x-sm">
 					<q-btn flat label="Batal" to="/sesi" />
@@ -43,10 +57,21 @@ const $q = useQuasar()
 
 const nama = ref('')
 const periode = ref('')
+const dateRange = ref<{ from: string; to: string } | string | null>(null)
 const submitting = ref(false)
 
+function onDateUpdate(val: any) {
+	if (val && typeof val === 'object' && val.from && val.to) {
+		periode.value = `${val.from} - ${val.to}`
+	} else if (typeof val === 'string') {
+		periode.value = `${val} - ${val}`
+	} else {
+		periode.value = ''
+	}
+}
+
 async function createSesi() {
-	if (!nama.value.trim()) return
+	if (!nama.value.trim() || !periode.value.trim()) return
 
 	submitting.value = true
 	try {
