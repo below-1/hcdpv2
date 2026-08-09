@@ -45,7 +45,8 @@ recursive by default, line numbers included. E.g. `rg "pattern" apps/api`.
 
 - Before starting work on a ticket, create a **new branch** for it (e.g. `feat/<ticket>` / `fix/<ticket>`).
 - After finishing a ticket, **update the ticket file**: mark status (`✅ Done`) and reflect what was implemented.
-- Generate a commit for the ticket's changes, then **merge back to main**.
+- Generate a commit for the ticket's changes on the feature branch.
+- **Do NOT merge back to main/master automatically**. Wait for explicit user instruction before merging back to main/master branch.
 
 ## Commit Rule
 
