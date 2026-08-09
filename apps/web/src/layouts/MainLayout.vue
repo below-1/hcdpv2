@@ -4,10 +4,12 @@
 			<q-toolbar>
 				<q-btn dense flat round icon="menu" aria-label="Menu" @click="drawer = !drawer" />
 				<q-toolbar-title class="text-weight-medium">
-					<router-link to="/dashboard" class="no-decoration row items-center no-wrap" style="width: max-content;">
-						<BrandLogo :size="26" />
-					</router-link>
-					<span class="q-ml-sm text-caption">— {{ route.meta.title ?? '' }}</span>
+					<div class="row items-center no-wrap" style="width: max-content;">
+						<router-link to="/dashboard" class="no-decoration flex items-center" style="width: max-content;">
+							<BrandLogo :size="26" />
+						</router-link>
+						<span class="q-ml-sm text-caption q-hide-below-sm">— {{ route.meta.title ?? '' }}</span>
+					</div>
 				</q-toolbar-title>
 
 				<q-btn v-if="health !== null" dense flat disable class="q-mr-sm">

@@ -36,10 +36,21 @@ withDefaults(
 <style lang="scss">
 .brand-logo {
 	display: inline-flex;
+	align-items: center;
 }
 
 .brand-logo--stacked {
 	width: max-content;
+}
+
+.brand-logo:not(.brand-logo--stacked) .brand-logo__text {
+	align-self: stretch;
+}
+
+.brand-logo__text {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 }
 
 .brand-logo__name {
