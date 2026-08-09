@@ -45,7 +45,8 @@ export const progresDimensiSchema = z.object({
 	manajerial: z.boolean(),
 	'360': z.boolean(),
 	diklat: z.boolean(),
-	syarat: z.boolean()
+	syarat: z.boolean(),
+	potensi: z.boolean()
 });
 export type ProgresDimensi = z.infer<typeof progresDimensiSchema>;
 

@@ -171,12 +171,13 @@ export function penilaianService(repos: Repositories) {
 	async function requiredMissing(penugasanId: string): Promise<string[]> {
 		const penugasan = await repos.penugasan.get(penugasanId);
 		const snapshot = await repos.standar.get(penugasan.standarSnapshotId);
-		const [rowsK, rowsD, rowsS, manajerial, tigaEnamNol] = await Promise.all([
+		const [rowsK, rowsD, rowsS, manajerial, tigaEnamNol, potensi] = await Promise.all([
 			repos.penilaian.listKompetensi(penugasanId),
 			repos.penilaian.listDiklat(penugasanId),
 			repos.penilaian.listSyarat(penugasanId),
 			repos.kompetensi.listByKategori('manajerial'),
-			repos.kompetensi.listByKategori('360')
+			repos.kompetensi.listByKategori('360'),
+			repos.penilaian.getPotensi(penugasanId)
 		]);
 		const missing: string[] = [];
 		for (const b of snapshot.bidangs) {
@@ -203,6 +204,9 @@ export function penilaianService(repos: Repositories) {
 			if (!isSyaratEmpty(s) && !rowsS.some((r) => r.item === s.item && r.skalaNilai !== null)) {
 				missing.push(`syarat:${s.item}`);
 			}
+		}
+		if (!potensi) {
+			missing.push('potensi');
 		}
 		return missing;
 	}

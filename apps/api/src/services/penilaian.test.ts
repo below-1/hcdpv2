@@ -217,6 +217,7 @@ describe('penilaian service', () => {
 		const { penugasanId: id, sesiId } = await freshPenugasan(repos);
 
 		await penilaian.saveDraft(id, fullSave());
+		await repos.penilaian.upsertPotensi(id, { KB: 80, KK: 80, MM: 80, PK: 80, POL: 80, TEG: 80, PD: 80, KD: 80, TAAT: 80, SE: 80, DTS: 80, MB: 80, ID: 80 });
 		const updated = await penilaian.submit(id);
 		expect(updated.status).toBe('disubmit');
 		expect((await sesi.get(sesiId)).status).toBe('menunggu_finalisasi');
@@ -229,6 +230,7 @@ describe('penilaian service', () => {
 		const { penugasanId: id } = await freshPenugasan(repos);
 
 		await penilaian.saveDraft(id, fullSave());
+		await repos.penilaian.upsertPotensi(id, { KB: 80, KK: 80, MM: 80, PK: 80, POL: 80, TEG: 80, PD: 80, KD: 80, TAAT: 80, SE: 80, DTS: 80, MB: 80, ID: 80 });
 		await penilaian.submit(id);
 		const reopened = await penugasan.reopen(id);
 		expect(reopened.status).toBe('belum');
@@ -272,6 +274,7 @@ describe('penilaian service', () => {
 		expect(earlyError).toBeDefined();
 
 		await penilaian.saveDraft(id, fullSave());
+		await repos.penilaian.upsertPotensi(id, { KB: 80, KK: 80, MM: 80, PK: 80, POL: 80, TEG: 80, PD: 80, KD: 80, TAAT: 80, SE: 80, DTS: 80, MB: 80, ID: 80 });
 		await penilaian.submit(id);
 		expect((await sesi.get(sesiId)).status).toBe('menunggu_finalisasi');
 

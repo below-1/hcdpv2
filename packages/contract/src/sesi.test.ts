@@ -44,7 +44,7 @@ describe('sesi schemas', () => {
 					inputLocked: false,
 					asn: { id: 'a1', nip: '198001012006041001', nama: 'Budi', jabatanId: 'j1', jabatanNama: 'Analis' },
 					penilai: { id: 'u1', nama: 'Siti', role: 'penilai' },
-					progres: { bidang: false, manajerial: false, '360': false, diklat: false, syarat: false }
+					progres: { bidang: false, manajerial: false, '360': false, diklat: false, syarat: false, potensi: false }
 				}
 			]
 		};

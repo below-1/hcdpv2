@@ -78,10 +78,10 @@ Semua status di bawah `[USULAN]` kecuali dinyatakan lain.
 
 Model penilaian dibangun di atas dua konsep domain:
 
-- **Dimensi Penilaian** — salah satu dari **5 kelompok** yang menghasilkan skor tersendiri:
-  `Bidang`, `Manajerial`, `360`, `Diklat Kompetensi`, `Syarat Jabatan`.
+- **Dimensi Penilaian** — salah satu dari **6 kelompok** yang menghasilkan skor tersendiri:
+  `Bidang`, `Manajerial`, `360`, `Diklat Kompetensi`, `Syarat Jabatan`, `Potensi`.
 - **Item Penilaian** — butir yang dinilai di dalam sebuah dimensi (8 kompetensi per dimensi
-  Bidang/Manajerial/360; 3 jenis utk Diklat; 5 item utk Syarat).
+  Bidang/Manajerial/360; 3 jenis utk Diklat; 5 item utk Syarat; 13 item integer 0–100 utk Potensi).
 
 Alur umum (pola dua langkah, §4.12.3): **item → label → konversi label → nilai → jumlah per
 dimensi → skor dimensi** → agregasi antar-dimensi → **predikat akhir** (formula `[TBD]`).
@@ -393,6 +393,13 @@ Contoh (Diklat): `teknis Sesuai 4 + manajerial Relevan 3 + fungsional empty (sta
 - `something wrong` → **nilai terendah** (5/10); standard **kosong** → juga **nilai terendah** (bukan 0).
 
 Contoh (Syarat): `pengalaman Sesuai 25 + pangkat Sesuai 20 + pendidikan Lebih Tinggi 20 + bidang Sesuai 25 + predikat Diatas 30` = skor dimensi **120**.
+
+**Potensi Dimensi**:
+- 13 item integer (range 0–100): `KB`, `KK`, `MM`, `PK`, `POL`, `TEG`, `PD`, `KD`, `TAAT`, `SE`, `DTS`, `MB`, `ID`.
+- Tanpa standar baseline; skor dimensi = **rata-rata langsung** seluruh 13 item (skala 0–100).
+- Input manual oleh penilai pada penugasan, atau impor batch CSV oleh Admin.
+
+Contoh (Potensi): 13 item bernilai 80 → skor dimensi **80.0**.
 
 Formula gabungan antar-dimensi → **predikat akhir** `[TBD]`.
 

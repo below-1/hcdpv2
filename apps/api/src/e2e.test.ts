@@ -141,6 +141,15 @@ describe('Admin End-to-End Flow (006b-5)', () => {
 		});
 		expect(savePenilaianRes.status).toBe(200);
 
+		const savePotensiRes = await app.request(`/api/penugasan/${penugasanItem.id}/potensi`, {
+			method: 'PUT',
+			headers: { 'Content-Type': 'application/json', 'X-Dev-Role': 'penilai' },
+			body: JSON.stringify({
+				items: { KB: 80, KK: 80, MM: 80, PK: 80, POL: 80, TEG: 80, PD: 80, KD: 80, TAAT: 80, SE: 80, DTS: 80, MB: 80, ID: 80 }
+			})
+		});
+		expect(savePotensiRes.status).toBe(200);
+
 		const submitPenilaianRes = await app.request(`/api/penugasan/${penugasanItem.id}/submit`, {
 			method: 'POST',
 			headers: { 'X-Dev-Role': 'penilai' }

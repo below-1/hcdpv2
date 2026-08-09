@@ -56,7 +56,7 @@
                     {{ isReopened(item) ? 'Dibuka Kembali' : 'Belum Dinilai' }}
                   </q-badge>
                   <div class="text-caption text-grey-5" style="font-size: 0.75rem;">
-                    {{ countProgres(item.progres) }}/5 Dimensi
+                    {{ countProgres(item.progres) }}/6 Dimensi
                   </div>
                 </div>
                 <q-btn
@@ -130,7 +130,7 @@ const assessable = computed(() => penugasanList.value.filter((p) => p.status !==
 const submitted = computed(() => penugasanList.value.filter((p) => p.status === 'disubmit'))
 
 function countProgres(p: ProgresDimensi): number {
-  return [p.bidang, p.manajerial, p['360'], p.diklat, p.syarat].filter(Boolean).length
+  return [p.bidang, p.manajerial, p['360'], p.diklat, p.syarat, p.potensi].filter(Boolean).length
 }
 
 function isReopened(item: PenugasanListItem): boolean {

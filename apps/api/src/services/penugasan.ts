@@ -6,19 +6,21 @@ import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';
 
 async function progresFor(repos: Repositories, p: Penugasan): Promise<PenugasanListItem['progres']> {
 	const snapshot = await repos.standar.get(p.standarSnapshotId);
-	const [rowsK, rowsD, rowsS, manajerial, tigaEnamNol] = await Promise.all([
+	const [rowsK, rowsD, rowsS, manajerial, tigaEnamNol, potensi] = await Promise.all([
 		repos.penilaian.listKompetensi(p.id),
 		repos.penilaian.listDiklat(p.id),
 		repos.penilaian.listSyarat(p.id),
 		repos.kompetensi.listByKategori('manajerial'),
-		repos.kompetensi.listByKategori('360')
+		repos.kompetensi.listByKategori('360'),
+		repos.penilaian.getPotensi(p.id)
 	]);
 	return {
 		bidang: snapshot.bidangs.every((b) => rowsK.some((r) => r.kategori === 'bidang' && r.kompetensiId === b.kompetensiId && r.label !== null)),
 		manajerial: manajerial.every((m) => rowsK.some((r) => r.kategori === 'manajerial' && r.kompetensiId === m.id && r.label !== null)),
 		'360': tigaEnamNol.every((t) => rowsK.some((r) => r.kategori === '360' && r.kompetensiId === t.id && r.label !== null)),
 		diklat: snapshot.diklats.filter((d) => !isDiklatEmpty(d)).every((d) => rowsD.some((r) => r.jenis === d.jenis && r.skalaNilai !== null)),
-		syarat: snapshot.syarats.filter((s) => !isSyaratEmpty(s)).every((s) => rowsS.some((r) => r.item === s.item && r.skalaNilai !== null))
+		syarat: snapshot.syarats.filter((s) => !isSyaratEmpty(s)).every((s) => rowsS.some((r) => r.item === s.item && r.skalaNilai !== null)),
+		potensi: potensi !== null
 	};
 }
 
