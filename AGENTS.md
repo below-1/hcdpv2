@@ -36,6 +36,11 @@ writing any UI styles. Web stack is **Vue 3 + Quasar 2** (no Tailwind/React).
 
 Prefer semantic colors over raw ramps unless a specific shade is intentional.
 
+## Search
+
+Use `rg` (ripgrep) for any text/code search — never `grep`. Faster, respects `.gitignore`,
+recursive by default, line numbers included. E.g. `rg "pattern" apps/api`.
+
 ## Ticket workflow
 
 - Before starting work on a ticket, create a **new branch** for it (e.g. `feat/<ticket>` / `fix/<ticket>`).

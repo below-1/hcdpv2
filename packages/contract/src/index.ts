@@ -12,4 +12,5 @@ export * from './sesi';
 export * from './penilaian';
 export * from './rekap';
 export * from './dashboard';
+export * from './agregasi';
 

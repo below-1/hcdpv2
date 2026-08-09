@@ -137,6 +137,8 @@ export const savePenilaianSchema = z.object({
 });
 export type SavePenilaian = z.infer<typeof savePenilaianSchema>;
 
+import { agregasiResponseSchema } from './agregasi';
+
 export const assessmentContextSchema = z.object({
 	penugasanId: z.string(),
 	inputLocked: z.boolean(),
@@ -155,7 +157,8 @@ export const assessmentContextSchema = z.object({
 		diklat: hasilDimensiSchema.optional(),
 		syarat: hasilDimensiSchema.optional(),
 		potensi: hasilDimensiSchema.optional()
-	}).optional()
+	}).optional(),
+	agregasi: agregasiResponseSchema.optional()
 });
 export type AssessmentContext = z.infer<typeof assessmentContextSchema>;
 
@@ -208,7 +211,8 @@ export const skorDimensiSchema = z.object({
 	'360': z.number().nullable(),
 	diklat: z.number().nullable(),
 	syarat: z.number().nullable(),
-	potensi: z.number().nullable()
+	potensi: z.number().nullable(),
+	final: z.number().nullable().optional()
 });
 export type SkorDimensi = z.infer<typeof skorDimensiSchema>;
 

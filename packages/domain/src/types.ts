@@ -153,6 +153,46 @@ export interface ImportBatch {
 	status: StatusImportBatch;
 }
 
+export interface BobotDimensi {
+	bidang: number;
+	manajerial: number;
+	'360': number;
+	diklat: number;
+	syarat: number;
+	potensi: number;
+}
+
+export const DEFAULT_BOBOT_DIMENSI: BobotDimensi = {
+	bidang: 20,
+	manajerial: 20,
+	'360': 20,
+	diklat: 15,
+	syarat: 15,
+	potensi: 10
+};
+
+export interface HasilDimensiAgregasi {
+	achievableMax: number;
+	totalNilai: number;
+	normalized: number;
+	weight: number;
+	weightedScore: number;
+	isComplete: boolean;
+}
+
+export interface HasilAgregasi {
+	final: number | null;
+	bobot: BobotDimensi;
+	dimensi: {
+		bidang: HasilDimensiAgregasi;
+		manajerial: HasilDimensiAgregasi;
+		'360': HasilDimensiAgregasi;
+		diklat: HasilDimensiAgregasi;
+		syarat: HasilDimensiAgregasi;
+		potensi: HasilDimensiAgregasi;
+	};
+}
+
 export interface Sesi {
 	id: string;
 	nama: string;
@@ -160,6 +200,7 @@ export interface Sesi {
 	status: StatusSesi;
 	createdAt: string;
 	finalizedAt: string | null;
+	bobotDimensi?: BobotDimensi;
 }
 
 export interface AsnSnapshot {

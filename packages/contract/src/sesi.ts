@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { STATUS_SESI } from '@hcdp/domain';
 import { penugasanListItemSchema } from './penugasan';
+import { bobotDimensiSchema } from './agregasi';
 
 export const sesiSchema = z.object({
 	id: z.string(),
@@ -8,7 +9,8 @@ export const sesiSchema = z.object({
 	periode: z.string().nullable(),
 	status: z.enum(STATUS_SESI),
 	createdAt: z.string(),
-	finalizedAt: z.string().nullable()
+	finalizedAt: z.string().nullable(),
+	bobotDimensi: bobotDimensiSchema.optional()
 });
 export type SesiDTO = z.infer<typeof sesiSchema>;
 
@@ -20,7 +22,8 @@ export type SesiListResponse = z.infer<typeof sesiListResponseSchema>;
 
 export const sesiCreateSchema = z.object({
 	nama: z.string().min(1),
-	periode: z.string().nullable().optional()
+	periode: z.string().nullable().optional(),
+	bobotDimensi: bobotDimensiSchema.optional()
 });
 export type SesiCreate = z.infer<typeof sesiCreateSchema>;
 
