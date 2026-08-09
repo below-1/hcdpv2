@@ -9,7 +9,6 @@
 	--hcdp-separator: #{$separator};
 	--hcdp-muted-foreground: #{$muted-foreground};
 	--hcdp-subtle-foreground: #{$subtle-foreground};
-	--hcdp-header: #{$gold-100};
 
 	// Box categorization ramp (gold intensity 1..9)
 	--hcdp-box-1: #{$gold-100};
@@ -63,9 +62,10 @@
 }
 
 // ── App header ──────────────────────────────────────────────
-// Opaque, distinct surface so page content can't show through.
+// Brand/accent-tinted surface (follows accent theme via --q-primary),
+// opaque so page content can't show through.
 .q-layout__section--marginal.q-header {
-	background-color: var(--hcdp-header);
+	background-color: color-mix(in oklch, var(--q-primary) 12%, var(--hcdp-background));
 	border-bottom: 1px solid var(--hcdp-separator);
 }
 
