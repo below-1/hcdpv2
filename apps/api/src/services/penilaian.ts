@@ -20,8 +20,8 @@ import {
 import type { KategoriKompetensi, LabelBidang, LabelKompetensi, LabelManajerial, LevelBidang, SkalaSyarat, Standar } from '@hcdp/domain';
 import type { AssessmentContext, HasilSesi, SaveDiklat, SaveKompetensi, SavePenilaian, SaveSyarat } from '@hcdp/contract';
 import type { AsnSnapshot, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat, Penugasan } from '@hcdp/domain';
-import type { Repositories } from '../domain/ports';
-import { validation } from '../domain/errors';
+import type { Repositories } from '../boundary/ports';
+import { validation } from '../boundary/errors';
 import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';
 import { sesiService } from './sesi';
 

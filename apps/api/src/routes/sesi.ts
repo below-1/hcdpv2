@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { penugasanCreateSchema, sesiCreateSchema, sesiDetailResponseSchema, sesiListResponseSchema, sesiRekapResponseSchema, sesiSchema, sesiUpdateSchema } from '@hcdp/contract';
 import type { AppEnv } from '../context';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import { requireRole } from '../auth/rbac';
 import { sesiService } from '../services/sesi';
 import { penugasanService } from '../services/penugasan';

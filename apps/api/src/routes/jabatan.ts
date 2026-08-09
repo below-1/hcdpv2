@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { jabatanAutoResponseSchema, jabatanCreateSchema, jabatanListResponseSchema, jabatanSchema, jabatanUpdateSchema } from '@hcdp/contract';
 import type { AppEnv } from '../context';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import { requireRole } from '../auth/rbac';
 import { jabatanService } from '../services/jabatan';
 

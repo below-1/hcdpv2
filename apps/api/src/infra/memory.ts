@@ -17,7 +17,7 @@ import type {
 } from '@hcdp/domain';
 import type { KategoriKompetensi, PotensiItemKey, RolePengguna } from '@hcdp/domain';
 import { scorePotensi } from '@hcdp/domain';
-import { notFound } from '../domain/errors';
+import { notFound } from '../boundary/errors';
 import type {
 	ASNRepo,
 	ImportBatchRepo,
@@ -30,7 +30,7 @@ import type {
 	Repositories,
 	SesiRepo,
 	StandarRepo
-} from '../domain/ports';
+} from '../boundary/ports';
 
 export class MemoryDb {
 	kompetensi = new Map<string, Kompetensi>();

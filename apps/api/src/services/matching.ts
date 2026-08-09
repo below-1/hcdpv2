@@ -1,5 +1,5 @@
 import type { Jabatan } from '@hcdp/domain';
-import type { JabatanRepo } from '../domain/ports';
+import type { JabatanRepo } from '../boundary/ports';
 
 export function normalize(nama: string): string {
 	return nama.trim().toLowerCase().replace(/\s+/g, ' ');

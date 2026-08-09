@@ -1,6 +1,6 @@
 import type { Sesi } from '@hcdp/domain';
-import type { Repositories } from '../domain/ports';
-import { validation } from '../domain/errors';
+import type { Repositories } from '../boundary/ports';
+import { validation } from '../boundary/errors';
 
 export function sesiService(repos: Repositories) {
 	return {
