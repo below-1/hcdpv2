@@ -5,11 +5,15 @@
         <!-- 1. Title & Standard / ASN Snapshot -->
         <div class="col-12 col-md-5">
           <div class="text-subtitle1 text-weight-bold">{{ title }}</div>
-          <div class="row items-center q-gutter-x-xs q-mt-xs wrap">
-            <q-chip v-if="standardText" size="sm" dense color="stone" text-color="white" class="q-ma-none">
-              Standar: {{ standardText }}
-            </q-chip>
-            <span v-if="subtitle" class="text-caption text-grey-5 q-ml-xs">{{ subtitle }}</span>
+          <div class="column q-gutter-y-xs q-mt-xs">
+            <div v-if="standardText" class="row items-center q-gutter-x-xs">
+              <q-chip size="sm" color="stone" text-color="white" class="q-ma-none text-weight-bold">
+                Standar: {{ standardText }}
+              </q-chip>
+            </div>
+            <div v-if="subtitle" class="row items-center q-gutter-x-xs">
+              <span class="text-body2 text-weight-bold text-primary">{{ subtitle }}</span>
+            </div>
           </div>
         </div>
 
