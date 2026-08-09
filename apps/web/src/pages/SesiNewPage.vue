@@ -60,7 +60,7 @@ const periode = ref('')
 const dateRange = ref<{ from: string; to: string } | string | null>(null)
 const submitting = ref(false)
 
-function onDateUpdate(val: any) {
+function onDateUpdate(val: { from: string; to: string } | string | null) {
 	if (val && typeof val === 'object' && val.from && val.to) {
 		periode.value = `${val.from} - ${val.to}`
 	} else if (typeof val === 'string') {
@@ -81,8 +81,8 @@ async function createSesi() {
 		})
 		$q.notify({ type: 'positive', message: 'Sesi penilaian berhasil dibuat' })
 		router.push(`/sesi/${created.id}`)
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal membuat sesi' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal membuat sesi' })
 	} finally {
 		submitting.value = false
 	}

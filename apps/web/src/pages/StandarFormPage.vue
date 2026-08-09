@@ -218,8 +218,8 @@ async function saveDraft() {
 		if (!isEdit.value) {
 			router.replace(`/standar/${targetId}/edit`)
 		}
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal menyimpan draft' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menyimpan draft' })
 	} finally {
 		saving.value = false
 	}
@@ -244,8 +244,8 @@ async function saveAndActivate() {
 			await api.standar.activate(targetId)
 			$q.notify({ type: 'positive', message: 'Standar berhasil disimpan dan diaktifkan' })
 			router.push(`/standar/${targetId}`)
-		} catch (err: any) {
-			$q.notify({ type: 'negative', message: err.message || 'Gagal mengaktifkan standar' })
+		} catch (err) {
+			$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal mengaktifkan standar' })
 		} finally {
 			saving.value = false
 		}

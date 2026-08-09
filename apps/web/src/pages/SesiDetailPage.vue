@@ -315,8 +315,8 @@ async function changeStatus(newStatus: 'draft' | 'aktif') {
 		await api.sesi.update(sesi.value.id, { status: newStatus })
 		$q.notify({ type: 'positive', message: `Status sesi diubah menjadi ${newStatus}` })
 		fetchData()
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal mengubah status' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal mengubah status' })
 	}
 }
 
@@ -343,8 +343,8 @@ function confirmDeletePenugasan(row: PenugasanListItem) {
 			await api.penugasan.delete(row.id)
 			$q.notify({ type: 'positive', message: 'Penugasan berhasil dihapus' })
 			fetchData()
-		} catch (err: any) {
-			$q.notify({ type: 'negative', message: err.message || 'Gagal menghapus penugasan' })
+		} catch (err) {
+			$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menghapus penugasan' })
 		}
 	})
 }
@@ -364,8 +364,8 @@ async function doImportPotensi() {
 		importResult.value = res
 		$q.notify({ type: 'positive', message: `Berhasil mengimpor ${res.importedCount} data potensi` })
 		fetchData()
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal mengimpor file CSV' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal mengimpor file CSV' })
 	} finally {
 		importingPotensi.value = false
 	}

@@ -152,8 +152,8 @@ async function assign() {
 		selectedPenilaiId.value = null
 		noStandardWarning.value = false
 		emit('assigned')
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal menambahkan penugasan' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menambahkan penugasan' })
 	} finally {
 		submitting.value = false
 	}

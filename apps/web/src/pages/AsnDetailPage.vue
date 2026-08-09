@@ -95,7 +95,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { api, ApiError } from '@/api/client'
-import type { AsnDetailResponse, JabatanDTO } from '@hcdp/contract'
+import type { AsnDetailResponse, AsnJabatanHistoryDTO, JabatanDTO } from '@hcdp/contract'
 import ResultCard from '@/components/asn/ResultCard.vue'
 
 const route = useRoute()
@@ -107,7 +107,7 @@ const tab = ref('profil')
 const jabatans = ref<JabatanDTO[]>([])
 
 const riwayatColumns = [
-	{ name: 'jabatan', label: 'Jabatan', field: (row: any) => getJabatanName(row.jabatanId) || row.jabatanId, align: 'left' as const },
+	{ name: 'jabatan', label: 'Jabatan', field: (row: AsnJabatanHistoryDTO) => getJabatanName(row.jabatanId) || row.jabatanId, align: 'left' as const },
 	{ name: 'tglBerlaku', label: 'Tanggal Berlaku', field: 'tglBerlaku', align: 'left' as const }
 ]
 

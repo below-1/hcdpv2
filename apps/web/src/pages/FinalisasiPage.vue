@@ -103,8 +103,8 @@ function confirmFinalize() {
 			await api.sesi.finalize(sesi.value!.id)
 			$q.notify({ type: 'positive', message: 'Sesi berhasil difinalisasi' })
 			router.push(`/sesi/${sesi.value!.id}`)
-		} catch (err: any) {
-			$q.notify({ type: 'negative', message: err.message || 'Gagal memfinalisasi sesi' })
+		} catch (err) {
+			$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal memfinalisasi sesi' })
 		} finally {
 			finalizing.value = false
 		}

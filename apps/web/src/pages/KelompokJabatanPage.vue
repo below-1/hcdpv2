@@ -141,8 +141,8 @@ async function saveKelompok() {
 		}
 		formDialog.value = false
 		fetchData()
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal menyimpan kelompok' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menyimpan kelompok' })
 	} finally {
 		saving.value = false
 	}
@@ -159,8 +159,8 @@ function confirmDelete(row: KelompokJabatanDTO) {
 			await api.kelompokJabatan.delete(row.id)
 			$q.notify({ type: 'positive', message: 'Kelompok berhasil dihapus' })
 			fetchData()
-		} catch (err: any) {
-			$q.notify({ type: 'negative', message: err.message || 'Gagal menghapus kelompok' })
+		} catch (err) {
+			$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menghapus kelompok' })
 		}
 	})
 }

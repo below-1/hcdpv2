@@ -171,7 +171,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { api } from '@/api/client'
-import type { StandarDTO, JabatanDTO, KelompokJabatanDTO, KompetensiDTO } from '@hcdp/contract'
+import type { StandarDTO, StandarKompetensiDTO, JabatanDTO, KelompokJabatanDTO, KompetensiDTO } from '@hcdp/contract'
 
 const route = useRoute()
 const $q = useQuasar()
@@ -187,7 +187,7 @@ const masterKompetensi = ref<KompetensiDTO[]>([])
 const jabatanNama = computed(() => jabatan.value?.nama || 'Jabatan')
 
 const bidangColumns = [
-	{ name: 'nama', label: 'Kompetensi', field: (row: any) => getKompetensiNama(row.kompetensiId), align: 'left' as const },
+	{ name: 'nama', label: 'Kompetensi', field: (row: StandarKompetensiDTO) => getKompetensiNama(row.kompetensiId), align: 'left' as const },
 	{ name: 'level', label: 'Level Wajib', field: 'levelWajib', align: 'left' as const }
 ]
 
@@ -204,7 +204,7 @@ const syaratColumns = [
 ]
 
 const manajerialColumns = [
-	{ name: 'nama', label: 'Kompetensi', field: (row: any) => getKompetensiNama(row.kompetensiId), align: 'left' as const },
+	{ name: 'nama', label: 'Kompetensi', field: (row: { kompetensiId: string; kategori: string; nilaiStandard: number; isOverride: boolean }) => getKompetensiNama(row.kompetensiId), align: 'left' as const },
 	{ name: 'kategori', label: 'Kategori', field: 'kategori', align: 'left' as const },
 	{ name: 'nilaiStandard', label: 'Nilai Standar', field: 'nilaiStandard', align: 'left' as const },
 	{ name: 'source', label: 'Sumber', field: 'source', align: 'center' as const }
@@ -296,8 +296,8 @@ function confirmActivate() {
 			await api.standar.activate(standar.value!.id)
 			$q.notify({ type: 'positive', message: 'Standar berhasil diaktifkan' })
 			fetchData()
-		} catch (err: any) {
-			$q.notify({ type: 'negative', message: err.message || 'Gagal mengaktifkan standar' })
+		} catch (err) {
+			$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal mengaktifkan standar' })
 		}
 	})
 }

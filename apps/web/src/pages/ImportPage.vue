@@ -36,10 +36,10 @@ async function onFileSelect(file: File) {
 	loading.value = true
 	try {
 		result.value = await api.asn.import(file)
-	} catch (err: any) {
+	} catch (err) {
 		$q.notify({
 			type: 'negative',
-			message: err.message || 'Gagal mengimpor file'
+			message: err instanceof Error ? err.message : 'Gagal mengimpor file'
 		})
 	} finally {
 		loading.value = false

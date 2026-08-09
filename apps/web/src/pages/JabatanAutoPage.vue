@@ -84,8 +84,8 @@ async function updateKelompok(id: string, kelompokId: string | null) {
 	try {
 		await api.jabatan.update(id, { kelompokJabatanId: kelompokId })
 		$q.notify({ type: 'positive', message: 'Kelompok jabatan diperbarui' })
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal merubah kelompok' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal merubah kelompok' })
 	}
 }
 
@@ -94,8 +94,8 @@ async function confirmJabatan(row: JabatanDTO) {
 		await api.jabatan.update(row.id, { nama: row.nama })
 		$q.notify({ type: 'positive', message: `Jabatan "${row.nama}" telah dikonfirmasi` })
 		fetchData()
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal mengonfirmasi jabatan' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal mengonfirmasi jabatan' })
 	}
 }
 

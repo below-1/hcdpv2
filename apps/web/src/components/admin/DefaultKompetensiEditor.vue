@@ -124,8 +124,8 @@ async function save() {
 		$q.notify({ type: 'positive', message: 'Default kompetensi berhasil disimpan' })
 		emit('saved')
 		emit('update:modelValue', false)
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal menyimpan default' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menyimpan default' })
 	} finally {
 		saving.value = false
 	}

@@ -29,12 +29,6 @@ export default [
 		}
 	},
 	{
-		files: ['**/*.vue'],
-		rules: {
-			'@typescript-eslint/no-explicit-any': 'warn'
-		}
-	},
-	{
 		files: ['packages/domain/**'],
 		rules: {
 			'no-restricted-imports': ['error', { patterns: ['zod', '@hcdp/contract', 'hono', 'vue', 'quasar', 'node:*', '@hcdp/api', '@hcdp/web'] }]

@@ -56,7 +56,7 @@ const jabatanOptions = ref<JabatanDTO[]>([])
 
 const searchQuery = ref('')
 const selectedJabatan = ref<string | null>(null)
-let searchTimeout: any = null
+let searchTimeout: ReturnType<typeof setTimeout> | null = null
 
 const pagination = ref({
 	page: 1,
@@ -86,7 +86,7 @@ async function loadJabatan() {
 async function fetchData() {
 	loading.value = true
 	try {
-		const params: any = {
+		const params: { q?: string; jabatanId?: string; page?: number; pageSize?: number } = {
 			page: pagination.value.page,
 			pageSize: pagination.value.rowsPerPage
 		}
@@ -111,7 +111,7 @@ function onSearch() {
 	}, 300)
 }
 
-function onRequest(props: any) {
+function onRequest(props: { pagination: { page: number; rowsPerPage: number } }) {
 	const { page, rowsPerPage } = props.pagination
 	pagination.value.page = page
 	pagination.value.rowsPerPage = rowsPerPage

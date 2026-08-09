@@ -165,8 +165,8 @@ async function loadData() {
     const res = await api.sesi.detail(sesiId.value, 'penilai')
     sesi.value = res.sesi
     penugasanList.value = res.penugasan
-  } catch (err: any) {
-    error.value = err?.message || 'Gagal memuat daftar penugasan'
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : 'Gagal memuat daftar penugasan'
   } finally {
     loading.value = false
   }

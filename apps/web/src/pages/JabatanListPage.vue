@@ -212,8 +212,8 @@ async function saveJabatan() {
 		}
 		formDialog.value = false
 		fetchData()
-	} catch (err: any) {
-		$q.notify({ type: 'negative', message: err.message || 'Gagal menyimpan jabatan' })
+	} catch (err) {
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menyimpan jabatan' })
 	} finally {
 		saving.value = false
 	}

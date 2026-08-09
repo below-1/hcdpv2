@@ -1,6 +1,6 @@
 # 010e — Flip `.vue` `no-explicit-any` to Error
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Initial state
 
@@ -27,10 +27,10 @@ Remove every remaining `any` in `apps/web/src` and make the rule `error` for `.v
 
 ## Definition of done
 
-- [ ] `rg "\bany\b" apps/web/src` → no matches.
-- [ ] `eslint.config.js`: `no-explicit-any` is `error` for `.vue` (and `.ts`).
-- [ ] `bun run lint` → 0 errors, 0 warnings.
-- [ ] `bun run check` (vue-tsc) passes; web app still builds (`bun run build`).
+- [x] `rg "\bany\b" apps/web/src` → no matches.
+- [x] `eslint.config.js`: `no-explicit-any` is `error` for `.vue` (and `.ts`).
+- [x] `bun run lint` → 0 errors, 0 warnings.
+- [x] `bun run check` (vue-tsc) passes; web app still builds (`bun run build`).
 
 ## Files
 
