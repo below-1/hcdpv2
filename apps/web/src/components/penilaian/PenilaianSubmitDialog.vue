@@ -1,6 +1,6 @@
 <template>
   <q-dialog v-model="model">
-    <q-card style="min-width: 350px;">
+    <q-card class="dialog-card">
       <q-card-section class="row items-center">
         <q-avatar icon="help_outline" color="primary" text-color="dark" />
         <span class="q-ml-sm text-subtitle1 text-weight-bold">Konfirmasi Submit Penilaian</span>

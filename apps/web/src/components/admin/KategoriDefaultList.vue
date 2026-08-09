@@ -92,7 +92,7 @@
 								toggle-text-color="dark"
 								color="grey-4"
 								text-color="grey-9"
-								padding="4px 12px"
+								padding="4px 9px"
 								unelevated
 								no-caps
 								size="sm"

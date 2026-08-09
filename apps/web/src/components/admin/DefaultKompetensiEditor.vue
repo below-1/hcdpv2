@@ -1,6 +1,6 @@
 <template>
 	<q-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)" persistent>
-		<q-card style="min-width: 600px; max-width: 800px;">
+		<q-card class="dialog-card--lg">
 			<q-card-section class="row items-center">
 				<div class="text-h6">Edit Default Kompetensi — {{ kelompok.nama }}</div>
 				<q-space />

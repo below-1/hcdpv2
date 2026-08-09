@@ -206,7 +206,7 @@
 
 			<!-- Dialog Change Penilai -->
 			<q-dialog v-model="changePenilaiDialog" persistent>
-				<q-card style="min-width: 400px;">
+				<q-card class="dialog-card">
 					<q-card-section>
 						<div class="text-h6">Ganti Penilai</div>
 					</q-card-section>

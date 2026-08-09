@@ -13,7 +13,7 @@
 		<template v-else-if="asnDetail">
 			<!-- Header Card -->
 			<q-card flat bordered class="q-mb-md bg-card-muted">
-				<q-card-section class="row items-center justify-between">
+				<q-card-section class="row items-center justify-between wrap">
 					<div>
 						<div class="text-h5 text-weight-bold">{{ asnDetail.asn.nama }}</div>
 						<div class="text-caption text-muted">NIP: {{ asnDetail.asn.nip }}</div>
@@ -26,9 +26,9 @@
 
 			<!-- Tabs -->
 			<q-tabs v-model="tab" dense class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator>
-				<q-tab name="profil" label="Profil Datadiri" />
-				<q-tab name="riwayat" label="Riwayat Jabatan" />
-				<q-tab name="hasil" label="Hasil Penilaian" />
+				<q-tab name="profil" label="Profil" />
+				<q-tab name="riwayat" label="Riwayat" />
+				<q-tab name="hasil" label="Hasil" />
 			</q-tabs>
 
 			<q-separator />

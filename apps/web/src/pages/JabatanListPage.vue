@@ -69,7 +69,7 @@
 
 		<!-- Dialog Create / Edit -->
 		<q-dialog v-model="formDialog" persistent>
-			<q-card style="min-width: 400px;">
+			<q-card class="dialog-card">
 				<q-card-section>
 					<div class="text-h6">{{ editId ? 'Edit Jabatan' : 'Tambah Jabatan' }}</div>
 				</q-card-section>

@@ -36,7 +36,7 @@
 
 		<!-- Dialog Create Kelompok Baru -->
 		<q-dialog v-model="formDialog" persistent>
-			<q-card style="min-width: 400px;">
+			<q-card class="dialog-card">
 				<q-card-section>
 					<div class="text-h6">Tambah Kelompok</div>
 				</q-card-section>

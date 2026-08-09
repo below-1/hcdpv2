@@ -6,12 +6,12 @@
         <div>
           <div class="row items-center q-gutter-x-sm wrap">
             <span class="text-h6 text-weight-bold">{{ asn.nama }}</span>
-            <q-chip dense size="sm" outline color="primary">NIP: {{ asn.nip }}</q-chip>
+            <q-chip dense size="sm" outline color="primary" class="q-hide-below-sm">NIP: {{ asn.nip }}</q-chip>
             <q-badge :color="statusColor(penugasanStatus)" class="text-caption">
               Status: {{ penugasanStatus }}
             </q-badge>
           </div>
-          <div class="text-caption text-subtle q-mt-xs">
+          <div class="text-caption text-subtle q-mt-xs q-hide-below-sm">
             Jabatan: {{ asn.jabatanNama || '-' }}
           </div>
         </div>
@@ -19,7 +19,7 @@
 
       <!-- Action & Summary -->
       <div class="row items-center q-gutter-x-sm wrap">
-        <div class="text-right q-mr-md" v-if="overallTotal !== null">
+        <div class="text-right q-mr-md q-hide-below-sm" v-if="overallTotal !== null">
           <div class="text-caption text-subtle">Skor Rata-Rata</div>
           <div class="text-h6 text-weight-bold text-primary">{{ overallTotal }}</div>
         </div>
@@ -47,7 +47,7 @@
           color="primary"
           text-color="dark"
           icon="send"
-          label="Submit Penilaian"
+          :label="$q.screen.lt.sm ? 'Submit' : 'Submit Penilaian'"
           :loading="submitting"
           @click="emit('confirm-submit')"
         />
@@ -57,6 +57,8 @@
 </template>
 
 <script setup lang="ts">
+import { useQuasar } from 'quasar'
+
 interface Props {
   sesiId: string
   asn: {
@@ -74,6 +76,8 @@ interface Props {
 }
 
 defineProps<Props>()
+
+const $q = useQuasar()
 
 const emit = defineEmits<{
   (e: 'go-nav', dir: -1 | 1): void

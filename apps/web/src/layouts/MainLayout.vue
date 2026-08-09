@@ -12,11 +12,11 @@
 					</div>
 				</q-toolbar-title>
 
-				<q-btn v-if="health !== null" dense flat disable class="q-mr-sm">
+				<q-btn v-if="health !== null" dense flat disable class="q-mr-sm q-hide-below-sm">
 					<q-icon name="circle" :color="health === 'ok' ? 'positive' : 'negative'" size="10px" class="q-mr-xs" />
 					<span class="text-caption">API {{ health }}</span>
 				</q-btn>
-				<q-btn v-else dense flat disable class="q-mr-sm">
+				<q-btn v-else dense flat disable class="q-mr-sm q-hide-below-sm">
 					<q-spinner size="12px" color="grey" />
 				</q-btn>
 

@@ -17,7 +17,7 @@
 					</div>
 				</div>
 
-				<div class="row q-gutter-x-sm items-center">
+				<div class="row q-gutter-x-sm items-center wrap">
 					<q-input
 						v-model="quickFilter"
 						dense
@@ -25,8 +25,7 @@
 						clearable
 						debounce="250"
 						placeholder="Cari NIP / Nama / Jabatan"
-						class="q-mr-sm"
-						style="width: 260px"
+						class="rekap-search"
 					>
 						<template #prepend>
 							<q-icon name="search" />
@@ -321,6 +320,16 @@ onMounted(loadData)
 	min-height: 0;
 	display: flex;
 	flex-direction: column;
+}
+
+.rekap-search {
+	width: 260px;
+}
+
+@media (max-width: 599.98px) {
+	.rekap-search {
+		width: 100%;
+	}
 }
 
 .rekap-card {

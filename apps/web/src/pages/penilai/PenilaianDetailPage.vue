@@ -155,7 +155,7 @@
             :kompetensi-list="kompetensiList"
             :locked="locked"
           />
-          <div class="row items-center justify-between q-mt-md">
+          <div class="row items-center justify-between q-mt-md nav-row">
             <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Bidang)" @click="activeTab = 'bidang'" />
             <q-btn color="primary" text-color="dark" icon-right="chevron_right" label="Lanjut ke 360°" @click="activeTab = '360'" unelevated />
           </div>
@@ -169,7 +169,7 @@
             :kompetensi-list="kompetensiList"
             :locked="locked"
           />
-          <div class="row items-center justify-between q-mt-md">
+          <div class="row items-center justify-between q-mt-md nav-row">
             <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Manajerial)" @click="activeTab = 'manajerial'" />
             <q-btn color="primary" text-color="dark" icon-right="chevron_right" label="Lanjut ke Diklat" @click="activeTab = 'diklat'" unelevated />
           </div>
@@ -183,7 +183,7 @@
             :asn-snapshot="context.asnSnapshot"
             :locked="locked"
           />
-          <div class="row items-center justify-between q-mt-md">
+          <div class="row items-center justify-between q-mt-md nav-row">
             <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (360°)" @click="activeTab = '360'" />
             <q-btn color="primary" text-color="dark" icon-right="chevron_right" label="Lanjut ke Syarat" @click="activeTab = 'syarat'" unelevated />
           </div>
@@ -197,7 +197,7 @@
             :asn-snapshot="context.asnSnapshot"
             :locked="locked"
           />
-          <div class="row items-center justify-between q-mt-md">
+          <div class="row items-center justify-between q-mt-md nav-row">
             <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Diklat)" @click="activeTab = 'diklat'" />
             <q-btn color="primary" text-color="dark" icon-right="chevron_right" label="Lanjut ke Potensi" @click="activeTab = 'potensi'" unelevated />
           </div>
@@ -209,7 +209,7 @@
             v-model:items="potensiItems"
             :locked="locked"
           />
-          <div class="row items-center justify-between q-mt-md">
+          <div class="row items-center justify-between q-mt-md nav-row">
             <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Syarat)" @click="activeTab = 'syarat'" />
             <q-btn color="primary" text-color="dark" icon-right="chevron_right" label="Lihat Agregasi" @click="activeTab = 'agregasi'" unelevated />
           </div>
@@ -247,38 +247,40 @@
                 </div>
               </div>
 
-              <q-markup-table flat bordered dense>
-                <thead>
-                  <tr>
-                    <th class="text-left">Dimensi</th>
-                    <th class="text-right">Total Nilai</th>
-                    <th class="text-right">Achievable Max</th>
-                    <th class="text-right">Normalized (%)</th>
-                    <th class="text-right">Bobot (%)</th>
-                    <th class="text-right">Weighted Score</th>
-                    <th class="text-center">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(dim, key) in context.agregasi.dimensi" :key="key">
-                    <td class="text-left text-capitalize text-weight-bold">{{ key }}</td>
-                    <td class="text-right">{{ fmtMax3(dim.totalNilai) }}</td>
-                    <td class="text-right">{{ fmtMax3(dim.achievableMax) }}</td>
-                    <td class="text-right">{{ fmtMax3(dim.normalized * 100) }}%</td>
-                    <td class="text-right">{{ fmtMax3(dim.weight) }}%</td>
-                    <td class="text-right text-weight-bold">{{ fmtMax3(dim.weightedScore) }}</td>
-                    <td class="text-center">
-                      <q-chip size="xs" :color="dim.isComplete ? 'positive' : 'warning'" text-color="dark">
-                        {{ dim.isComplete ? 'Selesai' : 'Belum' }}
-                      </q-chip>
-                    </td>
-                  </tr>
-                </tbody>
-              </q-markup-table>
+              <div class="table-scroll">
+                <q-markup-table flat bordered dense>
+                  <thead>
+                    <tr>
+                      <th class="text-left">Dimensi</th>
+                      <th class="text-right">Total Nilai</th>
+                      <th class="text-right">Achievable Max</th>
+                      <th class="text-right">Normalized (%)</th>
+                      <th class="text-right">Bobot (%)</th>
+                      <th class="text-right">Weighted Score</th>
+                      <th class="text-center">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(dim, key) in context.agregasi.dimensi" :key="key">
+                      <td class="text-left text-capitalize text-weight-bold">{{ key }}</td>
+                      <td class="text-right">{{ fmtMax3(dim.totalNilai) }}</td>
+                      <td class="text-right">{{ fmtMax3(dim.achievableMax) }}</td>
+                      <td class="text-right">{{ fmtMax3(dim.normalized * 100) }}%</td>
+                      <td class="text-right">{{ fmtMax3(dim.weight) }}%</td>
+                      <td class="text-right text-weight-bold">{{ fmtMax3(dim.weightedScore) }}</td>
+                      <td class="text-center">
+                        <q-chip size="xs" :color="dim.isComplete ? 'positive' : 'warning'" text-color="dark">
+                          {{ dim.isComplete ? 'Selesai' : 'Belum' }}
+                        </q-chip>
+                      </td>
+                    </tr>
+                  </tbody>
+                </q-markup-table>
+              </div>
             </div>
           </q-card>
 
-          <div class="row items-center justify-between q-mt-md">
+          <div class="row items-center justify-between q-mt-md nav-row">
             <q-btn flat color="primary" icon="chevron_left" label="Sebelumnya (Potensi)" @click="activeTab = 'potensi'" />
             <q-btn
               v-if="penugasanStatus !== 'disubmit'"

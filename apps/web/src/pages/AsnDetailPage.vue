@@ -29,8 +29,8 @@
 			<!-- Tabs -->
 			<q-tabs v-model="tab" dense class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator>
 				<q-tab name="profil" label="Profil" />
-				<q-tab name="riwayat" label="Riwayat Jabatan" />
-				<q-tab name="hasil" label="Hasil Penilaian" />
+				<q-tab name="riwayat" label="Riwayat" />
+				<q-tab name="hasil" label="Hasil" />
 			</q-tabs>
 
 			<q-separator />
