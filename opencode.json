@@ -1,0 +1,7 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "RTK.md",
+    ".agents/skills/caveman/SKILL.md"
+  ]
+}
