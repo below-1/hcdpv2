@@ -21,10 +21,10 @@ Pure path rename. No export, type, or behavior change. This is mechanical and lo
 
 ## Definition of done
 
-- [ ] `git mv apps/api/src/domain/ports.ts apps/api/src/domain/errors.ts` → `apps/api/src/boundary/` (also add a `.gitkeep` or leave the empty dir removed — the dir should not remain).
-- [ ] Update all import sites (find with `rg "from ['\"].*\.\./domain" apps/api/src`).
-- [ ] Grep acceptance: `rg "src/domain|/domain/|from ['\"]\.\./domain" apps/api` → no matches.
-- [ ] `bun run lint`, `bun run check`, `bun run test` all pass.
+- [x] `git mv apps/api/src/domain/ports.ts apps/api/src/domain/errors.ts` → `apps/api/src/boundary/` (also add a `.gitkeep` or leave the empty dir removed — the dir should not remain).
+- [x] Update all import sites (find with `rg "from ['\"].*\.\./domain" apps/api/src`).
+- [x] Grep acceptance: `rg "src/domain|/domain/|from ['\"]\.\./domain" apps/api` → no matches.
+- [x] `bun run lint`, `bun run check`, `bun run test` all pass.
 
 ## Files
 
