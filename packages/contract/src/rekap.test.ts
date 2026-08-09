@@ -19,16 +19,17 @@ const validPayload = {
 				manajerial: { 'k-manajerial-1': 4 },
 				'360': {},
 				diklat: { teknis: 4, manajerial: 0 },
-				syarat: { pengalaman: 25, pangkat: null }
+				syarat: { pengalaman: 25, pangkat: null },
+				potensi: { KB: 80 }
 			},
-			totals: { bidang: 3, manajerial: 4, '360': 0, diklat: 4, syarat: 25 }
+			totals: { bidang: 3, manajerial: 4, '360': 0, diklat: 4, syarat: 25, potensi: 80 }
 		},
 		{
 			penugasanId: 'p-2',
 			status: 'belum',
 			asn: { id: 'a-2', nip: '199002022020031002', nama: 'Siti Rahayu', jabatanId: null, jabatanNama: null },
-			nilai: { bidang: {}, manajerial: {}, '360': {}, diklat: {}, syarat: {} },
-			totals: { bidang: 0, manajerial: 0, '360': 0, diklat: 0, syarat: 0 }
+			nilai: { bidang: {}, manajerial: {}, '360': {}, diklat: {}, syarat: {}, potensi: {} },
+			totals: { bidang: 0, manajerial: 0, '360': 0, diklat: 0, syarat: 0, potensi: 0 }
 		}
 	]
 };
