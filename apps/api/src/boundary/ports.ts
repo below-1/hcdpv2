@@ -55,6 +55,7 @@ export interface ASNRepo {
 	get(id: string): Promise<ASN>;
 	getByNip(nip: string): Promise<ASN | null>;
 	upsert(input: ASN): Promise<ASN>;
+	update(id: string, input: Partial<ASN>): Promise<ASN>;
 	addJabatanHistory(history: ASN_JabatanHistory): Promise<void>;
 	listJabatanHistory(asnId: string): Promise<ASN_JabatanHistory[]>;
 }

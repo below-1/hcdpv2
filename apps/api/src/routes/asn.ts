@@ -5,6 +5,7 @@ import {
 	asnListQuerySchema,
 	asnListResponseSchema,
 	asnSchema,
+	asnUpdateSchema,
 	importResponseSchema
 } from '@hcdp/contract';
 import type { AppEnv } from '../context';
@@ -78,6 +79,26 @@ export function asnRoutes(repos: Repositories) {
 				hasil
 			})
 		);
+	});
+
+	app.patch('/:id', async (c) => {
+		requireRole(c, ['admin']);
+		const id = c.req.param('id');
+		const body = asnUpdateSchema.parse(await c.req.json());
+
+		const existing = await repos.asn.get(id);
+		if (body.jabatanId !== undefined && body.jabatanId !== null && body.jabatanId !== existing.jabatanId) {
+			await repos.asn.addJabatanHistory({
+				id: crypto.randomUUID(),
+				asnId: id,
+				jabatanId: body.jabatanId,
+				tglBerlaku: new Date().toISOString().slice(0, 10),
+				importBatchId: null
+			});
+		}
+
+		const updated = await repos.asn.update(id, body);
+		return c.json(asnSchema.parse(updated));
 	});
 
 	return app;

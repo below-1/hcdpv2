@@ -15,12 +15,15 @@
 		</div>
 		<template v-else-if="data">
 			<!-- Header -->
-			<div class="row items-center q-mb-md">
-				<q-btn flat round icon="arrow_back" to="/asn" class="q-mr-sm" />
-				<div>
-					<div class="text-h5">{{ data.asn.nama }}</div>
-					<div class="text-caption text-grey-8">NIP: {{ data.asn.nip }}</div>
+			<div class="row items-center justify-between q-mb-md">
+				<div class="row items-center">
+					<q-btn flat round icon="arrow_back" to="/asn" class="q-mr-sm" />
+					<div>
+						<div class="text-h5">{{ data.asn.nama }}</div>
+						<div class="text-caption text-grey-8">NIP: {{ data.asn.nip }}</div>
+					</div>
 				</div>
+				<q-btn v-if="role === 'admin'" color="warning" text-color="dark" icon="edit" label="Edit ASN" @click="showEditModal = true" unelevated />
 			</div>
 
 			<!-- Tabs -->
@@ -87,24 +90,36 @@
 					</div>
 				</q-tab-panel>
 			</q-tab-panels>
+
+			<AsnEditModal
+				v-model="showEditModal"
+				:asn="data.asn"
+				:jabatan-list="jabatans"
+				@updated="fetchData"
+			/>
 		</template>
 	</q-page>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { api, ApiError } from '@/api/client'
+import { useRoleStore } from '@/stores/role'
 import type { AsnDetailResponse, AsnJabatanHistoryDTO, JabatanDTO } from '@hcdp/contract'
 import ResultCard from '@/components/asn/ResultCard.vue'
+import AsnEditModal from '@/components/asn/AsnEditModal.vue'
 
 const route = useRoute()
+const roleStore = useRoleStore()
+const role = computed(() => roleStore.role)
 
 const loading = ref(true)
 const error = ref<string | null>(null)
 const data = ref<AsnDetailResponse | null>(null)
 const tab = ref('profil')
 const jabatans = ref<JabatanDTO[]>([])
+const showEditModal = ref(false)
 
 const riwayatColumns = [
 	{ name: 'jabatan', label: 'Jabatan', field: (row: AsnJabatanHistoryDTO) => getJabatanName(row.jabatanId) || row.jabatanId, align: 'left' as const },

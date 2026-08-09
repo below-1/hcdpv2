@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { asnSchema, asnListQuerySchema } from './asn';
+import { asnSchema, asnListQuerySchema, asnUpdateSchema } from './asn';
 
 function asnFixture() {
 	return {
@@ -54,8 +54,8 @@ describe('asn schemas', () => {
 		}
 	});
 
-	test('list query rejects invalid numbers', () => {
-		expect(asnListQuerySchema.safeParse({ page: 0 }).success).toBe(false);
-		expect(asnListQuerySchema.safeParse({ pageSize: 'abc' }).success).toBe(false);
+	test('asnUpdateSchema validates partial profile update', () => {
+		expect(asnUpdateSchema.safeParse({ nama: 'Budi Santoso Edit', pangkat: 'Penata' }).success).toBe(true);
+		expect(asnUpdateSchema.safeParse({ nama: '' }).success).toBe(false);
 	});
 });

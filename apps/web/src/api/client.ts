@@ -29,6 +29,7 @@ import {
 	switcherAccountListResponseSchema,
 	penugasanListItemSchema,
 	sesiSchema,
+	asnSchema,
 	agregasiResponseSchema,
 	type SavePenilaian,
 	type JabatanCreate,
@@ -41,6 +42,7 @@ import {
 	type SesiCreate,
 	type SesiUpdate,
 	type UpdateSesiBobotInput,
+	type AsnUpdateDTO,
 	type PenugasanCreate,
 	type PenugasanUpdate
 } from '@hcdp/contract'
@@ -134,6 +136,8 @@ export const api = {
 			return request(`/api/asn${query ? `?${query}` : ''}`, asnListResponseSchema, {}, role)
 		},
 		detail: (id: string, role?: RolePengguna) => request(`/api/asn/${id}`, asnDetailResponseSchema, {}, role),
+		update: (id: string, payload: AsnUpdateDTO, role?: RolePengguna) =>
+			request(`/api/asn/${id}`, asnSchema, { method: 'PATCH', body: JSON.stringify(payload) }, role),
 		import: (file: File, role?: RolePengguna) => {
 			const body = new FormData()
 			body.append('file', file)

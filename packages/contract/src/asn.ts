@@ -55,4 +55,22 @@ export const asnDetailResponseSchema = z.object({
 });
 export type AsnDetailResponse = z.infer<typeof asnDetailResponseSchema>;
 
+export const asnUpdateSchema = z.object({
+	nama: z.string().min(1).optional(),
+	pangkat: z.string().nullable().optional(),
+	golonganRuang: z.string().nullable().optional(),
+	jabatanId: z.string().nullable().optional(),
+	jenisJabatan: z.string().nullable().optional(),
+	pendidikanTerakhir: z.string().nullable().optional(),
+	bidangKeilmuan: z.string().nullable().optional(),
+	unitOrganisasi: z.string().nullable().optional(),
+	diklatTeknis: z.array(z.string()).optional(),
+	diklatManajerial: z.array(z.string()).optional(),
+	diklatFungsional: z.array(z.string()).optional(),
+	pengalamanJabatan: z.string().nullable().optional(),
+	kategoriNilaiSKP: z.enum(KATEGORI_NILAI_SKP_ORDER).nullable().optional(),
+	predikatKinerja: z.string().nullable().optional()
+});
+export type AsnUpdateDTO = z.infer<typeof asnUpdateSchema>;
+
 export { asnSummarySchema };

@@ -240,6 +240,13 @@ export class MemoryASNRepo implements ASNRepo {
 		return input;
 	}
 
+	async update(id: string, input: Partial<ASN>): Promise<ASN> {
+		const item = await this.get(id);
+		const updated = { ...item, ...input, id, updatedAt: new Date().toISOString() };
+		this.db.asn.set(id, updated);
+		return updated;
+	}
+
 	async addJabatanHistory(history: ASN_JabatanHistory): Promise<void> {
 		const existing = this.db.asnHistory.get(history.asnId) ?? [];
 		existing.push(history);
