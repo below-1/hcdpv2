@@ -1,6 +1,5 @@
 <template>
 	<q-layout view="hHh LpR lff">
-		<q-loading-bar color="primary" size="3px" />
 		<q-header elevated class="text-white" style="background: var(--hcdp-card-muted)">
 			<q-toolbar>
 				<q-btn dense flat round icon="menu" aria-label="Menu" @click="drawer = !drawer" />
@@ -156,10 +155,10 @@ const activeTab = ref<'all' | 'admin' | 'penilai' | 'asn'>('all')
 const accounts = ref<SwitcherAccount[]>([])
 
 router.beforeEach(() => {
-	$q.loadingBar.start()
+	$q.loadingBar?.start()
 })
 router.afterEach(() => {
-	$q.loadingBar.stop()
+	$q.loadingBar?.stop()
 })
 
 async function loadSwitcherAccounts() {
