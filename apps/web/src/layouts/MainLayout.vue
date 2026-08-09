@@ -190,24 +190,15 @@ function selectAccount(acc: SwitcherAccount) {
 	roleStore.setUser(acc.role, acc.id, acc.nama)
 }
 
-function resolveNavPath(path: string): string {
-	const curUser = roleStore.userId ?? 'a-1'
-	if (path === '/standar/:id') return '/standar/s-1'
-	if (path === '/sesi/:id') return '/sesi/se-1'
-	if (path === '/sesi/:id/nilai') return '/sesi/se-2/nilai'
-	if (path === '/asn/:id') return `/asn/${curUser.startsWith('a-') ? curUser : 'a-1'}`
-	if (path === '/jabatan/:id') return '/jabatan/j-1'
-	return path
-}
 
 const navItems = computed(() =>
 	appRoutes
 		.filter((r) => {
 			const roles = r.meta?.roles ?? ['admin', 'penilai', 'asn']
-			return roles.includes(role.value) && r.name !== 'not-found' && r.name !== 'sesi-nilai-detail' && r.name !== 'sesi-rekap'
+			return r.meta?.sidebar === true && roles.includes(role.value)
 		})
 		.map((r) => ({
-			path: resolveNavPath(r.path as string),
+			path: r.path as string,
 			label: r.meta?.title ?? '',
 			icon: iconFor(r.path as string)
 		}))
