@@ -21,15 +21,18 @@ export const rekapRowSchema = z.object({
 		manajerial: nilaiMapSchema,
 		'360': nilaiMapSchema,
 		diklat: nilaiMapSchema,
-		syarat: nilaiMapSchema
+		syarat: nilaiMapSchema,
+		potensi: nilaiMapSchema
 	}),
 	totals: z.object({
 		bidang: z.number(),
 		manajerial: z.number(),
 		'360': z.number(),
 		diklat: z.number(),
-		syarat: z.number()
-	})
+		syarat: z.number(),
+		potensi: z.number()
+	}),
+	skorAkhir: z.number().nullable()
 });
 export type RekapRow = z.infer<typeof rekapRowSchema>;
 

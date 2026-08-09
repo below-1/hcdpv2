@@ -97,7 +97,7 @@ import { AgGridVue } from 'ag-grid-vue3'
 import type { ColDef, ColGroupDef, GridApi, GridReadyEvent } from 'ag-grid-community'
 import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community'
 import { api } from '../api/client'
-import { JENIS_DIKLAT, ITEM_SYARAT } from '@hcdp/domain'
+import { JENIS_DIKLAT, ITEM_SYARAT, POTENSI_ITEM_KEYS } from '@hcdp/domain'
 import type { JenisDiklat, ItemSyarat } from '@hcdp/domain'
 import type { KompetensiDTO, SesiRekapResponse } from '@hcdp/contract'
 
@@ -143,7 +143,8 @@ const DIMENSION_META = [
 	{ key: 'manajerial', label: 'Manajerial' },
 	{ key: '360', label: '360°' },
 	{ key: 'diklat', label: 'Diklat' },
-	{ key: 'syarat', label: 'Syarat' }
+	{ key: 'syarat', label: 'Syarat' },
+	{ key: 'potensi', label: 'Potensi' }
 ] as const
 
 const SYARAT_LABEL: Record<ItemSyarat, string> = {
@@ -221,6 +222,10 @@ const columnDefs = computed<Array<ColDef | ColGroupDef>>(() => {
 			for (const item of ITEM_SYARAT) {
 				children.push(itemColumn(dim.key, item, SYARAT_LABEL[item]))
 			}
+		} else if (dim.key === 'potensi') {
+			for (const key of POTENSI_ITEM_KEYS) {
+				children.push(itemColumn(dim.key, key, key))
+			}
 		} else {
 			const ids = rekap.value?.columns?.[dim.key] ?? []
 			for (const id of ids) {
@@ -232,6 +237,17 @@ const columnDefs = computed<Array<ColDef | ColGroupDef>>(() => {
 		children.push(totalColumn(dim.key))
 		cols.push({ headerName: dim.label, children })
 	}
+
+	cols.push({
+		field: 'skorAkhir',
+		headerName: 'Skor Akhir',
+		pinned: 'right',
+		width: 120,
+		sortable: true,
+		valueFormatter: (p) => (p.value == null ? '-' : String(p.value)),
+		cellClass: 'rekap-total-cell text-primary text-weight-bold',
+		headerClass: 'rekap-total-header'
+	})
 
 	return cols
 })

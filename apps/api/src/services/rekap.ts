@@ -1,6 +1,8 @@
 import type { Repositories } from '../boundary/ports';
 import type { KategoriKompetensi } from '@hcdp/domain';
+import { POTENSI_ITEM_KEYS } from '@hcdp/domain';
 import type { RekapRow, SesiRekapResponse } from '@hcdp/contract';
+import { agregasiService } from './agregasi';
 
 const KATEGORI_KEY: Record<KategoriKompetensi, 'bidang' | 'manajerial' | '360'> = {
 	bidang: 'bidang',
@@ -15,19 +17,22 @@ export function rekapService(repos: Repositories) {
 		const sesi = await repos.sesi.get(sesiId);
 		const penugasans = await repos.penugasan.list(sesiId);
 		const kompetensi = await repos.kompetensi.list();
+		const agregasiSvc = agregasiService(repos);
 
 		const byKategori = (kategori: KategoriKompetensi) =>
 			kompetensi.filter((k) => k.kategori === kategori).map((k) => k.id);
 
 		const rows: RekapRow[] = [];
 		for (const p of penugasans) {
-			const [kompetensiRows, diklatRows, syaratRows] = await Promise.all([
+			const [kompetensiRows, diklatRows, syaratRows, potensiRecord, agregasi] = await Promise.all([
 				repos.penilaian.listKompetensi(p.id),
 				repos.penilaian.listDiklat(p.id),
-				repos.penilaian.listSyarat(p.id)
+				repos.penilaian.listSyarat(p.id),
+				repos.penilaian.getPotensi(p.id),
+				agregasiSvc.getAgregasiForPenugasan(p.id)
 			]);
 
-			const nilai: RekapRow['nilai'] = { bidang: {}, manajerial: {}, '360': {}, diklat: {}, syarat: {} };
+			const nilai: RekapRow['nilai'] = { bidang: {}, manajerial: {}, '360': {}, diklat: {}, syarat: {}, potensi: {} };
 			for (const r of kompetensiRows) {
 				const key = KATEGORI_KEY[r.kategori];
 				nilai[key][r.kompetensiId] = r.nilaiKonversi;
@@ -37,6 +42,9 @@ export function rekapService(repos: Repositories) {
 			}
 			for (const s of syaratRows) {
 				nilai.syarat[s.item] = s.nilaiKonversi;
+			}
+			for (const key of POTENSI_ITEM_KEYS) {
+				nilai.potensi[key] = potensiRecord?.items?.[key] ?? null;
 			}
 
 			const sum = (map: NilaiMap) => Object.values(map).reduce<number>((acc, v) => acc + (v ?? 0), 0);
@@ -67,8 +75,10 @@ export function rekapService(repos: Repositories) {
 					manajerial: sum(nilai.manajerial),
 					'360': sum(nilai['360']),
 					diklat: sum(nilai.diklat),
-					syarat: sum(nilai.syarat)
-				}
+					syarat: sum(nilai.syarat),
+					potensi: potensiRecord?.skor ?? 0
+				},
+				skorAkhir: agregasi.final
 			});
 		}
 
