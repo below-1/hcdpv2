@@ -63,4 +63,15 @@ describe('rekap service', () => {
 		expect(p1.totals.syarat).toBeGreaterThan(0);
 		expect(p1.totals.bidang).toBeGreaterThan(0);
 	});
+
+	test('rows carry kategoriPotensi and box for complete assessments', async () => {
+		const data = await rekapService(makeRepos()).getSesiRekap('se-1');
+
+		const p1 = data.rows.find((r) => r.penugasanId === 'p-1')!;
+		expect(p1.skorAkhir).not.toBeNull();
+		expect(p1.kategoriPotensi).not.toBeNull();
+		expect(p1.box).not.toBeNull();
+		expect(p1.box).toBeGreaterThanOrEqual(1);
+		expect(p1.box).toBeLessThanOrEqual(9);
+	});
 });

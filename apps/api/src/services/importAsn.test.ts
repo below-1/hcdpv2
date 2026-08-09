@@ -94,4 +94,23 @@ describe('importAsn', () => {
 		const asn = await repos.asn.getByNip('199001012011011001');
 		expect(asn?.kategoriNilaiSKP).toBeNull();
 	});
+
+	test('normalizes predikatKinerja to canonical vocab at import', async () => {
+		const repos = makeRepos();
+		const make = (nip: string, predikat: string) =>
+			row(nip, 'Analis Layanan Umum', '\n').split('\t').map((v, i) => (i === 14 ? predikat : v)).join('\t');
+		const text = tsv([
+			make('199001012011011001', 'Di atas Ekspektasi'),
+			make('199101112012012002', 'di bawah ekspektasi'),
+			make('199202122013013003', 'Sesuai Ekspektasi'),
+			make('199303132014014004', 'Gugur')
+		]);
+		const result = await importAsn(repos, { fileNama: 'asn.tsv', fileTanggal: '2026-08-07T00:00:00.000Z', text });
+
+		expect(result.batch.jumlahGagal).toBe(0);
+		expect((await repos.asn.getByNip('199001012011011001'))?.predikatKinerja).toBe('Diatas Ekspektasi');
+		expect((await repos.asn.getByNip('199101112012012002'))?.predikatKinerja).toBe('Perlu Perbaikan');
+		expect((await repos.asn.getByNip('199202122013013003'))?.predikatKinerja).toBe('Sesuai Ekspektasi');
+		expect((await repos.asn.getByNip('199303132014014004'))?.predikatKinerja).toBeNull();
+	});
 });

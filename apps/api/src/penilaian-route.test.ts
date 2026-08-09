@@ -19,6 +19,16 @@ describe('sesi & penilaian routes', () => {
 		expect(body.nilai.syarat).toHaveLength(5);
 	});
 
+	test('GET /api/penugasan/p-1/agregasi returns kategoriPotensi and box', async () => {
+		const res = await app.request('/api/penugasan/p-1/agregasi', { headers: penilai });
+		expect(res.status).toBe(200);
+		const body = await res.json();
+		expect(body.final).not.toBeNull();
+		expect(body.kategoriPotensi).not.toBeNull();
+		expect(body.box).toBeGreaterThanOrEqual(1);
+		expect(body.box).toBeLessThanOrEqual(9);
+	});
+
 	test('POST /api/penugasan/:id/submit is blocked while incomplete (400)', async () => {
 		const sesiRes = await app.request('/api/sesi', {
 			method: 'POST',

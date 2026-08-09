@@ -25,6 +25,26 @@ describe('dashboardService', () => {
 
 		expect(stats.sesiTerbaru[1].id).toBe('se-1');
 		expect(stats.sesiTerbaru[1].progres).toEqual({ total: 350, disubmit: 0 });
+
+		expect(stats.distribusiBox).toHaveLength(9);
+		expect(stats.distribusiBox.reduce((acc, d) => acc + d.jumlah, 0)).toBe(0);
+	});
+
+	test('distribusiBox counts submitted penugasan by box', async () => {
+		const seed = createSeed();
+		const repos = createMemoryRepositories(seed.db);
+
+		const p1 = await repos.penugasan.get('p-1');
+		await repos.penugasan.update('p-1', { ...p1, status: 'disubmit' });
+
+		const stats = await dashboardService(repos).getStats();
+
+		expect(stats.penugasanDisubmit).toBe(1);
+		const total = stats.distribusiBox.reduce((acc, d) => acc + d.jumlah, 0);
+		expect(total).toBe(1);
+		const boxed = stats.distribusiBox.find((d) => d.jumlah > 0)!;
+		expect(boxed.box).toBeGreaterThanOrEqual(1);
+		expect(boxed.box).toBeLessThanOrEqual(9);
 	});
 });
 

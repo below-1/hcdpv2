@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { boxKategori } from '@hcdp/domain';
 import { createMemoryRepositories } from '../infra/memory';
 import { createSeed } from '../seed';
 import { agregasiService } from './agregasi';
@@ -21,6 +22,29 @@ describe('agregasiService', () => {
 			potensi: 10
 		});
 		expect(result.dimensi.bidang.achievableMax).toBeGreaterThan(0);
+	});
+
+	it('fills kategoriPotensi and box from asn snapshot predikat kinerja', async () => {
+		const seed = createSeed();
+		const repos = createMemoryRepositories(seed.db);
+
+		const result = await agregasiService(repos).getAgregasiForPenugasan('p-1');
+
+		expect(result.final).not.toBeNull();
+		expect(result.kategoriPotensi).not.toBeNull();
+		expect(result.box).toBe(boxKategori(result.kategoriPotensi, 'Diatas Ekspektasi'));
+	});
+
+	it('keeps box null when predikat kinerja snapshot is empty', async () => {
+		const seed = createSeed();
+		const repos = createMemoryRepositories(seed.db);
+
+		const p = await repos.penugasan.get('p-1');
+		await repos.penugasan.update('p-1', { asnSnapshot: { ...p.asnSnapshot, predikatKinerja: null } });
+
+		const result = await agregasiService(repos).getAgregasiForPenugasan('p-1');
+		expect(result.kategoriPotensi).not.toBeNull();
+		expect(result.box).toBeNull();
 	});
 
 	it('rejects weight update on finalized/selesai sesi', async () => {

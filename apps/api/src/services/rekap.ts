@@ -78,7 +78,9 @@ export function rekapService(repos: Repositories) {
 					syarat: sum(nilai.syarat),
 					potensi: potensiRecord?.skor ?? 0
 				},
-				skorAkhir: agregasi.final
+				skorAkhir: agregasi.final,
+				kategoriPotensi: agregasi.kategoriPotensi,
+				box: agregasi.box
 			});
 		}
 

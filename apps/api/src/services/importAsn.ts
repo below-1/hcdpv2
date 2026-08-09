@@ -1,5 +1,5 @@
 import type { ASN, ImportBatch, Jabatan } from '@hcdp/domain';
-import { normalizeKategoriNilaiSKP } from '@hcdp/domain';
+import { normalizeKategoriNilaiSKP, normalizePredikatKinerja } from '@hcdp/domain';
 import type { ImportRowError } from '@hcdp/contract';
 import type { Repositories } from '../boundary/ports';
 import { matchJabatan } from './matching';
@@ -104,7 +104,7 @@ export async function importAsn(repos: Repositories, input: ImportInput): Promis
 			diklatFungsional: splitDiklat(col(11)),
 			pengalamanJabatan: col(12) || null,
 			kategoriNilaiSKP: normalizeKategoriNilaiSKP(col(13)),
-			predikatKinerja: col(14) || null,
+			predikatKinerja: normalizePredikatKinerja(col(14)),
 			createdAt: now,
 			updatedAt: now
 		};

@@ -1,5 +1,6 @@
 import type { DashboardResponse, SesiProgressDTO } from '@hcdp/contract';
 import type { Repositories } from '../boundary/ports';
+import { agregasiService } from './agregasi';
 
 export function dashboardService(repos: Repositories) {
 	return {
@@ -9,11 +10,19 @@ export function dashboardService(repos: Repositories) {
 
 			let penugasanDisubmit = 0;
 			const sesiProgressList: SesiProgressDTO[] = [];
+			const distribusiBox = Array.from({ length: 9 }, (_, i) => ({ box: i + 1, jumlah: 0 }));
+			const agregasiSvc = agregasiService(repos);
 
 			for (const sesi of sesiList) {
 				const assignments = await repos.penugasan.list(sesi.id);
 				const disubmitCount = assignments.filter((a) => a.status === 'disubmit').length;
 				penugasanDisubmit += disubmitCount;
+
+				for (const p of assignments) {
+					if (p.status !== 'disubmit') continue;
+					const hasil = await agregasiSvc.getAgregasiForPenugasan(p.id);
+					if (hasil.box !== null) distribusiBox[hasil.box - 1].jumlah++;
+				}
 
 				sesiProgressList.push({
 					id: sesi.id,
@@ -41,7 +50,8 @@ export function dashboardService(repos: Repositories) {
 				sesiAktif,
 				penugasanDisubmit,
 				menungguFinalisasi,
-				sesiTerbaru
+				sesiTerbaru,
+				distribusiBox
 			};
 		}
 	};

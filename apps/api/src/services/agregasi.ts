@@ -1,5 +1,5 @@
 import type { HasilAgregasi } from '@hcdp/domain';
-import { aggregatePenilaian, DEFAULT_BOBOT_DIMENSI } from '@hcdp/domain';
+import { aggregatePenilaian, boxKategori, DEFAULT_BOBOT_DIMENSI } from '@hcdp/domain';
 import type { Repositories } from '../boundary/ports';
 
 const MAX_PER_SYARAT_ITEM: Record<string, number> = {
@@ -62,7 +62,7 @@ export function agregasiService(repos: Repositories) {
 				skor: potensi?.skor ?? null
 			};
 
-			return aggregatePenilaian({
+			const hasil = aggregatePenilaian({
 				bobot,
 				bidang: bidangNilai,
 				manajerial: manajerialNilai,
@@ -71,6 +71,10 @@ export function agregasiService(repos: Repositories) {
 				syarat: syaratNilai,
 				potensi: potensiInput
 			});
+
+			hasil.box = boxKategori(hasil.kategoriPotensi, penugasan.asnSnapshot.predikatKinerja);
+
+			return hasil;
 		}
 	};
 }
