@@ -82,7 +82,7 @@
 							<template v-slot:body-cell-konten="props">
 								<q-td :props="props">
 									<div v-if="props.row.modeKonten === 'daftar'">
-										<q-chip v-for="(item, idx) in props.row.daftar" :key="idx" dense size="sm" color="blue-1" text-color="primary">
+										<q-chip v-for="(item, idx) in props.row.daftar" :key="idx" dense size="sm" color="primary" text-color="dark">
 											{{ item }}
 										</q-chip>
 									</div>

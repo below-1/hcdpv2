@@ -62,14 +62,14 @@
 						/>
 						<q-btn
 							flat
-							color="purple-4"
+							color="primary"
 							icon="upload_file"
 							label="Import Potensi"
 							@click="showImportPotensiModal = true"
 						/>
 						<q-btn
 							flat
-							color="purple-4"
+							color="primary"
 							icon="download"
 							label="Export Potensi"
 							:href="api.sesi.exportPotensiUrl(sesi.id)"

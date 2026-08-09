@@ -45,8 +45,8 @@
       </q-banner>
 
       <!-- Reopen Notice -->
-      <q-banner v-if="context.inputLocked" class="bg-info text-white q-mb-md rounded-borders">
-        <template #avatar><q-icon name="lock" color="white" /></template>
+      <q-banner v-if="context.inputLocked" class="bg-card text-primary q-mb-md rounded-borders">
+        <template #avatar><q-icon name="lock" color="primary" /></template>
         Penugasan dibuka kembali oleh Admin. Nilai skor dikunci, Anda hanya dapat mengubah override label jika diperlukan.
       </q-banner>
 

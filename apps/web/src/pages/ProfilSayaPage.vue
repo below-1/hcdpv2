@@ -63,15 +63,15 @@
 										<q-separator class="q-my-sm" />
 										<div class="text-subtitle2 q-mt-xs">Diklat Teknis:</div>
 										<div v-if="asnDetail.asn.diklatTeknis.length === 0" class="text-caption text-muted">Tidak ada</div>
-										<q-chip v-for="(d, i) in asnDetail.asn.diklatTeknis" :key="i" dense size="sm" color="blue-1" text-color="primary">{{ d }}</q-chip>
+										<q-chip v-for="(d, i) in asnDetail.asn.diklatTeknis" :key="i" dense size="sm" color="primary" text-color="dark">{{ d }}</q-chip>
 
 										<div class="text-subtitle2 q-mt-xs">Diklat Manajerial:</div>
 										<div v-if="asnDetail.asn.diklatManajerial.length === 0" class="text-caption text-muted">Tidak ada</div>
-										<q-chip v-for="(d, i) in asnDetail.asn.diklatManajerial" :key="i" dense size="sm" color="teal-1" text-color="teal-9">{{ d }}</q-chip>
+										<q-chip v-for="(d, i) in asnDetail.asn.diklatManajerial" :key="i" dense size="sm" color="primary" text-color="dark">{{ d }}</q-chip>
 
 										<div class="text-subtitle2 q-mt-xs">Diklat Fungsional:</div>
 										<div v-if="asnDetail.asn.diklatFungsional.length === 0" class="text-caption text-muted">Tidak ada</div>
-										<q-chip v-for="(d, i) in asnDetail.asn.diklatFungsional" :key="i" dense size="sm" color="purple-1" text-color="purple-9">{{ d }}</q-chip>
+										<q-chip v-for="(d, i) in asnDetail.asn.diklatFungsional" :key="i" dense size="sm" color="primary" text-color="dark">{{ d }}</q-chip>
 									</div>
 								</q-card-section>
 							</q-card>

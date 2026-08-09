@@ -19,7 +19,7 @@
 				</q-card>
 			</div>
 			<div class="col-12 col-sm-6 col-md-3">
-				<q-card flat bordered class="bg-info text-white">
+				<q-card flat bordered class="bg-primary text-dark">
 					<q-card-section>
 						<div class="text-caption">ASN Diupdate</div>
 						<div class="text-h5">{{ data.batch.jumlahAsnDiupdate }}</div>

@@ -33,7 +33,7 @@
 				/>
 			</div>
 
-			<q-banner class="bg-info text-white q-mb-lg" rounded>
+			<q-banner class="bg-card text-primary q-mb-lg" rounded>
 				Tinjau hasil rekapitulasi penilaian untuk seluruh ASN pada sesi ini sebelum melakukan finalisasi. Setelah difinalisasi, status sesi akan menjadi <strong>Selesai</strong> dan hasil penilaian akan dipublikasikan.
 			</q-banner>
 

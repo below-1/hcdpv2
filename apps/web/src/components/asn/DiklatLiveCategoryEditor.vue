@@ -18,7 +18,7 @@
 
 		<q-card-section class="q-pt-sm">
 			<!-- Inline Add Input Row -->
-			<div v-if="isAdding" class="row items-center q-col-gutter-xs q-mb-md q-pa-xs rounded-borders" :class="$q.dark.isActive ? 'bg-grey-9' : 'bg-blue-1'">
+			<div v-if="isAdding" class="row items-center q-col-gutter-xs q-mb-md q-pa-xs rounded-borders bg-card-muted">
 				<div class="col">
 					<q-input
 						ref="addInputRef"
@@ -45,7 +45,7 @@
 				Belum ada data {{ title.toLowerCase() }}. Klik <strong>+ {{ buttonLabel || 'Tambah Item' }}</strong> di atas untuk menambahkan.
 			</div>
 
-			<q-list v-else separator bordered rounded :class="$q.dark.isActive ? 'bg-grey-9' : 'bg-white'">
+			<q-list v-else separator bordered rounded class="bg-card">
 				<q-item v-for="(item, index) in modelValue" :key="index" class="items-center">
 					<!-- Inline Edit State -->
 					<template v-if="editingIndex === index">
@@ -74,7 +74,7 @@
 					<!-- Regular Row View State -->
 					<template v-else>
 						<q-item-section side>
-							<q-chip dense size="sm" :color="chipColor || 'primary'" text-color="white" class="text-weight-bold">
+							<q-chip dense size="sm" :color="chipColor || 'primary'" text-color="dark" class="text-weight-bold">
 								#{{ index + 1 }}
 							</q-chip>
 						</q-item-section>

@@ -42,20 +42,21 @@
 						<div class="text-subtitle2">Bobot Dimensi Penilaian (%)</div>
 						<div class="row q-gutter-x-xs">
 							<q-btn size="xs" outline color="primary" label="Preset Default" @click="applyPreset('default')" />
-							<q-btn size="xs" outline color="secondary" label="Fokus Kompetensi" @click="applyPreset('kompetensi')" />
+							<q-btn size="xs" outline color="dark" label="Fokus Kompetensi" @click="applyPreset('kompetensi')" />
 						</div>
 					</div>
 					<div class="text-caption text-muted q-mb-sm">Atur bobot tiap dimensi menggunakan slider atau input angka (total harus 100%).</div>
 
 					<!-- Visual Distribution Breakdown Bar -->
 					<div class="q-mb-md">
-						<div class="row no-wrap rounded-borders overflow-hidden" style="height: 12px; background: rgba(255,255,255,0.1);">
-							<div :style="{ width: (bobot.bidang || 0) + '%', background: '#FFD700' }" class="transition-width" title="Bidang"></div>
-							<div :style="{ width: (bobot.manajerial || 0) + '%', background: '#008080' }" class="transition-width" title="Manajerial"></div>
-							<div :style="{ width: (bobot['360'] || 0) + '%', background: '#9C27B0' }" class="transition-width" title="360°"></div>
-							<div :style="{ width: (bobot.diklat || 0) + '%', background: '#FF9800' }" class="transition-width" title="Diklat"></div>
-							<div :style="{ width: (bobot.syarat || 0) + '%', background: '#E65100' }" class="transition-width" title="Syarat"></div>
-							<div :style="{ width: (bobot.potensi || 0) + '%', background: '#2196F3' }" class="transition-width" title="Potensi"></div>
+						<div class="row no-wrap rounded-borders overflow-hidden" style="height: 12px; background: var(--hcdp-separator);">
+							<div
+								v-for="dim in dimensions"
+								:key="dim.key"
+								:style="{ width: (bobot[dim.key] || 0) + '%', background: tint(dim.alpha) }"
+								class="transition-width"
+								:title="dim.label"
+							></div>
 						</div>
 					</div>
 
@@ -63,7 +64,7 @@
 					<div class="q-gutter-y-sm">
 						<div v-for="dim in dimensions" :key="dim.key" class="row items-center q-col-gutter-sm">
 							<div class="col-4 col-sm-3 text-caption text-weight-medium">
-								<q-badge :style="{ background: dim.color }" class="q-mr-xs" style="width: 8px; height: 8px; border-radius: 50%; display: inline-block; padding: 0;" />
+								<q-badge :style="{ background: tint(dim.alpha) }" class="q-mr-xs" style="width: 8px; height: 8px; border-radius: 50%; display: inline-block; padding: 0;" />
 								{{ dim.label }}
 							</div>
 							<div class="col-5 col-sm-6">
@@ -73,7 +74,7 @@
 									:max="100"
 									:step="1"
 									dense
-									:color="dim.quasarColor"
+									color="primary"
 								/>
 							</div>
 							<div class="col-3 col-sm-3">
@@ -124,13 +125,15 @@ const submitting = ref(false)
 
 type DimKey = 'bidang' | 'manajerial' | '360' | 'diklat' | 'syarat' | 'potensi'
 
-const dimensions: { key: DimKey; label: string; color: string; quasarColor: string }[] = [
-	{ key: 'bidang', label: 'Bidang', color: '#FFD700', quasarColor: 'warning' },
-	{ key: 'manajerial', label: 'Manajerial', color: '#008080', quasarColor: 'teal' },
-	{ key: '360', label: '360°', color: '#9C27B0', quasarColor: 'purple' },
-	{ key: 'diklat', label: 'Diklat', color: '#FF9800', quasarColor: 'orange' },
-	{ key: 'syarat', label: 'Syarat', color: '#E65100', quasarColor: 'deep-orange' },
-	{ key: 'potensi', label: 'Potensi', color: '#2196F3', quasarColor: 'blue' }
+const tint = (alpha: number): string => `color-mix(in oklch, var(--q-primary) ${Math.round(alpha * 100)}%, transparent)`
+
+const dimensions: { key: DimKey; label: string; alpha: number }[] = [
+	{ key: 'bidang', label: 'Bidang', alpha: 1 },
+	{ key: 'manajerial', label: 'Manajerial', alpha: 0.8 },
+	{ key: '360', label: '360°', alpha: 0.65 },
+	{ key: 'diklat', label: 'Diklat', alpha: 0.5 },
+	{ key: 'syarat', label: 'Syarat', alpha: 0.35 },
+	{ key: 'potensi', label: 'Potensi', alpha: 0.2 }
 ]
 
 const bobot = reactive({ ...DEFAULT_BOBOT_DIMENSI })

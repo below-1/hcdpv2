@@ -345,7 +345,7 @@ onMounted(loadData)
 :deep(.rekap-total-cell) {
 	text-align: center;
 	font-weight: 700;
-	background-color: rgba(245, 158, 11, 0.06);
+	background-color: color-mix(in oklch, var(--q-primary) 6%, transparent);
 }
 
 :deep(.rekap-total-header) {

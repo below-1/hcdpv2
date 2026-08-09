@@ -95,7 +95,6 @@
 								hint="Daftar pengalaman kerja atau jabatan yang pernah diampu pegawai"
 								button-label="Tambah Pengalaman"
 								v-model="form.pengalamanJabatanList"
-								chip-color="amber-9"
 							/>
 						</div>
 					</q-card-section>
@@ -113,7 +112,6 @@
 						hint="Daftar sertifikasi atau diklat teknis yang pernah diikuti pegawai"
 						button-label="Tambah Diklat"
 						v-model="form.diklatTeknis"
-						chip-color="primary"
 					/>
 
 					<DiklatLiveCategoryEditor
@@ -121,7 +119,6 @@
 						hint="Daftar diklat kepemimpinan/manajerial (misal: PKP, PKA, PKN)"
 						button-label="Tambah Diklat"
 						v-model="form.diklatManajerial"
-						chip-color="teal"
 					/>
 
 					<DiklatLiveCategoryEditor
@@ -129,7 +126,6 @@
 						hint="Daftar diklat penjenjangan atau teknis fungsional spesifik"
 						button-label="Tambah Diklat"
 						v-model="form.diklatFungsional"
-						chip-color="purple"
 					/>
 				</div>
 

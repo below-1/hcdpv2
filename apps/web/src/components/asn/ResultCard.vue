@@ -5,7 +5,7 @@
 				<div class="text-h6">{{ hasil.sesiNama }}</div>
 				<div class="text-caption text-muted">Sesi Penilaian Difinalisasi</div>
 			</div>
-			<q-badge color="blue">
+			<q-badge color="positive">
 				Selesai
 			</q-badge>
 		</div>
@@ -76,7 +76,7 @@
 				<q-card flat bordered class="bg-card-muted text-center">
 					<q-card-section>
 						<div class="text-caption text-muted">Skor Agregasi</div>
-						<div class="text-subtitle1 text-weight-bold text-amber-10">
+						<div class="text-subtitle1 text-weight-bold text-primary">
 							{{ hasil.skor.final !== null && hasil.skor.final !== undefined ? hasil.skor.final : '-' }}
 						</div>
 					</q-card-section>
