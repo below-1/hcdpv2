@@ -17,7 +17,7 @@
 			<!-- Header -->
 			<div class="row items-center justify-between q-mb-md">
 				<div class="row items-center">
-					<q-btn flat round icon="arrow_back" :to="`/asn/${asnId}`" class="q-mr-sm" />
+					<q-btn flat round icon="arrow_back" @click="router.back()" class="q-mr-sm" />
 					<div>
 						<div class="text-h5">Edit Data ASN</div>
 						<div class="text-caption text-grey-8">NIP: {{ asn.nip }} — {{ asn.nama }}</div>
