@@ -135,6 +135,7 @@
 									<q-badge :color="props.row.progres['360'] ? 'positive' : 'grey-4'" text-color="dark">360</q-badge>
 									<q-badge :color="props.row.progres.diklat ? 'positive' : 'grey-4'" text-color="dark">Diklat</q-badge>
 									<q-badge :color="props.row.progres.syarat ? 'positive' : 'grey-4'" text-color="dark">Syarat</q-badge>
+									<q-badge :color="props.row.progres.potensi ? 'positive' : 'grey-4'" text-color="dark">Potensi</q-badge>
 								</q-td>
 							</template>
 

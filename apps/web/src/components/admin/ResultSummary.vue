@@ -12,7 +12,7 @@
 
 		<div class="row q-col-gutter-md">
 			<!-- Bidang Subtotal -->
-			<div class="col-12 col-sm-6 col-md-3">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Kompetensi Bidang</div>
@@ -22,7 +22,7 @@
 			</div>
 
 			<!-- Manajerial Subtotal -->
-			<div class="col-12 col-sm-6 col-md-3">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Manajerial</div>
@@ -32,7 +32,7 @@
 			</div>
 
 			<!-- 360 Subtotal -->
-			<div class="col-12 col-sm-6 col-md-3">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
 						<div class="text-caption text-grey-8">360</div>
@@ -42,7 +42,7 @@
 			</div>
 
 			<!-- Diklat & Syarat Subtotal -->
-			<div class="col-12 col-sm-6 col-md-3">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Diklat & Syarat</div>
@@ -51,8 +51,18 @@
 				</q-card>
 			</div>
 
+			<!-- Potensi Subtotal -->
+			<div class="col-12 col-sm-6 col-md-2">
+				<q-card flat bordered class="bg-card-muted">
+					<q-card-section>
+						<div class="text-caption text-grey-8">Potensi</div>
+						<div class="text-subtitle1 text-weight-bold text-primary">Tersedia</div>
+					</q-card-section>
+				</q-card>
+			</div>
+
 			<!-- Predikat Akhir -->
-			<div class="col-12 col-sm-6 col-md-3">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-blue-1">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Predikat Akhir</div>

@@ -50,4 +50,14 @@ describe('seed integrity', () => {
 		const edge = seed.asn.find((a) => a.kategoriNilaiSKP === null && a.golonganRuang === 'X');
 		expect(edge).toBeDefined();
 	});
+
+	test('seeds potensi values for all penugasan with high variance', () => {
+		const seed = createSeed();
+		expect(seed.db.penilaianPotensi.size).toBe(seed.penugasan.length);
+		const scores = [...seed.db.penilaianPotensi.values()].map((p) => p.skor);
+		const minScore = Math.min(...scores);
+		const maxScore = Math.max(...scores);
+		expect(minScore).toBeLessThan(60);
+		expect(maxScore).toBeGreaterThan(80);
+	});
 });

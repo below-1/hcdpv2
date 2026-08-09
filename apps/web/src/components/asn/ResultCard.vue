@@ -12,7 +12,7 @@
 
 		<div class="row q-col-gutter-md">
 			<!-- Bidang Subtotal -->
-			<div class="col-12 col-sm-6 col-md-2.4">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-grey-1 text-center">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Kompetensi Bidang</div>
@@ -24,7 +24,7 @@
 			</div>
 
 			<!-- Manajerial -->
-			<div class="col-12 col-sm-6 col-md-2.4">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-grey-1 text-center">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Manajerial</div>
@@ -36,7 +36,7 @@
 			</div>
 
 			<!-- 360 -->
-			<div class="col-12 col-sm-6 col-md-2.4">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-grey-1 text-center">
 					<q-card-section>
 						<div class="text-caption text-grey-8">360° Assessment</div>
@@ -48,7 +48,7 @@
 			</div>
 
 			<!-- Diklat & Syarat -->
-			<div class="col-12 col-sm-6 col-md-2.4">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-grey-1 text-center">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Diklat & Syarat</div>
@@ -59,8 +59,20 @@
 				</q-card>
 			</div>
 
+			<!-- Potensi -->
+			<div class="col-12 col-sm-6 col-md-2">
+				<q-card flat bordered class="bg-grey-1 text-center">
+					<q-card-section>
+						<div class="text-caption text-grey-8">Potensi</div>
+						<div class="text-subtitle1 text-weight-bold text-primary">
+							{{ hasil.skor.potensi !== null ? `${hasil.skor.potensi}` : '-' }}
+						</div>
+					</q-card-section>
+				</q-card>
+			</div>
+
 			<!-- Predikat Akhir -->
-			<div class="col-12 col-sm-6 col-md-2.4">
+			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-blue-1 text-center">
 					<q-card-section>
 						<div class="text-caption text-grey-8">Predikat Akhir</div>

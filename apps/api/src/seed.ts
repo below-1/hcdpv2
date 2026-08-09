@@ -12,6 +12,7 @@ import type {
 } from '@hcdp/domain';
 import {
 	LEVEL_BIDANG_ORDER,
+	POTENSI_ITEM_KEYS,
 	bidangDeskripsi,
 	bidangNilai,
 	compareAsnPangkat,
@@ -22,10 +23,11 @@ import {
 	diklatDeskripsi,
 	diklatNilai,
 	manajerialNilai,
+	scorePotensi,
 	syaratDeskripsi,
 	syaratNilai
 } from '@hcdp/domain';
-import type { KategoriKompetensi, LevelBidang, SkalaDiklat, SkalaSyarat } from '@hcdp/domain';
+import type { KategoriKompetensi, LevelBidang, PotensiItemKey, SkalaDiklat, SkalaSyarat } from '@hcdp/domain';
 import { MemoryDb } from './infra/memory';
 import { seedJabatanList } from './seed/jabatan-data';
 import { createStandarSeedList } from './seed/standar-data';
@@ -570,6 +572,24 @@ export function createSeed(): SeedResult {
 				catatan: null,
 				deskripsi: syaratDeskripsi(s.item, skala)
 			});
+		});
+
+		// Seed Potensi ratings with high variance (3 tier base anchors + sine wave offsets)
+		const BASE_BY_TIER = [85, 70, 55];
+		const potensiItems: Record<PotensiItemKey, number> = {} as any;
+		for (let ki = 0; ki < POTENSI_ITEM_KEYS.length; ki++) {
+			const key = POTENSI_ITEM_KEYS[ki];
+			const baseAnchor = BASE_BY_TIER[tier];
+			const wave = Math.round(14 * Math.sin((pi + 1) * 0.7 + (ki + 1) * 0.5));
+			const itemVal = Math.min(100, Math.max(35, baseAnchor + wave));
+			potensiItems[key] = itemVal;
+		}
+		const { skor: potensiSkor } = scorePotensi(potensiItems);
+		db.penilaianPotensi.set(p.id, {
+			id: `pp-${p.id}`,
+			penugasanId: p.id,
+			items: potensiItems,
+			skor: potensiSkor
 		});
 	}
 
