@@ -9,12 +9,12 @@
 
     <q-card-section class="q-pa-md">
       <div v-for="item in items" :key="item.jenis" class="q-mb-md">
-        <q-card flat bordered class="q-pa-sm" :class="{ 'bg-grey-9': isKosong(item.jenis) }">
+        <q-card flat bordered class="q-pa-sm" :class="{ 'bg-card': isKosong(item.jenis) }">
           <div class="row items-center justify-between q-col-gutter-sm">
             <!-- Info -->
             <div class="col-12 col-md-5">
               <div class="text-subtitle2 text-weight-bold text-capitalize">Diklat {{ item.jenis }}</div>
-              <div class="text-caption text-grey-5 q-mt-xs">
+              <div class="text-caption text-subtle q-mt-xs">
                 Standar:
                 <span v-if="isKosong(item.jenis)">
                   <q-badge color="grey-7">syarat kosong</q-badge>
@@ -22,7 +22,7 @@
                 <span v-else class="text-weight-medium text-white">{{ getStandarText(item.jenis) }}</span>
               </div>
               <div class="q-mt-xs">
-                <span class="text-caption text-grey-5">Riwayat ASN:</span>
+                <span class="text-caption text-subtle">Riwayat ASN:</span>
                 <template v-if="getAsnDiklat(item.jenis).length > 0">
                   <q-chip
                     v-for="d in getAsnDiklat(item.jenis)"
@@ -34,14 +34,14 @@
                     class="q-ml-xs text-weight-medium"
                   >{{ d }}</q-chip>
                 </template>
-                <span v-else class="text-caption text-grey-6 italic"> tidak ada data</span>
+                <span v-else class="text-caption text-muted italic"> tidak ada data</span>
               </div>
             </div>
 
             <!-- Input Skala -->
             <div class="col-12 col-md-4">
               <div v-if="!isKosong(item.jenis)" class="q-gutter-xs">
-                <div class="text-caption text-grey-5">Kesesuaian Diklat:</div>
+                <div class="text-caption text-subtle">Kesesuaian Diklat:</div>
                 <q-btn-toggle
                   :model-value="item.skalaNilai as string"
                   @update:model-value="item.skalaNilai = $event as SkalaDiklat"
@@ -52,11 +52,11 @@
                   :disable="locked"
                   :options="skalaOptions"
                 />
-                <div class="text-caption text-grey-4 q-mt-xs deskripsi-text">
-                  <span class="text-weight-medium text-grey-5">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
+                <div class="text-caption text-subtle q-mt-xs deskripsi-text">
+                  <span class="text-weight-medium text-subtle">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
                 </div>
               </div>
-              <div v-else class="text-caption text-grey-6 italic">
+              <div v-else class="text-caption text-muted italic">
                 Standar kosong - tidak perlu dinilai
               </div>
             </div>

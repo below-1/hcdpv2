@@ -11,7 +11,7 @@
               Status: {{ penugasanStatus }}
             </q-badge>
           </div>
-          <div class="text-caption text-grey-5 q-mt-xs">
+          <div class="text-caption text-subtle q-mt-xs">
             Jabatan: {{ asn.jabatanNama || '-' }}
           </div>
         </div>
@@ -20,7 +20,7 @@
       <!-- Action & Summary -->
       <div class="row items-center q-gutter-x-sm wrap">
         <div class="text-right q-mr-md" v-if="overallTotal !== null">
-          <div class="text-caption text-grey-5">Skor Rata-Rata</div>
+          <div class="text-caption text-subtle">Skor Rata-Rata</div>
           <div class="text-h6 text-weight-bold text-primary">{{ overallTotal }}</div>
         </div>
 

@@ -1,10 +1,10 @@
 <template>
 	<q-layout view="hHh LpR lff">
-		<q-header elevated class="text-white" style="background: var(--hcdp-card-muted)">
+		<q-header elevated class="text-foreground" style="background: var(--hcdp-card-muted)">
 			<q-toolbar>
 				<q-btn dense flat round icon="menu" aria-label="Menu" @click="drawer = !drawer" />
 				<q-toolbar-title class="text-weight-medium">
-					<router-link to="/" class="text-white no-decoration">
+					<router-link to="/" class="text-foreground no-decoration">
 						hcdpv2
 					</router-link>
 					<span class="q-ml-sm text-caption">— {{ route.meta.title ?? '' }}</span>
@@ -51,7 +51,7 @@
 							v-model="activeTab"
 							dense
 							no-caps
-							class="text-grey-6 text-caption q-mb-xs"
+							class="text-muted text-caption q-mb-xs"
 							active-color="primary"
 							indicator-color="primary"
 						>
@@ -83,14 +83,14 @@
 									v-close-popup
 									@click="selectAccount(acc)"
 									:active="acc.id === activeUserId || (!activeUserId && acc.role === role)"
-									active-class="bg-grey-9 text-primary"
+									active-class="bg-card-muted text-primary"
 								>
 									<q-item-section avatar style="min-width: 36px;">
 										<q-icon :name="roleIcon(acc.role)" size="20px" :color="roleBadgeColor(acc.role)" />
 									</q-item-section>
 									<q-item-section>
 										<q-item-label class="text-weight-medium text-caption">{{ acc.nama }}</q-item-label>
-										<q-item-label caption class="text-grey-5" style="font-size: 11px;">
+										<q-item-label caption class="text-subtle" style="font-size: 11px;">
 											<span v-if="acc.nip">NIP: {{ acc.nip }} &bull; </span>
 											<span>{{ acc.jabatanNama || roleLabel(acc.role) }}</span>
 										</q-item-label>
@@ -100,7 +100,7 @@
 									</q-item-section>
 								</q-item>
 								<q-item v-if="filteredAccounts.length === 0">
-									<q-item-section class="text-center text-grey-5 text-caption q-pa-sm">
+									<q-item-section class="text-center text-subtle text-caption q-pa-sm">
 										Akun tidak ditemukan
 									</q-item-section>
 								</q-item>
@@ -111,9 +111,9 @@
 			</q-toolbar>
 		</q-header>
 
-		<q-drawer v-model="drawer" show-if-above bordered class="bg-grey-9 text-white">
-			<q-list padding class="text-grey-3">
-				<q-item v-for="item in navItems" :key="item.path" clickable v-ripple :to="item.path" exact-active-class="bg-primary text-white">
+		<q-drawer v-model="drawer" show-if-above bordered class="bg-card text-foreground">
+			<q-list padding class="text-muted">
+					<q-item v-for="item in navItems" :key="item.path" clickable v-ripple :to="item.path" exact-active-class="bg-primary text-dark">
 					<q-item-section avatar>
 						<q-icon :name="item.icon" />
 					</q-item-section>

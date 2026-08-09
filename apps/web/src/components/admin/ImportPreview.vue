@@ -3,9 +3,9 @@
 		<!-- Summary Cards -->
 		<div class="row q-col-gutter-md">
 			<div class="col-12 col-sm-6 col-md-3">
-				<q-card flat bordered class="bg-grey-1">
+				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Total Baris</div>
+						<div class="text-caption text-muted">Total Baris</div>
 						<div class="text-h5">{{ data.batch.jumlahBaris }}</div>
 					</q-card-section>
 				</q-card>
@@ -27,9 +27,9 @@
 				</q-card>
 			</div>
 			<div class="col-12 col-sm-6 col-md-3">
-				<q-card flat bordered :class="data.batch.jumlahGagal > 0 ? 'bg-negative text-white' : 'bg-grey-1'">
+				<q-card flat bordered :class="data.batch.jumlahGagal > 0 ? 'bg-negative text-white' : 'bg-card-muted'">
 					<q-card-section>
-						<div class="text-caption" :class="{ 'text-grey-8': data.batch.jumlahGagal === 0 }">Gagal</div>
+						<div class="text-caption" :class="{ 'text-muted': data.batch.jumlahGagal === 0 }">Gagal</div>
 						<div class="text-h5">{{ data.batch.jumlahGagal }}</div>
 					</q-card-section>
 				</q-card>

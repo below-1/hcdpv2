@@ -12,11 +12,11 @@
 
 		<template v-else-if="asnDetail">
 			<!-- Header Card -->
-			<q-card flat bordered class="q-mb-md bg-grey-1">
+			<q-card flat bordered class="q-mb-md bg-card-muted">
 				<q-card-section class="row items-center justify-between">
 					<div>
 						<div class="text-h5 text-weight-bold">{{ asnDetail.asn.nama }}</div>
-						<div class="text-caption text-grey-8">NIP: {{ asnDetail.asn.nip }}</div>
+						<div class="text-caption text-muted">NIP: {{ asnDetail.asn.nip }}</div>
 					</div>
 					<q-chip color="primary" text-color="white" icon="badge">
 						{{ getJabatanNama(asnDetail.asn.jabatanId) }}
@@ -62,15 +62,15 @@
 										<div><strong>Bidang Keilmuan:</strong> {{ asnDetail.asn.bidangKeilmuan || '-' }}</div>
 										<q-separator class="q-my-sm" />
 										<div class="text-subtitle2 q-mt-xs">Diklat Teknis:</div>
-										<div v-if="asnDetail.asn.diklatTeknis.length === 0" class="text-caption text-grey-6">Tidak ada</div>
+										<div v-if="asnDetail.asn.diklatTeknis.length === 0" class="text-caption text-muted">Tidak ada</div>
 										<q-chip v-for="(d, i) in asnDetail.asn.diklatTeknis" :key="i" dense size="sm" color="blue-1" text-color="primary">{{ d }}</q-chip>
 
 										<div class="text-subtitle2 q-mt-xs">Diklat Manajerial:</div>
-										<div v-if="asnDetail.asn.diklatManajerial.length === 0" class="text-caption text-grey-6">Tidak ada</div>
+										<div v-if="asnDetail.asn.diklatManajerial.length === 0" class="text-caption text-muted">Tidak ada</div>
 										<q-chip v-for="(d, i) in asnDetail.asn.diklatManajerial" :key="i" dense size="sm" color="teal-1" text-color="teal-9">{{ d }}</q-chip>
 
 										<div class="text-subtitle2 q-mt-xs">Diklat Fungsional:</div>
-										<div v-if="asnDetail.asn.diklatFungsional.length === 0" class="text-caption text-grey-6">Tidak ada</div>
+										<div v-if="asnDetail.asn.diklatFungsional.length === 0" class="text-caption text-muted">Tidak ada</div>
 										<q-chip v-for="(d, i) in asnDetail.asn.diklatFungsional" :key="i" dense size="sm" color="purple-1" text-color="purple-9">{{ d }}</q-chip>
 									</div>
 								</q-card-section>
@@ -84,7 +84,7 @@
 					<q-card flat bordered>
 						<q-card-section>
 							<div class="text-subtitle1 text-weight-bold q-mb-md">Riwayat Jabatan</div>
-							<div v-if="asnDetail.riwayat.length === 0" class="text-caption text-grey-6">Belum ada riwayat jabatan.</div>
+							<div v-if="asnDetail.riwayat.length === 0" class="text-caption text-muted">Belum ada riwayat jabatan.</div>
 							<q-list v-else separator bordered>
 								<q-item v-for="r in asnDetail.riwayat" :key="r.id">
 									<q-item-section>
@@ -99,9 +99,9 @@
 
 				<!-- Tab 3: Hasil Penilaian -->
 				<q-tab-panel name="hasil" class="q-pa-none">
-					<div v-if="asnDetail.hasil.length === 0" class="text-center text-grey-7 q-pa-xl border-dashed">
+					<div v-if="asnDetail.hasil.length === 0" class="text-center text-muted q-pa-xl border-dashed">
 						<q-icon name="assessment" size="4rem" color="grey-5" class="q-mb-md" />
-						<div class="text-h6 text-grey-8">Belum Ada Hasil Penilaian</div>
+						<div class="text-h6 text-muted">Belum Ada Hasil Penilaian</div>
 						<div class="text-caption">Hasil penilaian akan muncul di sini setelah sesi penilaian difinalisasi.</div>
 					</div>
 					<div v-else class="q-gutter-y-md">

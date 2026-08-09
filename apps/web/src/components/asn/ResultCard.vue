@@ -3,7 +3,7 @@
 		<div class="row items-center justify-between q-mb-md">
 			<div>
 				<div class="text-h6">{{ hasil.sesiNama }}</div>
-				<div class="text-caption text-grey-8">Sesi Penilaian Difinalisasi</div>
+				<div class="text-caption text-muted">Sesi Penilaian Difinalisasi</div>
 			</div>
 			<q-badge color="blue">
 				Selesai
@@ -13,9 +13,9 @@
 		<div class="row q-col-gutter-md">
 			<!-- Bidang Subtotal -->
 			<div class="col-12 col-sm-6 col-md-2">
-				<q-card flat bordered class="bg-grey-1 text-center">
+				<q-card flat bordered class="bg-card-muted text-center">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Kompetensi Bidang</div>
+						<div class="text-caption text-muted">Kompetensi Bidang</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">
 							{{ hasil.skor.bidang !== null ? `${hasil.skor.bidang}%` : '-' }}
 						</div>
@@ -25,9 +25,9 @@
 
 			<!-- Manajerial -->
 			<div class="col-12 col-sm-6 col-md-2">
-				<q-card flat bordered class="bg-grey-1 text-center">
+				<q-card flat bordered class="bg-card-muted text-center">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Manajerial</div>
+						<div class="text-caption text-muted">Manajerial</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">
 							{{ hasil.skor.manajerial !== null ? `${hasil.skor.manajerial}%` : '-' }}
 						</div>
@@ -37,9 +37,9 @@
 
 			<!-- 360 -->
 			<div class="col-12 col-sm-6 col-md-2">
-				<q-card flat bordered class="bg-grey-1 text-center">
+				<q-card flat bordered class="bg-card-muted text-center">
 					<q-card-section>
-						<div class="text-caption text-grey-8">360° Assessment</div>
+						<div class="text-caption text-muted">360° Assessment</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">
 							{{ hasil.skor['360'] !== null ? `${hasil.skor['360']}%` : '-' }}
 						</div>
@@ -49,9 +49,9 @@
 
 			<!-- Diklat & Syarat -->
 			<div class="col-12 col-sm-6 col-md-2">
-				<q-card flat bordered class="bg-grey-1 text-center">
+				<q-card flat bordered class="bg-card-muted text-center">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Diklat & Syarat</div>
+						<div class="text-caption text-muted">Diklat & Syarat</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">
 							{{ (hasil.skor.diklat !== null ? hasil.skor.diklat : 0) + (hasil.skor.syarat !== null ? hasil.skor.syarat : 0) }}%
 						</div>
@@ -61,9 +61,9 @@
 
 			<!-- Potensi -->
 			<div class="col-12 col-sm-6 col-md-2">
-				<q-card flat bordered class="bg-grey-1 text-center">
+				<q-card flat bordered class="bg-card-muted text-center">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Potensi</div>
+						<div class="text-caption text-muted">Potensi</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">
 							{{ hasil.skor.potensi !== null ? `${hasil.skor.potensi}` : '-' }}
 						</div>
@@ -73,9 +73,9 @@
 
 			<!-- Skor Agregasi -->
 			<div class="col-12 col-sm-6 col-md-2">
-				<q-card flat bordered class="bg-amber-1 text-center">
+				<q-card flat bordered class="bg-card-muted text-center">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Skor Agregasi</div>
+						<div class="text-caption text-muted">Skor Agregasi</div>
 						<div class="text-subtitle1 text-weight-bold text-amber-10">
 							{{ hasil.skor.final !== null && hasil.skor.final !== undefined ? hasil.skor.final : '-' }}
 						</div>
@@ -85,7 +85,7 @@
 		</div>
 
 		<div class="row q-mt-md items-center q-gutter-sm">
-			<div v-if="hasil.kategoriPotensi" class="text-caption text-grey-8">Kategori Potensi: <span class="text-weight-bold">{{ hasil.kategoriPotensi }}</span></div>
+			<div v-if="hasil.kategoriPotensi" class="text-caption text-muted">Kategori Potensi: <span class="text-weight-bold">{{ hasil.kategoriPotensi }}</span></div>
 			<BoxChip v-if="hasil.box !== null" :box="hasil.box" />
 		</div>
 	</q-card>

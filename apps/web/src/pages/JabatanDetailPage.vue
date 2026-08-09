@@ -18,7 +18,7 @@
 							{{ jabatan.nama }}
 							<q-badge v-if="jabatan.autoCreated" color="warning" text-color="dark" label="Auto-Import" class="q-ml-sm" />
 						</div>
-						<div class="text-caption text-grey-8">Kode: {{ jabatan.kode }}</div>
+						<div class="text-caption text-muted">Kode: {{ jabatan.kode }}</div>
 					</div>
 				</div>
 				<q-btn color="primary" icon="note_add" label="Buat Standar Baru" :to="`/standar/new?jabatanId=${jabatan.id}`" unelevated />
@@ -29,17 +29,17 @@
 				<q-card-section>
 					<div class="row q-col-gutter-md">
 						<div class="col-12 col-md-6">
-							<div class="text-caption text-grey-8">Kode Jabatan</div>
+							<div class="text-caption text-muted">Kode Jabatan</div>
 							<div class="text-body1 q-mb-sm">{{ jabatan.kode }}</div>
 
-							<div class="text-caption text-grey-8">Nama Jabatan</div>
+							<div class="text-caption text-muted">Nama Jabatan</div>
 							<div class="text-body1 q-mb-sm">{{ jabatan.nama }}</div>
 						</div>
 						<div class="col-12 col-md-6">
-							<div class="text-caption text-grey-8">Kelompok Jabatan</div>
+							<div class="text-caption text-muted">Kelompok Jabatan</div>
 							<div class="text-body1 q-mb-sm">{{ kelompokNama || '-' }}</div>
 
-							<div class="text-caption text-grey-8">Status Import</div>
+							<div class="text-caption text-muted">Status Import</div>
 							<div class="text-body1 q-mb-sm">
 								<q-badge v-if="jabatan.autoCreated" color="warning" text-color="dark">Auto-Created (Perlu Review)</q-badge>
 								<q-badge v-else color="positive">Terkonfirmasi</q-badge>

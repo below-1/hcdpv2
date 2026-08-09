@@ -3,7 +3,7 @@
 		<q-card-section class="row items-center justify-between q-pb-xs">
 			<div>
 				<div class="text-subtitle1 text-weight-bold">{{ title }}</div>
-				<div v-if="hint" class="text-caption text-grey-7">{{ hint }}</div>
+				<div v-if="hint" class="text-caption text-muted">{{ hint }}</div>
 			</div>
 			<q-btn
 				color="primary"
@@ -41,7 +41,7 @@
 			</div>
 
 			<!-- List of Items -->
-			<div v-if="modelValue.length === 0 && !isAdding" class="text-caption text-grey-6 italic q-py-sm">
+			<div v-if="modelValue.length === 0 && !isAdding" class="text-caption text-muted italic q-py-sm">
 				Belum ada data {{ title.toLowerCase() }}. Klik <strong>+ {{ buttonLabel || 'Tambah Item' }}</strong> di atas untuk menambahkan.
 			</div>
 

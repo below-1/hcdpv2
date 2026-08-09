@@ -1,5 +1,5 @@
 <template>
-	<q-card flat bordered class="q-pa-lg text-center cursor-pointer" @click="triggerFileSelect" @dragover.prevent="drag = true" @dragleave.prevent="drag = false" @drop.prevent="onDrop" :class="{ 'bg-primary text-white': drag, 'bg-grey-1': !drag }">
+	<q-card flat bordered class="q-pa-lg text-center cursor-pointer" @click="triggerFileSelect" @dragover.prevent="drag = true" @dragleave.prevent="drag = false" @drop.prevent="onDrop" :class="{ 'bg-primary text-white': drag, 'bg-card-muted': !drag }">
 		<q-icon name="cloud_upload" size="4rem" :color="drag ? 'white' : 'primary'" />
 		<div class="text-h6 q-mt-md">Tarik dan lepas file TSV/CSV di sini</div>
 		<div class="text-caption q-mb-md">Atau klik untuk memilih file</div>

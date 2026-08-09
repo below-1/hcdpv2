@@ -5,7 +5,7 @@
 		</div>
 		<div v-else-if="error === 'NOT_FOUND'" class="text-center q-pa-xl">
 			<q-icon name="error_outline" size="4rem" color="grey" />
-			<div class="text-h5 q-mt-md text-grey-8">ASN Tidak Ditemukan</div>
+			<div class="text-h5 q-mt-md text-muted">ASN Tidak Ditemukan</div>
 			<q-btn color="primary" class="q-mt-md" label="Kembali ke Daftar ASN" to="/asn" unelevated />
 		</div>
 		<div v-else-if="error" class="text-center text-negative q-pa-xl">
@@ -20,7 +20,7 @@
 					<q-btn flat round icon="arrow_back" @click="router.back()" class="q-mr-sm" />
 					<div>
 						<div class="text-h5">Edit Data ASN</div>
-						<div class="text-caption text-grey-8">NIP: {{ asn.nip }} — {{ asn.nama }}</div>
+						<div class="text-caption text-muted">NIP: {{ asn.nip }} — {{ asn.nama }}</div>
 					</div>
 				</div>
 			</div>
@@ -104,7 +104,7 @@
 				<!-- Card 2: Live Diklat Data -->
 				<div>
 					<div class="text-h6 q-mb-xs">Riwayat Diklat Live</div>
-					<div class="text-caption text-grey-7 q-mb-md">
+					<div class="text-caption text-muted q-mb-md">
 						Data diklat ini merupakan record live ASN. Saat ASN ditugaskan ke dalam Sesi Penilaian, snapshot diklat akan dibekukan untuk penugasan tersebut.
 					</div>
 

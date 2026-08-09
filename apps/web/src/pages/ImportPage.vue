@@ -7,7 +7,7 @@
 
 		<div v-if="loading" class="flex flex-center q-pa-xl">
 			<q-spinner color="primary" size="3em" />
-			<div class="q-mt-md text-grey-8">Memproses file...</div>
+			<div class="q-mt-md text-muted">Memproses file...</div>
 		</div>
 
 		<template v-else>

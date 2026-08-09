@@ -26,7 +26,7 @@
             <div v-if="!isKosong(item.item)">
               <!-- Manual inputs for pengalaman & bidangIlmu -->
               <div v-if="item.item === 'pengalaman' || item.item === 'bidangIlmu'" class="q-gutter-xs">
-                <div class="text-caption text-grey-5">Penilaian Manual:</div>
+                <div class="text-caption text-subtle">Penilaian Manual:</div>
                 <q-btn-toggle
                   :model-value="item.skalaNilai as string"
                   @update:model-value="item.skalaNilai = $event as SkalaSyarat"
@@ -41,24 +41,24 @@
 
               <!-- Auto calculation for pangkat, jenjangPendidikan, predikatSKP -->
               <div v-else class="q-gutter-xs">
-                <div class="text-caption text-grey-5">Kalkulasi Auto:</div>
+                <div class="text-caption text-subtle">Kalkulasi Auto:</div>
                 <q-chip dense color="dark" text-color="white" class="text-weight-bold">
                   {{ getAutoLabel(item.item) || 'Beberapa data kosong' }}
                 </q-chip>
               </div>
 
-              <div class="text-caption text-grey-4 q-mt-xs deskripsi-text">
-                <span class="text-weight-medium text-grey-5">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
+              <div class="text-caption text-subtle q-mt-xs deskripsi-text">
+                <span class="text-weight-medium text-subtle">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
               </div>
             </div>
-            <div v-else class="text-caption text-grey-6 italic">
+            <div v-else class="text-caption text-muted italic">
               Syarat kosong - tidak perlu dinilai
             </div>
           </template>
 
           <template #override v-if="!isKosong(item.item) && (item.item === 'pangkat' || item.item === 'jenjangPendidikan')">
             <div>
-              <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Override Hasil Syarat:</div>
+              <div class="text-caption text-subtle q-mb-xs text-weight-medium">Override Hasil Syarat:</div>
               <q-select
                 :model-value="item.skalaNilai === 'something wrong' ? null : item.skalaNilai"
                 @update:model-value="item.skalaNilai = $event as SkalaSyarat"

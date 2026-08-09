@@ -1,5 +1,5 @@
 <template>
-  <q-card flat bordered class="q-mb-md item-row-card" :class="{ 'bg-grey-10': $q.dark.isActive }">
+  <q-card flat bordered class="q-mb-md item-row-card bg-card">
     <q-card-section class="q-pa-md">
       <div class="row items-center justify-between q-col-gutter-sm">
         <!-- 1. Title & Standard / ASN Snapshot -->

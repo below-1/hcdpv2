@@ -15,7 +15,7 @@
       </q-banner>
     </div>
 
-    <div v-else-if="!context" class="text-center text-grey-6 q-pa-xl">
+    <div v-else-if="!context" class="text-center text-muted q-pa-xl">
       <q-icon name="person_search" size="4rem" />
       <div class="text-h6 q-mt-md">Penugasan tidak ditemukan</div>
       <q-btn color="primary" label="Kembali ke Daftar" :to="`/sesi/${sesiId}/nilai`" class="q-mt-sm" unelevated />
@@ -219,7 +219,7 @@
         <q-tab-panel name="agregasi" class="q-pa-none">
           <q-card flat bordered class="q-pa-md">
             <div class="text-h6 q-mb-xs">Hasil Agregasi Nilai Sesi</div>
-            <div class="text-caption text-grey-7 q-mb-md">
+            <div class="text-caption text-muted q-mb-md">
               Skor akhir dihitung secara live dari gabungan 6 dimensi berdasarkan bobot yang dikonfigurasi pada Sesi.
             </div>
 
@@ -235,7 +235,7 @@
               <div class="row q-col-gutter-md q-mt-xs q-mb-md">
                 <div class="col-12 col-sm-6">
                   <q-card flat bordered class="bg-card q-pa-md text-center">
-                    <div class="text-caption text-grey-8 q-mb-xs">Kategori Potensi</div>
+                    <div class="text-caption text-muted q-mb-xs">Kategori Potensi</div>
                     <div class="text-h5 text-primary text-weight-bolder">
                       {{ context.agregasi.kategoriPotensi ?? 'Incomplete' }}
                     </div>
@@ -243,7 +243,7 @@
                 </div>
                 <div class="col-12 col-sm-6 flex flex-center">
                   <BoxChip v-if="context.agregasi.box !== null" :box="context.agregasi.box" large />
-                  <span v-else class="text-grey-6">Box belum tersedia</span>
+                  <span v-else class="text-muted">Box belum tersedia</span>
                 </div>
               </div>
 

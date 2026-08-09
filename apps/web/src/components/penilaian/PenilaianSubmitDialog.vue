@@ -6,7 +6,7 @@
         <span class="q-ml-sm text-subtitle1 text-weight-bold">Konfirmasi Submit Penilaian</span>
       </q-card-section>
 
-      <q-card-section class="q-pt-none text-body2 text-grey-5">
+      <q-card-section class="q-pt-none text-body2 text-subtle">
         Apakah Anda yakin ingin menyelesaikan dan mengirimkan penilaian ini?
         Setelah disubmit, form akan terkunci dan tidak dapat diubah kembali kecuali dibuka oleh Admin.
       </q-card-section>

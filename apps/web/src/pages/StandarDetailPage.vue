@@ -20,7 +20,7 @@
 								{{ standar.aktif ? 'Aktif' : 'Draft / Non-Aktif' }}
 							</q-badge>
 						</div>
-						<div class="text-caption text-grey-8">Dibuat pada {{ new Date(standar.createdAt).toLocaleDateString('id-ID') }}</div>
+						<div class="text-caption text-muted">Dibuat pada {{ new Date(standar.createdAt).toLocaleDateString('id-ID') }}</div>
 					</div>
 				</div>
 
@@ -37,11 +37,11 @@
 						<div class="text-h6 q-mb-sm">1. Ikhtisar & Urusan Pemerintahan</div>
 						<div class="row q-col-gutter-md">
 							<div class="col-12 col-md-6">
-								<div class="text-caption text-grey-8">Ikhtisar Jabatan</div>
+								<div class="text-caption text-muted">Ikhtisar Jabatan</div>
 								<div class="text-body1">{{ standar.ikhtisar || '-' }}</div>
 							</div>
 							<div class="col-12 col-md-6">
-								<div class="text-caption text-grey-8">Urusan Pemerintahan</div>
+								<div class="text-caption text-muted">Urusan Pemerintahan</div>
 								<div class="text-body1">{{ standar.urusanPemerintah || '-' }}</div>
 							</div>
 						</div>
@@ -52,7 +52,7 @@
 				<q-card flat bordered>
 					<q-card-section>
 						<div class="text-h6 q-mb-sm">2. Standar Kompetensi Bidang</div>
-						<div v-if="standar.bidangs.length === 0" class="text-caption text-grey-7">Belum ada kompetensi bidang yang diatur.</div>
+						<div v-if="standar.bidangs.length === 0" class="text-caption text-muted">Belum ada kompetensi bidang yang diatur.</div>
 						<q-table
 							v-else
 							:rows="standar.bidangs"
@@ -69,7 +69,7 @@
 				<q-card flat bordered>
 					<q-card-section>
 						<div class="text-h6 q-mb-sm">3. Standar Diklat Kompetensi</div>
-						<div v-if="standar.diklats.length === 0" class="text-caption text-grey-7">Belum ada diklat yang diatur.</div>
+						<div v-if="standar.diklats.length === 0" class="text-caption text-muted">Belum ada diklat yang diatur.</div>
 						<q-table
 							v-else
 							:rows="standar.diklats"
@@ -97,7 +97,7 @@
 				<q-card flat bordered>
 					<q-card-section>
 						<div class="text-h6 q-mb-sm">4. Syarat Jabatan</div>
-						<div v-if="standar.syarats.length === 0" class="text-caption text-grey-7">Belum ada syarat jabatan yang diatur.</div>
+						<div v-if="standar.syarats.length === 0" class="text-caption text-muted">Belum ada syarat jabatan yang diatur.</div>
 						<q-table
 							v-else
 							:rows="standar.syarats"
@@ -115,7 +115,7 @@
 					<q-card-section>
 						<div class="text-h6 q-mb-sm">5. Kompetensi Manajerial</div>
 
-						<div v-if="effectiveManajerial.length === 0" class="text-caption text-grey-7">Belum ada kompetensi manajerial.</div>
+						<div v-if="effectiveManajerial.length === 0" class="text-caption text-muted">Belum ada kompetensi manajerial.</div>
 						<q-table
 							v-else
 							:rows="effectiveManajerial"
@@ -141,7 +141,7 @@
 					<q-card-section>
 						<div class="text-h6 q-mb-sm">6. Kompetensi 360</div>
 
-						<div v-if="effective360.length === 0" class="text-caption text-grey-7">Belum ada kompetensi 360.</div>
+						<div v-if="effective360.length === 0" class="text-caption text-muted">Belum ada kompetensi 360.</div>
 						<q-table
 							v-else
 							:rows="effective360"

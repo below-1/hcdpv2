@@ -20,7 +20,7 @@
 								{{ getStatusLabel(sesi.status) }}
 							</q-badge>
 						</div>
-						<div class="text-caption text-grey-8">Periode: {{ sesi.periode || '-' }}</div>
+						<div class="text-caption text-muted">Periode: {{ sesi.periode || '-' }}</div>
 					</div>
 				</div>
 
@@ -189,7 +189,7 @@
 
 				<!-- Ringkasan Tab -->
 				<q-tab-panel name="ringkasan" class="q-pa-none">
-					<div v-if="penugasanList.length === 0" class="text-center text-grey-7 q-pa-xl">
+					<div v-if="penugasanList.length === 0" class="text-center text-muted q-pa-xl">
 						Belum ada penugasan pada sesi ini.
 					</div>
 					<div v-else class="q-gutter-y-md">

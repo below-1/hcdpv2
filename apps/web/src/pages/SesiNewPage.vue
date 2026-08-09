@@ -45,7 +45,7 @@
 							<q-btn size="xs" outline color="secondary" label="Fokus Kompetensi" @click="applyPreset('kompetensi')" />
 						</div>
 					</div>
-					<div class="text-caption text-grey-7 q-mb-sm">Atur bobot tiap dimensi menggunakan slider atau input angka (total harus 100%).</div>
+					<div class="text-caption text-muted q-mb-sm">Atur bobot tiap dimensi menggunakan slider atau input angka (total harus 100%).</div>
 
 					<!-- Visual Distribution Breakdown Bar -->
 					<div class="q-mb-md">

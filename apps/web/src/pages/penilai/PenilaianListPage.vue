@@ -25,7 +25,7 @@
                 {{ statusLabel(sesi.status) }}
               </q-badge>
             </div>
-            <div class="text-caption text-grey-8">{{ sesi.nama }} — Periode: {{ sesi.periode || '-' }}</div>
+            <div class="text-caption text-muted">{{ sesi.nama }} — Periode: {{ sesi.periode || '-' }}</div>
           </div>
         </div>
         <q-chip dense size="sm" color="primary" text-color="dark">
@@ -45,8 +45,8 @@
                 </q-avatar>
                 <div>
                   <div class="text-subtitle1 text-weight-bold">{{ item.asn.nama }}</div>
-                  <div class="text-caption text-grey-6">NIP: {{ item.asn.nip }}</div>
-                  <div class="text-caption text-grey-6">{{ item.asn.jabatanNama || 'Tanpa Jabatan' }}</div>
+                  <div class="text-caption text-muted">NIP: {{ item.asn.nip }}</div>
+                  <div class="text-caption text-muted">{{ item.asn.jabatanNama || 'Tanpa Jabatan' }}</div>
                 </div>
               </div>
 
@@ -55,7 +55,7 @@
                   <q-badge :color="isReopened(item) ? 'warning' : 'grey-7'" class="text-caption">
                     {{ isReopened(item) ? 'Dibuka Kembali' : 'Belum Dinilai' }}
                   </q-badge>
-                  <div class="text-caption text-grey-5" style="font-size: 0.75rem;">
+                  <div class="text-caption text-subtle" style="font-size: 0.75rem;">
                     {{ countProgres(item.progres) }}/6 Dimensi
                   </div>
                 </div>
@@ -83,8 +83,8 @@
                 </q-avatar>
                 <div>
                   <div class="text-subtitle1 text-weight-bold">{{ item.asn.nama }}</div>
-                  <div class="text-caption text-grey-6">NIP: {{ item.asn.nip }}</div>
-                  <div class="text-caption text-grey-6">{{ item.asn.jabatanNama || 'Tanpa Jabatan' }}</div>
+                  <div class="text-caption text-muted">NIP: {{ item.asn.nip }}</div>
+                  <div class="text-caption text-muted">{{ item.asn.jabatanNama || 'Tanpa Jabatan' }}</div>
                 </div>
               </div>
               <div class="col-12 col-md-4 row items-center justify-end q-gutter-x-sm">
@@ -103,7 +103,7 @@
         </div>
 
         <!-- Empty -->
-        <div v-if="penugasanList.length === 0" class="text-center text-grey-6 q-pa-xl">
+        <div v-if="penugasanList.length === 0" class="text-center text-muted q-pa-xl">
           <q-icon name="person_search" size="4rem" />
           <div class="text-h6 q-mt-md">Tidak ada penugasan untuk sesi ini</div>
         </div>

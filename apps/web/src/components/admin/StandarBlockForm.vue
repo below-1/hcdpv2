@@ -41,7 +41,7 @@
 					<div class="row justify-between items-center q-mb-md flex-wrap gap-sm">
 						<div>
 							<div class="text-subtitle1 text-weight-bold">Daftar Kompetensi Bidang</div>
-							<div class="text-caption text-grey-8">
+							<div class="text-caption text-muted">
 								Semua master kompetensi bidang ditampilkan. Aktifkan item yang berlaku untuk standar ini dan tentukan Standar Nilai.
 							</div>
 						</div>
@@ -68,7 +68,7 @@
 						</template>
 					</q-input>
 
-					<div v-if="bidangOptions.length === 0" class="text-caption text-grey-7 text-center q-pa-md">
+					<div v-if="bidangOptions.length === 0" class="text-caption text-muted text-center q-pa-md">
 						Belum ada master kompetensi bidang tersedia.
 					</div>
 
@@ -92,12 +92,12 @@
 									<div class="q-ml-xs overflow-hidden">
 										<div
 											class="text-weight-medium text-body2 cursor-pointer"
-											:class="isBidangActive(b.id) ? 'text-foreground text-weight-bold' : 'text-grey-7'"
+											:class="isBidangActive(b.id) ? 'text-foreground text-weight-bold' : 'text-muted'"
 											@click="toggleBidang(b.id, !isBidangActive(b.id))"
 										>
 											{{ b.nama }}
 										</div>
-										<div v-if="b.kode !== undefined && b.kode !== null" class="text-caption text-grey-7 ellipsis">
+										<div v-if="b.kode !== undefined && b.kode !== null" class="text-caption text-muted ellipsis">
 											<span class="text-weight-medium q-mr-xs">Kode: {{ b.kode }}</span>
 										</div>
 									</div>
@@ -105,7 +105,7 @@
 
 								<!-- Standar Nilai Toggle Selector -->
 								<div class="col-12 col-md-7 row items-center justify-end q-gutter-x-sm">
-									<div class="text-caption text-grey-8 text-weight-medium q-mr-xs">
+									<div class="text-caption text-muted text-weight-medium q-mr-xs">
 										Standar Nilai:
 									</div>
 									<q-btn-toggle
@@ -142,7 +142,7 @@
 						<q-btn color="primary" icon="add" label="Tambah Diklat" dense unelevated @click="addDiklat" />
 					</div>
 
-					<div v-if="!model.diklats || model.diklats.length === 0" class="text-caption text-grey-7 text-center q-pa-md">
+					<div v-if="!model.diklats || model.diklats.length === 0" class="text-caption text-muted text-center q-pa-md">
 						Belum ada diklat. Klik "Tambah Diklat".
 					</div>
 
@@ -215,7 +215,7 @@
 				<q-card flat bordered class="q-pa-md">
 					<div class="q-mb-md">
 						<div class="text-subtitle1 text-weight-bold">Syarat Jabatan</div>
-						<div class="text-caption text-grey-8">
+						<div class="text-caption text-muted">
 							Tentukan nilai atau standar minimal untuk setiap kriteria syarat jabatan.
 						</div>
 					</div>

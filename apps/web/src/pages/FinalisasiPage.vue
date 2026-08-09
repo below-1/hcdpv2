@@ -6,8 +6,8 @@
 
 		<div v-else-if="notReadyError" class="text-center q-pa-xl">
 			<q-icon name="warning" size="4rem" color="warning" />
-			<div class="text-h5 q-mt-md text-grey-8">Sesi Belum Siap Difiinalisasi</div>
-			<div class="text-caption text-grey-6 q-mb-md">Finalisasi hanya dapat dilakukan ketika seluruh penugasan penilaian telah disubmit (status: Menunggu Finalisasi).</div>
+			<div class="text-h5 q-mt-md text-muted">Sesi Belum Siap Difiinalisasi</div>
+			<div class="text-caption text-muted q-mb-md">Finalisasi hanya dapat dilakukan ketika seluruh penugasan penilaian telah disubmit (status: Menunggu Finalisasi).</div>
 			<q-btn color="primary" label="Kembali ke Detail Sesi" :to="`/sesi/${route.params.id}`" unelevated />
 		</div>
 
@@ -18,7 +18,7 @@
 					<q-btn flat round icon="arrow_back" :to="`/sesi/${sesi.id}`" class="q-mr-sm" />
 					<div>
 						<div class="text-h5">Finalisasi Sesi — {{ sesi.nama }}</div>
-						<div class="text-caption text-grey-8">Periode: {{ sesi.periode || '-' }}</div>
+						<div class="text-caption text-muted">Periode: {{ sesi.periode || '-' }}</div>
 					</div>
 				</div>
 

@@ -20,7 +20,7 @@
 				<div class="col-12 col-sm-6 col-md-3">
 					<q-card flat bordered class="cursor-pointer" @click="router.push(role === 'admin' ? '/asn' : '/profil')">
 						<q-card-section>
-							<div class="text-caption text-grey-8">Total ASN</div>
+							<div class="text-caption text-muted">Total ASN</div>
 							<div class="text-h4 text-primary">{{ stats.jumlahAsn }}</div>
 						</q-card-section>
 					</q-card>
@@ -28,7 +28,7 @@
 				<div class="col-12 col-sm-6 col-md-3">
 					<q-card flat bordered class="cursor-pointer" @click="router.push('/sesi')">
 						<q-card-section>
-							<div class="text-caption text-grey-8">Sesi Aktif</div>
+							<div class="text-caption text-muted">Sesi Aktif</div>
 							<div class="text-h4 text-positive">{{ stats.sesiAktif }}</div>
 						</q-card-section>
 					</q-card>
@@ -36,7 +36,7 @@
 				<div class="col-12 col-sm-6 col-md-3">
 					<q-card flat bordered class="cursor-pointer" @click="router.push(role === 'penilai' ? `/sesi/se-1/nilai` : '/sesi')">
 						<q-card-section>
-							<div class="text-caption text-grey-8">Penugasan Disubmit</div>
+							<div class="text-caption text-muted">Penugasan Disubmit</div>
 							<div class="text-h4 text-info">{{ stats.penugasanDisubmit }}</div>
 						</q-card-section>
 					</q-card>
@@ -44,7 +44,7 @@
 				<div class="col-12 col-sm-6 col-md-3">
 					<q-card flat bordered class="cursor-pointer" @click="router.push('/sesi')">
 						<q-card-section>
-							<div class="text-caption text-grey-8">Menunggu Finalisasi</div>
+							<div class="text-caption text-muted">Menunggu Finalisasi</div>
 							<div class="text-h4 text-warning">{{ stats.menungguFinalisasi }}</div>
 						</q-card-section>
 					</q-card>

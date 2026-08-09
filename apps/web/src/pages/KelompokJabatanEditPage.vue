@@ -15,7 +15,7 @@
 					<q-btn flat round icon="arrow_back" to="/kelompok" class="q-mr-sm" />
 					<div>
 						<div class="text-h5">Edit Kelompok Jabatan</div>
-						<div class="text-caption text-grey-8">{{ kelompok.nama }}</div>
+						<div class="text-caption text-muted">{{ kelompok.nama }}</div>
 					</div>
 				</div>
 			</div>
@@ -39,7 +39,7 @@
 				<q-card flat bordered>
 					<q-card-section>
 						<div class="text-subtitle1 text-weight-bold q-mb-xs">Default Standar Kompetensi</div>
-						<div class="text-caption text-grey-7 q-mb-md">
+						<div class="text-caption text-muted q-mb-md">
 							Tentukan daftar standar kompetensi manajerial dan 360° default untuk kelompok jabatan ini.
 						</div>
 

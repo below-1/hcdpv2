@@ -25,7 +25,7 @@
           <template #input>
             <div class="q-gutter-xs">
               <div class="row items-center justify-between">
-                <span class="text-caption text-grey-5">Nilai ASN:</span>
+                <span class="text-caption text-subtle">Nilai ASN:</span>
                 <span class="text-weight-bold text-primary">{{ item.skor ?? '-' }}</span>
               </div>
               <q-slider
@@ -43,7 +43,7 @@
 
           <template #override>
             <div>
-              <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Override Label Hasil:</div>
+              <div class="text-caption text-subtle q-mb-xs text-weight-medium">Override Label Hasil:</div>
               <q-select
                 :model-value="item.label === 'something wrong' ? null : item.label"
                 @update:model-value="item.label = $event"

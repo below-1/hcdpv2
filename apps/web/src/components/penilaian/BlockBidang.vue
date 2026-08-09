@@ -24,7 +24,7 @@
         >
           <template #input>
             <div class="q-gutter-xs">
-              <div class="text-caption text-grey-5 q-mb-xs">Nilai Penilai:</div>
+              <div class="text-caption text-subtle q-mb-xs">Nilai Penilai:</div>
               <q-btn-toggle
                 :model-value="item.skor as string"
                 @update:model-value="onSkorChange(item, $event)"
@@ -35,15 +35,15 @@
                 :disable="locked || item.label === 'something wrong'"
                 :options="levelOptions"
               />
-              <div class="text-caption text-grey-4 q-mt-xs deskripsi-text">
-                <span class="text-weight-medium text-grey-5">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
+              <div class="text-caption text-subtle q-mt-xs deskripsi-text">
+                <span class="text-weight-medium text-subtle">Deskripsi:</span> {{ getPreview(item).deskripsi || '-' }}
               </div>
             </div>
           </template>
 
           <template #override>
             <div>
-              <div class="text-caption text-grey-5 q-mb-xs text-weight-medium">Override Label Hasil:</div>
+              <div class="text-caption text-subtle q-mb-xs text-weight-medium">Override Label Hasil:</div>
               <q-select
                 :model-value="item.label === 'something wrong' ? null : item.label"
                 @update:model-value="item.label = $event"

@@ -12,7 +12,7 @@
 			<div class="row justify-between items-center q-mb-md flex-wrap gap-sm">
 				<div>
 					<div class="text-subtitle1 text-weight-bold">{{ title || 'Daftar Kompetensi' }}</div>
-					<div class="text-caption text-grey-8">
+					<div class="text-caption text-muted">
 						Nilai standar diambil dari Kelompok Jabatan. Aktifkan Override jika jabatan ini membutuhkan nilai khusus.
 					</div>
 				</div>
@@ -67,12 +67,12 @@
 							<div class="q-ml-xs overflow-hidden">
 								<div
 									class="text-weight-medium text-body2 cursor-pointer"
-									:class="hasOverride(def.kompetensiId) ? 'text-foreground text-weight-bold' : 'text-grey-7'"
+									:class="hasOverride(def.kompetensiId) ? 'text-foreground text-weight-bold' : 'text-muted'"
 									@click="toggleOverride(def, !hasOverride(def.kompetensiId))"
 								>
 									{{ getKompetensiNama(def.kompetensiId) }}
 								</div>
-								<div class="text-caption text-grey-7">
+								<div class="text-caption text-muted">
 									<q-chip dense size="xs" outline color="grey-7" class="q-ma-none">
 										Default Kelompok: {{ def.nilaiStandard }}
 									</q-chip>
@@ -82,7 +82,7 @@
 
 						<!-- Override Controls -->
 						<div class="col-12 col-md-7 row items-center justify-end q-gutter-x-sm">
-							<div class="text-caption text-grey-8 text-weight-medium q-mr-xs">
+							<div class="text-caption text-muted text-weight-medium q-mr-xs">
 								Standar Nilai Override:
 							</div>
 							<q-btn-toggle

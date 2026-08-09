@@ -60,7 +60,7 @@
 		</div>
 
 		<!-- Standar check indicator -->
-		<q-banner v-if="checkingStandard" class="bg-grey-2 text-grey-8 q-mt-md" rounded>
+		<q-banner v-if="checkingStandard" class="bg-card-muted text-muted q-mt-md" rounded>
 			<template v-slot:avatar>
 				<q-spinner size="18px" color="primary" />
 			</template>

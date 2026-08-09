@@ -5,7 +5,7 @@
 			<q-btn color="primary" icon="add" label="Tambah Kompetensi" dense unelevated @click="$emit('add')" />
 		</div>
 
-		<div v-if="items.length === 0" class="text-grey-7 text-caption text-center q-pa-md border-dashed">
+		<div v-if="items.length === 0" class="text-muted text-caption text-center q-pa-md border-dashed">
 			Belum ada kompetensi default. Klik "Tambah Kompetensi" di atas.
 		</div>
 

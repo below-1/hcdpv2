@@ -6,8 +6,8 @@
 
 		<div v-else-if="activeError" class="text-center q-pa-xl">
 			<q-icon name="lock" size="4rem" color="warning" />
-			<div class="text-h5 q-mt-md text-grey-8">Standar Aktif Tidak Dapat Diedit</div>
-			<div class="text-caption text-grey-6 q-mb-md">Versi standar yang sudah aktif bersifat read-only. Buat versi baru untuk melakukan perubahan.</div>
+			<div class="text-h5 q-mt-md text-muted">Standar Aktif Tidak Dapat Diedit</div>
+			<div class="text-caption text-muted q-mb-md">Versi standar yang sudah aktif bersifat read-only. Buat versi baru untuk melakukan perubahan.</div>
 			<q-btn color="primary" label="Kembali ke Detail Standar" :to="`/standar/${route.params.id}`" unelevated />
 		</div>
 
@@ -18,7 +18,7 @@
 					<q-btn flat round icon="arrow_back" @click="$router.back()" class="q-mr-sm" />
 					<div>
 						<div class="text-h5">{{ isEdit ? `Edit Standar — Versi ${standarDraft?.versi || ''}` : 'Buat Standar Kompetensi Baru' }}</div>
-						<div class="text-caption text-grey-8" v-if="selectedJabatan">Jabatan: {{ selectedJabatan.nama }}</div>
+						<div class="text-caption text-muted" v-if="selectedJabatan">Jabatan: {{ selectedJabatan.nama }}</div>
 					</div>
 				</div>
 

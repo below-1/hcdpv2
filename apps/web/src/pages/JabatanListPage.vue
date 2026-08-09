@@ -48,7 +48,7 @@
 			<template v-slot:body-cell-autoCreated="props">
 				<q-td :props="props">
 					<q-badge v-if="props.row.autoCreated" color="warning" text-color="dark" label="Auto-Import" />
-					<span v-else class="text-grey-5">-</span>
+					<span v-else class="text-subtle">-</span>
 				</q-td>
 			</template>
 

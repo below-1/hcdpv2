@@ -4,7 +4,7 @@
 			<q-icon :name="icon" size="28px" color="primary" />
 			<div>
 				<div class="text-h5 text-weight-medium">{{ title }}</div>
-				<div class="text-body2 text-grey-7">Rute: <code>{{ path }}</code></div>
+				<div class="text-body2 text-muted">Rute: <code>{{ path }}</code></div>
 			</div>
 		</div>
 		<q-banner rounded class="q-mt-md">

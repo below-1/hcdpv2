@@ -13,9 +13,9 @@
 		</div>
 
 		<template v-else>
-			<div v-if="hasilList.length === 0" class="text-center text-grey-7 q-pa-xl border-dashed">
+			<div v-if="hasilList.length === 0" class="text-center text-muted q-pa-xl border-dashed">
 				<q-icon name="assessment" size="4rem" color="grey-5" class="q-mb-md" />
-				<div class="text-h6 text-grey-8">Belum Ada Hasil Penilaian</div>
+				<div class="text-h6 text-muted">Belum Ada Hasil Penilaian</div>
 				<div class="text-caption">Hasil penilaian akan muncul setelah sesi penilaian difinalisasi oleh Admin.</div>
 			</div>
 

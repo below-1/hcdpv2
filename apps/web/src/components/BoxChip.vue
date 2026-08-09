@@ -3,7 +3,7 @@
 		<span class="box-chip-num">{{ box }}</span>
 		<span class="box-chip-label">{{ label }}</span>
 	</span>
-	<span v-else class="text-grey-6">-</span>
+	<span v-else class="text-muted">-</span>
 </template>
 
 <script setup lang="ts">

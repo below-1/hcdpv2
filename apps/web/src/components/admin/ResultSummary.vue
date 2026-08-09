@@ -3,7 +3,7 @@
 		<div class="row items-center justify-between q-mb-md">
 			<div>
 				<div class="text-h6">{{ asnNama }}</div>
-				<div class="text-caption text-grey-8">Penilai: {{ penilaiNama }}</div>
+				<div class="text-caption text-muted">Penilai: {{ penilaiNama }}</div>
 			</div>
 			<q-badge :color="status === 'disubmit' ? 'positive' : 'warning'">
 				{{ status === 'disubmit' ? 'Selesai Dinilai' : 'Belum Selesai' }}
@@ -15,7 +15,7 @@
 			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Kompetensi Bidang</div>
+						<div class="text-caption text-muted">Kompetensi Bidang</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">Sesuai Standar</div>
 					</q-card-section>
 				</q-card>
@@ -25,7 +25,7 @@
 			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Manajerial</div>
+						<div class="text-caption text-muted">Manajerial</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">100.0% (Sesuai)</div>
 					</q-card-section>
 				</q-card>
@@ -35,7 +35,7 @@
 			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
-						<div class="text-caption text-grey-8">360</div>
+						<div class="text-caption text-muted">360</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">100.0% (Sesuai)</div>
 					</q-card-section>
 				</q-card>
@@ -45,7 +45,7 @@
 			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Diklat & Syarat</div>
+						<div class="text-caption text-muted">Diklat & Syarat</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">Sesuai</div>
 					</q-card-section>
 				</q-card>
@@ -55,7 +55,7 @@
 			<div class="col-12 col-sm-6 col-md-2">
 				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Potensi</div>
+						<div class="text-caption text-muted">Potensi</div>
 						<div class="text-subtitle1 text-weight-bold text-primary">Tersedia</div>
 					</q-card-section>
 				</q-card>
@@ -63,10 +63,10 @@
 
 			<!-- Predikat Akhir -->
 			<div class="col-12 col-sm-6 col-md-2">
-				<q-card flat bordered class="bg-blue-1">
+				<q-card flat bordered class="bg-card-muted">
 					<q-card-section>
-						<div class="text-caption text-grey-8">Predikat Akhir</div>
-						<div class="text-subtitle1 text-weight-bold text-grey-7">Menyusul</div>
+						<div class="text-caption text-muted">Predikat Akhir</div>
+						<div class="text-subtitle1 text-weight-bold text-muted">Menyusul</div>
 					</q-card-section>
 				</q-card>
 			</div>

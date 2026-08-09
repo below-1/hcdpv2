@@ -13,7 +13,7 @@
 					<q-btn flat round icon="arrow_back" :to="`/sesi/${sesiId}`" class="q-mr-sm" />
 					<div>
 						<div class="text-h5">Rekap Nilai</div>
-						<div class="text-caption text-grey-8">{{ rekap?.sesiNama }} · {{ rekap?.rows.length ?? 0 }} penugasan</div>
+						<div class="text-caption text-muted">{{ rekap?.sesiNama }} · {{ rekap?.rows.length ?? 0 }} penugasan</div>
 					</div>
 				</div>
 
@@ -51,7 +51,7 @@
 				</div>
 			</div>
 
-			<q-banner dense class="bg-grey-9 text-grey-3 q-mb-sm rounded-borders">
+			<q-banner dense class="bg-card text-muted q-mb-sm rounded-borders">
 				<template #avatar>
 					<q-icon name="info" color="primary" />
 				</template>
