@@ -2,64 +2,33 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { Dark } from 'quasar'
 
-export type AccentKey = 'gold' | 'emerald' | 'sapphire' | 'rose'
-
-export const ACCENT_OPTIONS: { key: AccentKey; label: string; color: string }[] = [
-	{ key: 'gold', label: 'Gold', color: '#e0a94b' },
-	{ key: 'emerald', label: 'Emerald', color: '#2f9e66' },
-	{ key: 'sapphire', label: 'Sapphire', color: '#3f7fd1' },
-	{ key: 'rose', label: 'Rose', color: '#c8556e' }
-]
-
 const THEME_KEY = 'hcdp.theme'
-const ACCENT_KEYS: AccentKey[] = ACCENT_OPTIONS.map((o) => o.key)
 
-interface StoredTheme {
-	dark: boolean
-	accent: AccentKey
-}
-
-function readStored(): StoredTheme {
+function readStoredDark(): boolean {
 	try {
 		const raw = localStorage.getItem(THEME_KEY)
 		if (raw) {
-			const parsed = JSON.parse(raw) as Partial<StoredTheme>
-			return {
-				dark: typeof parsed.dark === 'boolean' ? parsed.dark : true,
-				accent: ACCENT_KEYS.includes(parsed.accent as AccentKey) ? (parsed.accent as AccentKey) : 'gold'
-			}
+			const parsed = JSON.parse(raw) as { dark?: unknown }
+			if (typeof parsed.dark === 'boolean') return parsed.dark
 		}
 	} catch {
 		// ignore corrupt storage
 	}
-	return { dark: true, accent: 'gold' }
+	return true
 }
 
 export const useThemeStore = defineStore('theme', () => {
-	const stored = readStored()
-	const dark = ref(stored.dark)
-	const accent = ref<AccentKey>(stored.accent)
-
-	function persist() {
-		localStorage.setItem(THEME_KEY, JSON.stringify({ dark: dark.value, accent: accent.value }))
-	}
+	const dark = ref(readStoredDark())
 
 	function setDark(next: boolean) {
 		dark.value = next
 		Dark.set(next)
-		persist()
-	}
-
-	function setAccent(next: AccentKey) {
-		accent.value = next
-		document.documentElement.setAttribute('data-theme', next)
-		persist()
+		localStorage.setItem(THEME_KEY, JSON.stringify({ dark: next }))
 	}
 
 	function init() {
-		setDark(dark.value)
-		setAccent(accent.value)
+		Dark.set(dark.value)
 	}
 
-	return { dark, accent, setDark, setAccent, init }
+	return { dark, setDark, init }
 })

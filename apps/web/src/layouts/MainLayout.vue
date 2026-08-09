@@ -18,24 +18,10 @@
 					<q-spinner size="12px" color="grey" />
 				</q-btn>
 
-				<!-- Theme Switcher: Dark/Light + Accent -->
+				<!-- Theme Switcher: Dark/Light -->
 				<q-btn dense flat round :icon="themeStore.dark ? 'dark_mode' : 'light_mode'" @click="themeStore.setDark(!themeStore.dark)">
 					<q-tooltip>Mode Gelap / Terang</q-tooltip>
 				</q-btn>
-				<q-btn-dropdown dense flat class="q-px-sm" icon="palette">
-					<q-list dense style="min-width: 180px;">
-						<q-item-label header class="text-caption text-muted q-px-md">Warna Tema</q-item-label>
-						<q-item v-for="opt in ACCENT_OPTIONS" :key="opt.key" clickable v-close-popup @click="themeStore.setAccent(opt.key)">
-							<q-item-section avatar>
-								<div class="accent-swatch" :class="{ 'accent-swatch-active': themeStore.accent === opt.key }" :style="{ background: opt.color }" />
-							</q-item-section>
-							<q-item-section class="text-caption">{{ opt.label }}</q-item-section>
-							<q-item-section side v-if="themeStore.accent === opt.key">
-								<q-icon name="check" size="16px" color="primary" />
-							</q-item-section>
-						</q-item>
-					</q-list>
-				</q-btn-dropdown>
 
 				<!-- Dev Account Switcher -->
 				<q-btn-dropdown id="dev-account-switcher" dense flat class="q-px-sm" :loading="switcherLoading">
@@ -156,7 +142,7 @@ import { useQuasar } from 'quasar'
 import type { RolePengguna } from '@hcdp/domain'
 import type { SwitcherAccount } from '@hcdp/contract'
 import { useRoleStore } from '@/stores/role'
-import { useThemeStore, ACCENT_OPTIONS } from '@/stores/theme'
+import { useThemeStore } from '@/stores/theme'
 import { appRoutes } from '@/router/routes'
 import { api } from '@/api/client'
 
@@ -278,16 +264,5 @@ onMounted(async () => {
 <style lang="scss">
 .no-decoration {
 	text-decoration: none;
-}
-
-.accent-swatch {
-	width: 18px;
-	height: 18px;
-	border-radius: 50%;
-	border: 2px solid transparent;
-}
-
-.accent-swatch-active {
-	border-color: var(--q-primary);
 }
 </style>

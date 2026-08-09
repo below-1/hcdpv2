@@ -1,6 +1,6 @@
 <template>
   <q-card-section
-    class="q-pa-md text-foreground bg-card row items-center justify-between"
+    class="q-pa-md text-foreground bg-card block-section-header row items-center justify-between"
   >
     <div>
       <div v-if="badge" class="row items-center q-gutter-x-sm">

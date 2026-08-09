@@ -9,6 +9,7 @@
 	--hcdp-separator: #{$separator};
 	--hcdp-muted-foreground: #{$muted-foreground};
 	--hcdp-subtle-foreground: #{$subtle-foreground};
+	--hcdp-card-shadow: #{$shadow-surface};
 
 	// Box categorization ramp (gold intensity 1..9)
 	--hcdp-box-1: #{$gold-100};
@@ -72,6 +73,56 @@
 html {
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
+}
+
+// ── Typography (ticket 028) ─────────────────────────────────
+// Plus Jakarta Sans: single distinctive sans (replaces Roboto).
+html,
+body {
+	font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	letter-spacing: -0.01em;
+}
+
+.eyebrow {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--hcdp-muted-foreground);
+}
+
+// ── Card distinction (ticket 028) ───────────────────────────
+// Elevation on non-flat cards; stronger, theme-consistent borders.
+.q-card {
+	box-shadow: var(--hcdp-card-shadow);
+}
+
+.q-card--bordered {
+	border-color: var(--hcdp-separator);
+}
+
+// ── Section header band (penilaian blocks) ──────────────────
+.block-section-header {
+	border-left: 3px solid var(--q-primary);
+	border-bottom: 1px solid var(--hcdp-separator);
+}
+
+.block-section-header .text-h6 {
+	font-weight: 800;
+}
+
+// ── Primary buttons: subtle gold lift ───────────────────────
+.q-btn--unelevated:not(.q-btn--flat).bg-primary {
+	box-shadow: 0 2px 8px -3px color-mix(in oklch, var(--q-primary) 55%, transparent);
 }
 
 body {
