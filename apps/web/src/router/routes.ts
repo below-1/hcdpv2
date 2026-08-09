@@ -15,6 +15,7 @@ export const appRoutes: RouteRecordRaw[] = [
 	{ path: '/asn/:id', name: 'asn-detail', component: () => import('@/pages/AsnDetailPage.vue'), meta: { title: 'Detail ASN', roles: ['admin', 'asn'] } },
 	{ path: '/asn/:id/edit', name: 'asn-edit', component: () => import('@/pages/AsnEditPage.vue'), meta: { title: 'Edit ASN', roles: ['admin'] } },
 	{ path: '/kelompok', name: 'kelompok-list', component: () => import('@/pages/KelompokJabatanPage.vue'), meta: { title: 'Kelompok Jabatan', roles: ['admin'] } },
+	{ path: '/kelompok/:id/edit', name: 'kelompok-edit', component: () => import('@/pages/KelompokJabatanEditPage.vue'), meta: { title: 'Edit Kelompok Jabatan', roles: ['admin'] } },
 	{ path: '/jabatan', name: 'jabatan-list', component: () => import('@/pages/JabatanListPage.vue'), meta: { title: 'Daftar Jabatan', roles: ['admin'] } },
 	{ path: '/jabatan/:id', name: 'jabatan-detail', component: () => import('@/pages/JabatanDetailPage.vue'), meta: { title: 'Detail Jabatan', roles: ['admin'] } },
 	{ path: '/jabatan/auto', name: 'jabatan-auto', component: () => import('@/pages/JabatanAutoPage.vue'), meta: { title: 'Review Jabatan Auto', roles: ['admin'] } },
