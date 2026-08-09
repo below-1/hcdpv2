@@ -7,6 +7,7 @@ import type {
 	KategoriDefault,
 	KategoriKompetensi,
 	KategoriNilaiSKP,
+	KategoriPotensi,
 	LabelBidang,
 	Label360,
 	LabelManajerial,
@@ -182,6 +183,8 @@ export interface HasilDimensiAgregasi {
 
 export interface HasilAgregasi {
 	final: number | null;
+	kategoriPotensi: KategoriPotensi | null;
+	box: number | null;
 	bobot: BobotDimensi;
 	dimensi: {
 		bidang: HasilDimensiAgregasi;

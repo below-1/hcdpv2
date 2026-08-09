@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { KATEGORI_POTENSI } from '@hcdp/domain';
 
 export const bobotDimensiSchema = z
 	.object({
@@ -35,6 +36,8 @@ export type HasilDimensiAgregasiDTO = z.infer<typeof hasilDimensiAgregasiSchema>
 
 export const agregasiResponseSchema = z.object({
 	final: z.number().nullable(),
+	kategoriPotensi: z.enum(KATEGORI_POTENSI).nullable(),
+	box: z.number().int().min(1).max(9).nullable(),
 	bobot: bobotDimensiSchema,
 	dimensi: z.object({
 		bidang: hasilDimensiAgregasiSchema,

@@ -177,6 +177,33 @@ export function normalizeKategoriNilaiSKP(value: string): KategoriNilaiSKP | nul
 	return null;
 }
 
+export const PREDIKAT_KINERJA_ORDER = ['Perlu Perbaikan', 'Sesuai Ekspektasi', 'Diatas Ekspektasi'] as const;
+export type PredikatKinerja = (typeof PREDIKAT_KINERJA_ORDER)[number];
+
+export function normalizePredikatKinerja(value: string | null | undefined): PredikatKinerja | null {
+	if (!value) return null;
+	const norm = value.trim().toLowerCase().replace(/\s+/g, ' ');
+	if (norm === 'perlu perbaikan' || norm === 'butuh perbaikan' || norm.includes('bawah')) return 'Perlu Perbaikan';
+	if (norm.includes('atas')) return 'Diatas Ekspektasi';
+	if (norm.includes('sesuai')) return 'Sesuai Ekspektasi';
+	return null;
+}
+
+export const KATEGORI_POTENSI = ['Potensial Rendah', 'Potensial Menengah', 'Potensial Tinggi'] as const;
+export type KategoriPotensi = (typeof KATEGORI_POTENSI)[number];
+
+export const BOX_LABEL: Record<number, string> = {
+	1: 'Bermasalah',
+	2: 'Kurang Sesuai',
+	3: 'Berkinerja Rendah',
+	4: 'Potensi Terabaikan',
+	5: 'Kinerja Solid',
+	6: 'Berpotensi Tinggi',
+	7: 'Kinerja Baik',
+	8: 'Bintang',
+	9: 'Bintang Kinerja'
+};
+
 export const MODE_KONTEN = ['daftar', 'deskripsi'] as const;
 export type ModeKonten = (typeof MODE_KONTEN)[number];
 

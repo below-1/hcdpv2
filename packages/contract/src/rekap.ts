@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { STATUS_PENUGASAN } from '@hcdp/domain';
+import { KATEGORI_POTENSI, STATUS_PENUGASAN } from '@hcdp/domain';
 
 export const rekapAsnSchema = z.object({
 	id: z.string(),
@@ -32,7 +32,9 @@ export const rekapRowSchema = z.object({
 		syarat: z.number(),
 		potensi: z.number()
 	}),
-	skorAkhir: z.number().nullable()
+	skorAkhir: z.number().nullable(),
+	kategoriPotensi: z.enum(KATEGORI_POTENSI).nullable(),
+	box: z.number().int().min(1).max(9).nullable()
 });
 export type RekapRow = z.infer<typeof rekapRowSchema>;
 

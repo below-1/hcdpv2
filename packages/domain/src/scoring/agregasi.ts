@@ -1,4 +1,6 @@
 import type { BobotDimensi, HasilAgregasi, HasilDimensiAgregasi } from '../types';
+import { normalizePredikatKinerja } from '../enums';
+import type { KategoriPotensi, PredikatKinerja } from '../enums';
 
 export interface AggregateInputItem {
 	nilaiKonversi: number | null;
@@ -67,6 +69,26 @@ function calcPotensiDimension(skor: number | null, weight: number): HasilDimensi
 	};
 }
 
+export function kategoriPotensiFromSkor(final: number | null): KategoriPotensi | null {
+	if (final === null) return null;
+	if (final < 26) return 'Potensial Rendah';
+	if (final <= 39) return 'Potensial Menengah';
+	return 'Potensial Tinggi';
+}
+
+const BOX_MATRIX: Record<KategoriPotensi, Record<PredikatKinerja, number>> = {
+	'Potensial Rendah': { 'Perlu Perbaikan': 1, 'Sesuai Ekspektasi': 2, 'Diatas Ekspektasi': 4 },
+	'Potensial Menengah': { 'Perlu Perbaikan': 3, 'Sesuai Ekspektasi': 5, 'Diatas Ekspektasi': 7 },
+	'Potensial Tinggi': { 'Perlu Perbaikan': 6, 'Sesuai Ekspektasi': 8, 'Diatas Ekspektasi': 9 }
+};
+
+export function boxKategori(kategori: KategoriPotensi | null, predikatKinerja: string | null | undefined): number | null {
+	if (kategori === null) return null;
+	const predikat = normalizePredikatKinerja(predikatKinerja);
+	if (predikat === null) return null;
+	return BOX_MATRIX[kategori][predikat] ?? null;
+}
+
 export function aggregatePenilaian(input: AggregatePenilaianInput): HasilAgregasi {
 	const { bobot } = input;
 
@@ -97,8 +119,12 @@ export function aggregatePenilaian(input: AggregatePenilaianInput): HasilAgregas
 		final = Math.round(rawFinal * 100) / 100;
 	}
 
+	const kategoriPotensi = kategoriPotensiFromSkor(final);
+
 	return {
 		final,
+		kategoriPotensi,
+		box: null,
 		bobot,
 		dimensi: {
 			bidang,
