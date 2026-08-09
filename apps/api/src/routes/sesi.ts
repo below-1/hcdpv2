@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { penugasanCreateSchema, sesiCreateSchema, sesiDetailResponseSchema, sesiListResponseSchema, sesiRekapResponseSchema, sesiSchema, sesiUpdateSchema } from '@hcdp/contract';
+import { penugasanCreateSchema, sesiCreateSchema, sesiDetailResponseSchema, sesiListResponseSchema, sesiRekapResponseSchema, sesiSchema, sesiUpdateSchema, updateSesiBobotSchema } from '@hcdp/contract';
 import type { AppEnv } from '../context';
 import type { Repositories } from '../boundary/ports';
 import { requireRole } from '../auth/rbac';
@@ -46,6 +46,13 @@ export function sesiRoutes(repos: Repositories) {
 			return c.json(sesiSchema.parse(updated));
 		}
 		const updated = await sesi.get(c.req.param('id'));
+		return c.json(sesiSchema.parse(updated));
+	});
+
+	app.patch('/:id/bobot', async (c) => {
+		requireRole(c, ['admin']);
+		const body = updateSesiBobotSchema.parse(await c.req.json());
+		const updated = await sesi.updateBobot(c.req.param('id'), body.bobotDimensi);
 		return c.json(sesiSchema.parse(updated));
 	});
 

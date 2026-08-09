@@ -23,6 +23,13 @@ export function sesiService(repos: Repositories) {
 			}
 			throw validation('Status sesi hanya dapat diubah antara draft dan aktif lewat PATCH');
 		},
+		async updateBobot(id: string, bobotDimensi: Sesi['bobotDimensi']): Promise<Sesi> {
+			const sesi = await repos.sesi.get(id);
+			if (sesi.status === 'menunggu_finalisasi' || sesi.status === 'selesai') {
+				throw validation(`Tidak dapat mengubah bobot dimensi pada sesi berstatus "${sesi.status}"`);
+			}
+			return repos.sesi.update(id, { bobotDimensi });
+		},
 		async maybeAdvanceToMenunggu(sesiId: string): Promise<Sesi> {
 			const sesi = await repos.sesi.get(sesiId);
 			if (sesi.status !== 'aktif') return sesi;

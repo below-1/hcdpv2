@@ -1,6 +1,7 @@
 import type {
 	ASN,
 	ASN_JabatanHistory,
+	BobotDimensi,
 	ImportBatch,
 	Jabatan,
 	KelompokJabatan,
@@ -16,7 +17,7 @@ import type {
 	Standar
 } from '@hcdp/domain';
 import type { KategoriKompetensi, PotensiItemKey, RolePengguna } from '@hcdp/domain';
-import { scorePotensi } from '@hcdp/domain';
+import { DEFAULT_BOBOT_DIMENSI, scorePotensi } from '@hcdp/domain';
 import { notFound } from '../boundary/errors';
 import type {
 	ASNRepo,
@@ -275,17 +276,21 @@ export class MemorySesiRepo implements SesiRepo {
 	async get(id: string): Promise<Sesi> {
 		const item = this.db.sesi.get(id);
 		if (!item) throw notFound(`Sesi ${id} tidak ditemukan`);
+		if (!item.bobotDimensi) {
+			item.bobotDimensi = DEFAULT_BOBOT_DIMENSI;
+		}
 		return item;
 	}
 
-	async create(input: { nama: string; periode: string | null }): Promise<Sesi> {
+	async create(input: { nama: string; periode: string | null; bobotDimensi?: BobotDimensi }): Promise<Sesi> {
 		const item: Sesi = {
 			id: uid(),
 			nama: input.nama,
 			periode: input.periode,
 			status: 'draft',
 			createdAt: new Date().toISOString(),
-			finalizedAt: null
+			finalizedAt: null,
+			bobotDimensi: input.bobotDimensi ?? DEFAULT_BOBOT_DIMENSI
 		};
 		this.db.sesi.set(item.id, item);
 		return item;

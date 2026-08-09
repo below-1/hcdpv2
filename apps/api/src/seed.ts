@@ -11,6 +11,7 @@ import type {
 	Standar
 } from '@hcdp/domain';
 import {
+	DEFAULT_BOBOT_DIMENSI,
 	LEVEL_BIDANG_ORDER,
 	POTENSI_ITEM_KEYS,
 	bidangDeskripsi,
@@ -420,8 +421,8 @@ export function createSeed(): SeedResult {
 	for (const u of penggunaList) db.pengguna.set(u.id, u);
 
 	const sesiList: Sesi[] = [
-		{ id: 'se-1', nama: 'Sesi Penilaian 2026-1', periode: '2026', status: 'aktif', createdAt: '2026-08-02T00:00:00.000Z', finalizedAt: null },
-		{ id: 'se-2', nama: 'Sesi Penilaian 2026-2', periode: '2026', status: 'aktif', createdAt: '2026-08-03T00:00:00.000Z', finalizedAt: null }
+		{ id: 'se-1', nama: 'Sesi Penilaian 2026-1', periode: '2026', status: 'aktif', createdAt: '2026-08-02T00:00:00.000Z', finalizedAt: null, bobotDimensi: DEFAULT_BOBOT_DIMENSI },
+		{ id: 'se-2', nama: 'Sesi Penilaian 2026-2', periode: '2026', status: 'aktif', createdAt: '2026-08-03T00:00:00.000Z', finalizedAt: null, bobotDimensi: DEFAULT_BOBOT_DIMENSI }
 	];
 	for (const s of sesiList) db.sesi.set(s.id, s);
 

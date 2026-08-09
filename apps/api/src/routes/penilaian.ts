@@ -1,11 +1,12 @@
 import { Hono, type Context } from 'hono';
-import { assessmentContextSchema, penilaianPotensiSchema, penugasanSchema, savePenilaianSchema, savePotensiSchema, submitResponseSchema } from '@hcdp/contract';
+import { agregasiResponseSchema, assessmentContextSchema, penilaianPotensiSchema, penugasanSchema, savePenilaianSchema, savePotensiSchema, submitResponseSchema } from '@hcdp/contract';
 import type { AppEnv } from '../context';
 import type { Repositories } from '../boundary/ports';
 import { forbidden } from '../boundary/errors';
 import { requireRole } from '../auth/rbac';
 import { penilaianService } from '../services/penilaian';
 import { penugasanService } from '../services/penugasan';
+import { agregasiService } from '../services/agregasi';
 
 export function penilaianRoutes(repos: Repositories) {
 	const app = new Hono<AppEnv>();
@@ -22,6 +23,13 @@ export function penilaianRoutes(repos: Repositories) {
 			}
 		}
 	}
+
+	app.get('/:id/agregasi', async (c) => {
+		requireRole(c, ['admin', 'penilai']);
+		await checkPenilaiAccess(c, c.req.param('id'));
+		const result = await agregasiService(repos).getAgregasiForPenugasan(c.req.param('id'));
+		return c.json(agregasiResponseSchema.parse(result));
+	});
 
 	app.get('/:id/penilaian', async (c) => {
 		requireRole(c, ['admin', 'penilai']);

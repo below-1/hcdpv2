@@ -23,6 +23,7 @@ import type { AsnSnapshot, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat
 import type { Repositories } from '../boundary/ports';
 import { validation } from '../boundary/errors';
 import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';
+import { agregasiService } from './agregasi';
 import { sesiService } from './sesi';
 
 function nilaiStandard(snapshot: Standar, kompetensiId: string, kategori: KategoriKompetensi): number {
@@ -125,6 +126,8 @@ export function penilaianService(repos: Repositories) {
 		const syaratHasil = syaratSubResult(syaratScores);
 
 		const jabatan = asn.jabatanId ? await repos.jabatan.get(asn.jabatanId) : null;
+		const agregasi = await agregasiService(repos).getAgregasiForPenugasan(penugasanId);
+
 		return {
 			penugasanId,
 			inputLocked: penugasan.inputLocked,
@@ -138,7 +141,8 @@ export function penilaianService(repos: Repositories) {
 				'360': tigaEnamNolHasil,
 				diklat: diklatHasil,
 				syarat: syaratHasil
-			}
+			},
+			agregasi
 		};
 	}
 
@@ -236,6 +240,8 @@ export function penilaianService(repos: Repositories) {
 				repos.penilaian.getPotensi(p.id)
 			]);
 			const sum = (rows: Array<{ nilaiKonversi: number | null }>) => rows.reduce((acc, r) => acc + (r.nilaiKonversi ?? 0), 0);
+			const agregasi = await agregasiService(repos).getAgregasiForPenugasan(p.id);
+
 			hasil.push({
 				sesiId: sesi.id,
 				sesiNama: sesi.nama,
@@ -246,7 +252,8 @@ export function penilaianService(repos: Repositories) {
 					'360': sum(rowsK.filter((r) => r.kategori === '360')),
 					diklat: sum(rowsD),
 					syarat: sum(rowsS),
-					potensi: potensi?.skor ?? null
+					potensi: potensi?.skor ?? null,
+					final: agregasi.final
 				}
 			});
 		}
