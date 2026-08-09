@@ -3,7 +3,7 @@
 
   <div class="q-pa-md q-gutter-y-md">
     <!-- Group 1: Hasil & Evaluasi Dimensi (Priority 1) -->
-    <q-card flat bordered class="bg-stone-900 text-white rounded-borders q-pa-md result-box-primary">
+    <q-card flat bordered class="bg-card text-foreground rounded-borders q-pa-md result-box-primary">
       <div class="row items-center justify-between q-mb-md wrap">
         <div class="row items-center q-gutter-x-sm">
           <q-icon name="stars" color="primary" size="24px" />
@@ -44,8 +44,8 @@
             @click="emit('reset-all')"
             class="q-mr-xs"
           />
-          <div class="text-right bg-stone-800 q-px-md q-py-xs rounded-borders">
-            <span class="text-caption text-grey-4 q-mr-xs">{{ totalLabel }}:</span>
+          <div class="text-right bg-card-muted q-px-md q-py-xs rounded-borders">
+            <span class="text-caption text-muted q-mr-xs">{{ totalLabel }}:</span>
             <span class="text-h6 text-weight-bold text-primary">{{ totalSkor !== null ? totalSkor : '-' }}</span>
           </div>
         </div>
@@ -53,9 +53,9 @@
 
       <!-- Display Mode: Visually Distinct Callout Blocks -->
       <div v-if="!isEditingSubResult" class="q-gutter-y-md">
-        <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary">
+        <div class="callout-block q-pa-md bg-card-muted rounded-borders border-left-primary">
           <div class="row items-center justify-between q-mb-xs">
-            <span class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide">Keterangan Dimensi</span>
+            <span class="text-caption text-muted text-weight-bold uppercase tracking-wide">Keterangan Dimensi</span>
             <q-chip v-if="isKeteranganOverridden" color="warning" text-color="dark" dense size="sm" icon="edit">Manual Override</q-chip>
             <q-chip v-else color="positive" text-color="white" dense size="sm" icon="auto_awesome">Otomatis</q-chip>
           </div>
@@ -64,13 +64,13 @@
           </div>
         </div>
 
-        <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary">
+        <div class="callout-block q-pa-md bg-card-muted rounded-borders border-left-primary">
           <div class="row items-center justify-between q-mb-xs">
-            <span class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide">Rekomendasi Dimensi</span>
+            <span class="text-caption text-muted text-weight-bold uppercase tracking-wide">Rekomendasi Dimensi</span>
             <q-chip v-if="isRekomendasiOverridden" color="warning" text-color="dark" dense size="sm" icon="edit">Manual Override</q-chip>
             <q-chip v-else color="positive" text-color="white" dense size="sm" icon="auto_awesome">Otomatis</q-chip>
           </div>
-          <div class="text-body1 text-grey-2 style-rekomendasi-text">
+          <div class="text-body1 text-foreground style-rekomendasi-text">
             {{ rekomendasi || 'Belum ada rekomendasi' }}
           </div>
         </div>
@@ -80,7 +80,7 @@
       <div v-else class="row q-col-gutter-md">
         <div class="col-12 col-md-5">
           <div class="row items-center justify-between q-mb-xs">
-            <span class="text-caption text-grey-3 text-weight-medium">Keterangan Dimensi:</span>
+            <span class="text-caption text-muted text-weight-medium">Keterangan Dimensi:</span>
             <q-chip v-if="isKeteranganOverridden" color="warning" text-color="dark" dense size="sm" icon="edit">Override</q-chip>
             <q-chip v-else color="positive" text-color="white" dense size="sm" icon="auto_awesome">Otomatis</q-chip>
           </div>
@@ -104,7 +104,7 @@
 
         <div class="col-12 col-md-7">
           <div class="row items-center justify-between q-mb-xs">
-            <span class="text-caption text-grey-3 text-weight-medium">Rekomendasi Dimensi:</span>
+            <span class="text-caption text-muted text-weight-medium">Rekomendasi Dimensi:</span>
             <q-chip v-if="isRekomendasiOverridden" color="warning" text-color="dark" dense size="sm" icon="edit">Override</q-chip>
             <q-chip v-else color="positive" text-color="white" dense size="sm" icon="auto_awesome">Otomatis</q-chip>
           </div>
@@ -143,7 +143,7 @@
     </q-card>
 
     <!-- Group 2: Jalur Pengembangan (Priority 2) -->
-    <q-card flat bordered class="bg-stone-900 text-white rounded-borders q-pa-md result-box-secondary">
+    <q-card flat bordered class="bg-card text-foreground rounded-borders q-pa-md result-box-secondary">
       <div class="row items-center justify-between q-mb-md wrap">
         <div class="row items-center q-gutter-x-sm">
           <q-icon name="school" color="primary" size="22px" />
@@ -177,36 +177,36 @@
       <!-- Display Mode: 3 Equal Columns -->
       <div v-if="!isEditingJalur" class="row q-col-gutter-md">
         <div class="col-12 col-md-4">
-          <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary full-height">
-            <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-xs">Jalur Pendidikan</div>
+          <div class="callout-block q-pa-md bg-card-muted rounded-borders border-left-primary full-height">
+            <div class="text-caption text-muted text-weight-bold uppercase tracking-wide q-mb-xs">Jalur Pendidikan</div>
             <div v-if="jalurPendidikan">
               <q-chip color="primary" text-color="dark" dense icon="school">{{ jalurPendidikan }}</q-chip>
             </div>
-            <div v-else class="text-body2 text-grey-5 italic">- Belum dipilih</div>
+            <div v-else class="text-body2 text-subtle italic">- Belum dipilih</div>
           </div>
         </div>
 
         <div class="col-12 col-md-4">
-          <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary full-height">
-            <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-sm">Pelatihan Klasikal</div>
-            <ul v-if="jalurKlasikal.length > 0" class="q-pl-md q-my-none text-body2 text-grey-2 q-gutter-y-xs">
+          <div class="callout-block q-pa-md bg-card-muted rounded-borders border-left-primary full-height">
+            <div class="text-caption text-muted text-weight-bold uppercase tracking-wide q-mb-sm">Pelatihan Klasikal</div>
+            <ul v-if="jalurKlasikal.length > 0" class="q-pl-md q-my-none text-body2 text-foreground q-gutter-y-xs">
               <li v-for="item in jalurKlasikal" :key="item" class="text-weight-medium">
                 {{ item }}
               </li>
             </ul>
-            <div v-else class="text-body2 text-grey-5 italic">- Belum dipilih</div>
+            <div v-else class="text-body2 text-subtle italic">- Belum dipilih</div>
           </div>
         </div>
 
         <div class="col-12 col-md-4">
-          <div class="callout-block q-pa-md bg-stone-800 rounded-borders border-left-primary full-height">
-            <div class="text-caption text-grey-4 text-weight-bold uppercase tracking-wide q-mb-sm">Pelatihan Non Klasikal</div>
-            <ul v-if="jalurNonKlasikal.length > 0" class="q-pl-md q-my-none text-body2 text-grey-2 q-gutter-y-xs">
+          <div class="callout-block q-pa-md bg-card-muted rounded-borders border-left-primary full-height">
+            <div class="text-caption text-muted text-weight-bold uppercase tracking-wide q-mb-sm">Pelatihan Non Klasikal</div>
+            <ul v-if="jalurNonKlasikal.length > 0" class="q-pl-md q-my-none text-body2 text-foreground q-gutter-y-xs">
               <li v-for="item in jalurNonKlasikal" :key="item" class="text-weight-medium">
                 {{ item }}
               </li>
             </ul>
-            <div v-else class="text-body2 text-grey-5 italic">- Belum dipilih</div>
+            <div v-else class="text-body2 text-subtle italic">- Belum dipilih</div>
           </div>
         </div>
       </div>
@@ -214,7 +214,7 @@
       <!-- Inline Edit Mode: 3 Equal Columns -->
       <div v-else class="row q-col-gutter-md">
         <div class="col-12 col-md-4">
-          <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Jalur Pendidikan:</div>
+          <div class="text-caption text-muted q-mb-xs text-weight-medium">Jalur Pendidikan:</div>
           <q-select
             v-model="jalurPendidikan"
             dense
@@ -227,7 +227,7 @@
           />
         </div>
         <div class="col-12 col-md-4">
-          <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Pelatihan Klasikal (Multiple):</div>
+          <div class="text-caption text-muted q-mb-xs text-weight-medium">Pelatihan Klasikal (Multiple):</div>
           <q-select
             v-model="jalurKlasikal"
             multiple
@@ -241,7 +241,7 @@
           />
         </div>
         <div class="col-12 col-md-4">
-          <div class="text-caption text-grey-3 q-mb-xs text-weight-medium">Pelatihan Non Klasikal (Multiple):</div>
+          <div class="text-caption text-muted q-mb-xs text-weight-medium">Pelatihan Non Klasikal (Multiple):</div>
           <q-select
             v-model="jalurNonKlasikal"
             multiple

@@ -5,7 +5,7 @@
 			<div class="text-h5">Review Jabatan Auto-Created</div>
 		</div>
 
-		<q-banner class="bg-stone-900 text-primary q-mb-md" rounded>
+		<q-banner class="bg-card text-primary q-mb-md" rounded>
 			Daftar jabatan di bawah ini dibuat secara otomatis dari proses impor data ASN. Silakan tinjau kelompok jabatan dan konfirmasi data.
 		</q-banner>
 

@@ -7,7 +7,7 @@
           <div class="text-subtitle1 text-weight-bold">{{ title }}</div>
           <div class="column q-gutter-y-xs q-mt-xs">
             <div v-if="standardText" class="row items-center q-gutter-x-xs">
-              <q-chip size="sm" color="stone" text-color="white" class="q-ma-none text-weight-bold">
+              <q-chip size="sm" color="dark" text-color="white" class="q-ma-none text-weight-bold">
                 Standar: {{ standardText }}
               </q-chip>
             </div>

@@ -25,7 +25,7 @@
           :key="key"
           class="col-12 col-sm-6 col-md-4 col-lg-3"
         >
-          <q-card flat bordered class="q-pa-sm item-card bg-stone-900">
+          <q-card flat bordered class="q-pa-sm item-card bg-card">
             <div class="row items-center justify-between q-mb-xs">
               <q-badge color="purple-4" text-color="dark" class="text-weight-bold text-subtitle2 q-px-sm">
                 {{ key }}

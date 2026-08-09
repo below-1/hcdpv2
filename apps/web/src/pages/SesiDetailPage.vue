@@ -89,7 +89,7 @@
 			</div>
 
 			<!-- Banner Penilai -->
-			<q-banner v-if="role === 'penilai'" class="bg-stone-900 text-primary q-mb-md rounded-borders">
+			<q-banner v-if="role === 'penilai'" class="bg-card text-primary q-mb-md rounded-borders">
 				<template #avatar>
 					<q-icon name="rate_review" color="primary" />
 				</template>

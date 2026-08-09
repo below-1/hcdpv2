@@ -8,6 +8,7 @@
 	--hcdp-card-muted: $card-muted;
 	--hcdp-separator: $separator;
 	--hcdp-muted-foreground: $muted-foreground;
+	--hcdp-subtle-foreground: $subtle-foreground;
 
 	// Box categorization ramp (gold intensity 1..9)
 	--hcdp-box-1: $gold-100;
@@ -28,6 +29,29 @@
 	--hcdp-box-7-fg: $ink-50;
 	--hcdp-box-8-fg: $ink-50;
 	--hcdp-box-9-fg: $ink-50;
+}
+
+// ── Semantic surface/text utilities (ticket 023) ───────────────
+// Backed by --hcdp-* vars (light :root + dark .body--dark) so they
+// adapt automatically. Replaces dead bg-stone-*/bg-card/text-foreground.
+.bg-card {
+	background-color: var(--hcdp-card);
+}
+
+.bg-card-muted {
+	background-color: var(--hcdp-card-muted);
+}
+
+.text-foreground {
+	color: var(--hcdp-foreground);
+}
+
+.text-muted {
+	color: var(--hcdp-muted-foreground);
+}
+
+.text-subtle {
+	color: var(--hcdp-subtle-foreground);
 }
 
 html {

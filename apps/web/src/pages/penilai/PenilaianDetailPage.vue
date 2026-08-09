@@ -61,7 +61,7 @@
         <q-tabs
           v-model="activeTab"
           dense
-          class="text-grey-5 bg-stone-900"
+          class="text-muted bg-card"
           active-color="primary"
           indicator-color="primary"
           align="justify"
@@ -224,7 +224,7 @@
             </div>
 
             <div v-if="context.agregasi" class="q-gutter-y-md">
-              <div class="row items-center justify-between bg-stone-900 q-pa-md rounded-borders">
+              <div class="row items-center justify-between bg-card q-pa-md rounded-borders">
                 <div class="text-subtitle1 text-weight-bold">Skor Akhir Agregasi</div>
                 <div class="text-h4 text-primary text-weight-bolder">
                   {{ context.agregasi.final !== null ? context.agregasi.final : 'Incomplete' }}
@@ -234,7 +234,7 @@
               <!-- Kategori Potensi & Box — visual focus -->
               <div class="row q-col-gutter-md q-mt-xs q-mb-md">
                 <div class="col-12 col-sm-6">
-                  <q-card flat bordered class="bg-stone-900 q-pa-md text-center">
+                  <q-card flat bordered class="bg-card q-pa-md text-center">
                     <div class="text-caption text-grey-8 q-mb-xs">Kategori Potensi</div>
                     <div class="text-h5 text-primary text-weight-bolder">
                       {{ context.agregasi.kategoriPotensi ?? 'Incomplete' }}

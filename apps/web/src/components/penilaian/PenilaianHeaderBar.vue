@@ -35,7 +35,7 @@
         </q-chip>
         <q-btn
           v-if="penugasanStatus !== 'disubmit'"
-          color="stone"
+          color="dark"
           text-color="white"
           icon="save"
           label="Simpan Draf"

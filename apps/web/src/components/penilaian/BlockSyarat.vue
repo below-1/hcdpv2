@@ -42,7 +42,7 @@
               <!-- Auto calculation for pangkat, jenjangPendidikan, predikatSKP -->
               <div v-else class="q-gutter-xs">
                 <div class="text-caption text-grey-5">Kalkulasi Auto:</div>
-                <q-chip dense color="stone" text-color="white" class="text-weight-bold">
+                <q-chip dense color="dark" text-color="white" class="text-weight-bold">
                   {{ getAutoLabel(item.item) || 'Beberapa data kosong' }}
                 </q-chip>
               </div>
