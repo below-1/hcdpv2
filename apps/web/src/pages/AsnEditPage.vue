@@ -95,64 +95,33 @@
 				</q-card>
 
 				<!-- Card 2: Live Diklat Data -->
-				<q-card flat bordered>
-					<q-card-section>
-						<div class="text-subtitle1 text-weight-bold q-mb-xs">Riwayat Diklat Live</div>
-						<div class="text-caption text-grey-7 q-mb-md">
-							Data diklat ini merupakan record live ASN. Saat ASN ditugaskan ke dalam Sesi Penilaian, snapshot diklat akan dibekukan untuk penugasan tersebut.
-						</div>
+				<div>
+					<div class="text-h6 q-mb-xs">Riwayat Diklat Live</div>
+					<div class="text-caption text-grey-7 q-mb-md">
+						Data diklat ini merupakan record live ASN. Saat ASN ditugaskan ke dalam Sesi Penilaian, snapshot diklat akan dibekukan untuk penugasan tersebut.
+					</div>
 
-						<div class="q-gutter-y-md">
-							<div>
-								<div class="text-subtitle2 text-grey-8 q-mb-xs">Diklat Teknis</div>
-								<q-select
-									v-model="form.diklatTeknis"
-									use-input
-									use-chips
-									multiple
-									hide-dropdown-icon
-									new-value-mode="add-unique"
-									outlined
-									dense
-									placeholder="Ketik nama diklat teknis lalu tekan Enter..."
-									hint="Tekan Enter setelah mengetik nama diklat untuk menambahkan ke daftar"
-								/>
-							</div>
+					<DiklatLiveCategoryEditor
+						title="Diklat Teknis"
+						hint="Daftar sertifikasi atau diklat teknis yang pernah diikuti pegawai"
+						v-model="form.diklatTeknis"
+						chip-color="primary"
+					/>
 
-							<div>
-								<div class="text-subtitle2 text-grey-8 q-mb-xs">Diklat Manajerial</div>
-								<q-select
-									v-model="form.diklatManajerial"
-									use-input
-									use-chips
-									multiple
-									hide-dropdown-icon
-									new-value-mode="add-unique"
-									outlined
-									dense
-									placeholder="Ketik nama diklat manajerial lalu tekan Enter..."
-									hint="Tekan Enter setelah mengetik nama diklat untuk menambahkan ke daftar"
-								/>
-							</div>
+					<DiklatLiveCategoryEditor
+						title="Diklat Manajerial"
+						hint="Daftar diklat kepemimpinan/manajerial (misal: PKP, PKA, PKN)"
+						v-model="form.diklatManajerial"
+						chip-color="teal"
+					/>
 
-							<div>
-								<div class="text-subtitle2 text-grey-8 q-mb-xs">Diklat Fungsional</div>
-								<q-select
-									v-model="form.diklatFungsional"
-									use-input
-									use-chips
-									multiple
-									hide-dropdown-icon
-									new-value-mode="add-unique"
-									outlined
-									dense
-									placeholder="Ketik nama diklat fungsional lalu tekan Enter..."
-									hint="Tekan Enter setelah mengetik nama diklat untuk menambahkan ke daftar"
-								/>
-							</div>
-						</div>
-					</q-card-section>
-				</q-card>
+					<DiklatLiveCategoryEditor
+						title="Diklat Fungsional"
+						hint="Daftar diklat penjenjangan atau teknis fungsional spesifik"
+						v-model="form.diklatFungsional"
+						chip-color="purple"
+					/>
+				</div>
 
 				<!-- Action Buttons -->
 				<div class="row justify-end q-gutter-x-sm">
@@ -170,6 +139,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { api, ApiError } from '@/api/client'
 import type { AsnDTO, JabatanDTO, AsnUpdateDTO } from '@hcdp/contract'
+import DiklatLiveCategoryEditor from '@/components/asn/DiklatLiveCategoryEditor.vue'
 
 const route = useRoute()
 const router = useRouter()
