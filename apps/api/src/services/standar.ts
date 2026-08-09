@@ -1,5 +1,5 @@
 import type { Standar, StandarDiklat, StandarKompetensi, StandarKompetensiOverride, StandarSyarat } from '@hcdp/domain';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import type { StandarUpdate } from '@hcdp/contract';
 
 function cloneStandar(active: Standar, versi: number, createdAt: string): Standar {

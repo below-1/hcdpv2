@@ -1,5 +1,5 @@
 import type { DashboardResponse, SesiProgressDTO } from '@hcdp/contract';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 
 export function dashboardService(repos: Repositories) {
 	return {

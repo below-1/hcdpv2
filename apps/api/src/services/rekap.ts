@@ -1,4 +1,4 @@
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import type { KategoriKompetensi } from '@hcdp/domain';
 import type { RekapRow, SesiRekapResponse } from '@hcdp/contract';
 

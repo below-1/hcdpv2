@@ -1,7 +1,7 @@
 import type { ASN, ImportBatch, Jabatan } from '@hcdp/domain';
 import { normalizeKategoriNilaiSKP } from '@hcdp/domain';
 import type { ImportRowError } from '@hcdp/contract';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import { matchJabatan } from './matching';
 
 export const IMPORT_COLUMNS = [

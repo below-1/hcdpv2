@@ -2,7 +2,7 @@ import type { Context } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { z, apiErrorSchema } from '@hcdp/contract';
 import type { ErrorCode } from '@hcdp/contract';
-import { AppError } from '../domain/errors';
+import { AppError } from '../boundary/errors';
 
 const STATUS_FOR_CODE: Record<ErrorCode, ContentfulStatusCode> = {
 	VALIDATION: 400,

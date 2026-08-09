@@ -3,7 +3,7 @@ import { z } from '@hcdp/contract';
 import { kompetensiListResponseSchema, kompetensiSchema } from '@hcdp/contract';
 import { KATEGORI_KOMPETENSI } from '@hcdp/domain';
 import type { AppEnv } from '../context';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import { requireRole } from '../auth/rbac';
 
 export function kompetensiRoutes(repos: Repositories) {

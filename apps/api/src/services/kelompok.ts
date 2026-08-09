@@ -1,6 +1,6 @@
 import type { KelompokJabatan, KelompokKompetensi } from '@hcdp/domain';
-import type { Repositories } from '../domain/ports';
-import { conflict } from '../domain/errors';
+import type { Repositories } from '../boundary/ports';
+import { conflict } from '../boundary/errors';
 
 export interface KelompokJabatanWithCount extends KelompokJabatan {
 	jumlahJabatan: number;

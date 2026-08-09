@@ -1,7 +1,7 @@
 import type { Penugasan } from '@hcdp/domain';
 import type { PenugasanListItem } from '@hcdp/contract';
-import type { Repositories } from '../domain/ports';
-import { blocked, conflict, validation } from '../domain/errors';
+import type { Repositories } from '../boundary/ports';
+import { blocked, conflict, validation } from '../boundary/errors';
 import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';
 
 async function progresFor(repos: Repositories, p: Penugasan): Promise<PenugasanListItem['progres']> {

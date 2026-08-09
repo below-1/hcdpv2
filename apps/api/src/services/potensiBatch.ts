@@ -1,6 +1,6 @@
 import { POTENSI_ITEM_KEYS, type PotensiItemKey } from '@hcdp/domain';
-import type { Repositories } from '../domain/ports';
-import { validation } from '../domain/errors';
+import type { Repositories } from '../boundary/ports';
+import { validation } from '../boundary/errors';
 
 export function potensiBatchService(repos: Repositories) {
 	async function importBatchCsv(sesiId: string, csvText: string): Promise<{ importedCount: number; errors: string[] }> {

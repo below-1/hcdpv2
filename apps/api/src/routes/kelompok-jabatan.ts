@@ -7,7 +7,7 @@ import {
 	setDefaultKompetensiSchema
 } from '@hcdp/contract';
 import type { AppEnv } from '../context';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import { requireRole } from '../auth/rbac';
 import { kelompokService } from '../services/kelompok';
 

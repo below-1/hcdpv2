@@ -8,8 +8,8 @@ import {
 	importResponseSchema
 } from '@hcdp/contract';
 import type { AppEnv } from '../context';
-import type { Repositories } from '../domain/ports';
-import { validation } from '../domain/errors';
+import type { Repositories } from '../boundary/ports';
+import { validation } from '../boundary/errors';
 import { requireRole } from '../auth/rbac';
 import { importAsn } from '../services/importAsn';
 import { penilaianService } from '../services/penilaian';

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { createSeed } from '../seed';
 import { createMemoryRepositories } from '../infra/memory';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import { importAsn } from './importAsn';
 
 function makeRepos(): Repositories {

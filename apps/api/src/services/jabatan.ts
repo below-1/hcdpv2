@@ -1,5 +1,5 @@
-import type { Repositories } from '../domain/ports';
-import { conflict } from '../domain/errors';
+import type { Repositories } from '../boundary/ports';
+import { conflict } from '../boundary/errors';
 
 export function jabatanService(repos: Repositories) {
 	return {

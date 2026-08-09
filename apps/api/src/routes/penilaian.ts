@@ -1,8 +1,8 @@
 import { Hono, type Context } from 'hono';
 import { assessmentContextSchema, penilaianPotensiSchema, penugasanSchema, savePenilaianSchema, savePotensiSchema, submitResponseSchema } from '@hcdp/contract';
 import type { AppEnv } from '../context';
-import type { Repositories } from '../domain/ports';
-import { forbidden } from '../domain/errors';
+import type { Repositories } from '../boundary/ports';
+import { forbidden } from '../boundary/errors';
 import { requireRole } from '../auth/rbac';
 import { penilaianService } from '../services/penilaian';
 import { penugasanService } from '../services/penugasan';

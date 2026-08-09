@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { compareBidang, compareManajerial } from '@hcdp/domain';
 import { createSeed } from '../seed';
 import { createMemoryRepositories } from '../infra/memory';
-import type { Repositories } from '../domain/ports';
+import type { Repositories } from '../boundary/ports';
 import type { SavePenilaian } from '@hcdp/contract';
 import { penilaianService } from './penilaian';
 import { penugasanService } from './penugasan';
