@@ -420,37 +420,37 @@ export function createSeed(): SeedResult {
 	for (const u of penggunaList) db.pengguna.set(u.id, u);
 
 	const sesiList: Sesi[] = [
-		{ id: 'se-1', nama: 'Sesi Penilaian 2026-1', periode: '2026', status: 'menunggu_finalisasi', createdAt: '2026-08-02T00:00:00.000Z', finalizedAt: null },
-		{ id: 'se-2', nama: 'Sesi Penilaian 2026-2', periode: '2026', status: 'menunggu_finalisasi', createdAt: '2026-08-03T00:00:00.000Z', finalizedAt: null }
+		{ id: 'se-1', nama: 'Sesi Penilaian 2026-1', periode: '2026', status: 'aktif', createdAt: '2026-08-02T00:00:00.000Z', finalizedAt: null },
+		{ id: 'se-2', nama: 'Sesi Penilaian 2026-2', periode: '2026', status: 'aktif', createdAt: '2026-08-03T00:00:00.000Z', finalizedAt: null }
 	];
 	for (const s of sesiList) db.sesi.set(s.id, s);
 
 	const penugasanList: Penugasan[] = [
-		// Sesi se-1 (2 penugasans, keduanya disubmit)
-		{ id: 'p-1', sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[0]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-2', sesiId: 'se-1', asnId: 'a-2', penilaiId: 'u-1', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[1]), status: 'disubmit', inputLocked: false },
+		// Sesi se-1 (2 penugasans, keduanya belum)
+		{ id: 'p-1', sesiId: 'se-1', asnId: 'a-1', penilaiId: 'u-1', standarSnapshotId: 's-1', asnSnapshot: snapshotOf(asnList[0]), status: 'belum', inputLocked: false },
+		{ id: 'p-2', sesiId: 'se-1', asnId: 'a-2', penilaiId: 'u-1', standarSnapshotId: 's-2', asnSnapshot: snapshotOf(asnList[1]), status: 'belum', inputLocked: false },
 
-		// Sesi se-2 (17 penugasans, semuanya disubmit)
-		{ id: 'p-3', sesiId: 'se-2', asnId: 'a-3', penilaiId: 'u-2', standarSnapshotId: 's-6', asnSnapshot: snapshotOf(asnList[2]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-4', sesiId: 'se-2', asnId: 'a-6', penilaiId: 'u-1', standarSnapshotId: 's-21', asnSnapshot: snapshotOf(asnList[5]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-5', sesiId: 'se-2', asnId: 'a-7', penilaiId: 'u-1', standarSnapshotId: 's-22', asnSnapshot: snapshotOf(asnList[6]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-6', sesiId: 'se-2', asnId: 'a-8', penilaiId: 'u-1', standarSnapshotId: 's-23', asnSnapshot: snapshotOf(asnList[7]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-7', sesiId: 'se-2', asnId: 'a-9', penilaiId: 'u-2', standarSnapshotId: 's-24', asnSnapshot: snapshotOf(asnList[8]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-8', sesiId: 'se-2', asnId: 'a-10', penilaiId: 'u-2', standarSnapshotId: 's-25', asnSnapshot: snapshotOf(asnList[9]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-9', sesiId: 'se-2', asnId: 'a-11', penilaiId: 'u-2', standarSnapshotId: 's-26', asnSnapshot: snapshotOf(asnList[10]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-10', sesiId: 'se-2', asnId: 'a-12', penilaiId: 'u-2', standarSnapshotId: 's-27', asnSnapshot: snapshotOf(asnList[11]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-11', sesiId: 'se-2', asnId: 'a-13', penilaiId: 'u-2', standarSnapshotId: 's-28', asnSnapshot: snapshotOf(asnList[12]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-12', sesiId: 'se-2', asnId: 'a-14', penilaiId: 'u-1', standarSnapshotId: 's-29', asnSnapshot: snapshotOf(asnList[13]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-13', sesiId: 'se-2', asnId: 'a-15', penilaiId: 'u-1', standarSnapshotId: 's-41', asnSnapshot: snapshotOf(asnList[14]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-14', sesiId: 'se-2', asnId: 'a-16', penilaiId: 'u-1', standarSnapshotId: 's-43', asnSnapshot: snapshotOf(asnList[15]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-15', sesiId: 'se-2', asnId: 'a-17', penilaiId: 'u-2', standarSnapshotId: 's-44', asnSnapshot: snapshotOf(asnList[16]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-16', sesiId: 'se-2', asnId: 'a-18', penilaiId: 'u-2', standarSnapshotId: 's-45', asnSnapshot: snapshotOf(asnList[17]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-17', sesiId: 'se-2', asnId: 'a-19', penilaiId: 'u-2', standarSnapshotId: 's-46', asnSnapshot: snapshotOf(asnList[18]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-18', sesiId: 'se-2', asnId: 'a-20', penilaiId: 'u-2', standarSnapshotId: 's-50', asnSnapshot: snapshotOf(asnList[19]), status: 'disubmit', inputLocked: false },
-		{ id: 'p-19', sesiId: 'se-2', asnId: 'a-5', penilaiId: 'u-1', standarSnapshotId: 's-10', asnSnapshot: snapshotOf(asnList[4]), status: 'disubmit', inputLocked: false }
+		// Sesi se-2 (17 penugasans, semuanya belum)
+		{ id: 'p-3', sesiId: 'se-2', asnId: 'a-3', penilaiId: 'u-2', standarSnapshotId: 's-6', asnSnapshot: snapshotOf(asnList[2]), status: 'belum', inputLocked: false },
+		{ id: 'p-4', sesiId: 'se-2', asnId: 'a-6', penilaiId: 'u-1', standarSnapshotId: 's-21', asnSnapshot: snapshotOf(asnList[5]), status: 'belum', inputLocked: false },
+		{ id: 'p-5', sesiId: 'se-2', asnId: 'a-7', penilaiId: 'u-1', standarSnapshotId: 's-22', asnSnapshot: snapshotOf(asnList[6]), status: 'belum', inputLocked: false },
+		{ id: 'p-6', sesiId: 'se-2', asnId: 'a-8', penilaiId: 'u-1', standarSnapshotId: 's-23', asnSnapshot: snapshotOf(asnList[7]), status: 'belum', inputLocked: false },
+		{ id: 'p-7', sesiId: 'se-2', asnId: 'a-9', penilaiId: 'u-2', standarSnapshotId: 's-24', asnSnapshot: snapshotOf(asnList[8]), status: 'belum', inputLocked: false },
+		{ id: 'p-8', sesiId: 'se-2', asnId: 'a-10', penilaiId: 'u-2', standarSnapshotId: 's-25', asnSnapshot: snapshotOf(asnList[9]), status: 'belum', inputLocked: false },
+		{ id: 'p-9', sesiId: 'se-2', asnId: 'a-11', penilaiId: 'u-2', standarSnapshotId: 's-26', asnSnapshot: snapshotOf(asnList[10]), status: 'belum', inputLocked: false },
+		{ id: 'p-10', sesiId: 'se-2', asnId: 'a-12', penilaiId: 'u-2', standarSnapshotId: 's-27', asnSnapshot: snapshotOf(asnList[11]), status: 'belum', inputLocked: false },
+		{ id: 'p-11', sesiId: 'se-2', asnId: 'a-13', penilaiId: 'u-2', standarSnapshotId: 's-28', asnSnapshot: snapshotOf(asnList[12]), status: 'belum', inputLocked: false },
+		{ id: 'p-12', sesiId: 'se-2', asnId: 'a-14', penilaiId: 'u-1', standarSnapshotId: 's-29', asnSnapshot: snapshotOf(asnList[13]), status: 'belum', inputLocked: false },
+		{ id: 'p-13', sesiId: 'se-2', asnId: 'a-15', penilaiId: 'u-1', standarSnapshotId: 's-41', asnSnapshot: snapshotOf(asnList[14]), status: 'belum', inputLocked: false },
+		{ id: 'p-14', sesiId: 'se-2', asnId: 'a-16', penilaiId: 'u-1', standarSnapshotId: 's-43', asnSnapshot: snapshotOf(asnList[15]), status: 'belum', inputLocked: false },
+		{ id: 'p-15', sesiId: 'se-2', asnId: 'a-17', penilaiId: 'u-2', standarSnapshotId: 's-44', asnSnapshot: snapshotOf(asnList[16]), status: 'belum', inputLocked: false },
+		{ id: 'p-16', sesiId: 'se-2', asnId: 'a-18', penilaiId: 'u-2', standarSnapshotId: 's-45', asnSnapshot: snapshotOf(asnList[17]), status: 'belum', inputLocked: false },
+		{ id: 'p-17', sesiId: 'se-2', asnId: 'a-19', penilaiId: 'u-2', standarSnapshotId: 's-46', asnSnapshot: snapshotOf(asnList[18]), status: 'belum', inputLocked: false },
+		{ id: 'p-18', sesiId: 'se-2', asnId: 'a-20', penilaiId: 'u-2', standarSnapshotId: 's-50', asnSnapshot: snapshotOf(asnList[19]), status: 'belum', inputLocked: false },
+		{ id: 'p-19', sesiId: 'se-2', asnId: 'a-5', penilaiId: 'u-1', standarSnapshotId: 's-10', asnSnapshot: snapshotOf(asnList[4]), status: 'belum', inputLocked: false }
 	];
 
-	// Bulk-generate hundreds of ASN + submitted penugasan per sesi for a fuller rekap demo
+	// Bulk-generate hundreds of ASN + penugasan per sesi for a fuller demo
 	const TARGET_PENUGASAN_PER_SESI = 350;
 	const se1Needed = Math.max(0, TARGET_PENUGASAN_PER_SESI - penugasanList.filter((p) => p.sesiId === 'se-1').length);
 	const se2Needed = Math.max(0, TARGET_PENUGASAN_PER_SESI - penugasanList.filter((p) => p.sesiId === 'se-2').length);
@@ -468,7 +468,7 @@ export function createSeed(): SeedResult {
 				penilaiId: asnIdx % 2 === 0 ? 'u-1' : 'u-2',
 				standarSnapshotId: a.jabatanId ? standarByJabatan.get(a.jabatanId)?.id ?? 's-1' : 's-1',
 				asnSnapshot: snapshotOf(a),
-				status: 'disubmit',
+				status: 'belum',
 				inputLocked: false
 			});
 		}

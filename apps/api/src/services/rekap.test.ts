@@ -21,18 +21,18 @@ describe('rekap service', () => {
 		expect(data.columns.bidang).toHaveLength(8);
 		expect(data.columns.manajerial).toHaveLength(8);
 		expect(data.columns['360']).toHaveLength(8);
-		expect(data.rows.every((r) => r.status === 'disubmit')).toBe(true);
+		expect(data.rows.every((r) => r.status === 'belum')).toBe(true);
 
 		const p2 = data.rows.find((r) => r.penugasanId === 'p-2');
 		expect(p2?.asn.nama).toBe('Siti Rahayu');
-		expect(p2?.status).toBe('disubmit');
+		expect(p2?.status).toBe('belum');
 	});
 
 	test('populates a full matrix for every submitted penugasan', async () => {
 		const data = await rekapService(makeRepos()).getSesiRekap('se-2');
 
 		expect(data.rows).toHaveLength(350);
-		expect(data.rows.every((r) => r.status === 'disubmit')).toBe(true);
+		expect(data.rows.every((r) => r.status === 'belum')).toBe(true);
 
 		for (const row of data.rows) {
 			expect(Object.keys(row.nilai.bidang)).toHaveLength(8);

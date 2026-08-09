@@ -14,17 +14,17 @@ describe('dashboardService', () => {
 		const stats = await service.getStats();
 
 		expect(stats.jumlahAsn).toBe(701);
-		expect(stats.sesiAktif).toBe(0);
-		expect(stats.penugasanDisubmit).toBe(700);
-		expect(stats.menungguFinalisasi).toBe(2);
+		expect(stats.sesiAktif).toBe(2);
+		expect(stats.penugasanDisubmit).toBe(0);
+		expect(stats.menungguFinalisasi).toBe(0);
 		expect(stats.sesiTerbaru.length).toBe(2);
 
 		// sesiTerbaru ordered by createdAt desc: se-2 (2026-08-03), se-1 (2026-08-02)
 		expect(stats.sesiTerbaru[0].id).toBe('se-2');
-		expect(stats.sesiTerbaru[0].progres).toEqual({ total: 350, disubmit: 350 });
+		expect(stats.sesiTerbaru[0].progres).toEqual({ total: 350, disubmit: 0 });
 
 		expect(stats.sesiTerbaru[1].id).toBe('se-1');
-		expect(stats.sesiTerbaru[1].progres).toEqual({ total: 350, disubmit: 350 });
+		expect(stats.sesiTerbaru[1].progres).toEqual({ total: 350, disubmit: 0 });
 	});
 });
 
@@ -43,9 +43,9 @@ describe('GET /api/dashboard', () => {
 
 		if (parsed.success) {
 			expect(parsed.data.jumlahAsn).toBe(701);
-			expect(parsed.data.sesiAktif).toBe(0);
-			expect(parsed.data.penugasanDisubmit).toBe(700);
-			expect(parsed.data.menungguFinalisasi).toBe(2);
+			expect(parsed.data.sesiAktif).toBe(2);
+			expect(parsed.data.penugasanDisubmit).toBe(0);
+			expect(parsed.data.menungguFinalisasi).toBe(0);
 		}
 	});
 
