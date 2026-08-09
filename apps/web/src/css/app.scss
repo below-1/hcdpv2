@@ -2,34 +2,34 @@
 // (auto-injected into every SCSS compile by Quasar CLI).
 
 :root {
-	--hcdp-background: $background;
-	--hcdp-foreground: $foreground;
-	--hcdp-card: $card;
-	--hcdp-card-muted: $card-muted;
-	--hcdp-separator: $separator;
-	--hcdp-muted-foreground: $muted-foreground;
-	--hcdp-subtle-foreground: $subtle-foreground;
-	--hcdp-header: $gold-100;
+	--hcdp-background: #{$background};
+	--hcdp-foreground: #{$foreground};
+	--hcdp-card: #{$card};
+	--hcdp-card-muted: #{$card-muted};
+	--hcdp-separator: #{$separator};
+	--hcdp-muted-foreground: #{$muted-foreground};
+	--hcdp-subtle-foreground: #{$subtle-foreground};
+	--hcdp-header: #{$gold-100};
 
 	// Box categorization ramp (gold intensity 1..9)
-	--hcdp-box-1: $gold-100;
-	--hcdp-box-2: $gold-200;
-	--hcdp-box-3: $gold-300;
-	--hcdp-box-4: $gold-400;
-	--hcdp-box-5: $gold-500;
-	--hcdp-box-6: $gold-600;
-	--hcdp-box-7: $gold-700;
-	--hcdp-box-8: $gold-800;
-	--hcdp-box-9: $gold-900;
-	--hcdp-box-1-fg: $ink-950;
-	--hcdp-box-2-fg: $ink-950;
-	--hcdp-box-3-fg: $ink-950;
-	--hcdp-box-4-fg: $ink-950;
-	--hcdp-box-5-fg: $ink-50;
-	--hcdp-box-6-fg: $ink-50;
-	--hcdp-box-7-fg: $ink-50;
-	--hcdp-box-8-fg: $ink-50;
-	--hcdp-box-9-fg: $ink-50;
+	--hcdp-box-1: #{$gold-100};
+	--hcdp-box-2: #{$gold-200};
+	--hcdp-box-3: #{$gold-300};
+	--hcdp-box-4: #{$gold-400};
+	--hcdp-box-5: #{$gold-500};
+	--hcdp-box-6: #{$gold-600};
+	--hcdp-box-7: #{$gold-700};
+	--hcdp-box-8: #{$gold-800};
+	--hcdp-box-9: #{$gold-900};
+	--hcdp-box-1-fg: #{$ink-950};
+	--hcdp-box-2-fg: #{$ink-950};
+	--hcdp-box-3-fg: #{$ink-950};
+	--hcdp-box-4-fg: #{$ink-950};
+	--hcdp-box-5-fg: #{$ink-50};
+	--hcdp-box-6-fg: #{$ink-50};
+	--hcdp-box-7-fg: #{$ink-50};
+	--hcdp-box-8-fg: #{$ink-50};
+	--hcdp-box-9-fg: #{$ink-50};
 }
 
 // ── Semantic surface/text utilities (ticket 023) ───────────────
