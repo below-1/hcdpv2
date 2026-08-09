@@ -238,6 +238,17 @@ const columnDefs = computed<Array<ColDef | ColGroupDef>>(() => {
 		cols.push({ headerName: dim.label, children })
 	}
 
+	cols.push({
+		field: 'skorAkhir',
+		headerName: 'Skor Akhir',
+		pinned: 'right',
+		width: 120,
+		sortable: true,
+		valueFormatter: (p) => (p.value == null ? '-' : String(p.value)),
+		cellClass: 'rekap-total-cell text-primary text-weight-bold',
+		headerClass: 'rekap-total-header'
+	})
+
 	return cols
 })
 

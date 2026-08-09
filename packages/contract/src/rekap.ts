@@ -31,7 +31,8 @@ export const rekapRowSchema = z.object({
 		diklat: z.number(),
 		syarat: z.number(),
 		potensi: z.number()
-	})
+	}),
+	skorAkhir: z.number().nullable()
 });
 export type RekapRow = z.infer<typeof rekapRowSchema>;
 
