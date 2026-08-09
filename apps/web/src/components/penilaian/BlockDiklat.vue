@@ -17,9 +17,9 @@
               <div class="text-caption text-subtle q-mt-xs">
                 Standar:
                 <span v-if="isKosong(item.jenis)">
-                  <q-badge color="grey-7">syarat kosong</q-badge>
+                  <q-badge color="dark">syarat kosong</q-badge>
                 </span>
-                <span v-else class="text-weight-medium text-white">{{ getStandarText(item.jenis) }}</span>
+                <span v-else class="text-weight-medium text-foreground">{{ getStandarText(item.jenis) }}</span>
               </div>
               <div class="q-mt-xs">
                 <span class="text-caption text-subtle">Riwayat ASN:</span>
@@ -254,8 +254,3 @@ function onWrongToggle(item: SaveDiklat, isWrong: boolean) {
 }
 </script>
 
-<style scoped>
-.block-card {
-  border-radius: 8px;
-}
-</style>

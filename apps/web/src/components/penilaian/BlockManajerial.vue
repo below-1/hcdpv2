@@ -200,8 +200,3 @@ function onWrongToggle(item: SaveKompetensi, isWrong: boolean) {
 }
 </script>
 
-<style scoped>
-.block-card {
-  border-radius: 8px;
-}
-</style>

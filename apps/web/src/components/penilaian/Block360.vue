@@ -1,12 +1,11 @@
 <template>
-  <q-card flat bordered class="q-mb-lg block-card border-360">
+  <q-card flat bordered class="q-mb-lg block-card">
     <BlockSectionHeader
       title="3. Penilaian Umpan Balik 360°"
       subtitle="8 Indikator Evaluasi Rekan / Atasan / Bawahan (Skala Decimal 1.0 - 5.0)"
       subtotal-label="Subtotal 360°"
       :subtotal="subtotal"
       badge="INSTRUMEN 360°"
-      tone="teal"
     />
 
     <q-card-section class="q-pa-md">
@@ -28,7 +27,7 @@
             <div class="q-gutter-xs">
               <div class="row items-center justify-between">
                 <span class="text-caption text-subtle">Nilai 360°:</span>
-                <span class="text-weight-bold text-teal-4">{{ item.skor ?? '-' }}</span>
+                <span class="text-weight-bold text-primary">{{ item.skor ?? '-' }}</span>
               </div>
               <q-slider
                 :model-value="(item.skor as number) || 1"
@@ -37,7 +36,7 @@
                 :max="5"
                 :step="0.1"
                 label
-                color="teal-4"
+                color="primary"
                 :disable="locked || item.label === 'something wrong'"
               />
             </div>
@@ -200,12 +199,3 @@ function onWrongToggle(item: SaveKompetensi, isWrong: boolean) {
   }
 }
 </script>
-
-<style scoped>
-.block-card {
-  border-radius: 8px;
-}
-.border-360 {
-  border: 1px solid oklch(60% 0.12 180 / 0.4);
-}
-</style>

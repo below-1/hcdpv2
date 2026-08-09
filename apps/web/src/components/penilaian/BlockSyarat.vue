@@ -254,8 +254,3 @@ function onWrongToggle(item: SaveSyarat, isWrong: boolean) {
 }
 </script>
 
-<style scoped>
-.block-card {
-  border-radius: 8px;
-}
-</style>

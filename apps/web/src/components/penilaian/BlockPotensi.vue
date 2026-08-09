@@ -1,22 +1,11 @@
 <template>
-  <q-card flat bordered class="q-mb-lg block-card border-potensi">
-    <q-card-section class="q-pa-md bg-purple-10 text-white row items-center justify-between">
-      <div>
-        <div class="row items-center q-gutter-x-sm">
-          <q-badge color="purple-4" text-color="dark" class="text-weight-bold">POTENSI</q-badge>
-          <div class="text-h6 text-weight-bold">6. Penilaian Potensi Dimensi</div>
-        </div>
-        <div class="text-caption text-purple-2 q-mt-xs">
-          13 Item Nilai Potensi (Skala Integer 0 - 100). Tanpa standar baseline.
-        </div>
-      </div>
-      <div class="text-right">
-        <div class="text-caption text-purple-2">Subtotal Potensi (Rata-Rata)</div>
-        <div class="text-h6 text-weight-bold text-purple-3">
-          {{ formattedAverage }}
-        </div>
-      </div>
-    </q-card-section>
+  <q-card flat bordered class="q-mb-lg block-card">
+    <BlockSectionHeader
+      title="6. Penilaian Potensi Dimensi"
+      subtitle="13 Item Nilai Potensi (Skala Integer 0 - 100). Tanpa standar baseline."
+      subtotal-label="Subtotal Potensi (Rata-Rata)"
+      :subtotal="averageScore"
+    />
 
     <q-card-section class="q-pa-md">
       <div class="row q-col-gutter-md">
@@ -27,7 +16,7 @@
         >
           <q-card flat bordered class="q-pa-sm item-card bg-card">
             <div class="row items-center justify-between q-mb-xs">
-              <q-badge color="purple-4" text-color="dark" class="text-weight-bold text-subtitle2 q-px-sm">
+              <q-badge color="primary" text-color="dark" class="text-weight-bold text-subtitle2 q-px-sm">
                 {{ key }}
               </q-badge>
 
@@ -66,6 +55,7 @@
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue'
 import { POTENSI_ITEM_KEYS, type PotensiItemKey } from '@hcdp/domain'
+import BlockSectionHeader from './BlockSectionHeader.vue'
 
 const props = defineProps<{
   items: Record<PotensiItemKey, number>
@@ -118,14 +108,10 @@ const averageScore = computed(() => {
   return Number((sum / POTENSI_ITEM_KEYS.length).toFixed(2))
 })
 
-const formattedAverage = computed(() => {
-  return averageScore.value !== null ? averageScore.value.toString() : '-'
-})
-
 function getItemStatusClass(val: number | null | undefined): string {
   if (val === null || val === undefined || isNaN(val)) return 'text-negative'
   if (val < 0 || val > 100 || !Number.isInteger(Number(val))) return 'text-negative'
-  if (val >= 80) return 'text-purple-3'
+  if (val >= 80) return 'text-positive'
   if (val >= 60) return 'text-positive'
   return 'text-warning'
 }
@@ -142,12 +128,6 @@ function onItemChange() {
 </script>
 
 <style scoped>
-.block-card {
-  border-radius: 8px;
-}
-.border-potensi {
-  border-left: 4px solid #ab47bc;
-}
 .item-card {
   border-radius: 6px;
 }

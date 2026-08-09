@@ -54,6 +54,13 @@
 	color: var(--hcdp-subtle-foreground);
 }
 
+// ── Shared penilaian block card (ticket 026) ────────────────
+// Subtle brand-tinted border, follows accent theme via --q-primary.
+.block-card.q-card {
+	border-radius: 8px;
+	border-color: color-mix(in oklch, var(--q-primary) 30%, var(--hcdp-separator));
+}
+
 html {
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
