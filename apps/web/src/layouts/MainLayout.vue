@@ -4,8 +4,8 @@
 			<q-toolbar>
 				<q-btn dense flat round icon="menu" aria-label="Menu" @click="drawer = !drawer" />
 				<q-toolbar-title class="text-weight-medium">
-					<router-link to="/" class="text-foreground no-decoration">
-						hcdpv2
+					<router-link to="/dashboard" class="no-decoration row items-center no-wrap" style="width: max-content;">
+						<BrandLogo :size="26" />
 					</router-link>
 					<span class="q-ml-sm text-caption">— {{ route.meta.title ?? '' }}</span>
 				</q-toolbar-title>
@@ -21,6 +21,11 @@
 				<!-- Theme Switcher: Dark/Light -->
 				<q-btn dense flat round :icon="themeStore.dark ? 'dark_mode' : 'light_mode'" @click="themeStore.setDark(!themeStore.dark)">
 					<q-tooltip>Mode Gelap / Terang</q-tooltip>
+				</q-btn>
+
+				<!-- Logout -->
+				<q-btn dense flat round icon="logout" class="q-ml-xs" @click="logout">
+					<q-tooltip>Keluar</q-tooltip>
 				</q-btn>
 
 				<!-- Dev Account Switcher -->
@@ -139,12 +144,13 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
-import type { RolePengguna } from '@hcdp/domain'
 import type { SwitcherAccount } from '@hcdp/contract'
 import { useRoleStore } from '@/stores/role'
 import { useThemeStore } from '@/stores/theme'
 import { appRoutes } from '@/router/routes'
 import { api } from '@/api/client'
+import { roleLabel, roleBadgeColor, roleIcon } from '@/lib/role'
+import BrandLogo from '@/components/brand/BrandLogo.vue'
 
 const drawer = ref(false)
 const route = useRoute()
@@ -189,16 +195,13 @@ const currentAccountLabel = computed(() => {
 	return roleLabel(role.value)
 })
 
-function roleLabel(r: RolePengguna): string {
-	return { admin: 'Admin', penilai: 'Penilai', asn: 'ASN' }[r] ?? r
+function selectAccount(acc: SwitcherAccount) {
+	roleStore.setUser(acc.role, acc.id, acc.nama)
 }
 
-function roleBadgeColor(r: RolePengguna): string {
-	return { admin: 'negative', penilai: 'primary', asn: 'positive' }[r] ?? 'grey'
-}
-
-function roleIcon(r: RolePengguna): string {
-	return { admin: 'admin_panel_settings', penilai: 'rate_review', asn: 'badge' }[r] ?? 'person'
+function logout() {
+	roleStore.logout()
+	router.push('/')
 }
 
 const filteredAccounts = computed(() => {
@@ -219,11 +222,6 @@ const filteredAccounts = computed(() => {
 	return list
 })
 
-function selectAccount(acc: SwitcherAccount) {
-	roleStore.setUser(acc.role, acc.id, acc.nama)
-}
-
-
 const navItems = computed(() =>
 	appRoutes
 		.filter((r) => {
@@ -238,7 +236,7 @@ const navItems = computed(() =>
 )
 
 function iconFor(path: string): string {
-	if (path === '/') return 'dashboard'
+	if (path === '/dashboard') return 'dashboard'
 	if (path.startsWith('/asn')) return 'badge'
 	if (path.startsWith('/kelompok')) return 'groups'
 	if (path.startsWith('/jabatan')) return 'work'

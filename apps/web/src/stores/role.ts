@@ -6,6 +6,11 @@ import type { RolePengguna } from '@hcdp/domain'
 const ROLE_KEY = 'hcdp.dev-role'
 const USER_ID_KEY = 'hcdp.dev-user-id'
 const USER_NAME_KEY = 'hcdp.dev-user-name'
+const SESSION_KEY = 'hcdp.session'
+
+function readStoredSession(): boolean {
+	return typeof localStorage !== 'undefined' ? localStorage.getItem(SESSION_KEY) === '1' : false
+}
 
 function readStoredRole(): RolePengguna {
 	const stored = typeof localStorage !== 'undefined' ? localStorage.getItem(ROLE_KEY) : null
@@ -24,11 +29,13 @@ export const useRoleStore = defineStore('role', () => {
 	const role = ref<RolePengguna>(readStoredRole())
 	const userId = ref<string | null>(readStoredUserId())
 	const userName = ref<string | null>(readStoredUserName())
+	const authenticated = ref(readStoredSession())
 
 	function setUser(nextRole: RolePengguna, nextUserId: string | null, nextUserName?: string | null) {
 		role.value = nextRole
 		userId.value = nextUserId
 		userName.value = nextUserName ?? null
+		authenticated.value = true
 
 		if (typeof localStorage !== 'undefined') {
 			localStorage.setItem(ROLE_KEY, nextRole)
@@ -42,6 +49,7 @@ export const useRoleStore = defineStore('role', () => {
 			} else {
 				localStorage.removeItem(USER_NAME_KEY)
 			}
+			localStorage.setItem(SESSION_KEY, '1')
 		}
 	}
 
@@ -49,5 +57,19 @@ export const useRoleStore = defineStore('role', () => {
 		setUser(next, null, null)
 	}
 
-	return { role, userId, userName, setUser, setRole }
+	function logout() {
+		role.value = 'admin'
+		userId.value = null
+		userName.value = null
+		authenticated.value = false
+
+		if (typeof localStorage !== 'undefined') {
+			localStorage.removeItem(ROLE_KEY)
+			localStorage.removeItem(USER_ID_KEY)
+			localStorage.removeItem(USER_NAME_KEY)
+			localStorage.removeItem(SESSION_KEY)
+		}
+	}
+
+	return { role, userId, userName, authenticated, setUser, setRole, logout }
 })

@@ -6,11 +6,24 @@ declare module 'vue-router' {
 		title?: string
 		roles?: RolePengguna[]
 		sidebar?: boolean
+		public?: boolean
 	}
 }
 
+export const publicRoutes: RouteRecordRaw[] = [
+	{
+		path: '/',
+		component: () => import('@/layouts/PublicLayout.vue'),
+		children: [
+			{ path: '', name: 'landing', component: () => import('@/pages/LandingPage.vue'), meta: { title: 'Beranda', public: true } },
+			{ path: 'login', name: 'login', component: () => import('@/pages/LoginPage.vue'), meta: { title: 'Masuk', public: true } },
+			{ path: 'tentang', name: 'tentang', component: () => import('@/pages/AboutPage.vue'), meta: { title: 'Tentang', public: true } }
+		]
+	}
+]
+
 export const appRoutes: RouteRecordRaw[] = [
-	{ path: '/', name: 'dashboard', component: () => import('@/pages/DashboardPage.vue'), meta: { title: 'Dashboard', roles: ['admin', 'penilai'], sidebar: true } },
+	{ path: '/dashboard', name: 'dashboard', component: () => import('@/pages/DashboardPage.vue'), meta: { title: 'Dashboard', roles: ['admin', 'penilai'], sidebar: true } },
 	{ path: '/asn', name: 'asn-list', component: () => import('@/pages/AsnListPage.vue'), meta: { title: 'Daftar ASN', roles: ['admin'], sidebar: true } },
 	{ path: '/asn/import', name: 'asn-import', component: () => import('@/pages/ImportPage.vue'), meta: { title: 'Impor ASN', roles: ['admin'] } },
 	{ path: '/asn/:id', name: 'asn-detail', component: () => import('@/pages/AsnDetailPage.vue'), meta: { title: 'Detail ASN', roles: ['admin', 'asn'] } },
