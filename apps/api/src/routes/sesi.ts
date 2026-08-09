@@ -34,7 +34,10 @@ export function sesiRoutes(repos: Repositories) {
 	app.get('/:id', async (c) => {
 		requireRole(c, ['admin', 'penilai']);
 		const item = await sesi.get(c.req.param('id'));
-		const items = await penugasan.listItems(item.id);
+		const role = c.get('role');
+		const items = role === 'penilai'
+			? await penugasan.listItemsByPenilaiInSesi(item.id, c.get('userId'))
+			: await penugasan.listItems(item.id);
 		return c.json(sesiDetailResponseSchema.parse({ sesi: sesiSchema.parse(item), penugasan: items }));
 	});
 
