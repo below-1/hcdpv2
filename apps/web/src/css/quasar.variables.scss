@@ -85,6 +85,7 @@ $shadow-raised: 0 10px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 
 	--hcdp-separator: oklch(28% 0.016 68);
 	--hcdp-muted-foreground: oklch(62% 0.02 75);
 	--hcdp-subtle-foreground: oklch(52% 0.02 75);
+	--hcdp-header: $ink-900;
 }
 
 .body--light {

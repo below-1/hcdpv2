@@ -9,6 +9,7 @@
 	--hcdp-separator: $separator;
 	--hcdp-muted-foreground: $muted-foreground;
 	--hcdp-subtle-foreground: $subtle-foreground;
+	--hcdp-header: $gold-100;
 
 	// Box categorization ramp (gold intensity 1..9)
 	--hcdp-box-1: $gold-100;
@@ -59,6 +60,13 @@
 .block-card.q-card {
 	border-radius: 8px;
 	border-color: color-mix(in oklch, var(--q-primary) 30%, var(--hcdp-separator));
+}
+
+// ── App header ──────────────────────────────────────────────
+// Opaque, distinct surface so page content can't show through.
+.q-layout__section--marginal.q-header {
+	background-color: var(--hcdp-header);
+	border-bottom: 1px solid var(--hcdp-separator);
 }
 
 html {

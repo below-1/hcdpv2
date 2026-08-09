@@ -1,6 +1,6 @@
 <template>
 	<q-layout view="hHh LpR lff">
-		<q-header elevated class="text-foreground" style="background: var(--hcdp-card-muted)">
+		<q-header elevated class="text-foreground">
 			<q-toolbar>
 				<q-btn dense flat round icon="menu" aria-label="Menu" @click="drawer = !drawer" />
 				<q-toolbar-title class="text-weight-medium">
