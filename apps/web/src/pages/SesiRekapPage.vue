@@ -36,6 +36,20 @@
 							<q-icon name="search" />
 						</template>
 					</q-input>
+
+					<!-- Column Pinning Dropdown -->
+					<q-btn-dropdown outline color="primary" icon="push_pin" label="Pin Kolom Kiri" class="q-mr-xs">
+						<q-list dense style="min-width: 190px;">
+							<q-item-label header class="text-caption text-weight-bold">Pin Kolom di Kiri Grid</q-item-label>
+							<q-item v-for="c in identityColsConfig" :key="c.key" clickable @click="togglePin(c.key)">
+								<q-item-section side>
+									<q-checkbox :model-value="isPinned(c.key)" dense @update:model-value="togglePin(c.key)" />
+								</q-item-section>
+								<q-item-section class="text-caption">{{ c.label }}</q-item-section>
+							</q-item>
+						</q-list>
+					</q-btn-dropdown>
+
 					<q-btn outline color="primary" icon="file_download" label="Ekspor CSV" :disable="!gridApi" @click="exportCsv" />
 					<q-btn flat color="primary" icon="refresh" label="Muat Ulang" :loading="loading" @click="loadData" />
 				</div>
@@ -81,10 +95,13 @@ import { useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { AgGridVue } from 'ag-grid-vue3'
 import type { ColDef, ColGroupDef, GridApi, GridReadyEvent } from 'ag-grid-community'
+import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community'
 import { api } from '../api/client'
 import { JENIS_DIKLAT, ITEM_SYARAT } from '@hcdp/domain'
 import type { JenisDiklat, ItemSyarat } from '@hcdp/domain'
 import type { KompetensiDTO, SesiRekapResponse } from '@hcdp/contract'
+
+ModuleRegistry.registerModules([AllCommunityModule])
 
 const route = useRoute()
 const $q = useQuasar()
@@ -96,6 +113,30 @@ const rekap = ref<SesiRekapResponse | null>(null)
 const kompetensiList = ref<KompetensiDTO[]>([])
 const quickFilter = ref('')
 const gridApi = ref<GridApi | null>(null)
+
+type IdentityColKey = 'no' | 'nip' | 'nama' | 'jabatan' | 'status'
+
+const identityColsConfig: { key: IdentityColKey; label: string }[] = [
+	{ key: 'no', label: 'No' },
+	{ key: 'nip', label: 'NIP' },
+	{ key: 'nama', label: 'Nama ASN' },
+	{ key: 'jabatan', label: 'Jabatan' },
+	{ key: 'status', label: 'Status' }
+]
+
+const pinnedLeftCols = ref<IdentityColKey[]>(['no', 'nip', 'nama', 'jabatan', 'status'])
+
+function isPinned(key: IdentityColKey): boolean {
+	return pinnedLeftCols.value.includes(key)
+}
+
+function togglePin(key: IdentityColKey) {
+	if (isPinned(key)) {
+		pinnedLeftCols.value = pinnedLeftCols.value.filter((k) => k !== key)
+	} else {
+		pinnedLeftCols.value.push(key)
+	}
+}
 
 const DIMENSION_META = [
 	{ key: 'bidang', label: 'Bidang' },
@@ -163,11 +204,11 @@ function totalColumn(dimension: (typeof DIMENSION_META)[number]['key']): ColDef 
 
 const columnDefs = computed<Array<ColDef | ColGroupDef>>(() => {
 	const cols: Array<ColDef | ColGroupDef> = [
-		{ headerName: 'No', valueGetter: (p) => (p.node ? p.node.rowIndex ?? 0 : 0) + 1, width: 60, pinned: 'left', sortable: false, filter: false, cellClass: 'rekap-item-cell' },
-		{ field: 'asn.nip', headerName: 'NIP', pinned: 'left', width: 160 },
-		{ field: 'asn.nama', headerName: 'Nama ASN', pinned: 'left', width: 200 },
-		{ field: 'asn.jabatanNama', headerName: 'Jabatan', pinned: 'left', width: 220 },
-		{ field: 'status', headerName: 'Status', pinned: 'left', width: 120, cellRenderer: statusCellRenderer }
+		{ headerName: 'No', valueGetter: (p) => (p.node ? p.node.rowIndex ?? 0 : 0) + 1, width: 60, pinned: isPinned('no') ? 'left' : null, sortable: false, filter: false, cellClass: 'rekap-item-cell' },
+		{ field: 'asn.nip', headerName: 'NIP', pinned: isPinned('nip') ? 'left' : null, width: 160 },
+		{ field: 'asn.nama', headerName: 'Nama ASN', pinned: isPinned('nama') ? 'left' : null, width: 200 },
+		{ field: 'asn.jabatanNama', headerName: 'Jabatan', pinned: isPinned('jabatan') ? 'left' : null, width: 220 },
+		{ field: 'status', headerName: 'Status', pinned: isPinned('status') ? 'left' : null, width: 120, cellRenderer: statusCellRenderer }
 	]
 
 	for (const dim of DIMENSION_META) {
