@@ -35,7 +35,7 @@
 								<q-input v-model="form.nama" label="Nama Lengkap *" outlined dense :rules="[val => !!val.trim() || 'Nama wajib diisi']" />
 							</div>
 							<div class="col-12 col-sm-6">
-								<q-input :model-value="asn.nip" label="NIP (Tidak dapat diubah)" outlined dense readonly bg-color="grey-2" />
+								<q-input :model-value="asn.nip" label="NIP (Tidak dapat diubah)" outlined dense readonly />
 							</div>
 
 							<div class="col-12 col-sm-6">
@@ -87,9 +87,16 @@
 							<div class="col-12 col-sm-6">
 								<q-input v-model="form.predikatKinerja" label="Predikat Kinerja" outlined dense />
 							</div>
-							<div class="col-12 col-sm-6">
-								<q-input v-model="form.pengalamanJabatan" label="Pengalaman Jabatan" outlined dense type="textarea" rows="2" />
-							</div>
+						</div>
+
+						<div class="q-mt-md">
+							<DiklatLiveCategoryEditor
+								title="Pengalaman Jabatan"
+								hint="Daftar pengalaman kerja atau jabatan yang pernah diampu pegawai"
+								button-label="Tambah Pengalaman"
+								v-model="form.pengalamanJabatanList"
+								chip-color="amber-9"
+							/>
 						</div>
 					</q-card-section>
 				</q-card>
@@ -104,6 +111,7 @@
 					<DiklatLiveCategoryEditor
 						title="Diklat Teknis"
 						hint="Daftar sertifikasi atau diklat teknis yang pernah diikuti pegawai"
+						button-label="Tambah Diklat"
 						v-model="form.diklatTeknis"
 						chip-color="primary"
 					/>
@@ -111,6 +119,7 @@
 					<DiklatLiveCategoryEditor
 						title="Diklat Manajerial"
 						hint="Daftar diklat kepemimpinan/manajerial (misal: PKP, PKA, PKN)"
+						button-label="Tambah Diklat"
 						v-model="form.diklatManajerial"
 						chip-color="teal"
 					/>
@@ -118,6 +127,7 @@
 					<DiklatLiveCategoryEditor
 						title="Diklat Fungsional"
 						hint="Daftar diklat penjenjangan atau teknis fungsional spesifik"
+						button-label="Tambah Diklat"
 						v-model="form.diklatFungsional"
 						chip-color="purple"
 					/>
@@ -162,7 +172,7 @@ const form = reactive<{
 	unitOrganisasi: string
 	pendidikanTerakhir: string
 	bidangKeilmuan: string
-	pengalamanJabatan: string
+	pengalamanJabatanList: string[]
 	kategoriNilaiSKP: AsnUpdateDTO['kategoriNilaiSKP']
 	predikatKinerja: string
 	diklatTeknis: string[]
@@ -177,7 +187,7 @@ const form = reactive<{
 	unitOrganisasi: '',
 	pendidikanTerakhir: '',
 	bidangKeilmuan: '',
-	pengalamanJabatan: '',
+	pengalamanJabatanList: [],
 	kategoriNilaiSKP: null,
 	predikatKinerja: '',
 	diklatTeknis: [],
@@ -204,7 +214,7 @@ async function fetchData() {
 		form.unitOrganisasi = detailRes.asn.unitOrganisasi || ''
 		form.pendidikanTerakhir = detailRes.asn.pendidikanTerakhir || ''
 		form.bidangKeilmuan = detailRes.asn.bidangKeilmuan || ''
-		form.pengalamanJabatan = detailRes.asn.pengalamanJabatan || ''
+		form.pengalamanJabatanList = (detailRes.asn.pengalamanJabatan || '').split('\n').map(s => s.trim()).filter(Boolean)
 		form.kategoriNilaiSKP = detailRes.asn.kategoriNilaiSKP || null
 		form.predikatKinerja = detailRes.asn.predikatKinerja || ''
 		form.diklatTeknis = [...(detailRes.asn.diklatTeknis || [])]
@@ -234,7 +244,7 @@ async function save() {
 			unitOrganisasi: form.unitOrganisasi.trim() || null,
 			pendidikanTerakhir: form.pendidikanTerakhir.trim() || null,
 			bidangKeilmuan: form.bidangKeilmuan.trim() || null,
-			pengalamanJabatan: form.pengalamanJabatan.trim() || null,
+			pengalamanJabatan: form.pengalamanJabatanList.join('\n') || null,
 			kategoriNilaiSKP: form.kategoriNilaiSKP,
 			predikatKinerja: form.predikatKinerja.trim() || null,
 			diklatTeknis: form.diklatTeknis,

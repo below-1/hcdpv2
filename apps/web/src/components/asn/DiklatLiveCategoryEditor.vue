@@ -10,7 +10,7 @@
 				outline
 				size="sm"
 				icon="add"
-				label="Tambah Diklat"
+				:label="buttonLabel || 'Tambah Item'"
 				:disable="isAdding"
 				@click="startAdd"
 			/>
@@ -18,15 +18,14 @@
 
 		<q-card-section class="q-pt-sm">
 			<!-- Inline Add Input Row -->
-			<div v-if="isAdding" class="row items-center q-col-gutter-xs q-mb-md bg-blue-1 q-pa-xs rounded-borders">
+			<div v-if="isAdding" class="row items-center q-col-gutter-xs q-mb-md q-pa-xs rounded-borders" :class="$q.dark.isActive ? 'bg-grey-9' : 'bg-blue-1'">
 				<div class="col">
 					<q-input
 						ref="addInputRef"
 						v-model="newTitle"
 						dense
 						outlined
-						bg-color="white"
-						placeholder="Ketik nama diklat..."
+						placeholder="Ketik item..."
 						@keyup.enter="commitAdd"
 						@keyup.esc="cancelAdd"
 					/>
@@ -43,10 +42,10 @@
 
 			<!-- List of Items -->
 			<div v-if="modelValue.length === 0 && !isAdding" class="text-caption text-grey-6 italic q-py-sm">
-				Belum ada data {{ title.toLowerCase() }}. Klik <strong>+ Tambah Diklat</strong> di atas untuk menambahkan.
+				Belum ada data {{ title.toLowerCase() }}. Klik <strong>+ {{ buttonLabel || 'Tambah Item' }}</strong> di atas untuk menambahkan.
 			</div>
 
-			<q-list v-else separator bordered rounded class="bg-white">
+			<q-list v-else separator bordered rounded :class="$q.dark.isActive ? 'bg-grey-9' : 'bg-white'">
 				<q-item v-for="(item, index) in modelValue" :key="index" class="items-center">
 					<!-- Inline Edit State -->
 					<template v-if="editingIndex === index">
@@ -106,6 +105,7 @@ import { QInput } from 'quasar'
 const props = defineProps<{
 	title: string
 	hint?: string
+	buttonLabel?: string
 	modelValue: string[]
 	chipColor?: string
 }>()
