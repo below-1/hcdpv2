@@ -97,7 +97,7 @@ import { AgGridVue } from 'ag-grid-vue3'
 import type { ColDef, ColGroupDef, GridApi, GridReadyEvent } from 'ag-grid-community'
 import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community'
 import { api } from '../api/client'
-import { JENIS_DIKLAT, ITEM_SYARAT, POTENSI_ITEM_KEYS } from '@hcdp/domain'
+import { BOX_LABEL, JENIS_DIKLAT, ITEM_SYARAT, POTENSI_ITEM_KEYS } from '@hcdp/domain'
 import type { JenisDiklat, ItemSyarat } from '@hcdp/domain'
 import type { KompetensiDTO, SesiRekapResponse } from '@hcdp/contract'
 
@@ -249,6 +249,26 @@ const columnDefs = computed<Array<ColDef | ColGroupDef>>(() => {
 		headerClass: 'rekap-total-header'
 	})
 
+	cols.push({
+		field: 'kategoriPotensi',
+		headerName: 'Kategori Potensi',
+		pinned: 'right',
+		width: 150,
+		sortable: true,
+		valueGetter: (p) => p.data?.kategoriPotensi ?? null,
+		valueFormatter: (p) => (p.value ?? '-')
+	})
+
+	cols.push({
+		field: 'box',
+		headerName: 'Box',
+		pinned: 'right',
+		width: 150,
+		sortable: true,
+		valueGetter: (p) => p.data?.box ?? null,
+		cellRenderer: boxCellRenderer
+	})
+
 	return cols
 })
 
@@ -261,6 +281,12 @@ function statusCellRenderer(params: { value: string }): string {
 	}
 	const color = map[params.value] ?? 'bg-grey-6'
 	return `<span class="rekap-status-chip ${color}">${params.value}</span>`
+}
+
+function boxCellRenderer(params: { value: number | null }): string {
+	if (params.value == null) return '<span class="text-grey-6">-</span>'
+	const label = BOX_LABEL[params.value] ?? String(params.value)
+	return `<span class="box-chip box-chip-${params.value}">${label}</span>`
 }
 
 function exportCsv() {

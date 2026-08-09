@@ -1,6 +1,6 @@
 # 017a3 — Kategori Potensi & Box: Web UI
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 > **Parent:** [017-agregasi-lengkap.md](file:///home/jorda/hcdpv2/tickets/017-agregasi-lengkap.md)
 
 ## Goal
@@ -8,21 +8,22 @@
 Tampilkan kategori potensi + box (label Indonesia, warna intensitas gold) di rekap,
 detail penilaian, dan dashboard.
 
-## Scope
+## Implemented Scope
 
-- **`api/client.ts`**: pakai schema contract yang diperbarui (respons rekap/agregasi/
-  dashboard otomatis tervalidasi via `@hcdp/contract`).
-- **`css/quasar.variables.scss`**: skala 9 tingkat warna intensitas dari `$primary`
-  (gold) — box 1 paling terang → box 9 paling gelap (campur primary dengan putih/ink,
-  sesuaikan dark mode). Baca design tokens sebelum menulis style.
-- **Rekap page**: kolom `Kategori Potensi` + kolom `Box` (chip label, background sesuai
-  intensitas box).
-- **Detail penilaian / hasil ASN**: tampilkan kategori potensi + box label chip.
-- **Dashboard**: grid distribusi box 1–9 (warna intensitas + jumlah ASN) dari
-  `distribusiBox`.
+- **Enabler backend** (dalam ticket ini): `hasilSesiSchema` (contract) + `getHasilForAsn`
+  (api) gain `kategoriPotensi` + `box` — dibutuhkan surface hasil ASN.
+- **`css/app.scss`**: skala `--hcdp-box-1..9` (gold ramp 100→900) + fg (ink-950 untuk 1–4,
+  ink-50 untuk 5–9) + class `.box-chip`, `.box-chip-sm`, `.box-chip-N`. Vars di `:root`,
+  warna dari token `$gold-*` / `$ink-*`.
+- **`components/BoxChip.vue`** (baru): chip label Indonesia via `BOX_LABEL`.
+- **Rekap page** (`SesiRekapPage.vue`): kolom `Kategori Potensi` + kolom `Box` (chip warna,
+  pinned right di samping `Skor Akhir`), cellRenderer ag-grid.
+- **Hasil ASN** (`ResultCard.vue`): kategori potensi + `BoxChip` di bawah skor.
+- **Dashboard** (`DashboardPage.vue`): grid `Distribusi Box Kategorisasi` — 9 tile warna
+  intensitas + jumlah ASN dari `distribusiBox`.
 
 ## Definition of Done
 
-- [ ] Skala warna + chip component.
-- [ ] Rekap, detail penilaian, dashboard render field baru.
-- [ ] `bun run lint` & `bun run check` (vue-tsc) pass.
+- [x] Skala warna + chip component.
+- [x] Rekap, hasil penilaian, dashboard render field baru.
+- [x] `bun run lint` & `bun run check` (vue-tsc) pass.

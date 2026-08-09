@@ -99,6 +99,24 @@
 					</q-td>
 				</template>
 			</q-table>
+
+			<!-- Box Distribution -->
+			<div class="text-h6 q-mb-sm q-mt-lg">Distribusi Box Kategorisasi</div>
+			<div class="row q-col-gutter-md">
+				<div v-for="item in stats.distribusiBox" :key="item.box" class="col-6 col-sm-4 col-md-4 col-lg-4">
+					<q-card flat bordered class="box-tile">
+						<q-card-section class="q-py-sm">
+							<div class="row items-center justify-between no-wrap">
+								<div class="row items-center no-wrap q-gutter-x-sm">
+									<span :class="['box-chip', 'box-chip-sm', `box-chip-${item.box}`]">{{ item.box }}</span>
+									<span class="text-caption">{{ boxLabel(item.box) }}</span>
+								</div>
+								<div class="text-subtitle1 text-weight-bold">{{ item.jumlah }}</div>
+							</div>
+						</q-card-section>
+					</q-card>
+				</div>
+			</div>
 		</template>
 	</q-page>
 </template>
@@ -108,11 +126,16 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { api } from '@/api/client'
 import { useRoleStore } from '@/stores/role'
+import { BOX_LABEL } from '@hcdp/domain'
 import type { DashboardResponse } from '@hcdp/contract'
 
 const router = useRouter()
 const roleStore = useRoleStore()
 const role = computed(() => roleStore.role)
+
+function boxLabel(box: number): string {
+	return BOX_LABEL[box] ?? String(box)
+}
 
 const loading = ref(true)
 const error = ref(false)
@@ -140,3 +163,9 @@ async function fetchData() {
 
 onMounted(fetchData)
 </script>
+
+<style scoped lang="scss">
+.box-tile:hover {
+	border-color: var(--hcdp-box-5);
+}
+</style>

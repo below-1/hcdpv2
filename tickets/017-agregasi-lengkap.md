@@ -1,6 +1,6 @@
 # 017 — Hasil Akhir Lengkap: Kategori Potensi + Box Kategorisasi
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
 
 ## Goal
 
@@ -28,11 +28,11 @@ dan dashboard.
 
 ## Sub-tickets
 
-- [017a1-agregasi-lengkap-domain-contract.md](file:///home/jorda/hcdpv2/tickets/017a1-agregasi-lengkap-domain-contract.md) — domain scoring + contract schemas.
-- [017a2-agregasi-lengkap-api-backend.md](file:///home/jorda/hcdpv2/tickets/017a2-agregasi-lengkap-api-backend.md) — service wiring + import normalization.
-- [017a3-agregasi-lengkap-web-ui.md](file:///home/jorda/hcdpv2/tickets/017a3-agregasi-lengkap-web-ui.md) — rekap, detail penilaian, dashboard.
+- [017a1-agregasi-lengkap-domain-contract.md](file:///home/jorda/hcdpv2/tickets/017a1-agregasi-lengkap-domain-contract.md) — domain scoring + contract schemas. ✅ Done
+- [017a2-agregasi-lengkap-api-backend.md](file:///home/jorda/hcdpv2/tickets/017a2-agregasi-lengkap-api-backend.md) — service wiring + import normalization. ✅ Done
+- [017a3-agregasi-lengkap-web-ui.md](file:///home/jorda/hcdpv2/tickets/017a3-agregasi-lengkap-web-ui.md) — rekap, detail penilaian, dashboard. ✅ Done
 
 ## Definition of Done
 
-- [ ] Semua sub-ticket selesai.
-- [ ] `bun run lint`, `bun run check`, `bun run test` pass.
+- [x] Semua sub-ticket selesai.
+- [x] `bun run lint`, `bun run check`, `bun run test` pass.

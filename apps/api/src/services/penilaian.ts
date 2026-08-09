@@ -246,6 +246,8 @@ export function penilaianService(repos: Repositories) {
 				sesiId: sesi.id,
 				sesiNama: sesi.nama,
 				status: sesi.status,
+				kategoriPotensi: agregasi.kategoriPotensi,
+				box: agregasi.box,
 				skor: {
 					bidang: sum(rowsK.filter((r) => r.kategori === 'bidang')),
 					manajerial: sum(rowsK.filter((r) => r.kategori === 'manajerial')),

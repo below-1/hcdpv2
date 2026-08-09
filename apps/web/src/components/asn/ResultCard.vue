@@ -83,11 +83,17 @@
 				</q-card>
 			</div>
 		</div>
+
+		<div class="row q-mt-md items-center q-gutter-sm">
+			<div v-if="hasil.kategoriPotensi" class="text-caption text-grey-8">Kategori Potensi: <span class="text-weight-bold">{{ hasil.kategoriPotensi }}</span></div>
+			<BoxChip v-if="hasil.box !== null" :box="hasil.box" />
+		</div>
 	</q-card>
 </template>
 
 <script setup lang="ts">
 import type { HasilSesi } from '@hcdp/contract'
+import BoxChip from '@/components/BoxChip.vue'
 
 defineProps<{
 	hasil: HasilSesi

@@ -15,6 +15,7 @@ import {
 	SKALA_SYARAT_MANUAL,
 	SKALA_SYARAT_PREDIKAT,
 	SKALA_SYARAT_RANK,
+	KATEGORI_POTENSI,
 	STATUS_SESI
 } from '@hcdp/domain';
 import { asnSummarySchema } from './api';
@@ -220,6 +221,8 @@ export const hasilSesiSchema = z.object({
 	sesiId: z.string(),
 	sesiNama: z.string(),
 	status: z.enum(STATUS_SESI),
+	kategoriPotensi: z.enum(KATEGORI_POTENSI).nullable(),
+	box: z.number().int().min(1).max(9).nullable(),
 	skor: skorDimensiSchema
 });
 export type HasilSesi = z.infer<typeof hasilSesiSchema>;

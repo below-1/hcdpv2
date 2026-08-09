@@ -8,6 +8,26 @@
 	--hcdp-card-muted: $card-muted;
 	--hcdp-separator: $separator;
 	--hcdp-muted-foreground: $muted-foreground;
+
+	// Box categorization ramp (gold intensity 1..9)
+	--hcdp-box-1: $gold-100;
+	--hcdp-box-2: $gold-200;
+	--hcdp-box-3: $gold-300;
+	--hcdp-box-4: $gold-400;
+	--hcdp-box-5: $gold-500;
+	--hcdp-box-6: $gold-600;
+	--hcdp-box-7: $gold-700;
+	--hcdp-box-8: $gold-800;
+	--hcdp-box-9: $gold-900;
+	--hcdp-box-1-fg: $ink-950;
+	--hcdp-box-2-fg: $ink-950;
+	--hcdp-box-3-fg: $ink-950;
+	--hcdp-box-4-fg: $ink-950;
+	--hcdp-box-5-fg: $ink-50;
+	--hcdp-box-6-fg: $ink-50;
+	--hcdp-box-7-fg: $ink-50;
+	--hcdp-box-8-fg: $ink-50;
+	--hcdp-box-9-fg: $ink-50;
 }
 
 html {
@@ -23,4 +43,29 @@ body {
 ::selection {
 	background-color: $primary;
 	color: $primary-foreground;
+}
+
+// ── Box categorization chips (ticket 017) ─────────────────────────
+// 9-step intensity ramp from $primary (gold): box 1 lightest → box 9 darkest.
+.box-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: $pill-radius;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.box-chip-sm {
+	min-width: 22px;
+	justify-content: center;
+	padding: 0 6px;
+}
+
+@for $i from 1 through 9 {
+	.box-chip-#{$i} {
+		background-color: var(--hcdp-box-#{$i});
+		color: var(--hcdp-box-#{$i}-fg);
+	}
 }
