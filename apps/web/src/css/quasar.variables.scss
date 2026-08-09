@@ -44,25 +44,26 @@ $ink-800: oklch(28% 0.018 66);
 $ink-900: oklch(21% 0.016 64);
 $ink-950: oklch(14% 0.012 60);
 
-// ── Semantic colors — light mode defaults ─────────────
-$background: oklch(97% 0.008 90);
-$foreground: $ink-950;
-$card: oklch(100% 0.004 90);
-$card-muted: oklch(93% 0.012 88);
-$separator: oklch(82% 0.02 84);
-$separator-subtle: oklch(90% 0.012 86);
-$muted-foreground: $ink-500;
-$subtle-foreground: $ink-400;
+// ── Semantic colors — light mode defaults (true neutral) ───
+// Achromatic (chroma 0). Gold ($primary) is the ONLY saturated element.
+$background: oklch(96.5% 0 0);
+$foreground: oklch(13% 0 0);
+$card: oklch(100% 0 0);
+$card-muted: oklch(93% 0 0);
+$separator: oklch(85% 0 0);
+$separator-subtle: oklch(92% 0 0);
+$muted-foreground: oklch(45% 0 0);
+$subtle-foreground: oklch(60% 0 0);
 
 // ── Quasar brand colors (dark mode is default) ────────
 $primary: $gold-400;
 $primary-hover: $gold-300;
 $primary-active: $gold-500;
-$primary-foreground: $ink-950;
-$accent: oklch(96% 0.015 85);
-$accent-foreground: $ink-950;
-$dark: $ink-950;
-$dark-page: $ink-950;
+$primary-foreground: oklch(13% 0 0);
+$accent: oklch(96.5% 0 0);
+$accent-foreground: oklch(13% 0 0);
+$dark: oklch(13% 0 0);
+$dark-page: oklch(13% 0 0);
 
 // ── Quasar status colors ──────────────────────────────
 $positive: oklch(66% 0.14 152);
@@ -78,13 +79,13 @@ $shadow-raised: 0 10px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 
 
 // ── Dark mode overrides (Quasar .body--dark) ──────────
 .body--dark {
-	--hcdp-background: #{$ink-950};
-	--hcdp-foreground: oklch(96% 0.015 85);
-	--hcdp-card: oklch(20% 0.015 70);
-	--hcdp-card-muted: oklch(26% 0.018 70);
-	--hcdp-separator: oklch(33% 0.02 68);
-	--hcdp-muted-foreground: oklch(62% 0.02 75);
-	--hcdp-subtle-foreground: oklch(52% 0.02 75);
+	--hcdp-background: oklch(13% 0 0);
+	--hcdp-foreground: oklch(95% 0 0);
+	--hcdp-card: oklch(19% 0 0);
+	--hcdp-card-muted: oklch(25% 0 0);
+	--hcdp-separator: oklch(32% 0 0);
+	--hcdp-muted-foreground: oklch(62% 0 0);
+	--hcdp-subtle-foreground: oklch(50% 0 0);
 	--hcdp-card-shadow: 0 1px 3px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.25);
 }
 

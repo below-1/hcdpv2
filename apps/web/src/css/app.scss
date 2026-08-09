@@ -21,15 +21,15 @@
 	--hcdp-box-7: #{$gold-700};
 	--hcdp-box-8: #{$gold-800};
 	--hcdp-box-9: #{$gold-900};
-	--hcdp-box-1-fg: #{$ink-950};
-	--hcdp-box-2-fg: #{$ink-950};
-	--hcdp-box-3-fg: #{$ink-950};
-	--hcdp-box-4-fg: #{$ink-950};
-	--hcdp-box-5-fg: #{$ink-50};
-	--hcdp-box-6-fg: #{$ink-50};
-	--hcdp-box-7-fg: #{$ink-50};
-	--hcdp-box-8-fg: #{$ink-50};
-	--hcdp-box-9-fg: #{$ink-50};
+	--hcdp-box-1-fg: oklch(13% 0 0);
+	--hcdp-box-2-fg: oklch(13% 0 0);
+	--hcdp-box-3-fg: oklch(13% 0 0);
+	--hcdp-box-4-fg: oklch(13% 0 0);
+	--hcdp-box-5-fg: oklch(97% 0 0);
+	--hcdp-box-6-fg: oklch(97% 0 0);
+	--hcdp-box-7-fg: oklch(97% 0 0);
+	--hcdp-box-8-fg: oklch(97% 0 0);
+	--hcdp-box-9-fg: oklch(97% 0 0);
 }
 
 // ── Semantic surface/text utilities (ticket 023) ───────────────
@@ -56,18 +56,16 @@
 }
 
 // ── Shared penilaian block card (ticket 026) ────────────────
-// Subtle brand-tinted border, follows accent theme via --q-primary.
 .block-card.q-card {
 	border-radius: 8px;
-	border-color: color-mix(in oklch, var(--q-primary) 30%, var(--hcdp-separator));
+	border-color: var(--hcdp-separator);
 }
 
 // ── App header ──────────────────────────────────────────────
-// Brand/accent-tinted surface (follows accent theme via --q-primary),
-// opaque so page content can't show through.
+// Neutral surface + gold accent rule. Gold = sole saturated accent.
 .q-layout__section--marginal.q-header {
-	background-color: color-mix(in oklch, var(--q-primary) 12%, var(--hcdp-background));
-	border-bottom: 1px solid var(--hcdp-separator);
+	background-color: var(--hcdp-card);
+	border-bottom: 2px solid var(--q-primary);
 }
 
 html {
