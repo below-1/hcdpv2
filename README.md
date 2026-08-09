@@ -45,21 +45,20 @@ bun run --filter './apps/api' dev
 bun run --filter './apps/web' dev
 ```
 
-### Type-check & build
+### Lint, type-check, test & build
 
 ```sh
-bun run check    # tsc (api/domain/contract) + vue-tsc (web)
-bun run build    # build all apps (quasar build for web)
+bun run lint    # ESLint (apps + packages)
+bun run check   # tsc (api/domain/contract) + vue-tsc (web)
+bun run test    # unit tests (api, domain, contract)
+bun run build   # build all apps (quasar build for web)
 ```
 
-### Database (optional, in `apps/api`)
+### Database
 
-```sh
-bun run db:generate  # drizzle-kit generate
-bun run db:push      # drizzle-kit push
-bun run db:migrate   # drizzle-kit migrate
-bun run db:studio    # drizzle-kit studio
-```
+Drizzle integration is **pending ticket 007** — the app currently runs fully in-memory. The root
+`bun run db:*` scripts (`db:push`, `db:migrate`, `db:generate`, `db:studio`) will work once that
+ticket lands.
 
 ### Ports & env
 
