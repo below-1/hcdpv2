@@ -39,17 +39,10 @@
 			<template v-slot:body-cell-actions="props">
 				<q-td :props="props" class="q-gutter-x-xs">
 					<q-btn flat round size="sm" color="primary" icon="visibility" :to="`/asn/${props.row.id}`" />
-					<q-btn v-if="role === 'admin'" flat round size="sm" color="warning" icon="edit" @click="openEditModal(props.row)" />
+					<q-btn v-if="role === 'admin'" flat round size="sm" color="warning" icon="edit" :to="`/asn/${props.row.id}/edit`" />
 				</q-td>
 			</template>
 		</q-table>
-
-		<AsnEditModal
-			v-model="showEditModal"
-			:asn="editingAsn"
-			:jabatan-list="jabatanOptions"
-			@updated="fetchData"
-		/>
 	</q-page>
 </template>
 
@@ -58,7 +51,6 @@ import { ref, computed, onMounted } from 'vue'
 import { api } from '@/api/client'
 import { useRoleStore } from '@/stores/role'
 import type { AsnDTO, JabatanDTO } from '@hcdp/contract'
-import AsnEditModal from '@/components/asn/AsnEditModal.vue'
 
 const roleStore = useRoleStore()
 const role = computed(() => roleStore.role)
@@ -66,14 +58,6 @@ const role = computed(() => roleStore.role)
 const loading = ref(false)
 const asnList = ref<AsnDTO[]>([])
 const jabatanOptions = ref<JabatanDTO[]>([])
-
-const showEditModal = ref(false)
-const editingAsn = ref<AsnDTO | null>(null)
-
-function openEditModal(asn: AsnDTO) {
-	editingAsn.value = asn
-	showEditModal.value = true
-}
 
 const searchQuery = ref('')
 const selectedJabatan = ref<string | null>(null)

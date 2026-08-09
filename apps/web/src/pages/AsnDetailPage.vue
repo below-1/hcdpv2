@@ -23,7 +23,7 @@
 						<div class="text-caption text-grey-8">NIP: {{ data.asn.nip }}</div>
 					</div>
 				</div>
-				<q-btn v-if="role === 'admin'" color="warning" text-color="dark" icon="edit" label="Edit ASN" @click="showEditModal = true" unelevated />
+				<q-btn v-if="role === 'admin'" color="warning" text-color="dark" icon="edit" label="Edit ASN" :to="`/asn/${data.asn.id}/edit`" unelevated />
 			</div>
 
 			<!-- Tabs -->
@@ -38,32 +38,50 @@
 			<q-tab-panels v-model="tab" animated class="q-mt-md bg-transparent">
 				<!-- Profil Tab -->
 				<q-tab-panel name="profil" class="q-pa-none">
-					<q-card flat bordered>
-						<q-card-section>
-							<div class="row q-col-gutter-md">
-								<div class="col-12 col-md-6">
-									<div class="text-caption text-grey-8">NIP</div>
-									<div class="text-body1 q-mb-sm">{{ data.asn.nip }}</div>
+					<div class="row q-col-gutter-md">
+						<div class="col-12 col-md-6">
+							<q-card flat bordered class="full-height">
+								<q-card-section>
+									<div class="text-subtitle1 text-weight-bold q-mb-md">Informasi Kepegawaian</div>
+									<div class="q-gutter-y-xs text-body2">
+										<div><strong>NIP:</strong> {{ data.asn.nip }}</div>
+										<div><strong>Nama Lengkap:</strong> {{ data.asn.nama }}</div>
+										<div><strong>Jabatan Saat Ini:</strong> {{ getJabatanName(data.asn.jabatanId) || '-' }}</div>
+										<div><strong>Jenis Jabatan:</strong> {{ data.asn.jenisJabatan || '-' }}</div>
+										<div><strong>Pangkat / Golongan:</strong> {{ data.asn.pangkat ? `${data.asn.pangkat} / ${data.asn.golonganRuang || '-'}` : '-' }}</div>
+										<div><strong>Unit Kerja:</strong> {{ data.asn.unitOrganisasi || '-' }}</div>
+										<div><strong>Kategori Nilai SKP:</strong> {{ data.asn.kategoriNilaiSKP || '-' }}</div>
+										<div><strong>Predikat Kinerja:</strong> {{ data.asn.predikatKinerja || '-' }}</div>
+										<div><strong>Pengalaman Jabatan:</strong> {{ data.asn.pengalamanJabatan || '-' }}</div>
+									</div>
+								</q-card-section>
+							</q-card>
+						</div>
 
-									<div class="text-caption text-grey-8">Nama Lengkap</div>
-									<div class="text-body1 q-mb-sm">{{ data.asn.nama }}</div>
+						<div class="col-12 col-md-6">
+							<q-card flat bordered class="full-height">
+								<q-card-section>
+									<div class="text-subtitle1 text-weight-bold q-mb-md">Pendidikan & Diklat Live</div>
+									<div class="q-gutter-y-xs text-body2">
+										<div><strong>Pendidikan Terakhir:</strong> {{ data.asn.pendidikanTerakhir || '-' }}</div>
+										<div><strong>Bidang Keilmuan:</strong> {{ data.asn.bidangKeilmuan || '-' }}</div>
+										<q-separator class="q-my-sm" />
+										<div class="text-subtitle2 q-mt-xs">Diklat Teknis:</div>
+										<div v-if="!data.asn.diklatTeknis || data.asn.diklatTeknis.length === 0" class="text-caption text-grey-6">Tidak ada</div>
+										<q-chip v-for="(d, i) in data.asn.diklatTeknis" :key="'t-' + i" dense size="sm" color="blue-1" text-color="primary">{{ d }}</q-chip>
 
-									<div class="text-caption text-grey-8">Jabatan Saat Ini</div>
-									<div class="text-body1 q-mb-sm">{{ getJabatanName(data.asn.jabatanId) || '-' }}</div>
-								</div>
-								<div class="col-12 col-md-6">
-									<div class="text-caption text-grey-8">Pangkat / Golongan</div>
-									<div class="text-body1 q-mb-sm">{{ data.asn.pangkat ? `${data.asn.pangkat} / ${data.asn.golonganRuang || '-'}` : '-' }}</div>
+										<div class="text-subtitle2 q-mt-xs">Diklat Manajerial:</div>
+										<div v-if="!data.asn.diklatManajerial || data.asn.diklatManajerial.length === 0" class="text-caption text-grey-6">Tidak ada</div>
+										<q-chip v-for="(d, i) in data.asn.diklatManajerial" :key="'m-' + i" dense size="sm" color="teal-1" text-color="teal-9">{{ d }}</q-chip>
 
-									<div class="text-caption text-grey-8">Unit Kerja</div>
-									<div class="text-body1 q-mb-sm">{{ data.asn.unitOrganisasi || '-' }}</div>
-
-									<div class="text-caption text-grey-8">Kategori Nilai SKP</div>
-									<div class="text-body1 q-mb-sm">{{ data.asn.kategoriNilaiSKP || '-' }}</div>
-								</div>
-							</div>
-						</q-card-section>
-					</q-card>
+										<div class="text-subtitle2 q-mt-xs">Diklat Fungsional:</div>
+										<div v-if="!data.asn.diklatFungsional || data.asn.diklatFungsional.length === 0" class="text-caption text-grey-6">Tidak ada</div>
+										<q-chip v-for="(d, i) in data.asn.diklatFungsional" :key="'f-' + i" dense size="sm" color="purple-1" text-color="purple-9">{{ d }}</q-chip>
+									</div>
+								</q-card-section>
+							</q-card>
+						</div>
+					</div>
 				</q-tab-panel>
 
 				<!-- Riwayat Tab -->
@@ -90,13 +108,6 @@
 					</div>
 				</q-tab-panel>
 			</q-tab-panels>
-
-			<AsnEditModal
-				v-model="showEditModal"
-				:asn="data.asn"
-				:jabatan-list="jabatans"
-				@updated="fetchData"
-			/>
 		</template>
 	</q-page>
 </template>
@@ -108,7 +119,6 @@ import { api, ApiError } from '@/api/client'
 import { useRoleStore } from '@/stores/role'
 import type { AsnDetailResponse, AsnJabatanHistoryDTO, JabatanDTO } from '@hcdp/contract'
 import ResultCard from '@/components/asn/ResultCard.vue'
-import AsnEditModal from '@/components/asn/AsnEditModal.vue'
 
 const route = useRoute()
 const roleStore = useRoleStore()
@@ -119,7 +129,6 @@ const error = ref<string | null>(null)
 const data = ref<AsnDetailResponse | null>(null)
 const tab = ref('profil')
 const jabatans = ref<JabatanDTO[]>([])
-const showEditModal = ref(false)
 
 const riwayatColumns = [
 	{ name: 'jabatan', label: 'Jabatan', field: (row: AsnJabatanHistoryDTO) => getJabatanName(row.jabatanId) || row.jabatanId, align: 'left' as const },
