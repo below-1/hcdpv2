@@ -3,7 +3,7 @@
     <q-card-section class="q-pa-md bg-stone-900 text-white row items-center justify-between">
       <div>
         <div class="text-h6 text-weight-bold">2. Kompetensi Manajerial & Sosial Kultural</div>
-        <div class="text-caption text-grey-4">8 Indikator (Skala Decimal 1.0 - 5.0)</div>
+        <div class="text-caption text-grey-4">8 Indikator (Skala Integer 1 - 5)</div>
       </div>
       <div class="text-right">
         <div class="text-caption text-grey-4">Subtotal Manajerial</div>
@@ -37,7 +37,7 @@
                 @update:model-value="onSkorChange(item, $event)"
                 :min="1"
                 :max="5"
-                :step="0.1"
+                :step="1"
                 label
                 color="primary"
                 :disable="locked || item.label === 'something wrong'"

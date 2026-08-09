@@ -508,7 +508,7 @@ export function createSeed(): SeedResult {
 		for (const m of manajerial) {
 			const nilaiStandard = standarNilai.get(m.id) ?? 4;
 			const delta = SKOR_DELTA[tier][pi % 4];
-			const skor = roundHalf(Math.min(5, Math.max(1, nilaiStandard + delta)));
+			const skor = Math.round(Math.min(5, Math.max(1, nilaiStandard + delta)));
 			const label = compareManajerial(skor, nilaiStandard);
 			db.penilaianKompetensi.set(`pk-${p.id}-${m.id}`, {
 				id: `pk-${p.id}-${m.id}`,
