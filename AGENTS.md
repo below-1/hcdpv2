@@ -7,9 +7,19 @@ Bun workspace monorepo: `apps/*` (api, web) + `packages/*` (domain, contract). T
 
 - `bun install` — install workspace dependencies
 - `bun run dev` — dev serentak di apps
+- `bun run lint` — ESLint across apps + packages (contract-first layering enforced)
 - `bun run check` — typecheck per workspace (tsc di api/domain/contract, vue-tsc di web)
+- `bun run test` — unit tests (api, domain, contract)
 - `bun run build` — build semua apps (quasar build di web)
-- `bun run db:push` / `db:migrate` / `db:generate` / `db:studio` — Drizzle commands (di `apps/api`)
+- `bun run db:push` / `db:migrate` / `db:generate` / `db:studio` — Drizzle commands (di `apps/api`, pending ticket 007)
+
+## Architecture
+
+Contract-first, hexagonal. Flow: request → Hono route (validates via `@hcdp/contract` zod) →
+service (business logic) → port (`apps/api/src/boundary/ports.ts`) → repo impl.
+Dependency direction `contract → domain`; apps depend on both, no reverse imports — enforced by
+`bun run lint`. Web uses a single typed API client (`apps/web/src/api/client.ts`) that validates
+every response against `@hcdp/contract`.
 
 ## Design tokens
 
@@ -35,5 +45,3 @@ Prefer semantic colors over raw ramps unless a specific shade is intentional.
 ## Commit Rule
 
 Do not make git commits unless explicitly instructed by the user (working on a ticket per the workflow above counts as explicit instruction).
-
-@RTK.md
