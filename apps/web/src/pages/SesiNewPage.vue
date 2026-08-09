@@ -38,30 +38,63 @@
 				</q-input>
 
 				<div class="q-mt-md">
-					<div class="text-subtitle2 q-mb-xs">Bobot Dimensi Penilaian (%)</div>
-					<div class="text-caption text-grey-7 q-mb-sm">Set bobot per dimensi (total harus 100%).</div>
-					<div class="row q-col-gutter-sm">
-						<div class="col-6 col-sm-4">
-							<q-input v-model.number="bobot.bidang" type="number" label="Bidang (%)" outlined dense min="1" max="100" />
-						</div>
-						<div class="col-6 col-sm-4">
-							<q-input v-model.number="bobot.manajerial" type="number" label="Manajerial (%)" outlined dense min="1" max="100" />
-						</div>
-						<div class="col-6 col-sm-4">
-							<q-input v-model.number="bobot['360']" type="number" label="360° (%)" outlined dense min="1" max="100" />
-						</div>
-						<div class="col-6 col-sm-4">
-							<q-input v-model.number="bobot.diklat" type="number" label="Diklat (%)" outlined dense min="1" max="100" />
-						</div>
-						<div class="col-6 col-sm-4">
-							<q-input v-model.number="bobot.syarat" type="number" label="Syarat (%)" outlined dense min="1" max="100" />
-						</div>
-						<div class="col-6 col-sm-4">
-							<q-input v-model.number="bobot.potensi" type="number" label="Potensi (%)" outlined dense min="1" max="100" />
+					<div class="row items-center justify-between q-mb-xs">
+						<div class="text-subtitle2">Bobot Dimensi Penilaian (%)</div>
+						<div class="row q-gutter-x-xs">
+							<q-btn size="xs" outline color="primary" label="Preset Default" @click="applyPreset('default')" />
+							<q-btn size="xs" outline color="secondary" label="Fokus Kompetensi" @click="applyPreset('kompetensi')" />
 						</div>
 					</div>
-					<div class="q-mt-xs text-caption" :class="totalBobot === 100 ? 'text-positive' : 'text-negative'">
-						Total Bobot: {{ totalBobot }}% {{ totalBobot !== 100 ? '(harus 100%)' : '✓' }}
+					<div class="text-caption text-grey-7 q-mb-sm">Atur bobot tiap dimensi menggunakan slider atau input angka (total harus 100%).</div>
+
+					<!-- Visual Distribution Breakdown Bar -->
+					<div class="q-mb-md">
+						<div class="row no-wrap rounded-borders overflow-hidden" style="height: 12px; background: rgba(255,255,255,0.1);">
+							<div :style="{ width: (bobot.bidang || 0) + '%', background: '#FFD700' }" class="transition-width" title="Bidang"></div>
+							<div :style="{ width: (bobot.manajerial || 0) + '%', background: '#008080' }" class="transition-width" title="Manajerial"></div>
+							<div :style="{ width: (bobot['360'] || 0) + '%', background: '#9C27B0' }" class="transition-width" title="360°"></div>
+							<div :style="{ width: (bobot.diklat || 0) + '%', background: '#FF9800' }" class="transition-width" title="Diklat"></div>
+							<div :style="{ width: (bobot.syarat || 0) + '%', background: '#E65100' }" class="transition-width" title="Syarat"></div>
+							<div :style="{ width: (bobot.potensi || 0) + '%', background: '#2196F3' }" class="transition-width" title="Potensi"></div>
+						</div>
+					</div>
+
+					<!-- Sliders & Inputs per dimension -->
+					<div class="q-gutter-y-sm">
+						<div v-for="dim in dimensions" :key="dim.key" class="row items-center q-col-gutter-sm">
+							<div class="col-4 col-sm-3 text-caption text-weight-medium">
+								<q-badge :style="{ background: dim.color }" class="q-mr-xs" style="width: 8px; height: 8px; border-radius: 50%; display: inline-block; padding: 0;" />
+								{{ dim.label }}
+							</div>
+							<div class="col-5 col-sm-6">
+								<q-slider
+									v-model.number="bobot[dim.key]"
+									:min="0"
+									:max="100"
+									:step="1"
+									dense
+									:color="dim.quasarColor"
+								/>
+							</div>
+							<div class="col-3 col-sm-3">
+								<q-input
+									v-model.number="bobot[dim.key]"
+									type="number"
+									outlined
+									dense
+									min="0"
+									max="100"
+									suffix="%"
+								/>
+							</div>
+						</div>
+					</div>
+
+					<div class="q-mt-sm row items-center justify-between">
+						<div class="text-caption" :class="totalBobot === 100 ? 'text-positive text-weight-bold' : 'text-negative text-weight-bold'">
+							Total Bobot: {{ totalBobot }}% {{ totalBobot === 100 ? '✓ Pas 100%' : `(Selisih ${100 - totalBobot}%)` }}
+						</div>
+						<q-btn v-if="totalBobot !== 100" size="xs" flat color="warning" label="Normalize to 100%" @click="normalizeBobot" />
 					</div>
 				</div>
 
@@ -89,11 +122,52 @@ const periode = ref('')
 const dateRange = ref<{ from: string; to: string } | string | null>(null)
 const submitting = ref(false)
 
+type DimKey = 'bidang' | 'manajerial' | '360' | 'diklat' | 'syarat' | 'potensi'
+
+const dimensions: { key: DimKey; label: string; color: string; quasarColor: string }[] = [
+	{ key: 'bidang', label: 'Bidang', color: '#FFD700', quasarColor: 'warning' },
+	{ key: 'manajerial', label: 'Manajerial', color: '#008080', quasarColor: 'teal' },
+	{ key: '360', label: '360°', color: '#9C27B0', quasarColor: 'purple' },
+	{ key: 'diklat', label: 'Diklat', color: '#FF9800', quasarColor: 'orange' },
+	{ key: 'syarat', label: 'Syarat', color: '#E65100', quasarColor: 'deep-orange' },
+	{ key: 'potensi', label: 'Potensi', color: '#2196F3', quasarColor: 'blue' }
+]
+
 const bobot = reactive({ ...DEFAULT_BOBOT_DIMENSI })
 
 const totalBobot = computed(() => {
 	return (bobot.bidang || 0) + (bobot.manajerial || 0) + (bobot['360'] || 0) + (bobot.diklat || 0) + (bobot.syarat || 0) + (bobot.potensi || 0)
 })
+
+function applyPreset(preset: 'default' | 'kompetensi') {
+	if (preset === 'default') {
+		Object.assign(bobot, DEFAULT_BOBOT_DIMENSI)
+	} else if (preset === 'kompetensi') {
+		bobot.bidang = 30
+		bobot.manajerial = 30
+		bobot['360'] = 15
+		bobot.diklat = 10
+		bobot.syarat = 10
+		bobot.potensi = 5
+	}
+}
+
+function normalizeBobot() {
+	const sum = totalBobot.value
+	if (sum === 0) return
+	const raw = {
+		bidang: Math.round((bobot.bidang / sum) * 100),
+		manajerial: Math.round((bobot.manajerial / sum) * 100),
+		'360': Math.round((bobot['360'] / sum) * 100),
+		diklat: Math.round((bobot.diklat / sum) * 100),
+		syarat: Math.round((bobot.syarat / sum) * 100),
+		potensi: Math.round((bobot.potensi / sum) * 100)
+	}
+	const newSum = raw.bidang + raw.manajerial + raw['360'] + raw.diklat + raw.syarat + raw.potensi
+	const diff = 100 - newSum
+	raw.bidang += diff
+	Object.assign(bobot, raw)
+}
 
 function onDateUpdate(val: { from: string; to: string } | string | null) {
 	if (val && typeof val === 'object' && val.from && val.to) {
@@ -124,3 +198,9 @@ async function createSesi() {
 	}
 }
 </script>
+
+<style scoped>
+.transition-width {
+	transition: width 0.3s ease;
+}
+</style>
