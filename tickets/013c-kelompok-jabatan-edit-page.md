@@ -1,25 +1,24 @@
 # 013c — Dedicated Kelompok Jabatan Edit Page
 
-> **Status:** 📝 Todo
+> **Status:** ✅ Done
 
 ## Goal
 
 Replace modal dialogs on `KelompokJabatanPage.vue` with a dedicated page (`/kelompok/:id/edit`) for editing Kelompok Jabatan details and default competency requirements on a full page.
 
-## Proposed Scope
+## Implemented Scope
 
 - **Web UI (`apps/web`)**:
-  - Add route `/kelompok/:id/edit` -> `KelompokJabatanEditPage.vue` in `routes.ts`.
-  - Create `KelompokJabatanEditPage.vue`:
-    - Full-page form for Kelompok Jabatan name.
-    - Full-page editor for default competencies and required values.
-  - Update `KelompokJabatanPage.vue` edit actions to route to `/kelompok/:id/edit`.
+  - Registered route `/kelompok/:id/edit` -> [KelompokJabatanEditPage.vue](file:///home/jorda/hcdpv2/apps/web/src/pages/KelompokJabatanEditPage.vue) in [routes.ts](file:///home/jorda/hcdpv2/apps/web/src/router/routes.ts).
+  - Created [KelompokJabatanEditPage.vue](file:///home/jorda/hcdpv2/apps/web/src/pages/KelompokJabatanEditPage.vue):
+    - Full-page form for editing Kelompok Jabatan name and configuring default competencies (manajerial & 360°).
+  - Updated [KelompokJabatanPage.vue](file:///home/jorda/hcdpv2/apps/web/src/pages/KelompokJabatanPage.vue) edit action buttons to navigate directly to `/kelompok/:id/edit`, removing popup dialogs.
 - **Verification**:
-  - Run `bun run check`, `bun run lint`, `bun run test`, `bun run build`.
+  - `bun run check`, `bun run lint`, `bun run test`, `bun run build` exit 0 clean.
 
 ## Definition of Done
 
-- [ ] Route `/kelompok/:id/edit` registered and restricted to Admin.
-- [ ] Dedicated `KelompokJabatanEditPage.vue` created.
-- [ ] Modal dialogs replaced on `KelompokJabatanPage.vue`.
-- [ ] `bun run check`, `bun run lint`, `bun run test`, `bun run build` exit 0.
+- [x] Route `/kelompok/:id/edit` registered and restricted to Admin.
+- [x] Dedicated `KelompokJabatanEditPage.vue` created.
+- [x] Modal dialogs replaced on `KelompokJabatanPage.vue`.
+- [x] `bun run check`, `bun run lint`, `bun run test`, `bun run build` exit 0.

@@ -24,11 +24,8 @@
 
 			<template v-slot:body-cell-actions="props">
 				<q-td :props="props" class="q-gutter-x-xs">
-					<q-btn flat round size="sm" color="primary" icon="tune" @click="openDefaultEditor(props.row)">
-						<q-tooltip>Edit Default Kompetensi</q-tooltip>
-					</q-btn>
-					<q-btn flat round size="sm" color="primary" icon="edit" @click="openEditDialog(props.row)">
-						<q-tooltip>Edit Nama</q-tooltip>
+					<q-btn flat round size="sm" color="primary" icon="edit" :to="`/kelompok/${props.row.id}/edit`">
+						<q-tooltip>Edit Kelompok & Default Kompetensi</q-tooltip>
 					</q-btn>
 					<q-btn flat round size="sm" color="negative" icon="delete" @click="confirmDelete(props.row)">
 						<q-tooltip>Hapus</q-tooltip>
@@ -37,11 +34,11 @@
 			</template>
 		</q-table>
 
-		<!-- Dialog Create / Edit -->
+		<!-- Dialog Create Kelompok Baru -->
 		<q-dialog v-model="formDialog" persistent>
 			<q-card style="min-width: 400px;">
 				<q-card-section>
-					<div class="text-h6">{{ editId ? 'Edit Kelompok' : 'Tambah Kelompok' }}</div>
+					<div class="text-h6">Tambah Kelompok</div>
 				</q-card-section>
 
 				<q-card-section class="q-pt-none">
@@ -61,14 +58,6 @@
 				</q-card-actions>
 			</q-card>
 		</q-dialog>
-
-		<!-- Default Kompetensi Editor Dialog -->
-		<DefaultKompetensiEditor
-			v-if="selectedKelompok"
-			v-model="editorOpen"
-			:kelompok="selectedKelompok"
-			@saved="fetchData"
-		/>
 	</q-page>
 </template>
 
@@ -77,7 +66,6 @@ import { ref, onMounted } from 'vue'
 import { useQuasar } from 'quasar'
 import { api } from '@/api/client'
 import type { KelompokJabatanDTO } from '@hcdp/contract'
-import DefaultKompetensiEditor from '@/components/admin/DefaultKompetensiEditor.vue'
 
 const $q = useQuasar()
 const loading = ref(false)
@@ -85,11 +73,7 @@ const saving = ref(false)
 const kelompokList = ref<KelompokJabatanDTO[]>([])
 
 const formDialog = ref(false)
-const editId = ref<string | null>(null)
 const formNama = ref('')
-
-const editorOpen = ref(false)
-const selectedKelompok = ref<KelompokJabatanDTO | null>(null)
 
 const columns = [
 	{ name: 'nama', label: 'Nama Kelompok', field: 'nama', align: 'left' as const, sortable: true },
@@ -111,20 +95,8 @@ async function fetchData() {
 }
 
 function openCreateDialog() {
-	editId.value = null
 	formNama.value = ''
 	formDialog.value = true
-}
-
-function openEditDialog(row: KelompokJabatanDTO) {
-	editId.value = row.id
-	formNama.value = row.nama
-	formDialog.value = true
-}
-
-function openDefaultEditor(row: KelompokJabatanDTO) {
-	selectedKelompok.value = row
-	editorOpen.value = true
 }
 
 async function saveKelompok() {
@@ -132,17 +104,12 @@ async function saveKelompok() {
 
 	saving.value = true
 	try {
-		if (editId.value) {
-			await api.kelompokJabatan.update(editId.value, { nama: formNama.value.trim() })
-			$q.notify({ type: 'positive', message: 'Kelompok berhasil diupdate' })
-		} else {
-			await api.kelompokJabatan.create({ nama: formNama.value.trim() })
-			$q.notify({ type: 'positive', message: 'Kelompok berhasil dibuat' })
-		}
+		await api.kelompokJabatan.create({ nama: formNama.value.trim() })
+		$q.notify({ type: 'positive', message: 'Kelompok berhasil dibuat' })
 		formDialog.value = false
 		fetchData()
 	} catch (err) {
-		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal menyimpan kelompok' })
+		$q.notify({ type: 'negative', message: err instanceof Error ? err.message : 'Gagal membuat kelompok' })
 	} finally {
 		saving.value = false
 	}
