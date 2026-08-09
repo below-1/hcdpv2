@@ -231,6 +231,13 @@
                 </div>
               </div>
 
+              <div class="row items-center q-gutter-md q-px-sm">
+                <div class="text-caption text-grey-8">Kategori Potensi:
+                  <span class="text-weight-bold">{{ context.agregasi.kategoriPotensi ?? '-' }}</span>
+                </div>
+                <BoxChip v-if="context.agregasi.box !== null" :box="context.agregasi.box" />
+              </div>
+
               <q-markup-table flat bordered dense>
                 <thead>
                   <tr>
@@ -295,6 +302,7 @@ import BlockSyarat from '../../components/penilaian/BlockSyarat.vue'
 import BlockPotensi from '../../components/penilaian/BlockPotensi.vue'
 import PenilaianHeaderBar from '../../components/penilaian/PenilaianHeaderBar.vue'
 import PenilaianSubmitDialog from '../../components/penilaian/PenilaianSubmitDialog.vue'
+import BoxChip from '../../components/BoxChip.vue'
 import { usePenilaianForm } from '../../composables/usePenilaianForm'
 
 const route = useRoute()
