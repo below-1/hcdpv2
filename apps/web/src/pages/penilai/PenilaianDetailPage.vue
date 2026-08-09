@@ -231,11 +231,20 @@
                 </div>
               </div>
 
-              <div class="row items-center q-gutter-md q-px-sm">
-                <div class="text-caption text-grey-8">Kategori Potensi:
-                  <span class="text-weight-bold">{{ context.agregasi.kategoriPotensi ?? '-' }}</span>
+              <!-- Kategori Potensi & Box — visual focus -->
+              <div class="row q-col-gutter-md q-mt-xs q-mb-md">
+                <div class="col-12 col-sm-6">
+                  <q-card flat bordered class="bg-stone-900 q-pa-md text-center">
+                    <div class="text-caption text-grey-8 q-mb-xs">Kategori Potensi</div>
+                    <div class="text-h5 text-primary text-weight-bolder">
+                      {{ context.agregasi.kategoriPotensi ?? 'Incomplete' }}
+                    </div>
+                  </q-card>
                 </div>
-                <BoxChip v-if="context.agregasi.box !== null" :box="context.agregasi.box" />
+                <div class="col-12 col-sm-6 flex flex-center">
+                  <BoxChip v-if="context.agregasi.box !== null" :box="context.agregasi.box" large />
+                  <span v-else class="text-grey-6">Box belum tersedia</span>
+                </div>
               </div>
 
               <q-markup-table flat bordered dense>

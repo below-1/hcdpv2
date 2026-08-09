@@ -63,6 +63,31 @@ body {
 	padding: 0 6px;
 }
 
+.box-chip-num {
+	font-weight: 800;
+	font-size: 13px;
+	line-height: 1;
+	margin-right: 5px;
+}
+
+.box-chip-label {
+	font-weight: 600;
+}
+
+.box-chip-large {
+	padding: 8px 18px;
+	font-size: 14px;
+}
+
+.box-chip-large .box-chip-num {
+	font-size: 20px;
+	margin-right: 8px;
+}
+
+.box-chip-large .box-chip-label {
+	font-size: 15px;
+}
+
 @for $i from 1 through 9 {
 	.box-chip-#{$i} {
 		background-color: var(--hcdp-box-#{$i});

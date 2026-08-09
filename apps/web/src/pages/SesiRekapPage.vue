@@ -286,7 +286,7 @@ function statusCellRenderer(params: { value: string }): string {
 function boxCellRenderer(params: { value: number | null }): string {
 	if (params.value == null) return '<span class="text-grey-6">-</span>'
 	const label = BOX_LABEL[params.value] ?? String(params.value)
-	return `<span class="box-chip box-chip-${params.value}">${label}</span>`
+	return `<span class="box-chip box-chip-${params.value}"><span class="box-chip-num">${params.value}</span><span class="box-chip-label">${label}</span></span>`
 }
 
 function exportCsv() {
