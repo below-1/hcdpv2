@@ -50,9 +50,9 @@ is the single source of truth for the applied DB.
   migration files; regenerate instead.
 - Apply to DB via `bun run db:migrate`. It refuses when `db:check` reports schema drift
   (generate-before-migrate enforced).
-- `bun run db:check` (`drizzle-kit check`) fails on schema↔migration drift — wired into the root
-  `bun run check` once 007a lands, so every agent/human typecheck run doubles as the drift gate
-  (this repo has no CI server).
+- `bun run db:check` detects schema↔migration drift (regenerates into temp dir, diffs against
+  committed `drizzle/`) — wired into the root `bun run check`, so every agent/human typecheck run
+  doubles as the drift gate (this repo has no CI server).
 - Draft-only scratch via `db:studio`. Never apply schema to the DB any other way.
 
 ## Ticket workflow

@@ -61,8 +61,9 @@ Drizzle integration is **pending ticket 007** — the app currently runs fully i
 
 1. Change schema → `bun run db:generate` → commit the generated migration. Never hand-edit migration files.
 2. Apply → `bun run db:migrate` (refuses if `db:check` reports un-generated schema drift).
-3. Verify → `bun run db:check` (`drizzle-kit check`) fails on schema↔migration drift; wired into
-   `bun run check` as the drift gate (no CI server — typecheck doubles as CI).
+3. Verify → `bun run db:check` (regenerates into a temp dir, diffs against committed migrations —
+   fails on schema↔migration drift); wired into `bun run check` as the drift gate (no CI server —
+   typecheck doubles as CI).
 4. Scratch only → `bun run db:studio`.
 
 There is **no `db:push`**.
