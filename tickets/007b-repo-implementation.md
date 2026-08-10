@@ -5,25 +5,46 @@
 ## Initial state
 
 - Drizzle schema + migration exist (007a); services still run on in-memory stores (004a–004c).
+- Ports and services grew past 004a–004c: services `dashboard`, `matching`, `importAsn`,
+  `potensiBatch`, `agregasi`, `rekap`, `standar-utils`; auth (`dev-role`, `rbac`) present.
 
 ## Goal
 
-Replace the in-memory repositories with **real Drizzle implementations** and wire all routes to the DB. The skeleton and services are not discarded — only storage is swapped (decision: evolve, don't rewrite).
+Replace the in-memory repositories with **real Drizzle implementations** and wire all routes to the
+DB. The skeleton and services are not discarded — only storage is swapped (decision: evolve, don't
+rewrite). Spec: `knowledges/SPEC.md` §4.
 
 ## Shared conventions (resolved)
 
-- **No in-memory store remains:** delete `src/infra/memory.ts`; every port from 004a has a Drizzle implementation.
-- **Services unchanged:** import/matching/jabatan/kelompok/standar/sesi/penugasan/penilaian logic stays as-is; only the port adapters change.
-- **Seeds:** moved to a `db:seed` step that fills master Kompetensi (24), KelompokJabatan (+ defaults), Jabatan, Standar, ASN (incl. edge cases from 004a), Sesi, Penugasan.
-- **Snapshot integrity:** penugasan rows keep `standarSnapshotId`; Drizzle queries load the snapshot version explicitly.
+- **No in-memory store remains:** delete `src/infra/memory.ts`; every port from `boundary/ports.ts`
+  has a Drizzle implementation.
+- **Services unchanged:** import/matching/jabatan/kelompok/standar/sesi/penugasan/penilaian logic
+  stays as-is; only the port adapters change. `dashboard`, `agregasi`, `potensiBatch`, `rekap`
+  must run against the real DB with no memory path.
+- **Ports to implement (current shape):** Kompetensi (incl. `listByKategori`), KelompokJabatan,
+  Jabatan, Standar (incl. `nextVersi`, `activate`, full-`Standar` create with nested
+  bidangs/diklats/syarats/overrides), ASN (incl. `upsert`, `getByNip`, `listJabatanHistory`),
+  ImportBatch, Sesi, Penugasan (incl. `listByPenilai`/`listByAsn` — used by RBAC penilai scoping),
+  Penilaian (Kompetensi/Diklat/Syarat/Potensi incl. `getPotensi`/`upsertPotensi`), Pengguna.
+- **Seeds:** move `src/seed.ts` → `src/db/seed.ts` and run via `db:seed` script; seeds write real
+  Drizzle rows (master Kompetensi, KelompokJabatan + defaults, Jabatan, Standar, ASN incl. edge
+  cases, Sesi, Penugasan, Pengguna) and return the fixture arrays for reuse by tests.
+- **Snapshot integrity:** penugasan rows keep `standarSnapshotId`; Drizzle queries load the snapshot
+  version explicitly.
+- **Tests:** swap **all** test files (currently `index.test.ts`, `e2e.test.ts`, `master.test.ts`,
+  `penilaian-route.test.ts`) to ephemeral libsql (`:memory:` / temp file) via the same app-wiring
+  helper. No in-memory path survives.
 
 ## Definition of done
 
-- [ ] `apps/api/src/infra/drizzle/*` — repository implementations for every port: Kompetensi, KelompokJabatan (+ KelompokKompetensi), Jabatan, Standar (+ StandarDiklat/Syarat/Kompetensi/Override), ASN (+ ASN_JabatanHistory), ImportBatch, Sesi, Penugasan, Penilaian (Kompetensi/Diklat/Syarat), Pengguna.
-- [ ] `src/index.ts` wiring uses Drizzle repos; `src/infra/memory.ts` deleted — **no in-memory store remains**.
-- [ ] `src/seed.ts` → `src/db/seed.ts` run via `db:seed` script against the DB.
-- [ ] `db:push` + `db:seed` produce the same fixtures as 004a (used by integration tests + manual web testing).
-- [ ] All 004b/004c acceptance tests re-run against the real DB via an integration test setup (ephemeral libsql file/temp DB).
+- [ ] `apps/api/src/infra/drizzle/*` — repository implementations for every port (one file per repo,
+      or grouped).
+- [ ] `src/index.ts` wiring uses Drizzle repos; `src/infra/memory.ts` deleted — **no in-memory store
+      remains**.
+- [ ] `src/seed.ts` moved to `src/db/seed.ts`, run via `db:seed` script against the DB.
+- [ ] `db:migrate` + `db:seed` produce the same fixtures as 004a (used by tests + manual web testing).
+- [ ] All 004b/004c acceptance tests plus dashboard/agregasi/potensiBatch/rekap paths re-run against
+      the real DB via ephemeral libsql (temp file / `:memory:`).
 - [ ] Web app (005/006) runs **unmodified** against the real API.
 - [ ] `bun run check` + `bun run test` pass.
 
@@ -31,13 +52,16 @@ Replace the in-memory repositories with **real Drizzle implementations** and wir
 
 - `apps/api/src/infra/drizzle/*.ts` (one file per repo, or grouped)
 - `apps/api/src/db/seed.ts`, `apps/api/src/index.ts` (wiring)
-- delete `apps/api/src/infra/memory.ts`
+- delete `apps/api/src/infra/memory.ts` and old `apps/api/src/seed.ts`
 - `apps/api/package.json` — add `db:seed`.
-- `apps/api/src/**/*.test.ts` — integration tests against a temp DB.
+- `apps/api/src/**/*.test.ts` — integration tests against an ephemeral libsql DB (swap
+  `index.test.ts`, `e2e.test.ts`, `master.test.ts`, `penilaian-route.test.ts`).
 
 ## Acceptance tests
 
-- Full smoke suite on the real DB: import TSV → build/activate standar → sesi → assign → penilaian save/submit (recompute matches `@hcdp/domain`, §4.12.3 numbers) → finalize → results gating — all pass, no in-memory path.
+- Full smoke suite on the real DB: import TSV → build/activate standar → sesi → assign → penilaian
+  save/submit (recompute matches `@hcdp/domain`, §4.12.3 numbers) → potensi → agregasi → finalize →
+  results gating — all pass, no in-memory path.
 - Repo unit tests per repository (CRUD + relations) using an in-memory/temp libsql DB.
 - No `infra/memory` references remain (grep check).
 - Web flow (006a/006b/006c) works unmodified; `bun run check` passes.

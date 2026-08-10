@@ -14,7 +14,7 @@
 		"lint": "eslint .",
 		"test": "bun run --filter './apps/api' test && bun run --filter './packages/domain' test && bun run --filter './packages/contract' test",
 		"db:generate": "bun run --filter './apps/api' db:generate",
-		"db:push": "bun run --filter './apps/api' db:push",
+		"db:check": "bun run --filter './apps/api' db:check",
 		"db:migrate": "bun run --filter './apps/api' db:migrate",
 		"db:studio": "bun run --filter './apps/api' db:studio"
 	},
