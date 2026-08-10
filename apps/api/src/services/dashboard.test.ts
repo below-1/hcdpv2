@@ -1,14 +1,23 @@
 import { describe, expect, test } from 'bun:test';
 import { dashboardResponseSchema } from '@hcdp/contract';
-import { createSeed } from '../seed';
-import { createMemoryRepositories } from '../infra/memory';
+import { createTestDb } from '../db/test-db';
+import { seedDatabase } from '../db/seed';
+import { createDrizzleRepositories } from '../infra/drizzle/repos';
+import { migrate } from 'drizzle-orm/libsql/migrator';
 import { dashboardService } from './dashboard';
 import { createApp } from '../index';
+import type { Repositories } from '../boundary/ports';
+
+async function freshRepos(): Promise<{ repos: Repositories }> {
+	const db = createTestDb();
+	await migrate(db, { migrationsFolder: './drizzle' });
+	await seedDatabase(db);
+	return { repos: createDrizzleRepositories(db) };
+}
 
 describe('dashboardService', () => {
 	test('getStats returns seed-truthful counts', async () => {
-		const seed = createSeed();
-		const repos = createMemoryRepositories(seed.db);
+		const { repos } = await freshRepos();
 		const service = dashboardService(repos);
 
 		const stats = await service.getStats();
@@ -31,8 +40,7 @@ describe('dashboardService', () => {
 	});
 
 	test('distribusiBox counts submitted penugasan by box', async () => {
-		const seed = createSeed();
-		const repos = createMemoryRepositories(seed.db);
+		const { repos } = await freshRepos();
 
 		const p1 = await repos.penugasan.get('p-1');
 		await repos.penugasan.update('p-1', { ...p1, status: 'disubmit' });
@@ -48,8 +56,9 @@ describe('dashboardService', () => {
 	});
 });
 
+const app = await createApp();
+
 describe('GET /api/dashboard', () => {
-	const app = createApp();
 
 	test('returns HTTP 200 with schema-validated payload for admin role', async () => {
 		const res = await app.request('/api/dashboard', {

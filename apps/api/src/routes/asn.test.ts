@@ -3,7 +3,7 @@ import { createApp } from '../index';
 
 describe('asnRoutes', () => {
 	test('PATCH /api/asn/:id updates ASN profile and records jabatan history on change', async () => {
-		const app = createApp();
+		const app = await createApp();
 
 		// Fetch initial ASN a-1
 		const getRes = await app.request('/api/asn/a-1', {
@@ -41,7 +41,7 @@ describe('asnRoutes', () => {
 	});
 
 	test('PATCH /api/asn/:id updates diklat arrays and leaves existing session penugasan snapshot frozen', async () => {
-		const app = createApp();
+		const app = await createApp();
 
 		// 1. Update live ASN diklat
 		const patchRes = await app.request('/api/asn/a-1', {

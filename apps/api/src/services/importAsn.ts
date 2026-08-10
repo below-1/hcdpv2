@@ -1,4 +1,4 @@
-import type { ASN, ImportBatch, Jabatan } from '@hcdp/domain';
+import type { ASN, ASN_JabatanHistory, ImportBatch, Jabatan } from '@hcdp/domain';
 import { normalizeKategoriNilaiSKP, normalizePredikatKinerja } from '@hcdp/domain';
 import type { ImportRowError } from '@hcdp/contract';
 import type { Repositories } from '../boundary/ports';
@@ -63,6 +63,7 @@ export async function importAsn(repos: Repositories, input: ImportInput): Promis
 	let jumlahAsnDiupdate = 0;
 	let jumlahGagal = 0;
 	const seenNips = new Set<string>();
+	const histories: ASN_JabatanHistory[] = [];
 
 	for (let idx = 0; idx < rows.length; idx++) {
 		const line = idx + 2;
@@ -112,7 +113,7 @@ export async function importAsn(repos: Repositories, input: ImportInput): Promis
 		const existing = await repos.asn.getByNip(nip);
 		if (existing) {
 			if (existing.jabatanId !== asnInput.jabatanId && asnInput.jabatanId) {
-				await repos.asn.addJabatanHistory({
+				histories.push({
 					id: crypto.randomUUID(),
 					asnId: existing.id,
 					jabatanId: asnInput.jabatanId,
@@ -140,6 +141,9 @@ export async function importAsn(repos: Repositories, input: ImportInput): Promis
 		status
 	};
 	await repos.importBatch.create(batch);
+	for (const history of histories) {
+		await repos.asn.addJabatanHistory(history);
+	}
 
 	return { batch, errors, autoCreatedJabatan };
 }

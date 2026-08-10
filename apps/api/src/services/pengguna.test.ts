@@ -2,8 +2,9 @@ import { describe, expect, test } from 'bun:test';
 import { penggunaListResponseSchema } from '@hcdp/contract';
 import { createApp } from '../index';
 
+const app = await createApp();
+
 describe('GET /api/pengguna', () => {
-	const app = createApp();
 
 	test('returns seeded penilai users for ?role=penilai', async () => {
 		const res = await app.request('/api/pengguna?role=penilai', {

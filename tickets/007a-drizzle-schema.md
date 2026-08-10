@@ -1,6 +1,18 @@
 # 007a — Drizzle Schema + Migration
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
+
+## Implementation notes
+
+- All 19 SPEC §4 tables defined in `apps/api/src/db/schema.ts` + relations; enums as `text`
+  `$type`; objects/arrays as JSON text (`bobotDimensi`, `asnSnapshot`, potensi `items`, diklat
+  arrays, optional `deskripsi`); `skor` mixed type (number | LevelBidang) as JSON text.
+- **Drift gate:** `drizzle-kit check` does **not** detect schema↔migration drift (only journal
+  consistency). `db:check` instead regenerates into a temp dir (`.drizzle-check`) via
+  `drizzle.check.config.ts` and diffs against committed `drizzle/` — fails on drift. Wired into
+  root `bun run check`. `db:migrate` = `db:check && drizzle-kit migrate` (generate-before-migrate
+  enforced). No `db:push`.
+- Deps: drizzle-orm 0.45, drizzle-kit 0.31, @libsql/client 0.17. Migration `0000_*.sql` committed.
 
 ## Initial state
 

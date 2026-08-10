@@ -29,3 +29,5 @@ quasar.config.*.temporary.compiled*
 
 # Lint
 .eslintcache
+
+.drizzle-check

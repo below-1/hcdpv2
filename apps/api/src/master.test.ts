@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { createApp } from './index';
 
-const app = createApp();
+const app = await createApp();
 const admin = { 'X-Dev-Role': 'admin' };
 const penilai = { 'X-Dev-Role': 'penilai' };
 

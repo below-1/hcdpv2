@@ -1,6 +1,25 @@
 # 007b — Repository Implementations + Wiring
 
-> **Status:** ⏳ Todo
+> **Status:** ✅ Done
+
+## Implementation notes
+
+- All 10 repos implemented in `apps/api/src/infra/drizzle/repos.ts` against the Drizzle schema;
+  `createDrizzleRepositories(db)` factory. `src/infra/memory.ts` and `src/seed.ts` deleted —
+  grep confirms no in-memory path remains.
+- `createApp()` is now async: default builds an ephemeral libsql DB, migrates, seeds, wires Drizzle
+  repos. `main()` uses `DATABASE_URL` file DB with `seed: false`.
+- Seed moved to `src/db/seed.ts` (`seedDatabase(db)`, deterministic IDs, ~23k penilaian rows
+  chunked inserts); `db:seed` runs `src/db/seed-run.ts` (wipe + reseed, idempotent).
+- **Test DB gotcha:** libsql `:memory:` DBs are per-connection — pool splits tables across
+  connections. Tests use unique temp-file DBs (`src/db/test-db.ts`).
+- Schema got unique indexes for upsert targets (kelompokKompetensi, standar children,
+  penilaian rows) — migration `0001_*.sql`.
+- Service bug fixed: `importAsn` wrote `ASN_JabatanHistory` before the `ImportBatch` row existed
+  (FK violation on real DB) — histories buffered and flushed after batch create.
+- All 68 api tests (incl. e2e, master, penilaian-route, dashboard, agregasi, rekap,
+  potensiBatch, importAsn) re-run against the real DB via temp-file libsql. `bun run check` +
+  `lint` + `test` green.
 
 ## Initial state
 

@@ -1,14 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 import { boxKategori } from '@hcdp/domain';
-import { createMemoryRepositories } from '../infra/memory';
-import { createSeed } from '../seed';
+import { freshSetup } from '../test-setup';
 import { agregasiService } from './agregasi';
 import { sesiService } from './sesi';
 
 describe('agregasiService', () => {
 	it('calculates live aggregation for penugasan p-1', async () => {
-		const seed = createSeed();
-		const repos = createMemoryRepositories(seed.db);
+		const { repos } = await freshSetup();
 
 		const service = agregasiService(repos);
 		const result = await service.getAgregasiForPenugasan('p-1');
@@ -25,8 +23,7 @@ describe('agregasiService', () => {
 	});
 
 	it('fills kategoriPotensi and box from asn snapshot predikat kinerja', async () => {
-		const seed = createSeed();
-		const repos = createMemoryRepositories(seed.db);
+		const { repos } = await freshSetup();
 
 		const result = await agregasiService(repos).getAgregasiForPenugasan('p-1');
 
@@ -36,8 +33,7 @@ describe('agregasiService', () => {
 	});
 
 	it('keeps box null when predikat kinerja snapshot is empty', async () => {
-		const seed = createSeed();
-		const repos = createMemoryRepositories(seed.db);
+		const { repos } = await freshSetup();
 
 		const p = await repos.penugasan.get('p-1');
 		await repos.penugasan.update('p-1', { asnSnapshot: { ...p.asnSnapshot, predikatKinerja: null } });
@@ -48,8 +44,7 @@ describe('agregasiService', () => {
 	});
 
 	it('rejects weight update on finalized/selesai sesi', async () => {
-		const seed = createSeed();
-		const repos = createMemoryRepositories(seed.db);
+		const { repos } = await freshSetup();
 		const sService = sesiService(repos);
 
 		// set status to selesai

@@ -1,11 +1,10 @@
 import { describe, expect, test } from 'bun:test';
-import { createSeed } from '../seed';
-import { createMemoryRepositories } from '../infra/memory';
+import { freshSetup } from '../test-setup';
 import type { Repositories } from '../boundary/ports';
 import { importAsn } from './importAsn';
 
-function makeRepos(): Repositories {
-	return createMemoryRepositories(createSeed().db);
+async function makeRepos(): Promise<Repositories> {
+	return (await freshSetup()).repos;
 }
 
 function tsv(rows: string[]): string {
@@ -20,7 +19,7 @@ function row(nip: string, jabatan: string, extra = ''): string {
 
 describe('importAsn', () => {
 	test('imports new ASN rows and produces a berhasil batch', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const result = await importAsn(repos, {
 			fileNama: 'asn.tsv',
 			fileTanggal: '2026-08-07T00:00:00.000Z',
@@ -37,7 +36,7 @@ describe('importAsn', () => {
 	});
 
 	test('marks duplicate NIP rows as gagal', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const text = tsv([row('199001012011011001', 'Analis Layanan Umum'), row('199001012011011001', 'Analis Layanan Umum')]);
 		const result = await importAsn(repos, { fileNama: 'asn.tsv', fileTanggal: '2026-08-07T00:00:00.000Z', text });
 
@@ -49,7 +48,7 @@ describe('importAsn', () => {
 	});
 
 	test('auto-creates unknown jabatan and flags it', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const result = await importAsn(repos, {
 			fileNama: 'asn.tsv',
 			fileTanggal: '2026-08-07T00:00:00.000Z',
@@ -64,7 +63,7 @@ describe('importAsn', () => {
 	});
 
 	test('re-import same NIP with a changed jabatan updates ASN and writes history', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		await importAsn(repos, {
 			fileNama: 'asn.tsv',
 			fileTanggal: '2026-08-07T00:00:00.000Z',
@@ -87,7 +86,7 @@ describe('importAsn', () => {
 	});
 
 	test('unknown kategoriNilaiSKP imports as null instead of failing', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const bad = row('199001012011011001', 'Analis Layanan Umum', '\n').split('\t').map((v, i) => (i === 13 ? 'Luar Biasa' : v)).join('\t');
 		const result = await importAsn(repos, { fileNama: 'asn.tsv', fileTanggal: '2026-08-07T00:00:00.000Z', text: tsv([bad]) });
 		expect(result.batch.jumlahGagal).toBe(0);
@@ -96,7 +95,7 @@ describe('importAsn', () => {
 	});
 
 	test('normalizes predikatKinerja to canonical vocab at import', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const make = (nip: string, predikat: string) =>
 			row(nip, 'Analis Layanan Umum', '\n').split('\t').map((v, i) => (i === 14 ? predikat : v)).join('\t');
 		const text = tsv([

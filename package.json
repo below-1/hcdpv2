@@ -10,12 +10,13 @@
 	"scripts": {
 		"dev": "bun run --filter './apps/*' dev",
 		"build": "bun run --filter './apps/*' build",
-		"check": "tsc --noEmit -p apps/api/tsconfig.json && bun run --filter './apps/web' check && tsc --noEmit -p packages/domain/tsconfig.json && tsc --noEmit -p packages/contract/tsconfig.json",
+		"check": "tsc --noEmit -p apps/api/tsconfig.json && bun run --filter './apps/web' check && tsc --noEmit -p packages/domain/tsconfig.json && tsc --noEmit -p packages/contract/tsconfig.json && bun run db:check",
 		"lint": "eslint .",
 		"test": "bun run --filter './apps/api' test && bun run --filter './packages/domain' test && bun run --filter './packages/contract' test",
 		"db:generate": "bun run --filter './apps/api' db:generate",
 		"db:check": "bun run --filter './apps/api' db:check",
 		"db:migrate": "bun run --filter './apps/api' db:migrate",
+		"db:seed": "bun run --filter './apps/api' db:seed",
 		"db:studio": "bun run --filter './apps/api' db:studio"
 	},
 	"devDependencies": {

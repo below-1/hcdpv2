@@ -1,15 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 import { compareBidang, compareManajerial } from '@hcdp/domain';
-import { createSeed } from '../seed';
-import { createMemoryRepositories } from '../infra/memory';
+import { freshSetup } from '../test-setup';
 import type { Repositories } from '../boundary/ports';
 import type { SavePenilaian } from '@hcdp/contract';
 import { penilaianService } from './penilaian';
 import { penugasanService } from './penugasan';
 import { sesiService } from './sesi';
 
-function makeRepos(): Repositories {
-	return createMemoryRepositories(createSeed().db);
+async function makeRepos(): Promise<Repositories> {
+	return (await freshSetup()).repos;
 }
 
 function fullSave(): SavePenilaian {
@@ -73,7 +72,7 @@ async function freshPenugasan(repos: Repositories): Promise<{ penugasanId: strin
 
 describe('penilaian service', () => {
 	test('recompute is consistent with @hcdp/domain and subtotals match §4.12.3', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const penilaian = penilaianService(repos);
 		const { penugasanId: id } = await freshPenugasan(repos);
 
@@ -129,7 +128,7 @@ describe('penilaian service', () => {
 	});
 
 	test('blocks assignment for ASN without an active standar (BLOCKED + jabatanId)', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const penugasan = penugasanService(repos);
 		const sesiId = await freshAktifSesi(repos);
 		let error: unknown;
@@ -145,7 +144,7 @@ describe('penilaian service', () => {
 	});
 
 	test('enforces 1 ASN : 1 penilai within a sesi (CONFLICT)', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const penugasan = penugasanService(repos);
 		const sesiId = await freshAktifSesi(repos);
 		await penugasan.create({ sesiId, asnId: 'a-1', penilaiId: 'u-1' });
@@ -159,7 +158,7 @@ describe('penilaian service', () => {
 	});
 
 	test('syarat auto labels derive from the frozen ASN snapshot, not live ASN', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const sesi = sesiService(repos);
 		const penugasan = penugasanService(repos);
 		const penilaian = penilaianService(repos);
@@ -198,7 +197,7 @@ describe('penilaian service', () => {
 	});
 
 	test('submit is blocked when required items are missing', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const penilaian = penilaianService(repos);
 		const { penugasanId: id } = await freshPenugasan(repos);
 		let error: unknown;
@@ -211,7 +210,7 @@ describe('penilaian service', () => {
 	});
 
 	test('submit succeeds after a full save and advances sesi to menunggu_finalisasi', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const penilaian = penilaianService(repos);
 		const sesi = sesiService(repos);
 		const { penugasanId: id, sesiId } = await freshPenugasan(repos);
@@ -224,7 +223,7 @@ describe('penilaian service', () => {
 	});
 
 	test('reopen locks input values and only allows label edits', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const penilaian = penilaianService(repos);
 		const penugasan = penugasanService(repos);
 		const { penugasanId: id } = await freshPenugasan(repos);
@@ -260,7 +259,7 @@ describe('penilaian service', () => {
 	});
 
 	test('finalization requires menunggu_finalisasi and gates ASN results', async () => {
-		const repos = makeRepos();
+		const repos = await makeRepos();
 		const sesi = sesiService(repos);
 		const penilaian = penilaianService(repos);
 		const { penugasanId: id, sesiId } = await freshPenugasan(repos);

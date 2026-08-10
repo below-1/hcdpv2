@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { createApp } from './index';
 
-const app = createApp();
+const app = await createApp();
 
 describe('api skeleton', () => {
 	test('GET /api/health returns 200 {status: ok}', async () => {

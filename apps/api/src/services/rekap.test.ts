@@ -1,11 +1,10 @@
 import { describe, expect, test } from 'bun:test';
-import { createSeed } from '../seed';
-import { createMemoryRepositories } from '../infra/memory';
+import { freshSetup } from '../test-setup';
 import type { Repositories } from '../boundary/ports';
 import { rekapService } from './rekap';
 
-function makeRepos(): Repositories {
-	return createMemoryRepositories(createSeed().db);
+async function makeRepos(): Promise<Repositories> {
+	return (await freshSetup()).repos;
 }
 
 function sumValues(map: Record<string, number | null>): number {
@@ -14,7 +13,7 @@ function sumValues(map: Record<string, number | null>): number {
 
 describe('rekap service', () => {
 	test('returns all penugasan rows of a sesi, all submitted, with identity columns', async () => {
-		const data = await rekapService(makeRepos()).getSesiRekap('se-1');
+		const data = await rekapService(await makeRepos()).getSesiRekap('se-1');
 
 		expect(data.sesiId).toBe('se-1');
 		expect(data.rows).toHaveLength(350);
@@ -29,7 +28,7 @@ describe('rekap service', () => {
 	});
 
 	test('populates a full matrix for every submitted penugasan', async () => {
-		const data = await rekapService(makeRepos()).getSesiRekap('se-2');
+		const data = await rekapService(await makeRepos()).getSesiRekap('se-2');
 
 		expect(data.rows).toHaveLength(350);
 		expect(data.rows.every((r) => r.status === 'belum')).toBe(true);
@@ -49,7 +48,7 @@ describe('rekap service', () => {
 	});
 
 	test('totals are the sum of each dimension nilai map', async () => {
-		const data = await rekapService(makeRepos()).getSesiRekap('se-1');
+		const data = await rekapService(await makeRepos()).getSesiRekap('se-1');
 
 		for (const row of data.rows) {
 			expect(row.totals.bidang).toBe(sumValues(row.nilai.bidang));
@@ -65,7 +64,7 @@ describe('rekap service', () => {
 	});
 
 	test('rows carry kategoriPotensi and box for complete assessments', async () => {
-		const data = await rekapService(makeRepos()).getSesiRekap('se-1');
+		const data = await rekapService(await makeRepos()).getSesiRekap('se-1');
 
 		const p1 = data.rows.find((r) => r.penugasanId === 'p-1')!;
 		expect(p1.skorAkhir).not.toBeNull();
