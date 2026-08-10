@@ -1,0 +1,1455 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "4e120faa-e480-46f4-a543-8a4df7a8ab0c",
+  "prevId": "436ca6ae-33e9-481c-ba4f-9408aca4e161",
+  "tables": {
+    "asn": {
+      "name": "asn",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nip": {
+          "name": "nip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pangkat": {
+          "name": "pangkat",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "golongan_ruang": {
+          "name": "golongan_ruang",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "jabatan_id": {
+          "name": "jabatan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "jenis_jabatan": {
+          "name": "jenis_jabatan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "pendidikan_terakhir": {
+          "name": "pendidikan_terakhir",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "bidang_keilmuan": {
+          "name": "bidang_keilmuan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "unit_organisasi": {
+          "name": "unit_organisasi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "diklat_teknis": {
+          "name": "diklat_teknis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "diklat_manajerial": {
+          "name": "diklat_manajerial",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "diklat_fungsional": {
+          "name": "diklat_fungsional",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pengalaman_jabatan": {
+          "name": "pengalaman_jabatan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "kategori_nilai_skp": {
+          "name": "kategori_nilai_skp",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "predikat_kinerja": {
+          "name": "predikat_kinerja",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "asn_nip_unique": {
+          "name": "asn_nip_unique",
+          "columns": [
+            "nip"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "asn_jabatan_id_jabatan_id_fk": {
+          "name": "asn_jabatan_id_jabatan_id_fk",
+          "tableFrom": "asn",
+          "tableTo": "jabatan",
+          "columnsFrom": [
+            "jabatan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "asn_jabatan_history": {
+      "name": "asn_jabatan_history",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "asn_id": {
+          "name": "asn_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jabatan_id": {
+          "name": "jabatan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tgl_berlaku": {
+          "name": "tgl_berlaku",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "import_batch_id": {
+          "name": "import_batch_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "asn_jabatan_history_asn_id_asn_id_fk": {
+          "name": "asn_jabatan_history_asn_id_asn_id_fk",
+          "tableFrom": "asn_jabatan_history",
+          "tableTo": "asn",
+          "columnsFrom": [
+            "asn_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "asn_jabatan_history_jabatan_id_jabatan_id_fk": {
+          "name": "asn_jabatan_history_jabatan_id_jabatan_id_fk",
+          "tableFrom": "asn_jabatan_history",
+          "tableTo": "jabatan",
+          "columnsFrom": [
+            "jabatan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "asn_jabatan_history_import_batch_id_import_batch_id_fk": {
+          "name": "asn_jabatan_history_import_batch_id_import_batch_id_fk",
+          "tableFrom": "asn_jabatan_history",
+          "tableTo": "import_batch",
+          "columnsFrom": [
+            "import_batch_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "import_batch": {
+      "name": "import_batch",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "file_nama": {
+          "name": "file_nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "file_tanggal": {
+          "name": "file_tanggal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jumlah_baris": {
+          "name": "jumlah_baris",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jumlah_asn_baru": {
+          "name": "jumlah_asn_baru",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jumlah_asn_diupdate": {
+          "name": "jumlah_asn_diupdate",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jumlah_gagal": {
+          "name": "jumlah_gagal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "jabatan": {
+      "name": "jabatan",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kode": {
+          "name": "kode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kelompok_jabatan_id": {
+          "name": "kelompok_jabatan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "auto_created": {
+          "name": "auto_created",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "jabatan_kelompok_jabatan_id_kelompok_jabatan_id_fk": {
+          "name": "jabatan_kelompok_jabatan_id_kelompok_jabatan_id_fk",
+          "tableFrom": "jabatan",
+          "tableTo": "kelompok_jabatan",
+          "columnsFrom": [
+            "kelompok_jabatan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "kelompok_jabatan": {
+      "name": "kelompok_jabatan",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "kelompok_kompetensi": {
+      "name": "kelompok_kompetensi",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kelompok_jabatan_id": {
+          "name": "kelompok_jabatan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kompetensi_id": {
+          "name": "kompetensi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kategori": {
+          "name": "kategori",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nilai_standard": {
+          "name": "nilai_standard",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "kelompok_kompetensi_kelompok_kompetensi_unique": {
+          "name": "kelompok_kompetensi_kelompok_kompetensi_unique",
+          "columns": [
+            "kelompok_jabatan_id",
+            "kompetensi_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "kelompok_kompetensi_kelompok_jabatan_id_kelompok_jabatan_id_fk": {
+          "name": "kelompok_kompetensi_kelompok_jabatan_id_kelompok_jabatan_id_fk",
+          "tableFrom": "kelompok_kompetensi",
+          "tableTo": "kelompok_jabatan",
+          "columnsFrom": [
+            "kelompok_jabatan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "kelompok_kompetensi_kompetensi_id_kompetensi_id_fk": {
+          "name": "kelompok_kompetensi_kompetensi_id_kompetensi_id_fk",
+          "tableFrom": "kelompok_kompetensi",
+          "tableTo": "kompetensi",
+          "columnsFrom": [
+            "kompetensi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "kompetensi": {
+      "name": "kompetensi",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kategori": {
+          "name": "kategori",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kode": {
+          "name": "kode",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "pengguna": {
+      "name": "pengguna",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "penilaian_diklat": {
+      "name": "penilaian_diklat",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "penugasan_id": {
+          "name": "penugasan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jenis": {
+          "name": "jenis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "skala_nilai": {
+          "name": "skala_nilai",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nilai_konversi": {
+          "name": "nilai_konversi",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "catatan": {
+          "name": "catatan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deskripsi": {
+          "name": "deskripsi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "penilaian_diklat_penugasan_jenis_unique": {
+          "name": "penilaian_diklat_penugasan_jenis_unique",
+          "columns": [
+            "penugasan_id",
+            "jenis"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "penilaian_diklat_penugasan_id_penugasan_id_fk": {
+          "name": "penilaian_diklat_penugasan_id_penugasan_id_fk",
+          "tableFrom": "penilaian_diklat",
+          "tableTo": "penugasan",
+          "columnsFrom": [
+            "penugasan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "penilaian_kompetensi": {
+      "name": "penilaian_kompetensi",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "penugasan_id": {
+          "name": "penugasan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kompetensi_id": {
+          "name": "kompetensi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kategori": {
+          "name": "kategori",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "skor": {
+          "name": "skor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nilai_konversi": {
+          "name": "nilai_konversi",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "alasan": {
+          "name": "alasan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deskripsi": {
+          "name": "deskripsi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "penilaian_kompetensi_penugasan_kompetensi_unique": {
+          "name": "penilaian_kompetensi_penugasan_kompetensi_unique",
+          "columns": [
+            "penugasan_id",
+            "kompetensi_id",
+            "kategori"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "penilaian_kompetensi_penugasan_id_penugasan_id_fk": {
+          "name": "penilaian_kompetensi_penugasan_id_penugasan_id_fk",
+          "tableFrom": "penilaian_kompetensi",
+          "tableTo": "penugasan",
+          "columnsFrom": [
+            "penugasan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "penilaian_kompetensi_kompetensi_id_kompetensi_id_fk": {
+          "name": "penilaian_kompetensi_kompetensi_id_kompetensi_id_fk",
+          "tableFrom": "penilaian_kompetensi",
+          "tableTo": "kompetensi",
+          "columnsFrom": [
+            "kompetensi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "penilaian_potensi": {
+      "name": "penilaian_potensi",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "penugasan_id": {
+          "name": "penugasan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "items": {
+          "name": "items",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "skor": {
+          "name": "skor",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "penilaian_potensi_penugasan_id_unique": {
+          "name": "penilaian_potensi_penugasan_id_unique",
+          "columns": [
+            "penugasan_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "penilaian_potensi_penugasan_id_penugasan_id_fk": {
+          "name": "penilaian_potensi_penugasan_id_penugasan_id_fk",
+          "tableFrom": "penilaian_potensi",
+          "tableTo": "penugasan",
+          "columnsFrom": [
+            "penugasan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "penilaian_syarat": {
+      "name": "penilaian_syarat",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "penugasan_id": {
+          "name": "penugasan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "item": {
+          "name": "item",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "skala_nilai": {
+          "name": "skala_nilai",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nilai_konversi": {
+          "name": "nilai_konversi",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "catatan": {
+          "name": "catatan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deskripsi": {
+          "name": "deskripsi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "penilaian_syarat_penugasan_item_unique": {
+          "name": "penilaian_syarat_penugasan_item_unique",
+          "columns": [
+            "penugasan_id",
+            "item"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "penilaian_syarat_penugasan_id_penugasan_id_fk": {
+          "name": "penilaian_syarat_penugasan_id_penugasan_id_fk",
+          "tableFrom": "penilaian_syarat",
+          "tableTo": "penugasan",
+          "columnsFrom": [
+            "penugasan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "penugasan": {
+      "name": "penugasan",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sesi_id": {
+          "name": "sesi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "asn_id": {
+          "name": "asn_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "penilai_id": {
+          "name": "penilai_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "standar_snapshot_id": {
+          "name": "standar_snapshot_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "asn_snapshot": {
+          "name": "asn_snapshot",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'belum'"
+        },
+        "input_locked": {
+          "name": "input_locked",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "penugasan_sesi_id_sesi_id_fk": {
+          "name": "penugasan_sesi_id_sesi_id_fk",
+          "tableFrom": "penugasan",
+          "tableTo": "sesi",
+          "columnsFrom": [
+            "sesi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "penugasan_asn_id_asn_id_fk": {
+          "name": "penugasan_asn_id_asn_id_fk",
+          "tableFrom": "penugasan",
+          "tableTo": "asn",
+          "columnsFrom": [
+            "asn_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "penugasan_penilai_id_pengguna_id_fk": {
+          "name": "penugasan_penilai_id_pengguna_id_fk",
+          "tableFrom": "penugasan",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "penilai_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "penugasan_standar_snapshot_id_standar_id_fk": {
+          "name": "penugasan_standar_snapshot_id_standar_id_fk",
+          "tableFrom": "penugasan",
+          "tableTo": "standar",
+          "columnsFrom": [
+            "standar_snapshot_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "sesi": {
+      "name": "sesi",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "periode": {
+          "name": "periode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'draft'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "finalized_at": {
+          "name": "finalized_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "bobot_dimensi": {
+          "name": "bobot_dimensi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "standar": {
+      "name": "standar",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jabatan_id": {
+          "name": "jabatan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "versi": {
+          "name": "versi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "aktif": {
+          "name": "aktif",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "ikhtisar": {
+          "name": "ikhtisar",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "urusan_pemerintah": {
+          "name": "urusan_pemerintah",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "standar_jabatan_id_jabatan_id_fk": {
+          "name": "standar_jabatan_id_jabatan_id_fk",
+          "tableFrom": "standar",
+          "tableTo": "jabatan",
+          "columnsFrom": [
+            "jabatan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "standar_diklat": {
+      "name": "standar_diklat",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "standar_id": {
+          "name": "standar_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jenis": {
+          "name": "jenis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mode_konten": {
+          "name": "mode_konten",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "daftar": {
+          "name": "daftar",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "deskripsi": {
+          "name": "deskripsi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "kepentingan": {
+          "name": "kepentingan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "standar_diklat_standar_jenis_unique": {
+          "name": "standar_diklat_standar_jenis_unique",
+          "columns": [
+            "standar_id",
+            "jenis"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "standar_diklat_standar_id_standar_id_fk": {
+          "name": "standar_diklat_standar_id_standar_id_fk",
+          "tableFrom": "standar_diklat",
+          "tableTo": "standar",
+          "columnsFrom": [
+            "standar_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "standar_kompetensi": {
+      "name": "standar_kompetensi",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "standar_id": {
+          "name": "standar_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kompetensi_id": {
+          "name": "kompetensi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "level_wajib": {
+          "name": "level_wajib",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "standar_kompetensi_standar_kompetensi_unique": {
+          "name": "standar_kompetensi_standar_kompetensi_unique",
+          "columns": [
+            "standar_id",
+            "kompetensi_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "standar_kompetensi_standar_id_standar_id_fk": {
+          "name": "standar_kompetensi_standar_id_standar_id_fk",
+          "tableFrom": "standar_kompetensi",
+          "tableTo": "standar",
+          "columnsFrom": [
+            "standar_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "standar_kompetensi_kompetensi_id_kompetensi_id_fk": {
+          "name": "standar_kompetensi_kompetensi_id_kompetensi_id_fk",
+          "tableFrom": "standar_kompetensi",
+          "tableTo": "kompetensi",
+          "columnsFrom": [
+            "kompetensi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "standar_kompetensi_override": {
+      "name": "standar_kompetensi_override",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "standar_id": {
+          "name": "standar_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kompetensi_id": {
+          "name": "kompetensi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kategori": {
+          "name": "kategori",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nilai_standard": {
+          "name": "nilai_standard",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "standar_kompetensi_override_standar_kompetensi_unique": {
+          "name": "standar_kompetensi_override_standar_kompetensi_unique",
+          "columns": [
+            "standar_id",
+            "kompetensi_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "standar_kompetensi_override_standar_id_standar_id_fk": {
+          "name": "standar_kompetensi_override_standar_id_standar_id_fk",
+          "tableFrom": "standar_kompetensi_override",
+          "tableTo": "standar",
+          "columnsFrom": [
+            "standar_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "standar_kompetensi_override_kompetensi_id_kompetensi_id_fk": {
+          "name": "standar_kompetensi_override_kompetensi_id_kompetensi_id_fk",
+          "tableFrom": "standar_kompetensi_override",
+          "tableTo": "kompetensi",
+          "columnsFrom": [
+            "kompetensi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "standar_syarat": {
+      "name": "standar_syarat",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "standar_id": {
+          "name": "standar_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "item": {
+          "name": "item",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nilai": {
+          "name": "nilai",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kepentingan": {
+          "name": "kepentingan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "standar_syarat_standar_item_unique": {
+          "name": "standar_syarat_standar_item_unique",
+          "columns": [
+            "standar_id",
+            "item"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "standar_syarat_standar_id_standar_id_fk": {
+          "name": "standar_syarat_standar_id_standar_id_fk",
+          "tableFrom": "standar_syarat",
+          "tableTo": "standar",
+          "columnsFrom": [
+            "standar_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

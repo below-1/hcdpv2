@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import { createApp } from './index';
 
+const app = await createApp();
+
 describe('Admin End-to-End Flow (006b-5)', () => {
-	const app = createApp();
 
 	test('full chain: import -> auto-review -> standar -> sesi -> penugasan -> penilaian -> finalisasi', async () => {
 		// 1. Import TSV with a new ASN and new Jabatan

@@ -15,13 +15,33 @@ import { penugasanRoutes } from './routes/penugasan';
 import { penilaianRoutes } from './routes/penilaian';
 import { penggunaRoutes } from './routes/pengguna';
 import { dashboardRoutes } from './routes/dashboard';
-import { createSeed } from './seed';
-import { createMemoryRepositories } from './infra/memory';
+import { createDb } from './db/client';
+import { createTestDb } from './db/test-db';
+import { seedDatabase } from './db/seed';
+import { createDrizzleRepositories } from './infra/drizzle/repos';
+import type { Repositories } from './boundary/ports';
+import type { LibSQLDatabase } from 'drizzle-orm/libsql';
+import { migrate } from 'drizzle-orm/libsql/migrator';
+import * as schema from './db/schema';
 
-export function createApp() {
+export interface CreateAppOptions {
+	repos?: Repositories;
+	db?: LibSQLDatabase<typeof schema>;
+	seed?: boolean;
+}
+
+export async function createApp(options: CreateAppOptions = {}): Promise<Hono<AppEnv>> {
+	let repos = options.repos;
+	if (!repos) {
+		const db = options.db ?? createTestDb();
+		await migrate(db, { migrationsFolder: './drizzle' });
+		if (options.seed !== false) {
+			await seedDatabase(db);
+		}
+		repos = createDrizzleRepositories(db);
+	}
+
 	const app = new Hono<AppEnv>();
-	const seed = createSeed();
-	const repos = createMemoryRepositories(seed.db);
 
 	app.use(
 		cors({
@@ -52,11 +72,14 @@ export function createApp() {
 	return app;
 }
 
-const app = createApp();
-
-if (import.meta.main) {
+async function main() {
+	const db = createDb(config.databaseUrl);
+	await migrate(db, { migrationsFolder: './drizzle' });
+	const app = await createApp({ db, seed: false });
 	Bun.serve({ port: config.port, fetch: app.fetch });
 	console.log(`API listening on http://localhost:${config.port}`);
 }
 
-export { app };
+if (import.meta.main) {
+	await main();
+}

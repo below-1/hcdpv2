@@ -16,6 +16,7 @@
 		"db:generate": "bun run --filter './apps/api' db:generate",
 		"db:check": "bun run --filter './apps/api' db:check",
 		"db:migrate": "bun run --filter './apps/api' db:migrate",
+		"db:seed": "bun run --filter './apps/api' db:seed",
 		"db:studio": "bun run --filter './apps/api' db:studio"
 	},
 	"devDependencies": {

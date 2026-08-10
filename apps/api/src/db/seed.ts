@@ -29,13 +29,15 @@ import {
 	syaratNilai
 } from '@hcdp/domain';
 import type { KategoriKompetensi, LevelBidang, PotensiItemKey, SkalaDiklat, SkalaSyarat } from '@hcdp/domain';
-import { MemoryDb } from './infra/memory';
-import { seedJabatanList } from './seed/jabatan-data';
-import { createStandarSeedList } from './seed/standar-data';
-import { isDiklatEmpty } from './services/standar-utils';
+import type { LibSQLDatabase } from 'drizzle-orm/libsql';
+import type { AnySQLiteTable } from 'drizzle-orm/sqlite-core';
+import { seedJabatanList } from '../seed/jabatan-data';
+import { createStandarSeedList } from '../seed/standar-data';
+import { isDiklatEmpty } from '../services/standar-utils';
+import * as s from './schema';
 
 export interface SeedResult {
-	db: MemoryDb;
+	db: LibSQLDatabase<typeof s>;
 	kompetensi: Kompetensi[];
 	kelompok: KelompokJabatan[];
 	jabatan: Jabatan[];
@@ -127,14 +129,18 @@ function defaultSet(kelompokId: string, manajerial: Kompetensi[], tigaEnamNol: K
 	];
 }
 
-export function createSeed(): SeedResult {
-	const db = new MemoryDb();
+async function chunkInsert<T>(db: LibSQLDatabase<typeof s>, table: AnySQLiteTable, rows: T[], chunkSize = 500): Promise<void> {
+	for (let i = 0; i < rows.length; i += chunkSize) {
+		await db.insert(table).values(rows.slice(i, i + chunkSize));
+	}
+}
 
+export async function seedDatabase(db: LibSQLDatabase<typeof s>): Promise<SeedResult> {
 	const bidang = BIDANG.map((nama, i) => kompetensi('bidang', i + 1, nama));
 	const manajerial = MANAJERIAL.map((nama, i) => kompetensi('manajerial', i + 1, nama));
 	const tigaEnamNol = MANAJERIAL.map((nama, i) => kompetensi('360', i + 1, nama));
 	const kompetensiList = [...bidang, ...manajerial, ...tigaEnamNol];
-	for (const k of kompetensiList) db.kompetensi.set(k.id, k);
+	await chunkInsert(db, s.kompetensi, kompetensiList.map((k) => ({ id: k.id, kategori: k.kategori, kode: k.kode, nama: k.nama })));
 
 	const kelompokList: KelompokJabatan[] = [
 		{ id: 'kel-1', nama: 'Pelaksana', defaultKompetensi: defaultSet('kel-1', manajerial, tigaEnamNol, 4) },
@@ -142,13 +148,66 @@ export function createSeed(): SeedResult {
 		{ id: 'kel-3', nama: 'Ahli Muda', defaultKompetensi: defaultSet('kel-3', manajerial, tigaEnamNol, 3.5) },
 		{ id: 'kel-4', nama: 'Ahli Madya', defaultKompetensi: defaultSet('kel-4', manajerial, tigaEnamNol, 3.5) }
 	];
-	for (const k of kelompokList) db.kelompokJabatan.set(k.id, k);
+	await chunkInsert(db, s.kelompokJabatan, kelompokList.map((k) => ({ id: k.id, nama: k.nama })));
+	await chunkInsert(
+		db,
+		s.kelompokKompetensi,
+		kelompokList.flatMap((k) =>
+			k.defaultKompetensi.map((kk) => ({
+				id: kk.id,
+				kelompokJabatanId: kk.kelompokJabatanId,
+				kompetensiId: kk.kompetensiId,
+				kategori: kk.kategori,
+				nilaiStandard: kk.nilaiStandard
+			}))
+		)
+	);
 
 	const jabatanList: Jabatan[] = seedJabatanList;
-	for (const j of jabatanList) db.jabatan.set(j.id, j);
+	await chunkInsert(
+		db,
+		s.jabatan,
+		jabatanList.map((j) => ({ id: j.id, kode: j.kode, nama: j.nama, kelompokJabatanId: j.kelompokJabatanId, autoCreated: j.autoCreated }))
+	);
 
 	const standarList: Standar[] = createStandarSeedList(kelompokList, bidang);
-	for (const s of standarList) db.standar.set(s.id, s);
+	await chunkInsert(
+		db,
+		s.standar,
+		standarList.map((st) => ({
+			id: st.id,
+			jabatanId: st.jabatanId,
+			versi: st.versi,
+			aktif: st.aktif,
+			ikhtisar: st.ikhtisar,
+			urusanPemerintah: st.urusanPemerintah,
+			createdAt: st.createdAt
+		}))
+	);
+	await chunkInsert(
+		db,
+		s.standarKompetensi,
+		standarList.flatMap((st) => st.bidangs.map((b) => ({ id: b.id, standarId: b.standarId, kompetensiId: b.kompetensiId, levelWajib: b.levelWajib })))
+	);
+	await chunkInsert(
+		db,
+		s.standarDiklat,
+		standarList.flatMap((st) =>
+			st.diklats.map((d) => ({ id: d.id, standarId: d.standarId, jenis: d.jenis, modeKonten: d.modeKonten, daftar: d.daftar, deskripsi: d.deskripsi, kepentingan: d.kepentingan }))
+		)
+	);
+	await chunkInsert(
+		db,
+		s.standarSyarat,
+		standarList.flatMap((st) => st.syarats.map((sy) => ({ id: sy.id, standarId: sy.standarId, item: sy.item, nilai: sy.nilai, kepentingan: sy.kepentingan })))
+	);
+	await chunkInsert(
+		db,
+		s.standarKompetensiOverride,
+		standarList.flatMap((st) =>
+			st.overrides.map((o) => ({ id: o.id, standarId: o.standarId, kompetensiId: o.kompetensiId, kategori: o.kategori, nilaiStandard: o.nilaiStandard }))
+		)
+	);
 
 	function asn(id: string, nip: string, nama: string, jabatanId: string | null, partial: Partial<ASN>): ASN {
 		return {
@@ -410,7 +469,6 @@ export function createSeed(): SeedResult {
 			predikatKinerja: 'Sesuai Ekspektasi'
 		})
 	];
-	for (const a of asnList) db.asn.set(a.id, a);
 
 	const penggunaList: Pengguna[] = [
 		{ id: 'u-admin', nama: 'Admin Utama', role: 'admin' },
@@ -418,13 +476,11 @@ export function createSeed(): SeedResult {
 		{ id: 'u-2', nama: 'Budi Penilai', role: 'penilai' },
 		{ id: 'u-3', nama: 'Dewi Pengguna', role: 'asn' }
 	];
-	for (const u of penggunaList) db.pengguna.set(u.id, u);
 
 	const sesiList: Sesi[] = [
 		{ id: 'se-1', nama: 'Sesi Penilaian 2026-1', periode: '2026', status: 'aktif', createdAt: '2026-08-02T00:00:00.000Z', finalizedAt: null, bobotDimensi: DEFAULT_BOBOT_DIMENSI },
 		{ id: 'se-2', nama: 'Sesi Penilaian 2026-2', periode: '2026', status: 'aktif', createdAt: '2026-08-03T00:00:00.000Z', finalizedAt: null, bobotDimensi: DEFAULT_BOBOT_DIMENSI }
 	];
-	for (const s of sesiList) db.sesi.set(s.id, s);
 
 	const penugasanList: Penugasan[] = [
 		// Sesi se-1 (2 penugasans, keduanya belum)
@@ -476,24 +532,78 @@ export function createSeed(): SeedResult {
 	}
 	penugasanList.push(...generatedPenugasan);
 
-	for (const a of asnList) db.asn.set(a.id, a);
-	for (const p of penugasanList) db.penugasan.set(p.id, p);
+	await chunkInsert(db, s.pengguna, penggunaList.map((u) => ({ id: u.id, nama: u.nama, role: u.role })));
+	await chunkInsert(
+		db,
+		s.asn,
+		asnList.map((a) => ({
+			id: a.id,
+			nip: a.nip,
+			nama: a.nama,
+			pangkat: a.pangkat,
+			golonganRuang: a.golonganRuang,
+			jabatanId: a.jabatanId,
+			jenisJabatan: a.jenisJabatan,
+			pendidikanTerakhir: a.pendidikanTerakhir,
+			bidangKeilmuan: a.bidangKeilmuan,
+			unitOrganisasi: a.unitOrganisasi,
+			diklatTeknis: a.diklatTeknis,
+			diklatManajerial: a.diklatManajerial,
+			diklatFungsional: a.diklatFungsional,
+			pengalamanJabatan: a.pengalamanJabatan,
+			kategoriNilaiSKP: a.kategoriNilaiSKP,
+			predikatKinerja: a.predikatKinerja,
+			createdAt: a.createdAt,
+			updatedAt: a.updatedAt
+		}))
+	);
+	await chunkInsert(
+		db,
+		s.sesi,
+		sesiList.map((se) => ({
+			id: se.id,
+			nama: se.nama,
+			periode: se.periode,
+			status: se.status,
+			createdAt: se.createdAt,
+			finalizedAt: se.finalizedAt,
+			bobotDimensi: se.bobotDimensi
+		}))
+	);
+	await chunkInsert(
+		db,
+		s.penugasan,
+		penugasanList.map((p) => ({
+			id: p.id,
+			sesiId: p.sesiId,
+			asnId: p.asnId,
+			penilaiId: p.penilaiId,
+			standarSnapshotId: p.standarSnapshotId,
+			asnSnapshot: p.asnSnapshot,
+			status: p.status,
+			inputLocked: p.inputLocked
+		}))
+	);
 
 	// Generate complete Penilaian rows for every penugasan (varied but deterministic)
 	const asnById = new Map(asnList.map((a) => [a.id, a]));
 	const standarById = new Map(standarList.map((s) => [s.id, s]));
+	const penilaianKompetensiRows: typeof s.penilaianKompetensi.$inferInsert[] = [];
+	const penilaianDiklatRows: typeof s.penilaianDiklat.$inferInsert[] = [];
+	const penilaianSyaratRows: typeof s.penilaianSyarat.$inferInsert[] = [];
+	const penilaianPotensiRows: typeof s.penilaianPotensi.$inferInsert[] = [];
 	for (const [pi, p] of penugasanList.entries()) {
 		const std = standarById.get(p.standarSnapshotId) ?? standarList[0];
 		const asn = asnById.get(p.asnId) ?? asnList[0];
 		const tier = pi % 3;
 		const standarNilai = new Map(std.overrides.map((o) => [o.kompetensiId, o.nilaiStandard]));
 
-		std.bidangs.forEach((b, idx) => {
+		for (const b of std.bidangs) {
 			const wajibIdx = LEVEL_BIDANG_ORDER.indexOf(b.levelWajib);
-			const delta = BIDANG_LEVEL_DELTA[tier][idx % 4];
+			const delta = BIDANG_LEVEL_DELTA[tier][pi % 4];
 			const level: LevelBidang = LEVEL_BIDANG_ORDER[Math.min(3, Math.max(0, wajibIdx + delta))];
 			const label = compareBidang(level, b.levelWajib);
-			db.penilaianKompetensi.set(`pk-${p.id}-${b.kompetensiId}`, {
+			penilaianKompetensiRows.push({
 				id: `pk-${p.id}-${b.kompetensiId}`,
 				penugasanId: p.id,
 				kompetensiId: b.kompetensiId,
@@ -504,14 +614,14 @@ export function createSeed(): SeedResult {
 				alasan: null,
 				deskripsi: bidangDeskripsi(b.kompetensiId, label)
 			});
-		});
+		}
 
 		for (const m of manajerial) {
 			const nilaiStandard = standarNilai.get(m.id) ?? 4;
 			const delta = SKOR_DELTA[tier][pi % 4];
 			const skor = Math.round(Math.min(5, Math.max(1, nilaiStandard + delta)));
 			const label = compareManajerial(skor, nilaiStandard);
-			db.penilaianKompetensi.set(`pk-${p.id}-${m.id}`, {
+			penilaianKompetensiRows.push({
 				id: `pk-${p.id}-${m.id}`,
 				penugasanId: p.id,
 				kompetensiId: m.id,
@@ -528,7 +638,7 @@ export function createSeed(): SeedResult {
 			const delta = SKOR_DELTA[(tier + 1) % 3][(pi + 1) % 4];
 			const skor = roundHalf(Math.min(5, Math.max(1, nilaiStandard + delta)));
 			const label = compareManajerial(skor, nilaiStandard);
-			db.penilaianKompetensi.set(`pk-${p.id}-${t.id}`, {
+			penilaianKompetensiRows.push({
 				id: `pk-${p.id}-${t.id}`,
 				penugasanId: p.id,
 				kompetensiId: t.id,
@@ -540,9 +650,9 @@ export function createSeed(): SeedResult {
 			});
 		}
 
-		std.diklats.forEach((d, di) => {
-			const skala: SkalaDiklat = isDiklatEmpty(d) ? 'empty' : DIKLAT_SCALES[tier][di % 3];
-			db.penilaianDiklat.set(`pd-${p.id}-${d.jenis}`, {
+		for (const d of std.diklats) {
+			const skala: SkalaDiklat = isDiklatEmpty(d) ? 'empty' : DIKLAT_SCALES[tier][pi % 3];
+			penilaianDiklatRows.push({
 				id: `pd-${p.id}-${d.jenis}`,
 				penugasanId: p.id,
 				jenis: d.jenis,
@@ -551,29 +661,29 @@ export function createSeed(): SeedResult {
 				catatan: null,
 				deskripsi: diklatDeskripsi(d.jenis, skala)
 			});
-		});
+		}
 
-		std.syarats.forEach((s, si) => {
+		for (const sy of std.syarats) {
 			let skala: SkalaSyarat;
-			if (s.item === 'pengalaman' || s.item === 'bidangIlmu') {
-				skala = SYARAT_MANUAL_SCALES[tier][si % 2];
-			} else if (s.item === 'pangkat') {
-				skala = compareAsnPangkat(asn, s.nilai);
-			} else if (s.item === 'jenjangPendidikan') {
-				skala = compareJenjang(asn.pendidikanTerakhir, s.nilai);
+			if (sy.item === 'pengalaman' || sy.item === 'bidangIlmu') {
+				skala = SYARAT_MANUAL_SCALES[tier][pi % 2];
+			} else if (sy.item === 'pangkat') {
+				skala = compareAsnPangkat(asn, sy.nilai);
+			} else if (sy.item === 'jenjangPendidikan') {
+				skala = compareJenjang(asn.pendidikanTerakhir, sy.nilai);
 			} else {
-				skala = comparePredikatSKP(asn.kategoriNilaiSKP, s.nilai);
+				skala = comparePredikatSKP(asn.kategoriNilaiSKP, sy.nilai);
 			}
-			db.penilaianSyarat.set(`ps-${p.id}-${s.item}`, {
-				id: `ps-${p.id}-${s.item}`,
+			penilaianSyaratRows.push({
+				id: `ps-${p.id}-${sy.item}`,
 				penugasanId: p.id,
-				item: s.item,
+				item: sy.item,
 				skalaNilai: skala,
-				nilaiKonversi: syaratNilai(s.item, skala),
+				nilaiKonversi: syaratNilai(sy.item, skala),
 				catatan: null,
-				deskripsi: syaratDeskripsi(s.item, skala)
+				deskripsi: syaratDeskripsi(sy.item, skala)
 			});
-		});
+		}
 
 		// Seed Potensi ratings with high variance (3 tier base anchors + sine wave offsets)
 		const BASE_BY_TIER = [85, 70, 55];
@@ -586,13 +696,18 @@ export function createSeed(): SeedResult {
 			potensiItems[key] = itemVal;
 		}
 		const { skor: potensiSkor } = scorePotensi(potensiItems);
-		db.penilaianPotensi.set(p.id, {
+		penilaianPotensiRows.push({
 			id: `pp-${p.id}`,
 			penugasanId: p.id,
 			items: potensiItems,
 			skor: potensiSkor
 		});
 	}
+
+	await chunkInsert(db, s.penilaianKompetensi, penilaianKompetensiRows);
+	await chunkInsert(db, s.penilaianDiklat, penilaianDiklatRows);
+	await chunkInsert(db, s.penilaianSyarat, penilaianSyaratRows);
+	await chunkInsert(db, s.penilaianPotensi, penilaianPotensiRows);
 
 	return {
 		db,

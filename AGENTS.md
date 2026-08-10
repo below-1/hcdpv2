@@ -11,7 +11,7 @@ Bun workspace monorepo: `apps/*` (api, web) + `packages/*` (domain, contract). T
 - `bun run check` — typecheck per workspace (tsc di api/domain/contract, vue-tsc di web)
 - `bun run test` — unit tests (api, domain, contract)
 - `bun run build` — build semua apps (quasar build di web)
-- `bun run db:generate` / `db:check` / `db:migrate` / `db:studio` — Drizzle commands (di `apps/api`, pending ticket 007)
+- `bun run db:generate` / `db:check` / `db:migrate` / `db:seed` / `db:studio` — Drizzle commands (di `apps/api`)
 
 ## Architecture
 

@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 import { migrate } from 'drizzle-orm/libsql/migrator';
-import { createDb } from './client';
+import { createTestDb } from './test-db';
 import * as s from './schema';
 import type { AsnSnapshot, BobotDimensi } from '@hcdp/domain';
 import { DEFAULT_BOBOT_DIMENSI } from '@hcdp/domain';
 
 function makeDb() {
-	const db = createDb(':memory:');
+	const db = createTestDb();
 	return db;
 }
 

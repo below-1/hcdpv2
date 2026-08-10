@@ -20,7 +20,6 @@ import type {
 	LabelKompetensi,
 	LevelBidang,
 	PotensiItemKey,
-	PredikatKinerja,
 	SkalaDiklat,
 	SkalaSyarat
 } from '@hcdp/domain';
@@ -30,17 +29,21 @@ export const kelompokJabatan = sqliteTable('kelompok_jabatan', {
 	nama: text('nama').notNull()
 });
 
-export const kelompokKompetensi = sqliteTable('kelompok_kompetensi', {
-	id: text('id').primaryKey(),
-	kelompokJabatanId: text('kelompok_jabatan_id')
-		.notNull()
-		.references(() => kelompokJabatan.id, { onDelete: 'cascade' }),
-	kompetensiId: text('kompetensi_id')
-		.notNull()
-		.references(() => kompetensi.id, { onDelete: 'cascade' }),
-	kategori: text('kategori', { enum: [...KATEGORI_DEFAULT] }).notNull(),
-	nilaiStandard: real('nilai_standard').notNull()
-});
+export const kelompokKompetensi = sqliteTable(
+	'kelompok_kompetensi',
+	{
+		id: text('id').primaryKey(),
+		kelompokJabatanId: text('kelompok_jabatan_id')
+			.notNull()
+			.references(() => kelompokJabatan.id, { onDelete: 'cascade' }),
+		kompetensiId: text('kompetensi_id')
+			.notNull()
+			.references(() => kompetensi.id, { onDelete: 'cascade' }),
+		kategori: text('kategori', { enum: [...KATEGORI_DEFAULT] }).notNull(),
+		nilaiStandard: real('nilai_standard').notNull()
+	},
+	(table) => [uniqueIndex('kelompok_kompetensi_kelompok_kompetensi_unique').on(table.kelompokJabatanId, table.kompetensiId)]
+);
 
 export const jabatan = sqliteTable('jabatan', {
 	id: text('id').primaryKey(),
@@ -64,27 +67,35 @@ export const standar = sqliteTable('standar', {
 	createdAt: text('created_at').notNull()
 });
 
-export const standarDiklat = sqliteTable('standar_diklat', {
-	id: text('id').primaryKey(),
-	standarId: text('standar_id')
-		.notNull()
-		.references(() => standar.id, { onDelete: 'cascade' }),
-	jenis: text('jenis', { enum: [...JENIS_DIKLAT] }).notNull(),
-	modeKonten: text('mode_konten', { enum: [...MODE_KONTEN] }).notNull(),
-	daftar: text('daftar', { mode: 'json' }).$type<string[]>().notNull(),
-	deskripsi: text('deskripsi'),
-	kepentingan: text('kepentingan', { enum: [...TINGKAT_KEPENTINGAN] }).notNull()
-});
+export const standarDiklat = sqliteTable(
+	'standar_diklat',
+	{
+		id: text('id').primaryKey(),
+		standarId: text('standar_id')
+			.notNull()
+			.references(() => standar.id, { onDelete: 'cascade' }),
+		jenis: text('jenis', { enum: [...JENIS_DIKLAT] }).notNull(),
+		modeKonten: text('mode_konten', { enum: [...MODE_KONTEN] }).notNull(),
+		daftar: text('daftar', { mode: 'json' }).$type<string[]>().notNull(),
+		deskripsi: text('deskripsi'),
+		kepentingan: text('kepentingan', { enum: [...TINGKAT_KEPENTINGAN] }).notNull()
+	},
+	(table) => [uniqueIndex('standar_diklat_standar_jenis_unique').on(table.standarId, table.jenis)]
+);
 
-export const standarSyarat = sqliteTable('standar_syarat', {
-	id: text('id').primaryKey(),
-	standarId: text('standar_id')
-		.notNull()
-		.references(() => standar.id, { onDelete: 'cascade' }),
-	item: text('item', { enum: [...ITEM_SYARAT] }).notNull(),
-	nilai: text('nilai').notNull(),
-	kepentingan: text('kepentingan', { enum: [...TINGKAT_KEPENTINGAN] }).notNull()
-});
+export const standarSyarat = sqliteTable(
+	'standar_syarat',
+	{
+		id: text('id').primaryKey(),
+		standarId: text('standar_id')
+			.notNull()
+			.references(() => standar.id, { onDelete: 'cascade' }),
+		item: text('item', { enum: [...ITEM_SYARAT] }).notNull(),
+		nilai: text('nilai').notNull(),
+		kepentingan: text('kepentingan', { enum: [...TINGKAT_KEPENTINGAN] }).notNull()
+	},
+	(table) => [uniqueIndex('standar_syarat_standar_item_unique').on(table.standarId, table.item)]
+);
 
 export const kompetensi = sqliteTable('kompetensi', {
 	id: text('id').primaryKey(),
@@ -93,28 +104,36 @@ export const kompetensi = sqliteTable('kompetensi', {
 	nama: text('nama').notNull()
 });
 
-export const standarKompetensi = sqliteTable('standar_kompetensi', {
-	id: text('id').primaryKey(),
-	standarId: text('standar_id')
-		.notNull()
-		.references(() => standar.id, { onDelete: 'cascade' }),
-	kompetensiId: text('kompetensi_id')
-		.notNull()
-		.references(() => kompetensi.id, { onDelete: 'cascade' }),
-	levelWajib: text('level_wajib', { enum: [...LEVEL_BIDANG_ORDER] }).notNull()
-});
+export const standarKompetensi = sqliteTable(
+	'standar_kompetensi',
+	{
+		id: text('id').primaryKey(),
+		standarId: text('standar_id')
+			.notNull()
+			.references(() => standar.id, { onDelete: 'cascade' }),
+		kompetensiId: text('kompetensi_id')
+			.notNull()
+			.references(() => kompetensi.id, { onDelete: 'cascade' }),
+		levelWajib: text('level_wajib', { enum: [...LEVEL_BIDANG_ORDER] }).notNull()
+	},
+	(table) => [uniqueIndex('standar_kompetensi_standar_kompetensi_unique').on(table.standarId, table.kompetensiId)]
+);
 
-export const standarKompetensiOverride = sqliteTable('standar_kompetensi_override', {
-	id: text('id').primaryKey(),
-	standarId: text('standar_id')
-		.notNull()
-		.references(() => standar.id, { onDelete: 'cascade' }),
-	kompetensiId: text('kompetensi_id')
-		.notNull()
-		.references(() => kompetensi.id, { onDelete: 'cascade' }),
-	kategori: text('kategori', { enum: [...KATEGORI_DEFAULT] }).notNull(),
-	nilaiStandard: real('nilai_standard').notNull()
-});
+export const standarKompetensiOverride = sqliteTable(
+	'standar_kompetensi_override',
+	{
+		id: text('id').primaryKey(),
+		standarId: text('standar_id')
+			.notNull()
+			.references(() => standar.id, { onDelete: 'cascade' }),
+		kompetensiId: text('kompetensi_id')
+			.notNull()
+			.references(() => kompetensi.id, { onDelete: 'cascade' }),
+		kategori: text('kategori', { enum: [...KATEGORI_DEFAULT] }).notNull(),
+		nilaiStandard: real('nilai_standard').notNull()
+	},
+	(table) => [uniqueIndex('standar_kompetensi_override_standar_kompetensi_unique').on(table.standarId, table.kompetensiId)]
+);
 
 export const asn = sqliteTable('asn', {
 	id: text('id').primaryKey(),
@@ -132,7 +151,7 @@ export const asn = sqliteTable('asn', {
 	diklatFungsional: text('diklat_fungsional', { mode: 'json' }).$type<string[]>().notNull(),
 	pengalamanJabatan: text('pengalaman_jabatan'),
 	kategoriNilaiSKP: text('kategori_nilai_skp', { enum: [...KATEGORI_NILAI_SKP_ORDER] }),
-	predikatKinerja: text('predikat_kinerja').$type<PredikatKinerja | null>(),
+	predikatKinerja: text('predikat_kinerja'),
 	createdAt: text('created_at').notNull(),
 	updatedAt: text('updated_at').notNull()
 });
@@ -191,45 +210,57 @@ export const penugasan = sqliteTable('penugasan', {
 	inputLocked: integer('input_locked', { mode: 'boolean' }).notNull().default(false)
 });
 
-export const penilaianKompetensi = sqliteTable('penilaian_kompetensi', {
-	id: text('id').primaryKey(),
-	penugasanId: text('penugasan_id')
-		.notNull()
-		.references(() => penugasan.id, { onDelete: 'cascade' }),
-	kompetensiId: text('kompetensi_id')
-		.notNull()
-		.references(() => kompetensi.id, { onDelete: 'cascade' }),
-	kategori: text('kategori', { enum: [...KATEGORI_KOMPETENSI] }).notNull(),
-	skor: text('skor', { mode: 'json' }).$type<number | LevelBidang | null>(),
-	label: text('label').$type<LabelKompetensi | null>(),
-	nilaiKonversi: real('nilai_konversi'),
-	alasan: text('alasan'),
-	deskripsi: text('deskripsi')
-});
+export const penilaianKompetensi = sqliteTable(
+	'penilaian_kompetensi',
+	{
+		id: text('id').primaryKey(),
+		penugasanId: text('penugasan_id')
+			.notNull()
+			.references(() => penugasan.id, { onDelete: 'cascade' }),
+		kompetensiId: text('kompetensi_id')
+			.notNull()
+			.references(() => kompetensi.id, { onDelete: 'cascade' }),
+		kategori: text('kategori', { enum: [...KATEGORI_KOMPETENSI] }).notNull(),
+		skor: text('skor', { mode: 'json' }).$type<number | LevelBidang | null>(),
+		label: text('label').$type<LabelKompetensi | null>(),
+		nilaiKonversi: real('nilai_konversi'),
+		alasan: text('alasan'),
+		deskripsi: text('deskripsi')
+	},
+	(table) => [uniqueIndex('penilaian_kompetensi_penugasan_kompetensi_unique').on(table.penugasanId, table.kompetensiId, table.kategori)]
+);
 
-export const penilaianDiklat = sqliteTable('penilaian_diklat', {
-	id: text('id').primaryKey(),
-	penugasanId: text('penugasan_id')
-		.notNull()
-		.references(() => penugasan.id, { onDelete: 'cascade' }),
-	jenis: text('jenis', { enum: [...JENIS_DIKLAT] }).notNull(),
-	skalaNilai: text('skala_nilai').$type<SkalaDiklat | null>(),
-	nilaiKonversi: real('nilai_konversi'),
-	catatan: text('catatan'),
-	deskripsi: text('deskripsi')
-});
+export const penilaianDiklat = sqliteTable(
+	'penilaian_diklat',
+	{
+		id: text('id').primaryKey(),
+		penugasanId: text('penugasan_id')
+			.notNull()
+			.references(() => penugasan.id, { onDelete: 'cascade' }),
+		jenis: text('jenis', { enum: [...JENIS_DIKLAT] }).notNull(),
+		skalaNilai: text('skala_nilai').$type<SkalaDiklat | null>(),
+		nilaiKonversi: real('nilai_konversi'),
+		catatan: text('catatan'),
+		deskripsi: text('deskripsi')
+	},
+	(table) => [uniqueIndex('penilaian_diklat_penugasan_jenis_unique').on(table.penugasanId, table.jenis)]
+);
 
-export const penilaianSyarat = sqliteTable('penilaian_syarat', {
-	id: text('id').primaryKey(),
-	penugasanId: text('penugasan_id')
-		.notNull()
-		.references(() => penugasan.id, { onDelete: 'cascade' }),
-	item: text('item', { enum: [...ITEM_SYARAT] }).notNull(),
-	skalaNilai: text('skala_nilai').$type<SkalaSyarat | null>(),
-	nilaiKonversi: real('nilai_konversi'),
-	catatan: text('catatan'),
-	deskripsi: text('deskripsi')
-});
+export const penilaianSyarat = sqliteTable(
+	'penilaian_syarat',
+	{
+		id: text('id').primaryKey(),
+		penugasanId: text('penugasan_id')
+			.notNull()
+			.references(() => penugasan.id, { onDelete: 'cascade' }),
+		item: text('item', { enum: [...ITEM_SYARAT] }).notNull(),
+		skalaNilai: text('skala_nilai').$type<SkalaSyarat | null>(),
+		nilaiKonversi: real('nilai_konversi'),
+		catatan: text('catatan'),
+		deskripsi: text('deskripsi')
+	},
+	(table) => [uniqueIndex('penilaian_syarat_penugasan_item_unique').on(table.penugasanId, table.item)]
+);
 
 export const penilaianPotensi = sqliteTable(
 	'penilaian_potensi',
