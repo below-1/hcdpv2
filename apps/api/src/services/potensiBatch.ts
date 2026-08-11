@@ -1,4 +1,5 @@
 import { POTENSI_ITEM_KEYS, type PotensiItemKey } from '@hcdp/domain';
+import { parsePotensiHeader, parsePotensiValue } from '@hcdp/domain';
 import type { Repositories } from '../boundary/ports';
 import { validation } from '../boundary/errors';
 
@@ -9,20 +10,16 @@ export function potensiBatchService(repos: Repositories) {
 			throw validation('File CSV kosong');
 		}
 
-		const header = lines[0].split(',').map((h) => h.trim().toUpperCase());
-		const nipIdx = header.findIndex((h) => h === 'NIP');
-		if (nipIdx === -1) {
+		const headerCheck = parsePotensiHeader(lines[0].split(','));
+		if (headerCheck.nipIndex === -1) {
 			throw validation('Header CSV harus memiliki kolom NIP');
 		}
-
-		const keyIndices = {} as Record<PotensiItemKey, number>;
-		for (const key of POTENSI_ITEM_KEYS) {
-			const idx = header.indexOf(key);
-			if (idx === -1) {
-				throw validation(`Header CSV kurang kolom ${key}`);
-			}
-			keyIndices[key] = idx;
+		const missingKey = headerCheck.missingKeys[0];
+		if (missingKey) {
+			throw validation(`Header CSV kurang kolom ${missingKey}`);
 		}
+		const nipIdx = headerCheck.nipIndex;
+		const keyIndices = headerCheck.keyIndices as Record<PotensiItemKey, number>;
 
 		const penugasans = await repos.penugasan.list(sesiId);
 		const errors: string[] = [];
@@ -50,13 +47,13 @@ export function potensiBatchService(repos: Repositories) {
 
 			for (const key of POTENSI_ITEM_KEYS) {
 				const raw = parts[keyIndices[key]];
-				const num = parseInt(raw, 10);
-				if (isNaN(num) || num < 0 || num > 100) {
+				const parsed = parsePotensiValue(raw);
+				if (!parsed.ok) {
 					errors.push(`Baris ${i + 1}: Nilai ${key} (${raw}) harus integer 0-100`);
 					lineValid = false;
 					break;
 				}
-				items[key] = num;
+				items[key] = parsed.value!;
 			}
 
 			if (lineValid) {

@@ -10,19 +10,22 @@ import {
 	diklatDeskripsi,
 	diklatNilai,
 	diklatSubResult,
+	isDiklatEmpty,
+	isSyaratEmpty,
 	manajerialNilai,
 	manajerialSubResult,
+	missingRequiredItems,
 	sub360SubResult,
 	syaratDeskripsi,
 	syaratNilai,
-	syaratSubResult
+	syaratSubResult,
+	sumNilaiKonversi
 } from '@hcdp/domain';
 import type { KategoriKompetensi, LabelBidang, LabelKompetensi, LabelManajerial, LevelBidang, SkalaSyarat, Standar } from '@hcdp/domain';
 import type { AssessmentContext, HasilSesi, SaveDiklat, SaveKompetensi, SavePenilaian, SaveSyarat } from '@hcdp/contract';
 import type { AsnSnapshot, PenilaianDiklat, PenilaianKompetensi, PenilaianSyarat, Penugasan } from '@hcdp/domain';
 import type { Repositories } from '../boundary/ports';
 import { validation } from '../boundary/errors';
-import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';
 import { agregasiService } from './agregasi';
 import { sesiService } from './sesi';
 
@@ -183,36 +186,17 @@ export function penilaianService(repos: Repositories) {
 			repos.kompetensi.listByKategori('360'),
 			repos.penilaian.getPotensi(penugasanId)
 		]);
-		const missing: string[] = [];
-		for (const b of snapshot.bidangs) {
-			if (!rowsK.some((r) => r.kategori === 'bidang' && r.kompetensiId === b.kompetensiId && r.label !== null)) {
-				missing.push(`bidang:${b.kompetensiId}`);
-			}
-		}
-		for (const m of manajerial) {
-			if (!rowsK.some((r) => r.kategori === 'manajerial' && r.kompetensiId === m.id && r.label !== null)) {
-				missing.push(`manajerial:${m.id}`);
-			}
-		}
-		for (const t of tigaEnamNol) {
-			if (!rowsK.some((r) => r.kategori === '360' && r.kompetensiId === t.id && r.label !== null)) {
-				missing.push(`360:${t.id}`);
-			}
-		}
-		for (const d of snapshot.diklats) {
-			if (!isDiklatEmpty(d) && !rowsD.some((r) => r.jenis === d.jenis && r.skalaNilai !== null)) {
-				missing.push(`diklat:${d.jenis}`);
-			}
-		}
-		for (const s of snapshot.syarats) {
-			if (!isSyaratEmpty(s) && !rowsS.some((r) => r.item === s.item && r.skalaNilai !== null)) {
-				missing.push(`syarat:${s.item}`);
-			}
-		}
-		if (!potensi) {
-			missing.push('potensi');
-		}
-		return missing;
+		return missingRequiredItems({
+			bidangs: snapshot.bidangs,
+			diklats: snapshot.diklats,
+			syarats: snapshot.syarats,
+			kompetensiRows: rowsK,
+			diklatRows: rowsD,
+			syaratRows: rowsS,
+			manajerial,
+			tigaEnamNol,
+			potensi
+		});
 	}
 
 	async function submit(penugasanId: string): Promise<Penugasan> {
@@ -239,7 +223,6 @@ export function penilaianService(repos: Repositories) {
 				repos.penilaian.listSyarat(p.id),
 				repos.penilaian.getPotensi(p.id)
 			]);
-			const sum = (rows: Array<{ nilaiKonversi: number | null }>) => rows.reduce((acc, r) => acc + (r.nilaiKonversi ?? 0), 0);
 			const agregasi = await agregasiService(repos).getAgregasiForPenugasan(p.id);
 
 			hasil.push({
@@ -249,11 +232,11 @@ export function penilaianService(repos: Repositories) {
 				kategoriPotensi: agregasi.kategoriPotensi,
 				box: agregasi.box,
 				skor: {
-					bidang: sum(rowsK.filter((r) => r.kategori === 'bidang')),
-					manajerial: sum(rowsK.filter((r) => r.kategori === 'manajerial')),
-					'360': sum(rowsK.filter((r) => r.kategori === '360')),
-					diklat: sum(rowsD),
-					syarat: sum(rowsS),
+					bidang: sumNilaiKonversi(rowsK.filter((r) => r.kategori === 'bidang')),
+					manajerial: sumNilaiKonversi(rowsK.filter((r) => r.kategori === 'manajerial')),
+					'360': sumNilaiKonversi(rowsK.filter((r) => r.kategori === '360')),
+					diklat: sumNilaiKonversi(rowsD),
+					syarat: sumNilaiKonversi(rowsS),
 					potensi: potensi?.skor ?? null,
 					final: agregasi.final
 				}

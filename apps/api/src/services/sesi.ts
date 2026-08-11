@@ -1,4 +1,5 @@
 import type { Sesi } from '@hcdp/domain';
+import { canFinalize, canTransition, canUpdateBobot, nextStatusAfterSubmit } from '@hcdp/domain';
 import type { Repositories } from '../boundary/ports';
 import { validation } from '../boundary/errors';
 
@@ -15,17 +16,14 @@ export function sesiService(repos: Repositories) {
 		},
 		async setStatus(id: string, status: Sesi['status']): Promise<Sesi> {
 			const sesi = await repos.sesi.get(id);
-			if (status === 'aktif' || status === 'draft') {
-				if (sesi.status !== 'draft' && sesi.status !== 'aktif') {
-					throw validation(`Tidak dapat mengubah status sesi dari "${sesi.status}" ke "${status}"`);
-				}
-				return repos.sesi.update(id, { status });
+			if (!canTransition(sesi.status, status)) {
+				throw validation(`Tidak dapat mengubah status sesi dari "${sesi.status}" ke "${status}"`);
 			}
-			throw validation('Status sesi hanya dapat diubah antara draft dan aktif lewat PATCH');
+			return repos.sesi.update(id, { status });
 		},
 		async updateBobot(id: string, bobotDimensi: Sesi['bobotDimensi']): Promise<Sesi> {
 			const sesi = await repos.sesi.get(id);
-			if (sesi.status === 'menunggu_finalisasi' || sesi.status === 'selesai') {
+			if (!canUpdateBobot(sesi.status)) {
 				throw validation(`Tidak dapat mengubah bobot dimensi pada sesi berstatus "${sesi.status}"`);
 			}
 			return repos.sesi.update(id, { bobotDimensi });
@@ -34,14 +32,15 @@ export function sesiService(repos: Repositories) {
 			const sesi = await repos.sesi.get(sesiId);
 			if (sesi.status !== 'aktif') return sesi;
 			const assignments = await repos.penugasan.list(sesiId);
-			if (assignments.length > 0 && assignments.every((a) => a.status === 'disubmit')) {
-				return repos.sesi.update(sesiId, { status: 'menunggu_finalisasi' });
+			const next = nextStatusAfterSubmit(assignments.map((a) => a.status));
+			if (next) {
+				return repos.sesi.update(sesiId, { status: next });
 			}
 			return sesi;
 		},
 		async finalize(id: string): Promise<Sesi> {
 			const sesi = await repos.sesi.get(id);
-			if (sesi.status !== 'menunggu_finalisasi') {
+			if (!canFinalize(sesi.status)) {
 				throw validation('Sesi harus berstatus menunggu_finalisasi sebelum difinalisasi');
 			}
 			return repos.sesi.update(id, { status: 'selesai', finalizedAt: new Date().toISOString() });

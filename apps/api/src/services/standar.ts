@@ -1,25 +1,7 @@
-import type { Standar, StandarDiklat, StandarKompetensi, StandarKompetensiOverride, StandarSyarat } from '@hcdp/domain';
+import type { Standar } from '@hcdp/domain';
+import { cloneStandar, createStandarTemplate } from '@hcdp/domain';
 import type { Repositories } from '../boundary/ports';
 import type { StandarUpdate } from '@hcdp/contract';
-
-function cloneStandar(active: Standar, versi: number, createdAt: string): Standar {
-	const id = crypto.randomUUID();
-	const cloneId = <T extends { id: string; standarId: string }>(item: T): T => ({ ...item, id: crypto.randomUUID(), standarId: id });
-	return {
-		...active,
-		id,
-		versi,
-		aktif: false,
-		createdAt,
-		bidangs: active.bidangs.map(cloneId),
-		diklats: active.diklats.map(cloneId),
-		syarats: active.syarats.map(cloneId),
-		overrides: active.overrides.map(cloneId)
-	};
-}
-
-const JENIS_LIST = ['teknis', 'manajerial', 'fungsional'] as const;
-const ITEM_LIST = ['pengalaman', 'pangkat', 'jenjangPendidikan', 'bidangIlmu', 'predikatSKP'] as const;
 
 export function standarService(repos: Repositories) {
 	return {
@@ -40,51 +22,17 @@ export function standarService(repos: Repositories) {
 
 			const id = crypto.randomUUID();
 			const now = new Date().toISOString();
-			const [bidangs] = await Promise.all([
-				repos.kompetensi.listByKategori('bidang'),
-				repos.kompetensi.listByKategori('manajerial'),
-				repos.kompetensi.listByKategori('360')
-			]);
+			const bidangs = await repos.kompetensi.listByKategori('bidang');
 			const kelompok = jabatan.kelompokJabatanId ? await repos.kelompokJabatan.get(jabatan.kelompokJabatanId) : null;
 
-			const standar: Standar = {
+			const standar = createStandarTemplate({
 				id,
 				jabatanId: jabatan.id,
 				versi,
-				aktif: false,
-				ikhtisar: null,
-				urusanPemerintah: null,
 				createdAt: now,
-				bidangs: bidangs.map<StandarKompetensi>((b) => ({
-					id: crypto.randomUUID(),
-					standarId: id,
-					kompetensiId: b.id,
-					levelWajib: 'CUKUP'
-				})),
-				diklats: JENIS_LIST.map<StandarDiklat>((jenis) => ({
-					id: crypto.randomUUID(),
-					standarId: id,
-					jenis,
-					modeKonten: 'daftar',
-					daftar: [],
-					deskripsi: null,
-					kepentingan: 'Penting'
-				})),
-				syarats: ITEM_LIST.map<StandarSyarat>((item) => ({
-					id: crypto.randomUUID(),
-					standarId: id,
-					item,
-					nilai: '',
-					kepentingan: 'Penting'
-				})),
-				overrides: (kelompok?.defaultKompetensi ?? []).map<StandarKompetensiOverride>((kk) => ({
-					id: crypto.randomUUID(),
-					standarId: id,
-					kompetensiId: kk.kompetensiId,
-					kategori: kk.kategori,
-					nilaiStandard: kk.nilaiStandard
-				}))
-			};
+				bidangKompetensi: bidangs,
+				defaultKompetensi: kelompok?.defaultKompetensi ?? []
+			});
 			return repos.standar.create(standar);
 		},
 		async update(id: string, input: StandarUpdate) {
