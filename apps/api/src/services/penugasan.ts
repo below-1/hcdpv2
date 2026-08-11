@@ -1,8 +1,8 @@
 import type { Penugasan } from '@hcdp/domain';
+import { isDiklatEmpty, isSyaratEmpty } from '@hcdp/domain';
 import type { PenugasanListItem } from '@hcdp/contract';
 import type { Repositories } from '../boundary/ports';
 import { blocked, conflict, validation } from '../boundary/errors';
-import { isDiklatEmpty, isSyaratEmpty } from './standar-utils';
 
 async function progresFor(repos: Repositories, p: Penugasan): Promise<PenugasanListItem['progres']> {
 	const snapshot = await repos.standar.get(p.standarSnapshotId);

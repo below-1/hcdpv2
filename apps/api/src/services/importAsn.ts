@@ -1,5 +1,5 @@
 import type { ASN, ASN_JabatanHistory, ImportBatch, Jabatan } from '@hcdp/domain';
-import { normalizeKategoriNilaiSKP, normalizePredikatKinerja } from '@hcdp/domain';
+import { deriveImportStatus, isValidNip, normalizeKategoriNilaiSKP, normalizePredikatKinerja } from '@hcdp/domain';
 import type { ImportRowError } from '@hcdp/contract';
 import type { Repositories } from '../boundary/ports';
 import { matchJabatan } from './matching';
@@ -71,7 +71,7 @@ export async function importAsn(repos: Repositories, input: ImportInput): Promis
 		const col = (i: number) => (raw[i] ?? '').trim();
 
 		const nip = col(0);
-		if (!nip) {
+		if (!isValidNip(nip)) {
 			jumlahGagal++;
 			errors.push({ baris: line, error: 'NIP kosong' });
 			continue;
@@ -129,7 +129,7 @@ export async function importAsn(repos: Repositories, input: ImportInput): Promis
 		}
 	}
 
-	const status: ImportBatch['status'] = jumlahGagal === rows.length ? 'gagal' : jumlahGagal > 0 ? 'sebagian' : 'berhasil';
+	const status: ImportBatch['status'] = deriveImportStatus(rows.length, jumlahGagal);
 	const batch: ImportBatch = {
 		id: batchId,
 		fileNama: input.fileNama,

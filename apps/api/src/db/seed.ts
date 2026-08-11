@@ -29,11 +29,11 @@ import {
 	syaratNilai
 } from '@hcdp/domain';
 import type { KategoriKompetensi, LevelBidang, PotensiItemKey, SkalaDiklat, SkalaSyarat } from '@hcdp/domain';
+import { isDiklatEmpty } from '@hcdp/domain';
 import type { LibSQLDatabase } from 'drizzle-orm/libsql';
 import type { AnySQLiteTable } from 'drizzle-orm/sqlite-core';
 import { seedJabatanList } from '../seed/jabatan-data';
 import { createStandarSeedList } from '../seed/standar-data';
-import { isDiklatEmpty } from '../services/standar-utils';
 import * as s from './schema';
 
 export interface SeedResult {

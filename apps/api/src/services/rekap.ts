@@ -1,6 +1,6 @@
 import type { Repositories } from '../boundary/ports';
 import type { KategoriKompetensi } from '@hcdp/domain';
-import { POTENSI_ITEM_KEYS } from '@hcdp/domain';
+import { POTENSI_ITEM_KEYS, sumNilai } from '@hcdp/domain';
 import type { RekapRow, SesiRekapResponse } from '@hcdp/contract';
 import { agregasiService } from './agregasi';
 
@@ -47,7 +47,7 @@ export function rekapService(repos: Repositories) {
 				nilai.potensi[key] = potensiRecord?.items?.[key] ?? null;
 			}
 
-			const sum = (map: NilaiMap) => Object.values(map).reduce<number>((acc, v) => acc + (v ?? 0), 0);
+			const sum = (map: NilaiMap) => sumNilai(Object.values(map));
 
 			const asn = await repos.asn.get(p.asnId);
 			let jabatanNama: string | null = null;
