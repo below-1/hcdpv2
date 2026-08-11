@@ -1,6 +1,6 @@
 # 031 — Konsolidasi Spill Logic Domain ke `@hcdp/domain/core`
 
-> **Status:** 🔜 Open
+> **Status:** ✅ Done
 
 ## Problem
 
@@ -46,13 +46,37 @@ tinggal orkestrasi I/O via port. **Nol perubahan perilaku** — angka, pesan, al
 - `rekap.ts` logika rekap (presentation layer, hanya helper `sum` di-hoist).
 - `matching.ts` (kode-gen jabatan, urusan infra API).
 
+## Implemented Scope
+
+- `packages/domain/src/core/` (baru, 6 modul + 6 test):
+  - `constants.ts` — `DIMENSI_MAX_POIN`, `SYARAT_ITEM_MAX_POIN` (menggantikan
+    `MAX_PER_SYARAT_ITEM` + angka magic 3/4 di `agregasi.ts`; `bidangIlmu` kini eksplisit 25
+    alih-alih fallback `?? 25`).
+  - `standar.ts` — `cloneStandar`, `createStandarTemplate`, `isDiklatEmpty`, `isSyaratEmpty`
+    (menggantikan `services/standar-utils.ts` + template inline).
+  - `import.ts` — `deriveImportStatus`, `isValidNip`.
+  - `potensi-import.ts` — `parsePotensiHeader`, `parsePotensiValue`.
+  - `penilaian.ts` — `missingRequiredItems`, `sumNilaiKonversi`, `sumNilai`.
+  - `sesi.ts` — `canTransition`, `canUpdateBobot`, `canFinalize`, `nextStatusAfterSubmit`.
+  - Diekspor via `index.ts`.
+- API service dipangkas jadi orkestrasi I/O: `agregasi.ts`, `standar.ts`, `penugasan.ts`,
+  `penilaian.ts`, `rekap.ts`, `importAsn.ts`, `potensiBatch.ts`, `sesi.ts`, `db/seed.ts`.
+- Bonus: `standar.ts` membuang 2 query kompetensi mati (`listByKategori('manajerial'/'360')`
+  yang hasilnya tak terpakai).
+- `services/standar-utils.ts` dihapus.
+
+## Tests
+- Unit domain baru: `core/constants`, `core/standar`, `core/import`, `core/potensi-import`,
+  `core/penilaian`, `core/sesi` (termasuk matrix transisi).
+- Regression: seluruh suite API (68), domain (88), contract (47) pass tanpa edit test lama.
+
 ## Tests
 - Unit domain baru: `core/constants`, `core/sesi` (**matrix transisi**), `core/import`,
   `core/potensi-import`, `core/standar`, `core/penilaian`.
 - Regression: test API lama (agregasi, rekap, penilaian-route, syarat, e2e) harus pass tanpa edit.
-
 ## Definition of Done
-- [ ] Semua aturan spill di atas hidup di `@hcdp/domain/core`, API hanya panggil.
-- [ ] Tidak ada konstanta/rule duplikat tersisa di `apps/api/src/services/*`.
-- [ ] `bun run check && bun run lint && bun run test` pass.
-- [ ] Ticket update status ✅ + commit di branch `refactor/domain-consolidation`.
+
+- [x] Semua aturan spill di atas hidup di `@hcdp/domain/core`, API hanya panggil.
+- [x] Tidak ada konstanta/rule duplikat tersisa di `apps/api/src/services/*`.
+- [x] `bun run check && bun run lint && bun run test` pass.
+- [x] Ticket update status ✅ + commit di branch `refactor/domain-consolidation`.
