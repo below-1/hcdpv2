@@ -374,6 +374,12 @@ export class DrizzleStandarRepo implements StandarRepo {
 		return (await standarWithChildren(this.db, rows))[0];
 	}
 
+	async getMany(ids: string[]): Promise<Standar[]> {
+		if (ids.length === 0) return [];
+		const rows = await this.db.select().from(s.standar).where(inArray(s.standar.id, ids));
+		return standarWithChildren(this.db, rows);
+	}
+
 	async getActiveForJabatan(jabatanId: string): Promise<Standar | null> {
 		const rows = await this.db.select().from(s.standar).where(and(eq(s.standar.jabatanId, jabatanId), eq(s.standar.aktif, true)));
 		if (!rows[0]) return null;
@@ -532,6 +538,12 @@ export class DrizzleSesiRepo implements SesiRepo {
 		return toSesi(row);
 	}
 
+	async getMany(ids: string[]): Promise<Sesi[]> {
+		if (ids.length === 0) return [];
+		const rows = await this.db.select().from(s.sesi).where(inArray(s.sesi.id, ids));
+		return rows.map(toSesi);
+	}
+
 	async create(input: { nama: string; periode: string | null; bobotDimensi?: Sesi['bobotDimensi'] }): Promise<Sesi> {
 		const sesi: Sesi = {
 			id: crypto.randomUUID(),
@@ -588,6 +600,12 @@ export class DrizzlePenugasanRepo implements PenugasanRepo {
 		return toPenugasan(row);
 	}
 
+	async getMany(ids: string[]): Promise<Penugasan[]> {
+		if (ids.length === 0) return [];
+		const rows = await this.db.select().from(s.penugasan).where(inArray(s.penugasan.id, ids));
+		return rows.map(toPenugasan);
+	}
+
 	async create(input: Penugasan): Promise<Penugasan> {
 		await this.db.insert(s.penugasan).values(toPenugasanRow(input));
 		return input;
@@ -623,6 +641,12 @@ export class DrizzlePenilaianRepo implements PenilaianRepo {
 			alasan: r.alasan,
 			deskripsi: r.deskripsi
 		}));
+	}
+
+	async listKompetensiFor(ids: string[]): Promise<Map<string, PenilaianKompetensi[]>> {
+		if (ids.length === 0) return new Map();
+		const rows = await this.db.select().from(s.penilaianKompetensi).where(inArray(s.penilaianKompetensi.penugasanId, ids));
+		return groupBy(rows, (r) => r.penugasanId);
 	}
 
 	async upsertKompetensi(item: Omit<PenilaianKompetensi, 'id'>): Promise<PenilaianKompetensi> {
@@ -680,6 +704,12 @@ export class DrizzlePenilaianRepo implements PenilaianRepo {
 		}));
 	}
 
+	async listDiklatFor(ids: string[]): Promise<Map<string, PenilaianDiklat[]>> {
+		if (ids.length === 0) return new Map();
+		const rows = await this.db.select().from(s.penilaianDiklat).where(inArray(s.penilaianDiklat.penugasanId, ids));
+		return groupBy(rows, (r) => r.penugasanId);
+	}
+
 	async upsertDiklat(item: Omit<PenilaianDiklat, 'id'>): Promise<PenilaianDiklat> {
 		const value = {
 			penugasanId: item.penugasanId,
@@ -725,6 +755,12 @@ export class DrizzlePenilaianRepo implements PenilaianRepo {
 		}));
 	}
 
+	async listSyaratFor(ids: string[]): Promise<Map<string, PenilaianSyarat[]>> {
+		if (ids.length === 0) return new Map();
+		const rows = await this.db.select().from(s.penilaianSyarat).where(inArray(s.penilaianSyarat.penugasanId, ids));
+		return groupBy(rows, (r) => r.penugasanId);
+	}
+
 	async upsertSyarat(item: Omit<PenilaianSyarat, 'id'>): Promise<PenilaianSyarat> {
 		const value = {
 			penugasanId: item.penugasanId,
@@ -762,6 +798,12 @@ export class DrizzlePenilaianRepo implements PenilaianRepo {
 		const row = rows[0];
 		if (!row) return null;
 		return { id: row.id, penugasanId: row.penugasanId, items: row.items, skor: row.skor };
+	}
+
+	async listPotensiFor(ids: string[]): Promise<Map<string, PenilaianPotensi>> {
+		if (ids.length === 0) return new Map();
+		const rows = await this.db.select().from(s.penilaianPotensi).where(inArray(s.penilaianPotensi.penugasanId, ids));
+		return new Map(rows.map((r) => [r.penugasanId, { id: r.id, penugasanId: r.penugasanId, items: r.items, skor: r.skor }]));
 	}
 
 	async upsertPotensi(penugasanId: string, items: Record<PotensiItemKey, number>): Promise<PenilaianPotensi> {

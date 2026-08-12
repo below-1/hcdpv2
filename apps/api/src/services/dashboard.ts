@@ -18,10 +18,11 @@ export function dashboardService(repos: Repositories) {
 				const disubmitCount = assignments.filter((a) => a.status === 'disubmit').length;
 				penugasanDisubmit += disubmitCount;
 
-				for (const p of assignments) {
-					if (p.status !== 'disubmit') continue;
-					const hasil = await agregasiSvc.getAgregasiForPenugasan(p.id);
-					if (hasil.box !== null) distribusiBox[hasil.box - 1].jumlah++;
+				const disubmit = assignments.filter((a) => a.status === 'disubmit');
+				const agregasiMap = await agregasiSvc.getAgregasiForPenugasans(disubmit.map((a) => a.id));
+				for (const p of disubmit) {
+					const hasil = agregasiMap.get(p.id);
+					if (hasil && hasil.box !== null) distribusiBox[hasil.box - 1].jumlah++;
 				}
 
 				sesiProgressList.push({

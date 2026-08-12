@@ -43,6 +43,7 @@ export interface JabatanRepo {
 export interface StandarRepo {
 	list(jabatanId?: string): Promise<Standar[]>;
 	get(id: string): Promise<Standar>;
+	getMany(ids: string[]): Promise<Standar[]>;
 	getActiveForJabatan(jabatanId: string): Promise<Standar | null>;
 	nextVersi(jabatanId: string): Promise<number>;
 	create(standar: Standar): Promise<Standar>;
@@ -68,6 +69,7 @@ export interface ImportBatchRepo {
 export interface SesiRepo {
 	list(): Promise<Sesi[]>;
 	get(id: string): Promise<Sesi>;
+	getMany(ids: string[]): Promise<Sesi[]>;
 	create(input: { nama: string; periode: string | null }): Promise<Sesi>;
 	update(id: string, input: Partial<Sesi>): Promise<Sesi>;
 }
@@ -77,6 +79,7 @@ export interface PenugasanRepo {
 	listByPenilai(penilaiId: string): Promise<Penugasan[]>;
 	listByAsn(asnId: string): Promise<Penugasan[]>;
 	get(id: string): Promise<Penugasan>;
+	getMany(ids: string[]): Promise<Penugasan[]>;
 	create(input: Penugasan): Promise<Penugasan>;
 	update(id: string, input: Partial<Penugasan>): Promise<Penugasan>;
 	delete(id: string): Promise<void>;
@@ -84,12 +87,16 @@ export interface PenugasanRepo {
 
 export interface PenilaianRepo {
 	listKompetensi(penugasanId: string): Promise<PenilaianKompetensi[]>;
+	listKompetensiFor(ids: string[]): Promise<Map<string, PenilaianKompetensi[]>>;
 	upsertKompetensi(item: Omit<PenilaianKompetensi, 'id'>): Promise<PenilaianKompetensi>;
 	listDiklat(penugasanId: string): Promise<PenilaianDiklat[]>;
+	listDiklatFor(ids: string[]): Promise<Map<string, PenilaianDiklat[]>>;
 	upsertDiklat(item: Omit<PenilaianDiklat, 'id'>): Promise<PenilaianDiklat>;
 	listSyarat(penugasanId: string): Promise<PenilaianSyarat[]>;
+	listSyaratFor(ids: string[]): Promise<Map<string, PenilaianSyarat[]>>;
 	upsertSyarat(item: Omit<PenilaianSyarat, 'id'>): Promise<PenilaianSyarat>;
 	getPotensi(penugasanId: string): Promise<PenilaianPotensi | null>;
+	listPotensiFor(ids: string[]): Promise<Map<string, PenilaianPotensi>>;
 	upsertPotensi(penugasanId: string, items: Record<PotensiItemKey, number>): Promise<PenilaianPotensi>;
 }
 

@@ -213,17 +213,28 @@ export function penilaianService(repos: Repositories) {
 
 	async function getHasilForAsn(asnId: string): Promise<HasilSesi[]> {
 		const penugasans = await repos.penugasan.listByAsn(asnId);
+		if (penugasans.length === 0) return [];
+		const sesiIds = [...new Set(penugasans.map((p) => p.sesiId))];
+		const sesiMap = new Map((await repos.sesi.getMany(sesiIds)).map((s) => [s.id, s]));
+		const inScope = penugasans.filter((p) => sesiMap.get(p.sesiId)!.status === 'selesai');
+		const ids = inScope.map((p) => p.id);
+		const agregasiSvc = agregasiService(repos);
+		const [kompetensiMap, diklatMap, syaratMap, potensiMap, agregasiMap] = await Promise.all([
+			repos.penilaian.listKompetensiFor(ids),
+			repos.penilaian.listDiklatFor(ids),
+			repos.penilaian.listSyaratFor(ids),
+			repos.penilaian.listPotensiFor(ids),
+			agregasiSvc.getAgregasiForPenugasans(ids)
+		]);
+
 		const hasil: HasilSesi[] = [];
-		for (const p of penugasans) {
-			const sesi = await repos.sesi.get(p.sesiId);
-			if (sesi.status !== 'selesai') continue;
-			const [rowsK, rowsD, rowsS, potensi] = await Promise.all([
-				repos.penilaian.listKompetensi(p.id),
-				repos.penilaian.listDiklat(p.id),
-				repos.penilaian.listSyarat(p.id),
-				repos.penilaian.getPotensi(p.id)
-			]);
-			const agregasi = await agregasiService(repos).getAgregasiForPenugasan(p.id);
+		for (const p of inScope) {
+			const sesi = sesiMap.get(p.sesiId)!;
+			const rowsK = kompetensiMap.get(p.id) ?? [];
+			const rowsD = diklatMap.get(p.id) ?? [];
+			const rowsS = syaratMap.get(p.id) ?? [];
+			const potensi = potensiMap.get(p.id) ?? null;
+			const agregasi = agregasiMap.get(p.id)!;
 
 			hasil.push({
 				sesiId: sesi.id,

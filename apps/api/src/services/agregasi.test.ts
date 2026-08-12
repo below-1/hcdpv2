@@ -43,6 +43,26 @@ describe('agregasiService', () => {
 		expect(result.box).toBeNull();
 	});
 
+	it('getAgregasiForPenugasans matches per-penugasan output', async () => {
+		const { repos } = await freshSetup();
+
+		const service = agregasiService(repos);
+		const ids = ['p-1', 'p-2', 'p-3'];
+		const batch = await service.getAgregasiForPenugasans(ids);
+
+		expect(batch.size).toBe(3);
+		for (const id of ids) {
+			expect(batch.get(id)).toEqual(await service.getAgregasiForPenugasan(id));
+		}
+	});
+
+	it('getAgregasiForPenugasans returns empty map for empty ids', async () => {
+		const { repos } = await freshSetup();
+
+		const batch = await agregasiService(repos).getAgregasiForPenugasans([]);
+		expect(batch.size).toBe(0);
+	});
+
 	it('rejects weight update on finalized/selesai sesi', async () => {
 		const { repos } = await freshSetup();
 		const sService = sesiService(repos);

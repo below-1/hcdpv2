@@ -23,14 +23,21 @@ export function rekapService(repos: Repositories) {
 			kompetensi.filter((k) => k.kategori === kategori).map((k) => k.id);
 
 		const rows: RekapRow[] = [];
+		const penugasanIds = penugasans.map((p) => p.id);
+		const [kompetensiMap, diklatMap, syaratMap, potensiMap, agregasiMap] = await Promise.all([
+			repos.penilaian.listKompetensiFor(penugasanIds),
+			repos.penilaian.listDiklatFor(penugasanIds),
+			repos.penilaian.listSyaratFor(penugasanIds),
+			repos.penilaian.listPotensiFor(penugasanIds),
+			agregasiSvc.getAgregasiForPenugasans(penugasanIds)
+		]);
+
 		for (const p of penugasans) {
-			const [kompetensiRows, diklatRows, syaratRows, potensiRecord, agregasi] = await Promise.all([
-				repos.penilaian.listKompetensi(p.id),
-				repos.penilaian.listDiklat(p.id),
-				repos.penilaian.listSyarat(p.id),
-				repos.penilaian.getPotensi(p.id),
-				agregasiSvc.getAgregasiForPenugasan(p.id)
-			]);
+			const kompetensiRows = kompetensiMap.get(p.id) ?? [];
+			const diklatRows = diklatMap.get(p.id) ?? [];
+			const syaratRows = syaratMap.get(p.id) ?? [];
+			const potensiRecord = potensiMap.get(p.id) ?? null;
+			const agregasi = agregasiMap.get(p.id)!;
 
 			const nilai: RekapRow['nilai'] = { bidang: {}, manajerial: {}, '360': {}, diklat: {}, syarat: {}, potensi: {} };
 			for (const r of kompetensiRows) {
