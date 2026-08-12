@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { sql } from 'drizzle-orm';
 import { freshSetup } from '../test-setup';
 import type { Repositories } from '../boundary/ports';
 import { importAsn } from './importAsn';
@@ -111,5 +112,17 @@ describe('importAsn', () => {
 		expect((await repos.asn.getByNip('199101112012012002'))?.predikatKinerja).toBe('Perlu Perbaikan');
 		expect((await repos.asn.getByNip('199202122013013003'))?.predikatKinerja).toBe('Sesuai Ekspektasi');
 		expect((await repos.asn.getByNip('199303132014014004'))?.predikatKinerja).toBeNull();
+	});
+
+	test('import failure rolls back atomically', async () => {
+		const setup = await freshSetup();
+		await setup.db.run(sql`DROP TABLE import_batch`);
+		const text = tsv([row('199001012011011001', 'Analis Kompensasi Baru')]);
+
+		await expect(importAsn(setup.repos, { fileNama: 'asn.tsv', fileTanggal: '2026-08-07T00:00:00.000Z', text })).rejects.toThrow();
+
+		expect(await setup.repos.asn.getByNip('199001012011011001')).toBeNull();
+		const created = await setup.repos.jabatan.list({ autoCreated: true });
+		expect(created.some((j) => j.nama === 'Analis Kompensasi Baru')).toBe(false);
 	});
 });

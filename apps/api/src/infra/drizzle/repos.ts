@@ -1,5 +1,5 @@
 import type { LibSQLDatabase } from 'drizzle-orm/libsql';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import type {
 	ASN,
 	ASN_JabatanHistory,
@@ -39,7 +39,13 @@ import type {
 } from '../../boundary/ports';
 import * as s from '../../db/schema';
 
-type Db = LibSQLDatabase<typeof s>;
+type Db = {
+	select: LibSQLDatabase<typeof s>['select'];
+	insert: LibSQLDatabase<typeof s>['insert'];
+	update: LibSQLDatabase<typeof s>['update'];
+	delete: LibSQLDatabase<typeof s>['delete'];
+	transaction: LibSQLDatabase<typeof s>['transaction'];
+};
 
 function normalizeNama(nama: string): string {
 	return nama.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -324,6 +330,13 @@ export class DrizzleJabatanRepo implements JabatanRepo {
 		if (ids.length === 0) return [];
 		const rows = await this.db.select().from(s.jabatan).where(inArray(s.jabatan.id, ids));
 		return rows.map((r) => ({ id: r.id, kode: r.kode, nama: r.nama, kelompokJabatanId: r.kelompokJabatanId, autoCreated: r.autoCreated }));
+	}
+
+	async maxKode(): Promise<number> {
+		const rows = await this.db
+			.select({ max: sql<number | null>`MAX(CAST(${s.jabatan.kode} AS INTEGER))` })
+			.from(s.jabatan);
+		return rows[0]?.max ?? 0;
 	}
 
 	async findByNamaNormalized(nama: string): Promise<Jabatan | null> {
@@ -955,7 +968,10 @@ function toPenugasanRow(p: Penugasan) {
 }
 
 export function createDrizzleRepositories(db: Db): Repositories {
-	return {
+	const repos: Repositories = {
+		transaction<T>(fn: (txRepos: Repositories) => Promise<T>): Promise<T> {
+			return db.transaction(async (tx) => fn(createDrizzleRepositories(tx)));
+		},
 		kompetensi: new DrizzleKompetensiRepo(db),
 		kelompokJabatan: new DrizzleKelompokJabatanRepo(db),
 		jabatan: new DrizzleJabatanRepo(db),
@@ -967,4 +983,5 @@ export function createDrizzleRepositories(db: Db): Repositories {
 		penilaian: new DrizzlePenilaianRepo(db),
 		pengguna: new DrizzlePenggunaRepo(db)
 	};
+	return repos;
 }

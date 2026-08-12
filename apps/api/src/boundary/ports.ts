@@ -36,6 +36,7 @@ export interface JabatanRepo {
 	list(filter?: { autoCreated?: boolean }): Promise<Jabatan[]>;
 	get(id: string): Promise<Jabatan>;
 	getMany(ids: string[]): Promise<Jabatan[]>;
+	maxKode(): Promise<number>;
 	findByNamaNormalized(nama: string): Promise<Jabatan | null>;
 	create(input: { kode: string; nama: string; kelompokJabatanId: string | null; autoCreated?: boolean }): Promise<Jabatan>;
 	update(id: string, input: { nama?: string; kelompokJabatanId?: string | null; autoCreated?: boolean }): Promise<Jabatan>;
@@ -110,6 +111,7 @@ export interface PenggunaRepo {
 }
 
 export interface Repositories {
+	transaction<T>(fn: (repos: Repositories) => Promise<T>): Promise<T>;
 	kompetensi: KompetensiRepo;
 	kelompokJabatan: KelompokJabatanRepo;
 	jabatan: JabatanRepo;

@@ -1,5 +1,37 @@
 import { describe, expect, it } from 'bun:test';
+import { migrate } from 'drizzle-orm/libsql/migrator';
 import { freshSetup } from '../../test-setup';
+import { createTestDb } from '../../db/test-db';
+import { createDrizzleRepositories } from './repos';
+
+async function emptyRepos() {
+	const db = createTestDb();
+	await migrate(db, { migrationsFolder: './drizzle' });
+	return createDrizzleRepositories(db);
+}
+
+describe('JabatanRepo.maxKode', () => {
+	it('returns 0 on empty table', async () => {
+		const repos = await emptyRepos();
+		expect(await repos.jabatan.maxKode()).toBe(0);
+	});
+
+	it('returns max numeric kode ignoring non-numeric', async () => {
+		const repos = await emptyRepos();
+		await repos.jabatan.create({ kode: '3', nama: 'a', kelompokJabatanId: null });
+		await repos.jabatan.create({ kode: 'abc', nama: 'b', kelompokJabatanId: null });
+		await repos.jabatan.create({ kode: 'x7', nama: 'c', kelompokJabatanId: null });
+		await repos.jabatan.create({ kode: '15', nama: 'd', kelompokJabatanId: null });
+		expect(await repos.jabatan.maxKode()).toBe(15);
+	});
+
+	it('returns 0 when all kodes are non-numeric', async () => {
+		const repos = await emptyRepos();
+		await repos.jabatan.create({ kode: 'abc', nama: 'a', kelompokJabatanId: null });
+		await repos.jabatan.create({ kode: 'xyz', nama: 'b', kelompokJabatanId: null });
+		expect(await repos.jabatan.maxKode()).toBe(0);
+	});
+});
 
 describe('batch repo methods', () => {
 	it('listKompetensiFor groups by penugasanId and matches per-item list', async () => {
