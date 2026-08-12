@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, real, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, real, uniqueIndex, index } from 'drizzle-orm/sqlite-core';
 import { relations } from 'drizzle-orm';
 import {
 	JENIS_DIKLAT,
@@ -55,17 +55,24 @@ export const jabatan = sqliteTable('jabatan', {
 	autoCreated: integer('auto_created', { mode: 'boolean' }).notNull().default(false)
 });
 
-export const standar = sqliteTable('standar', {
-	id: text('id').primaryKey(),
-	jabatanId: text('jabatan_id')
-		.notNull()
-		.references(() => jabatan.id, { onDelete: 'cascade' }),
-	versi: integer('versi').notNull(),
-	aktif: integer('aktif', { mode: 'boolean' }).notNull().default(false),
-	ikhtisar: text('ikhtisar'),
-	urusanPemerintah: text('urusan_pemerintah'),
-	createdAt: text('created_at').notNull()
-});
+export const standar = sqliteTable(
+	'standar',
+	{
+		id: text('id').primaryKey(),
+		jabatanId: text('jabatan_id')
+			.notNull()
+			.references(() => jabatan.id, { onDelete: 'cascade' }),
+		versi: integer('versi').notNull(),
+		aktif: integer('aktif', { mode: 'boolean' }).notNull().default(false),
+		ikhtisar: text('ikhtisar'),
+		urusanPemerintah: text('urusan_pemerintah'),
+		createdAt: text('created_at').notNull()
+	},
+	(table) => [
+		index('standar_jabatan_id_idx').on(table.jabatanId),
+		index('standar_jabatan_aktif_idx').on(table.jabatanId, table.aktif)
+	]
+);
 
 export const standarDiklat = sqliteTable(
 	'standar_diklat',
@@ -135,40 +142,48 @@ export const standarKompetensiOverride = sqliteTable(
 	(table) => [uniqueIndex('standar_kompetensi_override_standar_kompetensi_unique').on(table.standarId, table.kompetensiId)]
 );
 
-export const asn = sqliteTable('asn', {
-	id: text('id').primaryKey(),
-	nip: text('nip').notNull().unique(),
-	nama: text('nama').notNull(),
-	pangkat: text('pangkat'),
-	golonganRuang: text('golongan_ruang'),
-	jabatanId: text('jabatan_id').references(() => jabatan.id, { onDelete: 'set null' }),
-	jenisJabatan: text('jenis_jabatan'),
-	pendidikanTerakhir: text('pendidikan_terakhir'),
-	bidangKeilmuan: text('bidang_keilmuan'),
-	unitOrganisasi: text('unit_organisasi'),
-	diklatTeknis: text('diklat_teknis', { mode: 'json' }).$type<string[]>().notNull(),
-	diklatManajerial: text('diklat_manajerial', { mode: 'json' }).$type<string[]>().notNull(),
-	diklatFungsional: text('diklat_fungsional', { mode: 'json' }).$type<string[]>().notNull(),
-	pengalamanJabatan: text('pengalaman_jabatan'),
-	kategoriNilaiSKP: text('kategori_nilai_skp', { enum: [...KATEGORI_NILAI_SKP_ORDER] }),
-	predikatKinerja: text('predikat_kinerja'),
-	createdAt: text('created_at').notNull(),
-	updatedAt: text('updated_at').notNull()
-});
+export const asn = sqliteTable(
+	'asn',
+	{
+		id: text('id').primaryKey(),
+		nip: text('nip').notNull().unique(),
+		nama: text('nama').notNull(),
+		pangkat: text('pangkat'),
+		golonganRuang: text('golongan_ruang'),
+		jabatanId: text('jabatan_id').references(() => jabatan.id, { onDelete: 'set null' }),
+		jenisJabatan: text('jenis_jabatan'),
+		pendidikanTerakhir: text('pendidikan_terakhir'),
+		bidangKeilmuan: text('bidang_keilmuan'),
+		unitOrganisasi: text('unit_organisasi'),
+		diklatTeknis: text('diklat_teknis', { mode: 'json' }).$type<string[]>().notNull(),
+		diklatManajerial: text('diklat_manajerial', { mode: 'json' }).$type<string[]>().notNull(),
+		diklatFungsional: text('diklat_fungsional', { mode: 'json' }).$type<string[]>().notNull(),
+		pengalamanJabatan: text('pengalaman_jabatan'),
+		kategoriNilaiSKP: text('kategori_nilai_skp', { enum: [...KATEGORI_NILAI_SKP_ORDER] }),
+		predikatKinerja: text('predikat_kinerja'),
+		createdAt: text('created_at').notNull(),
+		updatedAt: text('updated_at').notNull()
+	},
+	(table) => [index('asn_jabatan_id_idx').on(table.jabatanId)]
+);
 
-export const asnJabatanHistory = sqliteTable('asn_jabatan_history', {
-	id: text('id').primaryKey(),
-	asnId: text('asn_id')
-		.notNull()
-		.references(() => asn.id, { onDelete: 'cascade' }),
-	jabatanId: text('jabatan_id')
-		.notNull()
-		.references(() => jabatan.id, { onDelete: 'cascade' }),
-	tglBerlaku: text('tgl_berlaku').notNull(),
-	importBatchId: text('import_batch_id').references(() => importBatch.id, {
-		onDelete: 'set null'
-	})
-});
+export const asnJabatanHistory = sqliteTable(
+	'asn_jabatan_history',
+	{
+		id: text('id').primaryKey(),
+		asnId: text('asn_id')
+			.notNull()
+			.references(() => asn.id, { onDelete: 'cascade' }),
+		jabatanId: text('jabatan_id')
+			.notNull()
+			.references(() => jabatan.id, { onDelete: 'cascade' }),
+		tglBerlaku: text('tgl_berlaku').notNull(),
+		importBatchId: text('import_batch_id').references(() => importBatch.id, {
+			onDelete: 'set null'
+		})
+	},
+	(table) => [index('asn_jabatan_history_asn_id_idx').on(table.asnId)]
+);
 
 export const importBatch = sqliteTable('import_batch', {
 	id: text('id').primaryKey(),
@@ -191,24 +206,32 @@ export const sesi = sqliteTable('sesi', {
 	bobotDimensi: text('bobot_dimensi', { mode: 'json' }).$type<BobotDimensi | null>()
 });
 
-export const penugasan = sqliteTable('penugasan', {
-	id: text('id').primaryKey(),
-	sesiId: text('sesi_id')
-		.notNull()
-		.references(() => sesi.id, { onDelete: 'cascade' }),
-	asnId: text('asn_id')
-		.notNull()
-		.references(() => asn.id, { onDelete: 'cascade' }),
-	penilaiId: text('penilai_id')
-		.notNull()
-		.references(() => pengguna.id, { onDelete: 'restrict' }),
-	standarSnapshotId: text('standar_snapshot_id')
-		.notNull()
-		.references(() => standar.id, { onDelete: 'restrict' }),
-	asnSnapshot: text('asn_snapshot', { mode: 'json' }).$type<AsnSnapshot>().notNull(),
-	status: text('status', { enum: [...STATUS_PENUGASAN] }).notNull().default('belum'),
-	inputLocked: integer('input_locked', { mode: 'boolean' }).notNull().default(false)
-});
+export const penugasan = sqliteTable(
+	'penugasan',
+	{
+		id: text('id').primaryKey(),
+		sesiId: text('sesi_id')
+			.notNull()
+			.references(() => sesi.id, { onDelete: 'cascade' }),
+		asnId: text('asn_id')
+			.notNull()
+			.references(() => asn.id, { onDelete: 'cascade' }),
+		penilaiId: text('penilai_id')
+			.notNull()
+			.references(() => pengguna.id, { onDelete: 'restrict' }),
+		standarSnapshotId: text('standar_snapshot_id')
+			.notNull()
+			.references(() => standar.id, { onDelete: 'restrict' }),
+		asnSnapshot: text('asn_snapshot', { mode: 'json' }).$type<AsnSnapshot>().notNull(),
+		status: text('status', { enum: [...STATUS_PENUGASAN] }).notNull().default('belum'),
+		inputLocked: integer('input_locked', { mode: 'boolean' }).notNull().default(false)
+	},
+	(table) => [
+		index('penugasan_sesi_id_idx').on(table.sesiId),
+		index('penugasan_asn_id_idx').on(table.asnId),
+		index('penugasan_penilai_id_idx').on(table.penilaiId)
+	]
+);
 
 export const penilaianKompetensi = sqliteTable(
 	'penilaian_kompetensi',

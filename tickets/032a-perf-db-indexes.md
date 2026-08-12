@@ -1,6 +1,6 @@
 # 032a — Perf: DB Indexes (P0)
 
-> **Status:** ⏳ Open
+> **Status:** ✅ Done
 > **Parent:** [032-deploy-vercel-render.md](032-deploy-vercel-render.md)
 
 ## Problem
@@ -27,6 +27,13 @@ Then:
 
 ## Definition of Done
 
-- [ ] Migration `0002_*.sql` committed; `bun run db:check` clean (drift gate).
-- [ ] All 6 FK columns indexed per schema.ts.
-- [ ] `bun run test` green (behavioral no-op).
+- [x] Migration `0002_empty_epoch.sql` committed; `bun run db:check` clean (drift gate).
+- [x] All 6 FK columns indexed per schema.ts.
+- [x] `bun run test` green (behavioral no-op).
+
+## Implemented
+
+- `schema.ts`: `index()` on `penugasan(sesi_id, asn_id, penilai_id)`, `standar(jabatan_id)` +
+  composite `(jabatan_id, aktif)`, `asn(jabatan_id)`, `asn_jabatan_history(asn_id)`.
+- Migration `0002_empty_epoch.sql` via `db:generate`; applied locally via `db:migrate`.
+- `bun run check` clean, 68 tests pass.
