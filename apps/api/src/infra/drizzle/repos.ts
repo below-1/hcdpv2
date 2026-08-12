@@ -320,6 +320,12 @@ export class DrizzleJabatanRepo implements JabatanRepo {
 		return { id: row.id, kode: row.kode, nama: row.nama, kelompokJabatanId: row.kelompokJabatanId, autoCreated: row.autoCreated };
 	}
 
+	async getMany(ids: string[]): Promise<Jabatan[]> {
+		if (ids.length === 0) return [];
+		const rows = await this.db.select().from(s.jabatan).where(inArray(s.jabatan.id, ids));
+		return rows.map((r) => ({ id: r.id, kode: r.kode, nama: r.nama, kelompokJabatanId: r.kelompokJabatanId, autoCreated: r.autoCreated }));
+	}
+
 	async findByNamaNormalized(nama: string): Promise<Jabatan | null> {
 		const norm = normalizeNama(nama);
 		const rows = await this.db.select().from(s.jabatan);
@@ -443,6 +449,12 @@ export class DrizzleASNRepo implements ASNRepo {
 		const row = rows[0];
 		if (!row) throw notFound(`ASN ${id} tidak ditemukan`);
 		return toAsn(row);
+	}
+
+	async getMany(ids: string[]): Promise<ASN[]> {
+		if (ids.length === 0) return [];
+		const rows = await this.db.select().from(s.asn).where(inArray(s.asn.id, ids));
+		return rows.map(toAsn);
 	}
 
 	async getByNip(nip: string): Promise<ASN | null> {
@@ -832,6 +844,12 @@ export class DrizzlePenggunaRepo implements PenggunaRepo {
 		const row = rows[0];
 		if (!row) throw notFound(`Pengguna ${id} tidak ditemukan`);
 		return { id: row.id, nama: row.nama, role: row.role };
+	}
+
+	async getMany(ids: string[]): Promise<Pengguna[]> {
+		if (ids.length === 0) return [];
+		const rows = await this.db.select().from(s.pengguna).where(inArray(s.pengguna.id, ids));
+		return rows.map((r) => ({ id: r.id, nama: r.nama, role: r.role }));
 	}
 
 	async listByRole(role: RolePengguna): Promise<Pengguna[]> {

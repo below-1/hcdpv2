@@ -24,13 +24,19 @@ export function rekapService(repos: Repositories) {
 
 		const rows: RekapRow[] = [];
 		const penugasanIds = penugasans.map((p) => p.id);
-		const [kompetensiMap, diklatMap, syaratMap, potensiMap, agregasiMap] = await Promise.all([
+		const asnIds = [...new Set(penugasans.map((p) => p.asnId))];
+		const [kompetensiMap, diklatMap, syaratMap, potensiMap, agregasiMap, asns] = await Promise.all([
 			repos.penilaian.listKompetensiFor(penugasanIds),
 			repos.penilaian.listDiklatFor(penugasanIds),
 			repos.penilaian.listSyaratFor(penugasanIds),
 			repos.penilaian.listPotensiFor(penugasanIds),
-			agregasiSvc.getAgregasiForPenugasans(penugasanIds)
+			agregasiSvc.getAgregasiForPenugasans(penugasanIds),
+			repos.asn.getMany(asnIds)
 		]);
+		const jabatanIds = [...new Set(asns.map((a) => a.jabatanId).filter((id): id is string => id !== null))];
+		const jabatans = jabatanIds.length > 0 ? await repos.jabatan.getMany(jabatanIds) : [];
+		const asnById = new Map(asns.map((a) => [a.id, a]));
+		const jabatanById = new Map(jabatans.map((j) => [j.id, j]));
 
 		for (const p of penugasans) {
 			const kompetensiRows = kompetensiMap.get(p.id) ?? [];
@@ -56,15 +62,8 @@ export function rekapService(repos: Repositories) {
 
 			const sum = (map: NilaiMap) => sumNilai(Object.values(map));
 
-			const asn = await repos.asn.get(p.asnId);
-			let jabatanNama: string | null = null;
-			if (asn.jabatanId) {
-				try {
-					jabatanNama = (await repos.jabatan.get(asn.jabatanId)).nama;
-				} catch {
-					jabatanNama = null;
-				}
-			}
+			const asn = asnById.get(p.asnId)!;
+			const jabatanNama = asn.jabatanId ? (jabatanById.get(asn.jabatanId)?.nama ?? null) : null;
 
 			rows.push({
 				penugasanId: p.id,

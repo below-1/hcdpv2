@@ -35,6 +35,7 @@ export interface KelompokJabatanRepo {
 export interface JabatanRepo {
 	list(filter?: { autoCreated?: boolean }): Promise<Jabatan[]>;
 	get(id: string): Promise<Jabatan>;
+	getMany(ids: string[]): Promise<Jabatan[]>;
 	findByNamaNormalized(nama: string): Promise<Jabatan | null>;
 	create(input: { kode: string; nama: string; kelompokJabatanId: string | null; autoCreated?: boolean }): Promise<Jabatan>;
 	update(id: string, input: { nama?: string; kelompokJabatanId?: string | null; autoCreated?: boolean }): Promise<Jabatan>;
@@ -54,6 +55,7 @@ export interface StandarRepo {
 export interface ASNRepo {
 	list(filter?: { q?: string; jabatanId?: string }): Promise<ASN[]>;
 	get(id: string): Promise<ASN>;
+	getMany(ids: string[]): Promise<ASN[]>;
 	getByNip(nip: string): Promise<ASN | null>;
 	upsert(input: ASN): Promise<ASN>;
 	update(id: string, input: Partial<ASN>): Promise<ASN>;
@@ -103,6 +105,7 @@ export interface PenilaianRepo {
 export interface PenggunaRepo {
 	list(): Promise<Pengguna[]>;
 	get(id: string): Promise<Pengguna>;
+	getMany(ids: string[]): Promise<Pengguna[]>;
 	listByRole(role: RolePengguna): Promise<Pengguna[]>;
 }
 
