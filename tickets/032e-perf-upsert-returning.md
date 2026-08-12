@@ -1,6 +1,6 @@
 # 032e — Perf: Upsert `.returning()` (P4)
 
-> **Status:** ⏳ Open
+> **Status:** ✅ Done
 > **Parent:** [032-deploy-vercel-render.md](032-deploy-vercel-render.md)
 
 ## Problem
@@ -23,5 +23,10 @@ trips per save (23 upserts × insert+select). Halving write round trips is trivi
 
 ## Definition of Done
 
-- [ ] 4 upsert methods use `.returning()`; read-back selects removed.
-- [ ] Full suite green; `bun run lint`, `bun run check` pass.
+- [x] 4 upsert methods use `.returning()`; read-back selects removed.
+- [x] Full suite green; `bun run lint`, `bun run check` pass.
+
+## Implemented
+
+- `repos.ts`: `upsertKompetensi`/`upsertDiklat`/`upsertSyarat`/`upsertPotensi` now chain
+  `.onConflictDoUpdate(...).returning()` — single round trip, no follow-up SELECT. Same returned shape.

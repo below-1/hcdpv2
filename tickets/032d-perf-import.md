@@ -1,6 +1,6 @@
 # 032d — Perf: Import Optimization (P3)
 
-> **Status:** ⏳ Open
+> **Status:** ✅ Done
 > **Parent:** [032-deploy-vercel-render.md](032-deploy-vercel-render.md)
 
 ## Problem
@@ -38,5 +38,14 @@ failed import mid-way leaves a partially applied batch.
 
 ## Definition of Done
 
-- [ ] maxKode SQL + jabatan cache; import loop in single transaction.
-- [ ] Full suite green; `bun run lint`, `bun run check` pass.
+- [x] maxKode SQL + jabatan cache; import loop in single transaction.
+- [x] Full suite green; `bun run lint`, `bun run check` pass.
+
+## Implemented
+
+- `repos.ts`: `JabatanRepo.maxKode()` via `MAX(CAST(kode AS INTEGER))`; `createDrizzleRepositories`
+  accepts a structural Db (`LibSQLDatabase` | `LibSQLTransaction`) and exposes `Repositories.transaction`.
+- `matching.ts`: `matchJabatan` uses in-memory `Map<normalizedNama, Jabatan>` + `maxKode` (no per-row scan).
+- `importAsn.ts`: row loop + batch + histories wrapped in single `repos.transaction`; jabatan cache
+  built once from `tx.jabatan.list()`.
+- New tests: `maxKode` (empty / mixed non-numeric / all non-numeric), import rollback atomicity.

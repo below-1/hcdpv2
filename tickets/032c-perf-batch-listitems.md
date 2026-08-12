@@ -1,6 +1,6 @@
 # 032c — Perf: Batch listItems (P2)
 
-> **Status:** ⏳ Open
+> **Status:** ✅ Done
 > **Parent:** [032-deploy-vercel-render.md](032-deploy-vercel-render.md)
 
 ## Problem
@@ -29,5 +29,14 @@ past the 10s limit on serverless at hundreds of penugasans.
 
 ## Definition of Done
 
-- [ ] getMany repos + batched toListItem/progresFor; all three list* methods on batch path.
-- [ ] Full suite green; `bun run lint`, `bun run check` pass.
+- [x] getMany repos + batched toListItem/progresFor; all three list* methods on batch path.
+- [x] Full suite green; `bun run lint`, `bun run check` pass.
+
+## Implemented
+
+- `ports.ts`/`repos.ts`: `ASNRepo.getMany`, `PenggunaRepo.getMany`, `JabatanRepo.getMany` (`inArray` on PK).
+- `penugasan.ts`: `buildListContext` preloads asn/pengguna/jabatan/standar per batch, loads
+  `kompetensi.list()` once (manajerial/'360' derived in memory), batch penilaian maps; all three
+  list* methods + `item()` share one context path.
+- `rekap.ts`: asn/jabatan lookups batched via getMany (removes last per-row N+1).
+- New `penugasan.test.ts`: batch listItems parity vs manual composition + empty lists.

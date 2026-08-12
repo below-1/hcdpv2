@@ -1,6 +1,6 @@
 # 032b — Perf: Batch Agregasi (P1)
 
-> **Status:** ⏳ Open
+> **Status:** ✅ Done
 > **Parent:** [032-deploy-vercel-render.md](032-deploy-vercel-render.md)
 
 ## Problem
@@ -37,5 +37,15 @@ hundreds of penugasans. Goal: collapse to ~7 queries total.
 
 ## Definition of Done
 
-- [ ] Batch methods + ports; rekap/dashboard/getHasilForAsn on batch path.
-- [ ] Full suite green; `bun run lint`, `bun run check` pass.
+- [x] Batch methods + ports; rekap/dashboard/getHasilForAsn on batch path.
+- [x] Full suite green; `bun run lint`, `bun run check` pass.
+
+## Implemented
+
+- `ports.ts`: `PenugasanRepo.getMany`, `SesiRepo.getMany`, `StandarRepo.getMany`,
+  `PenilaianRepo.listKompetensiFor/listDiklatFor/listSyaratFor/listPotensiFor`.
+- `repos.ts`: batch impls (guarded empty-ids, `inArray`).
+- `agregasi.ts`: extracted `aggregateFor`; `getAgregasiForPenugasans(ids)` → `Map<id, HasilAgregasi>`;
+  single `getAgregasiForPenugasan` now parallel-fetches.
+- `rekap.ts` / `dashboard.ts` / `penilaian.ts getHasilForAsn` rewired to batch path.
+- New tests: `repos.test.ts` (grouping, empty ids), agregasi parity in `agregasi.test.ts`.
