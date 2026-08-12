@@ -685,23 +685,14 @@ export class DrizzlePenilaianRepo implements PenilaianRepo {
 			alasan: item.alasan,
 			deskripsi: item.deskripsi
 		};
-		await this.db
+		const rows = await this.db
 			.insert(s.penilaianKompetensi)
 			.values({ id: crypto.randomUUID(), ...value })
 			.onConflictDoUpdate({
 				target: [s.penilaianKompetensi.penugasanId, s.penilaianKompetensi.kompetensiId, s.penilaianKompetensi.kategori],
 				set: value
-			});
-		const rows = await this.db
-			.select()
-			.from(s.penilaianKompetensi)
-			.where(
-				and(
-					eq(s.penilaianKompetensi.penugasanId, item.penugasanId),
-					eq(s.penilaianKompetensi.kompetensiId, item.kompetensiId),
-					eq(s.penilaianKompetensi.kategori, item.kategori)
-				)
-			);
+			})
+			.returning();
 		const row = rows[0];
 		return {
 			id: row.id,
@@ -744,17 +735,14 @@ export class DrizzlePenilaianRepo implements PenilaianRepo {
 			catatan: item.catatan,
 			deskripsi: item.deskripsi
 		};
-		await this.db
+		const rows = await this.db
 			.insert(s.penilaianDiklat)
 			.values({ id: crypto.randomUUID(), ...value })
 			.onConflictDoUpdate({
 				target: [s.penilaianDiklat.penugasanId, s.penilaianDiklat.jenis],
 				set: value
-			});
-		const rows = await this.db
-			.select()
-			.from(s.penilaianDiklat)
-			.where(and(eq(s.penilaianDiklat.penugasanId, item.penugasanId), eq(s.penilaianDiklat.jenis, item.jenis)));
+			})
+			.returning();
 		const row = rows[0];
 		return {
 			id: row.id,
@@ -795,17 +783,14 @@ export class DrizzlePenilaianRepo implements PenilaianRepo {
 			catatan: item.catatan,
 			deskripsi: item.deskripsi
 		};
-		await this.db
+		const rows = await this.db
 			.insert(s.penilaianSyarat)
 			.values({ id: crypto.randomUUID(), ...value })
 			.onConflictDoUpdate({
 				target: [s.penilaianSyarat.penugasanId, s.penilaianSyarat.item],
 				set: value
-			});
-		const rows = await this.db
-			.select()
-			.from(s.penilaianSyarat)
-			.where(and(eq(s.penilaianSyarat.penugasanId, item.penugasanId), eq(s.penilaianSyarat.item, item.item)));
+			})
+			.returning();
 		const row = rows[0];
 		return {
 			id: row.id,
@@ -834,11 +819,11 @@ export class DrizzlePenilaianRepo implements PenilaianRepo {
 	async upsertPotensi(penugasanId: string, items: Record<PotensiItemKey, number>): Promise<PenilaianPotensi> {
 		const { skor } = scorePotensi(items);
 		const value = { penugasanId, items, skor };
-		await this.db
+		const rows = await this.db
 			.insert(s.penilaianPotensi)
 			.values({ id: crypto.randomUUID(), ...value })
-			.onConflictDoUpdate({ target: s.penilaianPotensi.penugasanId, set: value });
-		const rows = await this.db.select().from(s.penilaianPotensi).where(eq(s.penilaianPotensi.penugasanId, penugasanId));
+			.onConflictDoUpdate({ target: s.penilaianPotensi.penugasanId, set: value })
+			.returning();
 		const row = rows[0];
 		return { id: row.id, penugasanId: row.penugasanId, items: row.items, skor: row.skor };
 	}
